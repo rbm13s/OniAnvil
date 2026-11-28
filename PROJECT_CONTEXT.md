@@ -9,7 +9,7 @@
 
 - **Project Name:** OniAnvil (`onianvil`)
 - **Repository:** `https://github.com/rbm13s/OniAnvil`
-- **Current Version:** `v1.2.1` (Production Release)
+- **Current Version:** `v1.3.0` (Production Release)
 - **License:** MIT License
 - **Author/Maintainer:** rbm13s & OniAnvil Contributors
 
@@ -54,8 +54,8 @@ OniAnvil/
 │       └── ub-mode/SKILL.md            # "First Make It Work, Then Make It Right" principles
 ├── .github/
 │   └── workflows/
-│       └── build.yml                   # CI/CD: Linux (deb+tar.gz), macOS Universal (app+zip),
-│                                       # Windows (exe+zip), wasm check & automated GitHub Release
+│       └── build.yml                   # CI/CD: ci-check (tests & clippy on push/PR), Linux (deb+tar.gz),
+│                                       # macOS Universal, Windows, WASM, Release & 5-channel itch.io deploy
 ├── assets/
 │   ├── fonts/                          # Font Awesome Free solid icons (.ttf)
 │   ├── locales/                        # 37 localized JSON dictionaries (en.json, ru.json, etc.)
@@ -67,6 +67,8 @@ OniAnvil/
 │   ├── screenshots/                    # UI showcase screenshots
 │   ├── index.html, ru.html, etc.       # 37 localized landing pages
 │   └── README-*.md                     # 36 localized README translations
+├── scripts/
+│   └── gen_locales.rs                  # Locale generation & maintenance helper (`[[example]]`)
 ├── tools/
 │   └── generate_changelog/             # Standalone lightweight CI tool for structured release notes (0 external deps)
 ├── src/
@@ -95,8 +97,8 @@ OniAnvil/
 │   │   ├── mod.rs
 │   │   ├── project.rs                  # Core Project: atlas buffer, layer compositing, slicing
 │   │   ├── document.rs                 # Document container with undo history
-│   │   ├── frame.rs                    # Frame metadata, tag directions, layer blend modes
-│   │   ├── inbetween.rs                # Frame interpolation: Pixel Flow, Dither Morph, Cross Dissolve
+│   │   ├── frame.rs                    # Frame metadata, tag directions, layer metadata
+│   │   ├── inbetween.rs                # Frame interpolation: Pixel Flow, Coherent Motion, Dither Morph, Cross Dissolve
 │   │   ├── metadata.rs                 # Companion JSON serialization schema
 │   │   ├── palette.rs                  # 25+ retro palettes, live swaps/skins, Bayer dithering
 │   │   └── sketch.rs                   # Background reference sketch state and sampling
@@ -354,11 +356,12 @@ Whenever preparing or cutting a new release, all contributors and agents **must 
 
 ### Phase 2: GitHub Actions CI Verification
 1. Monitor GitHub Actions release pipeline. Wait until Linux, macOS, Windows, and Release jobs succeed.
-2. Confirm presence of all 4 published binary assets:
+2. Confirm presence of all 5 published assets on GitHub Release and 5 itch.io Butler channels (`windows`, `linux`, `linux-deb`, `osx`, `html5`):
    - `OniAnvil-X.Y.Z-windows-x86_64.zip`
    - `onianvil_X.Y.Z_amd64.deb`
    - `OniAnvil-X.Y.Z-linux-x86_64.tar.gz`
    - `OniAnvil-X.Y.Z-macos-universal.zip`
+   - `OniAnvil-X.Y.Z-html5.zip`
 
 ### Phase 3: WebAssembly Rebuild & Docs Sync (Branch `main` Only)
 1. Recompile WebAssembly app into `docs/app/`:
@@ -499,7 +502,7 @@ Architectural improvements and resolutions for critical data loss risks, autosav
 - [x] **CWD-Independent Web Font Unit Tests (`src/web.rs`)**
   - Web font disk existence tests resolve paths using `env!("CARGO_MANIFEST_DIR")`.
 - [x] **Cargo.toml & GitHub Actions CI (`Cargo.toml`, `.github/workflows/build.yml`)**
-  - Pinned `rust-version = "1.88"`, moved `gen_locales` to `[[example]]`, and configured `[profile.release]` with `lto = "thin"`, `codegen-units = 1`, and `strip = true`.
+  - Pinned `rust-version = "1.88"`, moved `gen_locales` to `[[example]]`, and configured `[profile.release]` with `lto = "thin"`, `codegen-units = 1`, and `strip = "debuginfo"`.
   - Added a fast `ci-check` job (`cargo test --all-targets`, `cargo clippy --all-targets -- -D warnings`) to GitHub Actions CI running on every `push` to `main` and pull request.
 
 ---
@@ -605,3 +608,34 @@ Overhaul of the theme selector in `src/theme.rs` and `src/ui/top_bar.rs`:
 - **Overflow & Clipping Elimination:**
   - Wrapped theme items in `egui::ScrollArea::vertical()` with dynamic max height constrained by `(viewport_rect().height() - 30.0).clamp(480.0, 780.0)` and `.auto_shrink([true, false])`.
   - Fixed compact width of `245.0 px` (eliminating wide empty margins) with spacious `24.0 px` row height, readable `13.0 pt` typography, and standard `18×18 px` swatches, showing 20+ themes simultaneously with zero horizontal waste.
+
+---
+
+## 17. v1.3.0 Release & Post-v1.3.0 Critical Audit Fixes
+
+### 17.1. v1.3.0 Release Highlights (`61a6fc3`, `8d5229d`, `dbd7cb1`, `39cfab3`, `8f8805f`)
+- **Open Recent Projects Submenu (`src/ui/top_bar.rs`, `src/app.rs`):**
+  - Added `File -> Open Recent` submenu with quick access to recent `.png` projects and a `Clear Recent Projects` action.
+- **Complete 37-Locale Translations (`034b1ca`):**
+  - Completed native translations for frame inbetweening and palette extraction across all 37 supported languages.
+- **WebAssembly Release Profile Fix (`Cargo.toml`, `dbd7cb1`):**
+  - Switched `[profile.release]` to `strip = "debuginfo"` so LLVM `target_features` custom sections remain intact for `wasm-opt` during Trunk release builds.
+- **Expanded itch.io Butler Deployment (`.github/workflows/build.yml`, `8f8805f`):**
+  - Added automatic Butler deployment of the Debian `.deb` package (`onianvil_*_amd64.deb`) to the `linux-deb` channel alongside `windows`, `linux`, `osx`, and `html5`.
+
+### 17.2. Post-v1.3.0 Audit — Stage 1 Critical Fixes (`a3a4bf8`)
+- **Alpha Compositing & Premultiplied Color Fixes (`src/model/project.rs`, `src/ui/color_picker.rs`, `src/tools/fill.rs`):**
+  - Fixed erroneous `* 255` numerator multiplier in `Project::composited_atlas_rgba` when blending semi-transparent layers.
+  - Added `hsva_to_straight_rgba` in `color_picker.rs` and unmultiplied RGB conversion in `adjust_hsv_in_region` to prevent premultiplied-alpha darkening on semi-transparent colors.
+- **UTF-8 Slicing Safety (`src/ui/color_picker.rs`, `src/model/palette.rs`):**
+  - Added `.is_ascii()` guards in `parse_hex` and `parse_palette_text` before byte-index slicing, eliminating panics on non-ASCII inputs.
+- **Modal Live Preview Backup Hardening (`src/app.rs`):**
+  - Extended `modal_preview_backup` to track `(doc_idx, layer_idx, orig_rgba)`, restoring backups on document/layer switches, tab closes (`close_doc_now`), and FX modal Apply actions (`restore_modal_preview_backup`, `restore_modal_selection_preview_backup`).
+- **Save Flow & Export Dirty-State Separation (`src/io/storage.rs`, `src/app.rs`):**
+  - Added `IoEvent::SaveCancelled` and `IoEvent::ExportedSpriteSheetJsonSaved` so cancelled/failed saves abort pending closes cleanly (`PendingAfterSave::CloseDocThenApp`) and JSON sprite-sheet exports no longer clear `has_unsaved_changes`.
+- **Canvas Input, Selection & Bounds Safety (`src/canvas/renderer.rs`):**
+  - Switched tool and symmetry handle activation to `button_pressed`, added `ActiveStroke` handling for `Eyedropper`, implemented non-destructive selection dragging via `floating_pixels`, and added bounds guards for Pixel-Perfect buffer reads.
+- **Multi-Layer Completeness & FX Correctness (`src/io/autosave.rs`, `src/io/packer.rs`, `src/tools/fill.rs`):**
+  - Added `AutosaveService::project_has_any_pixels` to inspect all layers (preventing skipped recovery saves when active layer is blank).
+  - Updated `pack_project_atlas` to pack from `composited_atlas_rgba()`.
+  - Fixed `OutlinePlacement::Outside` in `generate_outline_in_region` to respect selections and avoid overwriting unselected opaque art; resolved `wasm32` Clippy warnings in `src/app.rs` and `src/ui/modals.rs`.

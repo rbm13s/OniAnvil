@@ -3069,7 +3069,7 @@ mod tests {
     fn test_composited_atlas_rgba_semi_transparent_and_layer_opacity() {
         let meta = ProjectMetadata::new_config("CompTest".to_string(), 4, 4, 1, 1, None);
         let mut proj = Project::new(meta);
-        // Layer 0 (bottom after adding Layer 1 on top? add_layer inserts at 0 or appends? Let's test single/multi via explicit layers)
+        // Single layer at 50% opacity should preserve straight RGB while scaling alpha
         proj.atlas_rgba.put_pixel(0, 0, Rgba([100, 50, 20, 255]));
         proj.metadata.layers[0].opacity = 0.5;
         proj.ensure_layers_initialized();
@@ -3081,12 +3081,12 @@ mod tests {
         assert!(p0[2].abs_diff(20) <= 1, "b={}", p0[2]);
         assert!(p0[3].abs_diff(128) <= 1, "a={}", p0[3]);
 
-        // Two layers: semi-transparent red [128, 0, 0, 128] over opaque green [0, 128, 0, 255]
+        // Two layers: Layer 0 (top) semi-transparent red [128, 0, 0, 128] over Layer 1 (bottom) opaque green [0, 128, 0, 255]
         proj.metadata.layers[0].opacity = 1.0;
-        proj.atlas_rgba.put_pixel(1, 1, Rgba([0, 128, 0, 255]));
-        proj.sync_active_layer();
-        proj.add_layer("Top".to_string());
         proj.atlas_rgba.put_pixel(1, 1, Rgba([128, 0, 0, 128]));
+        proj.sync_active_layer();
+        proj.add_layer("Bottom".to_string());
+        proj.atlas_rgba.put_pixel(1, 1, Rgba([0, 128, 0, 255]));
         proj.sync_active_layer();
 
         let comp2 = proj.composited_atlas_rgba();
