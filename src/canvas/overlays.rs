@@ -116,6 +116,193 @@ pub fn draw_pixel_grid(
     }
 }
 
+#[inline]
+pub fn map_pixel_x(frame_rect: Rect, x: f32, zoom: f32, flip_h: bool) -> f32 {
+    if flip_h {
+        frame_rect.max.x - x * zoom
+    } else {
+        frame_rect.min.x + x * zoom
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SelectedGuide {
+    X(usize),
+    Y(usize),
+}
+
+pub fn draw_rulers(
+    painter: &Painter,
+    viewport_rect: Rect,
+    active_frame_rect: Rect,
+    frame_size: (u32, u32),
+    guides: (&[i32], &[i32], Option<SelectedGuide>),
+    zoom: f32,
+    flip_h: bool,
+) {
+    let (frame_w, frame_h) = frame_size;
+    let (guides_x, guides_y, selected_guide) = guides;
+    let strip = 18.0_f32;
+    let style = painter.ctx().global_style();
+    let visuals = &style.visuals;
+    let bg = visuals.panel_fill;
+    let corner_bg = visuals.faint_bg_color;
+    let fg = visuals.text_color();
+    let tick_stroke = Stroke::new(1.0, visuals.weak_text_color());
+    let border_stroke = visuals.widgets.noninteractive.bg_stroke;
+    let font = FontId::monospace(9.5);
+
+    let top_rect = Rect::from_min_max(
+        Pos2::new(viewport_rect.min.x + strip, viewport_rect.min.y),
+        Pos2::new(viewport_rect.max.x, viewport_rect.min.y + strip),
+    );
+    let left_rect = Rect::from_min_max(
+        Pos2::new(viewport_rect.min.x, viewport_rect.min.y + strip),
+        Pos2::new(viewport_rect.min.x + strip, viewport_rect.max.y),
+    );
+    let corner_rect = Rect::from_min_size(viewport_rect.min, Vec2::splat(strip));
+
+    painter.rect_filled(top_rect, 0.0, bg);
+    painter.rect_filled(left_rect, 0.0, bg);
+    painter.rect_filled(corner_rect, 0.0, corner_bg);
+    painter.line_segment([top_rect.left_bottom(), top_rect.right_bottom()], border_stroke);
+    painter.line_segment([left_rect.right_top(), left_rect.right_bottom()], border_stroke);
+
+    let step = if zoom >= 20.0 {
+        1
+    } else if zoom >= 10.0 {
+        4
+    } else if zoom >= 4.0 {
+        8
+    } else {
+        16
+    };
+
+    for x in (0..=frame_w).step_by(step) {
+        let sx = map_pixel_x(active_frame_rect, x as f32, zoom, flip_h);
+        if sx >= top_rect.min.x && sx <= top_rect.max.x {
+            painter.line_segment(
+                [Pos2::new(sx, top_rect.max.y - 5.0), Pos2::new(sx, top_rect.max.y)],
+                tick_stroke,
+            );
+            painter.text(
+                Pos2::new(sx + 2.0, top_rect.min.y + 2.0),
+                egui::Align2::LEFT_TOP,
+                x.to_string(),
+                font.clone(),
+                fg,
+            );
+        }
+    }
+
+    for y in (0..=frame_h).step_by(step) {
+        let sy = active_frame_rect.min.y + y as f32 * zoom;
+        if sy >= left_rect.min.y && sy <= left_rect.max.y {
+            painter.line_segment(
+                [Pos2::new(left_rect.max.x - 5.0, sy), Pos2::new(left_rect.max.x, sy)],
+                tick_stroke,
+            );
+            painter.text(
+                Pos2::new(left_rect.min.x + 2.0, sy + 1.0),
+                egui::Align2::LEFT_TOP,
+                y.to_string(),
+                font.clone(),
+                fg,
+            );
+        }
+    }
+
+    let handle_col = if visuals.dark_mode {
+        Color32::from_rgb(65, 220, 255)
+    } else {
+        Color32::from_rgb(0, 145, 205)
+    };
+    let selected_col = if visuals.dark_mode {
+        Color32::from_rgb(255, 190, 60)
+    } else {
+        Color32::from_rgb(225, 135, 15)
+    };
+    let selected_stroke = Stroke::new(
+        1.0,
+        if visuals.dark_mode {
+            Color32::WHITE
+        } else {
+            Color32::from_rgb(40, 30, 15)
+        },
+    );
+    for (idx, &gx) in guides_x.iter().enumerate() {
+        let sx = map_pixel_x(active_frame_rect, gx as f32, zoom, flip_h);
+        if sx >= top_rect.min.x && sx <= top_rect.max.x {
+            let is_sel = selected_guide == Some(SelectedGuide::X(idx));
+            painter.add(egui::Shape::convex_polygon(
+                vec![
+                    Pos2::new(sx, top_rect.max.y),
+                    Pos2::new(sx - 4.0, top_rect.max.y - 6.0),
+                    Pos2::new(sx + 4.0, top_rect.max.y - 6.0),
+                ],
+                if is_sel { selected_col } else { handle_col },
+                if is_sel { selected_stroke } else { Stroke::NONE },
+            ));
+        }
+    }
+    for (idx, &gy) in guides_y.iter().enumerate() {
+        let sy = active_frame_rect.min.y + gy as f32 * zoom;
+        if sy >= left_rect.min.y && sy <= left_rect.max.y {
+            let is_sel = selected_guide == Some(SelectedGuide::Y(idx));
+            painter.add(egui::Shape::convex_polygon(
+                vec![
+                    Pos2::new(left_rect.max.x, sy),
+                    Pos2::new(left_rect.max.x - 6.0, sy - 4.0),
+                    Pos2::new(left_rect.max.x - 6.0, sy + 4.0),
+                ],
+                if is_sel { selected_col } else { handle_col },
+                if is_sel { selected_stroke } else { Stroke::NONE },
+            ));
+        }
+    }
+}
+
+pub fn draw_guides(
+    painter: &Painter,
+    viewport_rect: Rect,
+    active_frame_rect: Rect,
+    guides: (&[i32], &[i32], Option<SelectedGuide>),
+    zoom: f32,
+    flip_h: bool,
+) {
+    let (guides_x, guides_y, selected_guide) = guides;
+    let stroke = Stroke::new(1.0, Color32::from_rgba_unmultiplied(65, 220, 255, 210));
+    let selected_stroke = Stroke::new(1.5, Color32::from_rgba_unmultiplied(255, 190, 60, 240));
+    for (idx, &gx) in guides_x.iter().enumerate() {
+        let sx = map_pixel_x(active_frame_rect, gx as f32, zoom, flip_h);
+        if sx >= viewport_rect.min.x && sx <= viewport_rect.max.x {
+            let s = if selected_guide == Some(SelectedGuide::X(idx)) {
+                selected_stroke
+            } else {
+                stroke
+            };
+            painter.line_segment(
+                [Pos2::new(sx, viewport_rect.min.y), Pos2::new(sx, viewport_rect.max.y)],
+                s,
+            );
+        }
+    }
+    for (idx, &gy) in guides_y.iter().enumerate() {
+        let sy = active_frame_rect.min.y + gy as f32 * zoom;
+        if sy >= viewport_rect.min.y && sy <= viewport_rect.max.y {
+            let s = if selected_guide == Some(SelectedGuide::Y(idx)) {
+                selected_stroke
+            } else {
+                stroke
+            };
+            painter.line_segment(
+                [Pos2::new(viewport_rect.min.x, sy), Pos2::new(viewport_rect.max.x, sy)],
+                s,
+            );
+        }
+    }
+}
+
 pub fn draw_frame_boundary_grid(
     painter: &Painter,
     canvas_rect: Rect,
@@ -123,6 +310,7 @@ pub fn draw_frame_boundary_grid(
     active_frame: usize,
     view_mode: CanvasViewMode,
     zoom: f32,
+    flip_h: bool,
 ) {
     if view_mode != CanvasViewMode::Atlas {
         painter.rect_stroke(
@@ -140,20 +328,24 @@ pub fn draw_frame_boundary_grid(
 
     for idx in 0..(metadata.frame_count as usize) {
         let (ox, oy) = metadata.frame_origin(idx);
-        let min = Pos2::new(
-            canvas_rect.min.x + ox as f32 * zoom,
-            canvas_rect.min.y + oy as f32 * zoom,
-        );
+        let min_x = if flip_h {
+            canvas_rect.max.x - ox as f32 * zoom - fw
+        } else {
+            canvas_rect.min.x + ox as f32 * zoom
+        };
+        let min = Pos2::new(min_x, canvas_rect.min.y + oy as f32 * zoom);
         let rect = Rect::from_min_size(min, Vec2::new(fw, fh));
         painter.rect_stroke(rect, 0.0, cell_stroke, egui::StrokeKind::Inside);
     }
 
     // Highlight active frame in Atlas Mode
     let (ax, ay) = metadata.frame_origin(active_frame);
-    let active_min = Pos2::new(
-        canvas_rect.min.x + ax as f32 * zoom,
-        canvas_rect.min.y + ay as f32 * zoom,
-    );
+    let active_min_x = if flip_h {
+        canvas_rect.max.x - ax as f32 * zoom - fw
+    } else {
+        canvas_rect.min.x + ax as f32 * zoom
+    };
+    let active_min = Pos2::new(active_min_x, canvas_rect.min.y + ay as f32 * zoom);
     let active_rect = Rect::from_min_size(active_min, Vec2::new(fw, fh));
     painter.rect_stroke(
         active_rect,
@@ -202,11 +394,18 @@ pub fn draw_symmetry_axes(
     symmetry: SymmetryMode,
     norm_x: f32,
     norm_y: f32,
+    flip_h: bool,
 ) {
     let stroke = Stroke::new(1.5, Color32::from_rgba_unmultiplied(210, 180, 90, 210));
     let handle_col = Color32::from_rgb(235, 200, 95);
-    let cx = active_frame_rect.min.x + active_frame_rect.width() * norm_x;
+    let cx = if flip_h {
+        active_frame_rect.max.x - active_frame_rect.width() * norm_x
+    } else {
+        active_frame_rect.min.x + active_frame_rect.width() * norm_x
+    };
     let cy = active_frame_rect.min.y + active_frame_rect.height() * norm_y;
+    let main_slope = if flip_h { -1.0 } else { 1.0 };
+    let anti_slope = -main_slope;
 
     match symmetry {
         SymmetryMode::None => {}
@@ -249,14 +448,14 @@ pub fn draw_symmetry_axes(
             painter.circle_filled(Pos2::new(active_frame_rect.min.x, cy), 4.5, handle_col);
         }
         SymmetryMode::DiagonalMain => {
-            if let Some(seg) = clip_diagonal_to_rect(active_frame_rect, cx, cy, 1.0) {
+            if let Some(seg) = clip_diagonal_to_rect(active_frame_rect, cx, cy, main_slope) {
                 painter.line_segment(seg, stroke);
             }
             painter.circle_filled(Pos2::new(cx, active_frame_rect.min.y), 4.5, handle_col);
             painter.circle_filled(Pos2::new(active_frame_rect.min.x, cy), 4.5, handle_col);
         }
         SymmetryMode::DiagonalAnti => {
-            if let Some(seg) = clip_diagonal_to_rect(active_frame_rect, cx, cy, -1.0) {
+            if let Some(seg) = clip_diagonal_to_rect(active_frame_rect, cx, cy, anti_slope) {
                 painter.line_segment(seg, stroke);
             }
             painter.circle_filled(Pos2::new(cx, active_frame_rect.min.y), 4.5, handle_col);
@@ -337,9 +536,10 @@ fn draw_mask_marching_ants(
     selection: &SelectionMask,
     zoom: f32,
     phase: f32,
-    stroke_dark: Stroke,
-    stroke_light: Stroke,
+    strokes: [Stroke; 2],
+    flip_h: bool,
 ) {
+    let [stroke_dark, stroke_light] = strokes;
     if selection.is_empty() {
         return;
     }
@@ -347,8 +547,14 @@ fn draw_mask_marching_ants(
     let clip = painter.clip_rect().expand(4.0);
     let origin = active_frame_rect.min;
     for &[x0, y0, x1, y1] in &selection.contour_segments {
-        let mut p0 = Pos2::new(origin.x + x0 as f32 * zoom, origin.y + y0 as f32 * zoom);
-        let mut p1 = Pos2::new(origin.x + x1 as f32 * zoom, origin.y + y1 as f32 * zoom);
+        let mut p0 = Pos2::new(
+            map_pixel_x(active_frame_rect, x0 as f32, zoom, flip_h),
+            origin.y + y0 as f32 * zoom,
+        );
+        let mut p1 = Pos2::new(
+            map_pixel_x(active_frame_rect, x1 as f32, zoom, flip_h),
+            origin.y + y1 as f32 * zoom,
+        );
         if p0.x.max(p1.x) < clip.min.x
             || p0.x.min(p1.x) > clip.max.x
             || p0.y.max(p1.y) < clip.min.y
@@ -373,6 +579,7 @@ pub fn draw_selection_overlay(
     selection: &SelectionMask,
     intersect_candidate: Option<&SelectionMask>,
     zoom: f32,
+    flip_h: bool,
 ) {
     let has_main = !selection.is_empty();
     let has_cand = intersect_candidate.map(|c| !c.is_empty()).unwrap_or(false);
@@ -393,8 +600,8 @@ pub fn draw_selection_overlay(
             selection,
             zoom,
             phase,
-            stroke_dark,
-            stroke_light,
+            [stroke_dark, stroke_light],
+            flip_h,
         );
     }
 
@@ -408,8 +615,8 @@ pub fn draw_selection_overlay(
                 cand,
                 zoom,
                 phase,
-                stroke_dark,
-                stroke_light,
+                [stroke_dark, stroke_light],
+                flip_h,
             );
         }
     }
@@ -505,6 +712,7 @@ pub fn compute_pixel_contour_segments(
     segments
 }
 
+#[allow(clippy::too_many_arguments)]
 pub fn draw_preview_pixels_and_cursor(
     painter: &Painter,
     active_frame_rect: Rect,
@@ -513,6 +721,7 @@ pub fn draw_preview_pixels_and_cursor(
     hover_local_px: Option<(i32, i32)>,
     brush_size: u32,
     zoom: f32,
+    flip_h: bool,
 ) {
     if !preview_pixels.is_empty() {
         let [r, g, b, a] = preview_color;
@@ -522,10 +731,12 @@ pub fn draw_preview_pixels_and_cursor(
             Color32::from_rgba_unmultiplied(r, g, b, a)
         };
         for &(px, py) in preview_pixels {
-            let min = Pos2::new(
-                active_frame_rect.min.x + px as f32 * zoom,
-                active_frame_rect.min.y + py as f32 * zoom,
-            );
+            let min_x = if flip_h {
+                active_frame_rect.max.x - (px + 1) as f32 * zoom
+            } else {
+                active_frame_rect.min.x + px as f32 * zoom
+            };
+            let min = Pos2::new(min_x, active_frame_rect.min.y + py as f32 * zoom);
             let cell = Rect::from_min_size(min, Vec2::splat(zoom));
             painter.rect_filled(cell, 0.0, fill_col);
         }
@@ -535,23 +746,40 @@ pub fn draw_preview_pixels_and_cursor(
         if brush_size > 1 {
             let stamp =
                 expand_stamp_points(hover_px, brush_size, SymmetryMode::None, 0.5, 0.5, 1, 1);
-            let segments = compute_pixel_contour_segments(&stamp, active_frame_rect.min, zoom);
-            // High-contrast dual stroke for pixel-boundary brush frame:
-            // Dark shadow line ensures visibility against bright canvases,
-            // while bright inner line ensures visibility against dark canvases.
+            let segments = compute_pixel_contour_segments(&stamp, Pos2::ZERO, 1.0);
             let stroke_dark = Stroke::new(2.0, Color32::from_rgba_unmultiplied(15, 15, 15, 180));
             let stroke_light = Stroke::new(1.0, Color32::from_rgba_unmultiplied(245, 245, 245, 230));
-            for &[p0, p1] in &segments {
+            let mapped: Vec<[Pos2; 2]> = segments
+                .into_iter()
+                .map(|[a, b]| {
+                    [
+                        Pos2::new(
+                            map_pixel_x(active_frame_rect, a.x, zoom, flip_h),
+                            active_frame_rect.min.y + a.y * zoom,
+                        ),
+                        Pos2::new(
+                            map_pixel_x(active_frame_rect, b.x, zoom, flip_h),
+                            active_frame_rect.min.y + b.y * zoom,
+                        ),
+                    ]
+                })
+                .collect();
+            for &[p0, p1] in &mapped {
                 painter.line_segment([p0, p1], stroke_dark);
             }
-            for &[p0, p1] in &segments {
+            for &[p0, p1] in &mapped {
                 painter.line_segment([p0, p1], stroke_light);
             }
         } else {
             let size = brush_size.clamp(1, 64) as i32;
             let half_low = (size - 1) / 2;
+            let min_x = if flip_h {
+                active_frame_rect.max.x - (hover_px.0 - half_low + size) as f32 * zoom
+            } else {
+                active_frame_rect.min.x + (hover_px.0 - half_low) as f32 * zoom
+            };
             let min = Pos2::new(
-                active_frame_rect.min.x + (hover_px.0 - half_low) as f32 * zoom,
+                min_x,
                 active_frame_rect.min.y + (hover_px.1 - half_low) as f32 * zoom,
             );
             let cursor_rect = Rect::from_min_size(min, Vec2::splat(size as f32 * zoom));
@@ -571,13 +799,14 @@ pub fn draw_pivot_gizmos(
     metadata: &ProjectMetadata,
     active_frame: usize,
     zoom: f32,
+    flip_h: bool,
 ) {
     if !metadata.pivot.show_gizmos {
         return;
     }
 
     let origin_pos = Pos2::new(
-        active_frame_rect.min.x + metadata.pivot.origin_x as f32 * zoom,
+        map_pixel_x(active_frame_rect, metadata.pivot.origin_x as f32, zoom, flip_h),
         active_frame_rect.min.y + metadata.pivot.origin_y as f32 * zoom,
     );
     let arm = 6.0;
@@ -606,7 +835,7 @@ pub fn draw_pivot_gizmos(
             .get_frame_action_point(active_frame, ap_idx)
             .unwrap_or((pt.x, pt.y));
         let cur_pos = Pos2::new(
-            active_frame_rect.min.x + cur_x as f32 * zoom,
+            map_pixel_x(active_frame_rect, cur_x as f32, zoom, flip_h),
             active_frame_rect.min.y + cur_y as f32 * zoom,
         );
         let [r, g, b, a] = pt.color;
@@ -623,7 +852,7 @@ pub fn draw_pivot_gizmos(
                         .get_frame_action_point(prev_f, ap_idx)
                         .unwrap_or((pt.x, pt.y));
                     let ghost_pos = Pos2::new(
-                        active_frame_rect.min.x + px as f32 * zoom,
+                        map_pixel_x(active_frame_rect, px as f32, zoom, flip_h),
                         active_frame_rect.min.y + py as f32 * zoom,
                     );
                     let falloff = (base_opacity / (step as f32)).clamp(0.12, 0.85);
@@ -671,7 +900,7 @@ pub fn draw_pivot_gizmos(
                         .get_frame_action_point(next_f, ap_idx)
                         .unwrap_or((pt.x, pt.y));
                     let ghost_pos = Pos2::new(
-                        active_frame_rect.min.x + nx as f32 * zoom,
+                        map_pixel_x(active_frame_rect, nx as f32, zoom, flip_h),
                         active_frame_rect.min.y + ny as f32 * zoom,
                     );
                     let falloff = (base_opacity / (step as f32)).clamp(0.12, 0.85);

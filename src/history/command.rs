@@ -100,6 +100,22 @@ impl HistoryStack {
         !self.redo_stack.is_empty()
     }
 
+    pub fn undo_len(&self) -> usize {
+        self.undo_stack.len()
+    }
+
+    pub fn redo_len(&self) -> usize {
+        self.redo_stack.len()
+    }
+
+    pub fn total_bytes(&self) -> usize {
+        self.undo_stack
+            .iter()
+            .chain(self.redo_stack.iter())
+            .map(snapshot_bytes)
+            .fold(0usize, usize::saturating_add)
+    }
+
     pub fn undo(&mut self, current: HistorySnapshot) -> Option<HistorySnapshot> {
         let prev = self.undo_stack.pop_back()?;
         let max_depth = max_depth_for_resolution(

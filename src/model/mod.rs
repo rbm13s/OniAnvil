@@ -6,3 +6,4 @@ pub mod project;
 pub mod sketch;
 
 pub mod inbetween;
+pub mod proc_anim;

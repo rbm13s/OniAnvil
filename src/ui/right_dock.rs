@@ -22,7 +22,10 @@ pub struct RightDockActions {
     pub trigger_export_palette_png: bool,
     pub trigger_export_palette_hex: bool,
     pub trigger_export_palette_gpl: bool,
+    pub trigger_export_palette_act: bool,
     pub trigger_sort_palette: Option<PaletteSortCriterion>,
+    pub trigger_remove_duplicate_colors: bool,
+    pub trigger_remove_unused_colors: bool,
     pub trigger_remap_palette_modal: bool,
     pub trigger_extract_palette_modal: bool,
     pub request_delete_skin: Option<(usize, String)>,
@@ -754,6 +757,16 @@ pub fn show_right_dock(
                                         actions.trigger_export_palette_gpl = true;
                                         ui.close();
                                     }
+                                    if ui
+                                        .button(format!(
+                                            "{FA_PALETTE} ACT ({})",
+                                            i18n.tr("panel.palette.export_act")
+                                        ))
+                                        .clicked()
+                                    {
+                                        actions.trigger_export_palette_act = true;
+                                        ui.close();
+                                    }
                                 });
                         });
 
@@ -788,6 +801,15 @@ pub fn show_right_dock(
                                     ui.separator();
                                     if ui.button(i18n.tr("panel.palette.sort_reverse")).clicked() {
                                         actions.trigger_sort_palette = Some(PaletteSortCriterion::Reverse);
+                                        ui.close();
+                                    }
+                                    ui.separator();
+                                    if ui.button(i18n.tr("panel.palette.remove_duplicates")).clicked() {
+                                        actions.trigger_remove_duplicate_colors = true;
+                                        ui.close();
+                                    }
+                                    if ui.button(i18n.tr("panel.palette.remove_unused")).clicked() {
+                                        actions.trigger_remove_unused_colors = true;
                                         ui.close();
                                     }
                                 });

@@ -1550,6 +1550,45 @@ impl IoManager {
         }
     }
 
+    pub fn trigger_export_palette_act_dialog(&self, name: &str, colors: &[[u8; 4]], ctx: egui::Context) {
+        use crate::model::palette::format_palette_act;
+        let act_bytes = format_palette_act(colors);
+
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            if let Some(path) = rfd::FileDialog::new()
+                .set_file_name(format!("{}.act", name))
+                .add_filter("Adobe Color Table (.act)", &["act"])
+                .save_file()
+            {
+                match std::fs::write(path, &act_bytes) {
+                    Ok(()) => self.push_event(IoEvent::PaletteSaved),
+                    Err(e) => self.push_event(IoEvent::Error(e.to_string())),
+                }
+                ctx.request_repaint();
+            }
+        }
+
+        #[cfg(target_arch = "wasm32")]
+        {
+            let io_clone = self.clone();
+            let default_filename = format!("{}.act", name);
+            wasm_bindgen_futures::spawn_local(async move {
+                if let Some(handle) = rfd::AsyncFileDialog::new()
+                    .set_file_name(&default_filename)
+                    .save_file()
+                    .await
+                {
+                    match handle.write(&act_bytes).await {
+                        Ok(()) => io_clone.push_event(IoEvent::PaletteSaved),
+                        Err(e) => io_clone.push_event(IoEvent::Error(e.to_string())),
+                    }
+                    ctx.request_repaint();
+                }
+            });
+        }
+    }
+
     pub fn trigger_export_sprite_sheet_json_dialog(&self, project: &Project, ctx: egui::Context) {
         use crate::io::export::encode_sprite_sheet_json;
         let image_filename = format!("{}.png", project.metadata.project_name);

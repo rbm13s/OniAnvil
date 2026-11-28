@@ -659,29 +659,36 @@ Overhaul of the theme selector in `src/theme.rs` and `src/ui/top_bar.rs`:
 *Status: Planned (implementation scheduled to start next week).*
 
 ### 18.1. Phase 1 — v1.4.0 Core Workflow, UX & 1-Click Animation Generators
-- [ ] **Seamless Tiling Preview (`3×3`, Horizontal, Vertical), Wrap-Around Drawing & `Offset with Wrap`:**
-  - Viewport-level wrapped tile rendering in `src/canvas/renderer.rs`, wrap-around brush/tool painting across frame edges, and cyclic `Offset with Wrap` shifting so artists can paint seamless tilesets and backgrounds live.
-- [ ] **8-Way Diagonal Symmetry (`╲`/`╱`) & Flip View Horizontally (`Alt+F`):**
-  - Extend `SymmetryAxis` with combinable diagonal axes for radial symmetry (runes, shields, ornaments) and add a non-destructive viewport-only `Flip View Horizontally` (`Alt+F`) proportion check.
-- [ ] **Command Palette (`Ctrl+K`), Visual History Panel (`Ctrl+Alt+H`) & Precision Helpers:**
-  - Quick-search command palette in `egui` to invoke any editor action, filter, or modal by name.
-  - Visual History stack browser (`Ctrl+Alt+H`) allowing 1-click jumps to any undo/redo step.
-  - Quick selection & layout helpers: `Select layer content`, `Select primary color`, and toggleable `Rulers` / `Guides` with grid/guide snapping.
-- [ ] **Batch Outline & Stray-Pixel Cleanup:**
-  - Extend the existing Outline FX (`src/tools/fill.rs`, `src/ui/modals.rs`) with interactive click-to-outline and batch application across all animation frames or a selected tag.
-  - Add 1-click stray-pixel cleanup (isolated 1px outlier removal) per frame or across the timeline.
-- [ ] **1-Click Procedural Sprite Animation Generators (baked directly into atlas frames with full Undo):**
-  - *Palette Colour Cycling:* Cyclically shift selected palette index ranges across generated loop frames (lava, water, glowing runes).
-  - *Auto-Idle (Breathing):* Subtle vertical torso/head breathing cycle preserving grounded feet.
-  - *Hit Effect (Flash + Shake):* Configurable hit-flash color/alpha and directional pixel shake sequence.
-  - *Afterimage Trail:* Motion ghosting / dithered trail frames for dashes and attacks.
-  - *Ground Shadow:* Automatic contact shadow ellipse beneath sprite silhouettes across all frames.
-- [ ] **Interactive 9-Slice Live Stretch Preview:**
-  - Draggable slice guides with live arbitrary-dimension UI stretch preview and slice metadata export.
-- [ ] **Slash Arc Tool (Headline Feature):**
-  - Interactive 3-point Bézier weapon/magic swing arc (start, bend, tip) with configurable width, trail length, gradient/palette color ramp, dithered transparency, optional outline, and 1-click baking into atlas frames.
+- [x] **8-Way Diagonal Symmetry (`╲`/`╱`/`8×`) & Quick Selections (`Select Layer Content`, `Select Primary Color`) & `Cleanup Stray Pixels` (`a59548d`):**
+  - Added diagonal main (`╲`), anti-diagonal (`╱`), and 8-way radial (`8×`) brush symmetry with clipped canvas axis guides, `Select Layer Content`, `Select Primary Color`, and 1-click isolated pixel cleanup across active/batch frames.
+- [x] **Large Palette Expand / Collapse Toggle (`77b7a35`, `ca604de`):**
+  - Added an inline `Expand / Collapse` toggle next to `Delete Slot` in the right dock so palettes over 32 colors can expand vertically to display every swatch without scrolling.
+- [x] **Focus Mode (`Tab`) & Palette Hygiene (`Remove Duplicates`, `Remove Unused Colors`):**
+  - Toggle all workspace docks (`Tab` / `View -> Focus Mode`) while remembering prior dock visibility, plus 1-click palette deduplication and unused-color pruning.
+- [x] **Flip View Horizontally (`Alt+F`), Workspace Layout Presets & Fullscreen Preview (`Ctrl+Alt+F`):**
+  - Non-destructive viewport-only horizontal mirror (`Alt+F`) with synchronized overlays and input mapping, workspace layout presets (`Default`, `Animation`, `Focus`), and animated fullscreen sprite preview modal.
+- [x] **Seamless Tiling Preview (`3×3`, Horizontal, Vertical), Wrap-Around Drawing & `Offset with Wrap`:**
+  - Extended `TiledPreviewMode` (`Grid3x3`, `Horizontal`, `Vertical`) in `src/canvas/viewport.rs` and `src/canvas/renderer.rs`, wrap-around brush/stamp painting across frame edges, and cyclic `Offset with Wrap` modal dialog.
+- [x] **Command Palette (`Ctrl+K`), Visual History Panel (`Ctrl+Alt+H`) & Precision Helpers (`Rulers`, `Guides`):**
+  - Quick-search `CommandPaletteState` (`Ctrl+K`), `VisualHistoryModalState` (`Ctrl+Alt+H`) with step jump and memory meter, toggleable pixel `Rulers` (click to add guides) and `Guides` with grid/shape snapping.
+- [x] **Batch Outline by Tag & Interactive Click-to-Outline:**
+  - Extended `OutlineFxModalState` with animation tag scoping and `Click Object on Canvas` 8-connected island outlining (`outline_connected_component_at`).
+- [x] **Extended Gradients (`Angular`, `Diamond`), Preset Gradient Library & Adobe `.act` Export:**
+  - Added `Angular` and `Diamond` gradient modes in `src/tools/fill.rs`, `GRADIENT_PRESETS` selector, and binary Adobe Color Table (`.act`) palette export.
+- [x] **1-Click Procedural Sprite Animation Generators (`src/model/proc_anim.rs`, `src/ui/phase1_modals.rs`):**
+  - *Palette Colour Cycling*, *Auto-Idle (Breathing)*, *Hit Effect (Flash + Shake)*, *Afterimage Trail*, and *Ground Shadow* with live animated preview and 1-click atlas baking + full Undo.
+- [x] **Interactive 9-Slice Live Stretch Preview:**
+  - Visual margin guides with live stretched UI preview (`target_w × target_h`) and 1-click JSON metadata copy.
+- [x] **Slash Arc Tool (Headline Feature):**
+  - Interactive 3-point Bézier weapon/magic swing arc (`p0`, `p1`, `p2`) with configurable width, trail length, gradient presets, Bayer dither alpha, optional outline, animated preview, and 1-click frame baking.
 
 ### 18.2. Phase 2 — v1.5.0+ Artist Pro Tools, Formats & Advanced Procedural FX
+- [ ] **Configurable Hotkeys (`Configure Hotkeys`):**
+  - Interactive keybinding remapping modal persisted in user application settings (`AppSettings`).
+- [ ] **Stylus Pressure Dynamics & Stroke-Angle Stamp Rotation:**
+  - Map stylus pressure to brush size/opacity and rotate custom stamp brushes along stroke direction.
+- [ ] **Per-Frame `Cel Opacity` & `WebM` Video Export:**
+  - Independent per-frame cel opacity multipliers on the timeline and direct `.webm` animation export.
 - [ ] **16 Layer Blend Modes, Clipping Masks (`Clip to layer below`) & Layer Groups:**
   - Full compositor support for 16 blend modes (`Multiply`, `Screen`, `Overlay`, `Darken`, `Lighten`, `Dodge`, `Burn`, `Hard Light`, `Soft Light`, `Difference`, `Exclusion`, `Hue`, `Saturation`, `Color`, `Luminosity`), clipping masks, and hierarchical layer groups, wired into `.aseprite` and JSON exports.
 - [ ] **Binary `.aseprite` File Import:**

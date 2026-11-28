@@ -23,13 +23,51 @@ pub enum BackgroundMode {
 }
 
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum TiledPreviewMode {
+    #[default]
+    None,
+    Grid3x3,
+    Horizontal,
+    Vertical,
+}
+
+impl TiledPreviewMode {
+    pub fn is_tiled_x(self) -> bool {
+        matches!(self, Self::Grid3x3 | Self::Horizontal)
+    }
+
+    pub fn is_tiled_y(self) -> bool {
+        matches!(self, Self::Grid3x3 | Self::Vertical)
+    }
+
+    pub fn is_any(self) -> bool {
+        self != Self::None
+    }
+
+    pub fn next(self) -> Self {
+        match self {
+            Self::None => Self::Grid3x3,
+            Self::Grid3x3 => Self::Horizontal,
+            Self::Horizontal => Self::Vertical,
+            Self::Vertical => Self::None,
+        }
+    }
+}
+
 pub struct ViewportState {
     pub view_mode: CanvasViewMode,
     pub zoom: f32,
     pub pan_offset: Vec2,
     pub show_pixel_grid: bool,
     pub show_frame_grid: bool,
-    pub tiled_preview_3x3: bool,
+    pub tiled_preview: TiledPreviewMode,
+    pub flip_view_h: bool,
+    pub show_rulers: bool,
+    pub show_guides: bool,
+    pub snap_to_guides: bool,
+    pub guides_x: Vec<i32>,
+    pub guides_y: Vec<i32>,
     pub background_mode: BackgroundMode,
     pub custom_bg_color: [u8; 4],
     pub hover_pixel: Option<(i32, i32)>,
@@ -48,7 +86,13 @@ impl Default for ViewportState {
             pan_offset: Vec2::ZERO,
             show_pixel_grid: true,
             show_frame_grid: true,
-            tiled_preview_3x3: false,
+            tiled_preview: TiledPreviewMode::None,
+            flip_view_h: false,
+            show_rulers: false,
+            show_guides: true,
+            snap_to_guides: true,
+            guides_x: Vec::new(),
+            guides_y: Vec::new(),
             background_mode: BackgroundMode::DarkCheckerboard,
             custom_bg_color: [56, 62, 74, 255],
             hover_pixel: None,
@@ -125,7 +169,11 @@ impl ViewportState {
 
     /// Converts a screen position into integer pixel coordinates relative to the displayed content.
     pub fn screen_to_pixel(&self, canvas_rect: Rect, screen_pos: Pos2) -> (i32, i32) {
-        let rel_x = (screen_pos.x - canvas_rect.min.x) / self.zoom;
+        let rel_x = if self.flip_view_h {
+            (canvas_rect.max.x - screen_pos.x) / self.zoom
+        } else {
+            (screen_pos.x - canvas_rect.min.x) / self.zoom
+        };
         let rel_y = (screen_pos.y - canvas_rect.min.y) / self.zoom;
         (rel_x.floor() as i32, rel_y.floor() as i32)
     }

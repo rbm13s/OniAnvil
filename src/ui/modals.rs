@@ -2646,6 +2646,7 @@ pub struct OutlineFxAction {
     pub corner_style: OutlineCornerStyle,
     pub placement: OutlinePlacement,
     pub all_frames: bool,
+    pub target_tag: Option<usize>,
     pub in_selection_only: bool,
 }
 
@@ -2656,9 +2657,11 @@ pub struct OutlineFxModalState {
     pub corner_style: OutlineCornerStyle,
     pub placement: OutlinePlacement,
     pub all_frames: bool,
+    pub target_tag: Option<usize>,
     pub in_selection_only: bool,
     pub has_selection: bool,
     pub preview: bool,
+    pub request_click_outline: bool,
 }
 
 impl Default for OutlineFxModalState {
@@ -2670,9 +2673,11 @@ impl Default for OutlineFxModalState {
             corner_style: OutlineCornerStyle::Circle,
             placement: OutlinePlacement::Outside,
             all_frames: false,
+            target_tag: None,
             in_selection_only: false,
             has_selection: false,
             preview: true,
+            request_click_outline: false,
         }
     }
 }
@@ -2684,6 +2689,7 @@ impl OutlineFxModalState {
         self.has_selection = has_selection;
         self.in_selection_only = has_selection;
         self.preview = true;
+        self.request_click_outline = false;
     }
 
     pub fn show(
@@ -2692,6 +2698,7 @@ impl OutlineFxModalState {
         i18n: &I18n,
         current_fg: [u8; 4],
         current_bg: [u8; 4],
+        tags: &[crate::model::frame::FrameTag],
         settings: Option<&mut AppSettings>,
     ) -> Option<OutlineFxAction> {
         if !self.open {
@@ -2787,10 +2794,39 @@ impl OutlineFxModalState {
 
                 ui.add_space(6.0);
                 ui.checkbox(&mut self.all_frames, i18n.tr("modal.replace_color.all_frames"));
+                if !tags.is_empty() && !self.all_frames {
+                    ui.horizontal(|ui| {
+                        ui.label(i18n.tr("modal.outline_fx.tag_scope"));
+                        let selected_name = self
+                            .target_tag
+                            .and_then(|idx| tags.get(idx))
+                            .map(|t| t.name.as_str())
+                            .unwrap_or("—");
+                        egui::ComboBox::from_id_salt("outline_fx_tag_combo")
+                            .selected_text(selected_name)
+                            .show_ui(ui, |ui| {
+                                ui.selectable_value(&mut self.target_tag, None, "—");
+                                for (idx, tag) in tags.iter().enumerate() {
+                                    ui.selectable_value(&mut self.target_tag, Some(idx), &tag.name);
+                                }
+                            });
+                    });
+                } else if tags.is_empty() {
+                    self.target_tag = None;
+                }
                 if self.has_selection {
                     ui.checkbox(&mut self.in_selection_only, i18n.tr("modal.replace_color.in_selection"));
                 }
-                ui.checkbox(&mut self.preview, i18n.tr("modal.preview"));
+                ui.horizontal(|ui| {
+                    ui.checkbox(&mut self.preview, i18n.tr("modal.preview"));
+                    if ui
+                        .button(i18n.tr("modal.outline_fx.click_object"))
+                        .clicked()
+                    {
+                        self.request_click_outline = true;
+                        close_requested = true;
+                    }
+                });
 
                 ui.add_space(10.0);
                 ui.horizontal(|ui| {
@@ -2812,6 +2848,7 @@ impl OutlineFxModalState {
                             corner_style: self.corner_style,
                             placement: self.placement,
                             all_frames: self.all_frames,
+                            target_tag: if self.all_frames { None } else { self.target_tag },
                             in_selection_only: self.in_selection_only && self.has_selection,
                         });
                         close_requested = true;
@@ -6262,6 +6299,7 @@ mod tests {
                     &i18n,
                     [255, 255, 255, 255],
                     [0, 0, 0, 255],
+                    &[],
                     None,
                 );
                 assert_eq!(res, None);

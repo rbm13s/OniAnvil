@@ -1,13 +1,21 @@
-use crate::canvas::viewport::{BackgroundMode, CanvasViewMode, ViewportState};
+use crate::canvas::viewport::{BackgroundMode, CanvasViewMode, TiledPreviewMode, ViewportState};
 use crate::history::command::HistoryStack;
 use crate::i18n::{I18n, Language};
 use crate::io::updater::UpdateInfo;
-use crate::model::palette::PaletteSortCriterion;
+use crate::model::palette::{PaletteSortCriterion, GRADIENT_PRESETS};
 use crate::model::project::Project;
 use crate::model::sketch::QuickPeekMode;
 use crate::theme::*;
 use crate::tools::{DitherPattern, GradientDither, GradientKind, SelectionMode, SymmetryMode, ToolKind, ToolSettings};
+use crate::ui::phase1_modals::draw_gradient_preset_item;
 use egui::{Color32, Panel, Ui};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum WorkspaceLayoutPreset {
+    Default,
+    Animation,
+    Focus,
+}
 
 #[derive(Default)]
 pub struct TopBarActions {
@@ -63,6 +71,15 @@ pub struct TopBarActions {
     pub open_about_modal: bool,
     pub open_hotkeys_modal: bool,
     pub open_demo_project: bool,
+    pub trigger_toggle_focus_mode: bool,
+    pub open_offset_wrap_modal: bool,
+    pub open_history_modal: bool,
+    pub open_command_palette: bool,
+    pub open_fullscreen_preview: bool,
+    pub open_proc_anim_modal: bool,
+    pub open_slash_arc_modal: bool,
+    pub open_nine_slice_modal: bool,
+    pub apply_layout_preset: Option<WorkspaceLayoutPreset>,
     pub language_changed: Option<Language>,
     pub theme_changed: Option<AppTheme>,
 }
@@ -502,6 +519,38 @@ pub fn show_top_bars(
                     actions.trigger_custom_brush = true;
                     ui.close();
                 }
+                ui.separator();
+                if ui
+                    .add_enabled(
+                        has_doc,
+                        egui::Button::new(format!("{FA_GRID_TILED} {}", i18n.tr("menu.edit.offset_wrap"))),
+                    )
+                    .clicked()
+                {
+                    actions.open_offset_wrap_modal = true;
+                    ui.close();
+                }
+                if ui
+                    .add_enabled(
+                        has_doc,
+                        egui::Button::new(format!("{FA_UNDO} {}", i18n.tr("menu.edit.visual_history")))
+                            .shortcut_text(format!("{mod_name}+Alt+H")),
+                    )
+                    .clicked()
+                {
+                    actions.open_history_modal = true;
+                    ui.close();
+                }
+                if ui
+                    .add(
+                        egui::Button::new(i18n.tr("menu.edit.command_palette"))
+                            .shortcut_text(format!("{mod_name}+K")),
+                    )
+                    .clicked()
+                {
+                    actions.open_command_palette = true;
+                    ui.close();
+                }
             });
 
             // Select Menu
@@ -597,7 +646,9 @@ pub fn show_top_bars(
             // View Menu
             ui.menu_button(i18n.tr("menu.view"), |ui| {
                 ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
-                if let Some((_, viewport, _)) = active_doc.as_mut() {
+                if let Some((project, viewport, _)) = active_doc.as_mut() {
+                    let center_x = (project.metadata.frame_width / 2) as i32;
+                    let center_y = (project.metadata.frame_height / 2) as i32;
                     ui.radio_value(
                         &mut viewport.view_mode,
                         CanvasViewMode::Frame,
@@ -611,13 +662,81 @@ pub fn show_top_bars(
                     ui.separator();
                     ui.checkbox(&mut viewport.show_pixel_grid, format!("{FA_GRID_PIXEL} {}", i18n.tr("menu.view.pixel_grid")));
                     ui.checkbox(&mut viewport.show_frame_grid, i18n.tr("menu.view.frame_grid"));
+                    ui.menu_button(format!("{FA_GRID_TILED} {}", i18n.tr("menu.view.tiled_preview")), |ui| {
+                        ui.radio_value(&mut viewport.tiled_preview, TiledPreviewMode::None, i18n.tr("context.sym_none"));
+                        ui.radio_value(&mut viewport.tiled_preview, TiledPreviewMode::Grid3x3, i18n.tr("menu.view.tiled_3x3"));
+                        ui.radio_value(&mut viewport.tiled_preview, TiledPreviewMode::Horizontal, i18n.tr("menu.view.tiled_h"));
+                        ui.radio_value(&mut viewport.tiled_preview, TiledPreviewMode::Vertical, i18n.tr("menu.view.tiled_v"));
+                    });
                     ui.checkbox(
-                        &mut viewport.tiled_preview_3x3,
-                        format!("{FA_GRID_TILED} {}", i18n.tr("menu.view.tiled_preview")),
+                        &mut viewport.flip_view_h,
+                        format!("{FA_FLIP_H} {} (Alt+F)", i18n.tr("menu.view.flip_view_h")),
                     );
+                    ui.checkbox(
+                        &mut viewport.show_rulers,
+                        format!("{} ({}+R)", i18n.tr("menu.view.rulers"), mod_name),
+                    );
+                    ui.menu_button(i18n.tr("menu.view.guides"), |ui| {
+                        ui.checkbox(&mut viewport.show_guides, i18n.tr("menu.view.guides_show"));
+                        ui.checkbox(&mut viewport.snap_to_guides, i18n.tr("menu.view.guides_snap"));
+                        ui.separator();
+                        if ui.button(i18n.tr("menu.view.guides_add_cx")).clicked() {
+                            if !viewport.guides_x.contains(&center_x) {
+                                viewport.guides_x.push(center_x);
+                            }
+                            viewport.show_guides = true;
+                            ui.close();
+                        }
+                        if ui.button(i18n.tr("menu.view.guides_add_cy")).clicked() {
+                            if !viewport.guides_y.contains(&center_y) {
+                                viewport.guides_y.push(center_y);
+                            }
+                            viewport.show_guides = true;
+                            ui.close();
+                        }
+                        if ui.button(i18n.tr("menu.view.guides_clear")).clicked() {
+                            viewport.guides_x.clear();
+                            viewport.guides_y.clear();
+                            ui.close();
+                        }
+                    });
                     ui.separator();
                     ui.checkbox(show_right_dock, i18n.tr("menu.view.right_dock"));
                     ui.checkbox(show_bottom_dock, i18n.tr("menu.view.bottom_dock"));
+                    ui.menu_button(i18n.tr("menu.view.layouts"), |ui| {
+                        if ui.button(i18n.tr("menu.view.layout_default")).clicked() {
+                            actions.apply_layout_preset = Some(WorkspaceLayoutPreset::Default);
+                            ui.close();
+                        }
+                        if ui.button(i18n.tr("menu.view.layout_animation")).clicked() {
+                            actions.apply_layout_preset = Some(WorkspaceLayoutPreset::Animation);
+                            ui.close();
+                        }
+                        if ui.button(i18n.tr("menu.view.layout_focus")).clicked() {
+                            actions.apply_layout_preset = Some(WorkspaceLayoutPreset::Focus);
+                            ui.close();
+                        }
+                    });
+                    if ui
+                        .add(
+                            egui::Button::new(i18n.tr("menu.view.focus_mode"))
+                                .shortcut_text("Tab"),
+                        )
+                        .clicked()
+                    {
+                        actions.trigger_toggle_focus_mode = true;
+                        ui.close();
+                    }
+                    if ui
+                        .add(
+                            egui::Button::new(format!("{FA_FIT} {}", i18n.tr("menu.view.fullscreen_preview")))
+                                .shortcut_text(format!("{mod_name}+Alt+F")),
+                        )
+                        .clicked()
+                    {
+                        actions.open_fullscreen_preview = true;
+                        ui.close();
+                    }
                     ui.separator();
                     ui.radio_value(
                         &mut viewport.background_mode,
@@ -724,6 +843,37 @@ pub fn show_top_bars(
                     .clicked()
                 {
                     actions.trigger_auto_crop = true;
+                    ui.close();
+                }
+                ui.separator();
+                if ui
+                    .add_enabled(
+                        has_doc,
+                        egui::Button::new(format!("{FA_MAGIC_WAND} {}", i18n.tr("menu.project.proc_anim"))),
+                    )
+                    .clicked()
+                {
+                    actions.open_proc_anim_modal = true;
+                    ui.close();
+                }
+                if ui
+                    .add_enabled(
+                        has_doc,
+                        egui::Button::new(format!("{FA_CURVE} {}", i18n.tr("menu.project.slash_arc"))),
+                    )
+                    .clicked()
+                {
+                    actions.open_slash_arc_modal = true;
+                    ui.close();
+                }
+                if ui
+                    .add_enabled(
+                        has_doc,
+                        egui::Button::new(format!("{FA_GRID_TILED} {}", i18n.tr("menu.project.nine_slice"))),
+                    )
+                    .clicked()
+                {
+                    actions.open_nine_slice_modal = true;
                     ui.close();
                 }
             });
@@ -1066,6 +1216,8 @@ pub fn show_top_bars(
                         .selected_text(match tools.gradient_kind {
                             GradientKind::Linear => i18n.tr("context.gradient_linear"),
                             GradientKind::Radial => i18n.tr("context.gradient_radial"),
+                            GradientKind::Angular => i18n.tr("context.gradient_angular"),
+                            GradientKind::Diamond => i18n.tr("context.gradient_diamond"),
                         })
                         .show_ui(ui, |ui| {
                             ui.selectable_value(
@@ -1078,6 +1230,28 @@ pub fn show_top_bars(
                                 GradientKind::Radial,
                                 i18n.tr("context.gradient_radial"),
                             );
+                            ui.selectable_value(
+                                &mut tools.gradient_kind,
+                                GradientKind::Angular,
+                                i18n.tr("context.gradient_angular"),
+                            );
+                            ui.selectable_value(
+                                &mut tools.gradient_kind,
+                                GradientKind::Diamond,
+                                i18n.tr("context.gradient_diamond"),
+                            );
+                        });
+
+                    egui::ComboBox::from_id_salt("context_gradient_preset_combo")
+                        .selected_text(i18n.tr("panel.palette.preset"))
+                        .width(120.0)
+                        .show_ui(ui, |ui| {
+                            for &(name, c0, c1) in GRADIENT_PRESETS {
+                                if draw_gradient_preset_item(ui, name, c0, c1) {
+                                    tools.fg_color = c0;
+                                    tools.bg_color = c1;
+                                }
+                            }
                         });
 
                     ui.separator();

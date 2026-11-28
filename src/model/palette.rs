@@ -121,6 +121,37 @@ pub fn format_palette_gpl(palette_name: &str, colors: &[[u8; 4]]) -> String {
     out
 }
 
+/// Encodes palette colors into the binary Adobe Color Table (`.act`) format.
+pub fn format_palette_act(colors: &[[u8; 4]]) -> Vec<u8> {
+    let count = colors.len().min(256);
+    let mut bytes = Vec::with_capacity(772);
+    for col in colors.iter().take(256) {
+        bytes.extend_from_slice(&[col[0], col[1], col[2]]);
+    }
+    bytes.resize(768, 0);
+    if count < 256 {
+        bytes.extend_from_slice(&(count as u16).to_be_bytes());
+        bytes.extend_from_slice(&[0xFF, 0xFF]);
+    }
+    bytes
+}
+
+/// Curated two-point pixel-art gradient presets `(name_key, start_rgba, end_rgba)`.
+pub const GRADIENT_PRESETS: &[(&str, [u8; 4], [u8; 4])] = &[
+    ("Gold", [255, 244, 150, 255], [176, 94, 18, 255]),
+    ("Steel", [228, 238, 248, 255], [64, 78, 98, 255]),
+    ("Fire", [255, 245, 130, 255], [190, 34, 24, 255]),
+    ("Ice", [235, 252, 255, 255], [46, 126, 214, 255]),
+    ("Blood", [242, 68, 76, 255], [76, 10, 20, 255]),
+    ("Emerald", [176, 248, 120, 255], [22, 112, 68, 255]),
+    ("Arcane", [238, 168, 255, 255], [78, 36, 168, 255]),
+    ("Twilight", [255, 166, 130, 255], [56, 36, 108, 255]),
+    ("Stone", [198, 202, 204, 255], [76, 78, 86, 255]),
+    ("Copper", [245, 178, 128, 255], [96, 48, 38, 255]),
+    ("Poison", [204, 255, 84, 255], [62, 122, 24, 255]),
+    ("Plasma", [255, 132, 224, 255], [68, 188, 245, 255]),
+];
+
 /// Algorithms for extracting a representative palette from an image or sprite sheet.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub enum PaletteExtractAlgorithm {
@@ -497,6 +528,35 @@ pub fn encode_palette_png(colors: &[[u8; 4]]) -> Result<Vec<u8>, String> {
     img.write_to(&mut cursor, image::ImageFormat::Png)
         .map_err(|e| format!("Failed to encode palette PNG: {}", e))?;
     Ok(buf)
+}
+
+/// Removes duplicate RGBA color slots from `colors`, preserving first-seen order. Returns removed count.
+pub fn remove_duplicate_colors(colors: &mut Vec<[u8; 4]>) -> usize {
+    let before = colors.len();
+    let mut seen: HashSet<[u8; 4]> = HashSet::with_capacity(before);
+    colors.retain(|&c| seen.insert(c));
+    before.saturating_sub(colors.len())
+}
+
+/// Removes palette slots whose RGB colors do not appear among non-transparent pixels in `atlas_rgba`.
+/// Preserves at least one slot if `colors` was non-empty. Returns removed count.
+pub fn remove_unused_colors(colors: &mut Vec<[u8; 4]>, atlas_rgba: &RgbaImage) -> usize {
+    if colors.is_empty() {
+        return 0;
+    }
+    let before = colors.len();
+    let mut used_rgb: HashSet<[u8; 3]> = HashSet::new();
+    for p in atlas_rgba.pixels() {
+        if p[3] > 0 {
+            used_rgb.insert([p[0], p[1], p[2]]);
+        }
+    }
+    let fallback = colors[0];
+    colors.retain(|c| used_rgb.contains(&[c[0], c[1], c[2]]));
+    if colors.is_empty() {
+        colors.push(fallback);
+    }
+    before.saturating_sub(colors.len())
 }
 
 pub struct PredefinedPalette {
@@ -1807,5 +1867,38 @@ mod tests {
         ));
         assert_eq!(*img.get_pixel(0, 0), Rgba([200, 100, 50, 255]));
         assert_eq!(*img.get_pixel(1, 0), Rgba([0, 0, 0, 0]));
+    }
+
+    #[test]
+    fn test_palette_remove_duplicates_and_unused() {
+        let mut colors = vec![
+            [10, 20, 30, 255],
+            [40, 50, 60, 255],
+            [10, 20, 30, 255],
+            [70, 80, 90, 255],
+        ];
+        assert_eq!(remove_duplicate_colors(&mut colors), 1);
+        assert_eq!(
+            colors,
+            vec![[10, 20, 30, 255], [40, 50, 60, 255], [70, 80, 90, 255]]
+        );
+
+        let mut img = RgbaImage::from_pixel(2, 2, Rgba([0, 0, 0, 0]));
+        img.put_pixel(0, 0, Rgba([40, 50, 60, 255]));
+        assert_eq!(remove_unused_colors(&mut colors, &img), 2);
+        assert_eq!(colors, vec![[40, 50, 60, 255]]);
+
+        // Completely transparent canvas must still preserve one fallback slot
+        let blank = RgbaImage::from_pixel(2, 2, Rgba([0, 0, 0, 0]));
+        assert_eq!(remove_unused_colors(&mut colors, &blank), 0);
+        assert_eq!(colors, vec![[40, 50, 60, 255]]);
+    }
+
+    #[test]
+    fn test_format_palette_act() {
+        let bytes = format_palette_act(&[[255, 128, 64, 255], [10, 20, 30, 255]]);
+        assert_eq!(bytes.len(), 772);
+        assert_eq!(&bytes[0..6], &[255, 128, 64, 10, 20, 30]);
+        assert_eq!(&bytes[768..772], &[0, 2, 0xFF, 0xFF]);
     }
 }

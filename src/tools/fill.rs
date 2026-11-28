@@ -261,6 +261,108 @@ pub fn generate_outline_in_region(
     true
 }
 
+/// Outlines only the 8-connected opaque object containing `(start_x, start_y)`.
+#[allow(clippy::too_many_arguments)]
+pub fn outline_connected_component_at(
+    atlas_rgba: &mut RgbaImage,
+    origin_x: u32,
+    origin_y: u32,
+    region_w: u32,
+    region_h: u32,
+    start_x: i32,
+    start_y: i32,
+    outline_color: [u8; 4],
+    thickness: i32,
+    corner_style: OutlineCornerStyle,
+    placement: OutlinePlacement,
+) -> bool {
+    if start_x < 0
+        || start_y < 0
+        || (start_x as u32) >= region_w
+        || (start_y as u32) >= region_h
+    {
+        return false;
+    }
+    let sx = origin_x + start_x as u32;
+    let sy = origin_y + start_y as u32;
+    if sx >= atlas_rgba.width() || sy >= atlas_rgba.height() || atlas_rgba.get_pixel(sx, sy)[3] == 0
+    {
+        return false;
+    }
+
+    let mut comp = HashSet::new();
+    let mut q = VecDeque::new();
+    comp.insert((start_x, start_y));
+    q.push_back((start_x, start_y));
+    while let Some((cx, cy)) = q.pop_front() {
+        for dy in -1..=1 {
+            for dx in -1..=1 {
+                if dx == 0 && dy == 0 {
+                    continue;
+                }
+                let nx = cx + dx;
+                let ny = cy + dy;
+                if nx < 0 || ny < 0 || (nx as u32) >= region_w || (ny as u32) >= region_h {
+                    continue;
+                }
+                let ax = origin_x + nx as u32;
+                let ay = origin_y + ny as u32;
+                if ax < atlas_rgba.width()
+                    && ay < atlas_rgba.height()
+                    && atlas_rgba.get_pixel(ax, ay)[3] > 0
+                    && comp.insert((nx, ny))
+                {
+                    q.push_back((nx, ny));
+                }
+            }
+        }
+    }
+
+    let mut paint_coords = HashSet::new();
+    let t = thickness.clamp(1, 8);
+    for &(lx, ly) in &comp {
+        for dy in -t..=t {
+            for dx in -t..=t {
+                if (dx != 0 || dy != 0) && corner_style.contains_offset(dx, dy, t) {
+                    let nx = lx + dx;
+                    let ny = ly + dy;
+                    if nx < 0 || ny < 0 || (nx as u32) >= region_w || (ny as u32) >= region_h {
+                        continue;
+                    }
+                    match placement {
+                        OutlinePlacement::Outside => {
+                            if !comp.contains(&(nx, ny)) {
+                                let ax = origin_x + nx as u32;
+                                let ay = origin_y + ny as u32;
+                                if ax < atlas_rgba.width()
+                                    && ay < atlas_rgba.height()
+                                    && atlas_rgba.get_pixel(ax, ay)[3] == 0
+                                {
+                                    paint_coords.insert((ax, ay));
+                                }
+                            }
+                        }
+                        OutlinePlacement::Inside => {
+                            if !comp.contains(&(nx, ny)) {
+                                paint_coords.insert((origin_x + lx as u32, origin_y + ly as u32));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if paint_coords.is_empty() {
+        return false;
+    }
+    let col = Rgba(outline_color);
+    for (ax, ay) in paint_coords {
+        atlas_rgba.put_pixel(ax, ay, col);
+    }
+    true
+}
+
 /// Draws a 1px outline in `outline_color` around all opaque (`alpha > 0`) pixel clusters
 /// inside the specified frame region.
 pub fn auto_outline_region(
@@ -478,6 +580,22 @@ pub fn apply_gradient_in_region(
                     GradientKind::Radial => {
                         if radius > 0.001 {
                             ((ux * ux + uy * uy).sqrt() / radius).clamp(0.0, 1.0)
+                        } else {
+                            0.0
+                        }
+                    }
+                    GradientKind::Angular => {
+                        if len_sq > 0.001 {
+                            let base = vy.atan2(vx);
+                            let angle = (uy.atan2(ux) - base).rem_euclid(std::f32::consts::TAU);
+                            (angle / std::f32::consts::TAU).clamp(0.0, 1.0)
+                        } else {
+                            0.0
+                        }
+                    }
+                    GradientKind::Diamond => {
+                        if radius > 0.001 {
+                            ((ux.abs() + uy.abs()) / radius).clamp(0.0, 1.0)
                         } else {
                             0.0
                         }
@@ -824,5 +942,63 @@ mod tests {
         ));
         assert_eq!(*img.get_pixel(1, 1), Rgba([0, 255, 0, 255]));
         assert_eq!(*img.get_pixel(2, 1), Rgba([255, 0, 0, 255]));
+    }
+
+    #[test]
+    fn test_angular_diamond_gradient_and_click_outline() {
+        let mut img = RgbaImage::from_pixel(5, 5, Rgba([0, 0, 0, 0]));
+        assert!(apply_gradient_in_region(
+            &mut img,
+            0,
+            0,
+            5,
+            5,
+            (2, 2),
+            (4, 2),
+            [255, 0, 0, 255],
+            [0, 0, 255, 255],
+            GradientKind::Diamond,
+            GradientDither::None,
+            None,
+            false,
+        ));
+        assert_eq!(*img.get_pixel(2, 2), Rgba([255, 0, 0, 255]));
+        assert_eq!(*img.get_pixel(4, 2), Rgba([0, 0, 255, 255]));
+
+        let mut ang = RgbaImage::from_pixel(5, 5, Rgba([0, 0, 0, 0]));
+        assert!(apply_gradient_in_region(
+            &mut ang,
+            0,
+            0,
+            5,
+            5,
+            (2, 2),
+            (4, 2),
+            [255, 0, 0, 255],
+            [0, 0, 255, 255],
+            GradientKind::Angular,
+            GradientDither::None,
+            None,
+            false,
+        ));
+
+        let mut sprites = RgbaImage::from_pixel(7, 7, Rgba([0, 0, 0, 0]));
+        sprites.put_pixel(1, 3, Rgba([255, 0, 0, 255]));
+        sprites.put_pixel(5, 3, Rgba([0, 255, 0, 255]));
+        assert!(outline_connected_component_at(
+            &mut sprites,
+            0,
+            0,
+            7,
+            7,
+            1,
+            3,
+            [255, 255, 255, 255],
+            1,
+            OutlineCornerStyle::Diamond,
+            OutlinePlacement::Outside,
+        ));
+        assert_eq!(*sprites.get_pixel(1, 2), Rgba([255, 255, 255, 255]));
+        assert_eq!(*sprites.get_pixel(5, 2), Rgba([0, 0, 0, 0]));
     }
 }

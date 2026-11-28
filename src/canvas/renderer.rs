@@ -1,12 +1,15 @@
 use crate::canvas::overlays::{
-    draw_canvas_background, draw_frame_boundary_grid, draw_pivot_gizmos, draw_pixel_grid,
-    draw_preview_pixels_and_cursor, draw_selection_overlay, draw_symmetry_axes,
+    draw_canvas_background, draw_frame_boundary_grid, draw_guides, draw_pivot_gizmos,
+    draw_pixel_grid, draw_preview_pixels_and_cursor, draw_rulers, draw_selection_overlay,
+    draw_symmetry_axes, map_pixel_x, SelectedGuide,
 };
 use crate::canvas::viewport::{CanvasViewMode, ViewportState};
 use crate::history::command::HistoryStack;
 use crate::model::project::Project;
 use crate::model::sketch::{nearest_palette_color, QuickPeekMode, SketchLayerMode};
-use crate::tools::fill::flood_fill_region;
+use crate::tools::fill::{
+    flood_fill_region, outline_connected_component_at, OutlineCornerStyle, OutlinePlacement,
+};
 use crate::tools::selection::SelectionMask;
 use crate::tools::shapes::{
     rasterize_ellipse, rasterize_line, rasterize_quadratic_bezier, rasterize_rectangle,
@@ -116,6 +119,9 @@ pub struct CanvasRenderer {
     pub curve_state: Option<CurveState>,
     dragging_sym_x: bool,
     dragging_sym_y: bool,
+    dragging_guide_x: Option<usize>,
+    dragging_guide_y: Option<usize>,
+    pub selected_guide: Option<SelectedGuide>,
     pub selection: SelectionMask,
     pub intersect_candidate: Option<SelectionMask>,
     pub active_pivot_target: Option<usize>,
@@ -127,6 +133,9 @@ impl CanvasRenderer {
         self.active_stroke = None;
         self.curve_state = None;
         self.intersect_candidate = None;
+        self.dragging_guide_x = None;
+        self.dragging_guide_y = None;
+        self.selected_guide = None;
     }
 
     fn sample_composited_pixel(project: &Project, ax: u32, ay: u32) -> Option<[u8; 4]> {
@@ -378,6 +387,15 @@ impl CanvasRenderer {
         )
     }
 
+    #[inline]
+    fn flip_uv_x(uv: Rect, flip_h: bool) -> Rect {
+        if flip_h {
+            Rect::from_min_max(Pos2::new(uv.max.x, uv.min.y), Pos2::new(uv.min.x, uv.max.y))
+        } else {
+            uv
+        }
+    }
+
     fn draw_sketch_mesh(
         &self,
         painter: &Painter,
@@ -449,6 +467,7 @@ impl CanvasRenderer {
         painter: &Painter,
         active_frame_rect: Rect,
         project: &Project,
+        flip_h: bool,
     ) {
         let onion = &project.metadata.onion_skin;
         if !onion.enabled || project.metadata.frame_count <= 1 {
@@ -473,7 +492,7 @@ impl CanvasRenderer {
                 } else {
                     Color32::from_rgba_unmultiplied(255, 255, 255, a)
                 };
-                let uv = Self::frame_uv(project, prev_idx);
+                let uv = Self::flip_uv_x(Self::frame_uv(project, prev_idx), flip_h);
                 painter.image(tex.id(), active_frame_rect, uv, tint);
             }
         }
@@ -489,7 +508,7 @@ impl CanvasRenderer {
                 } else {
                     Color32::from_rgba_unmultiplied(255, 255, 255, a)
                 };
-                let uv = Self::frame_uv(project, next_idx);
+                let uv = Self::flip_uv_x(Self::frame_uv(project, next_idx), flip_h);
                 painter.image(tex.id(), active_frame_rect, uv, tint);
             }
         }
@@ -512,8 +531,12 @@ impl CanvasRenderer {
                     if cx >= 0 && cx <= fw && cy >= 0 && cy <= fh {
                         return Some((project.active_frame, cx, cy));
                     }
-                } else if viewport.tiled_preview_3x3 {
-                    if cx >= -fw && cx < fw * 2 && cy >= -fh && cy < fh * 2 {
+                } else if viewport.tiled_preview.is_any() {
+                    let min_x = if viewport.tiled_preview.is_tiled_x() { -fw } else { 0 };
+                    let max_x = if viewport.tiled_preview.is_tiled_x() { fw * 2 } else { fw };
+                    let min_y = if viewport.tiled_preview.is_tiled_y() { -fh } else { 0 };
+                    let max_y = if viewport.tiled_preview.is_tiled_y() { fh * 2 } else { fh };
+                    if cx >= min_x && cx < max_x && cy >= min_y && cy < max_y {
                         return Some((
                             project.active_frame,
                             cx.rem_euclid(fw),
@@ -600,11 +623,15 @@ impl CanvasRenderer {
                         if color[3] == 0 {
                             continue;
                         }
-                        let lx = off_x + rx;
-                        let ly = off_y + ry;
-                        if lx < 0 || ly < 0 || (lx as u32) >= fw || (ly as u32) >= fh {
+                        let raw_lx = off_x + rx;
+                        let raw_ly = off_y + ry;
+                        let (lx, ly) = if tools.wrap_around && viewport.view_mode == CanvasViewMode::Frame {
+                            (raw_lx.rem_euclid(fw as i32), raw_ly.rem_euclid(fh as i32))
+                        } else if raw_lx < 0 || raw_ly < 0 || (raw_lx as u32) >= fw || (raw_ly as u32) >= fh {
                             continue;
-                        }
+                        } else {
+                            (raw_lx, raw_ly)
+                        };
                         if !selection.contains(lx, ly) {
                             continue;
                         }
@@ -649,10 +676,14 @@ impl CanvasRenderer {
 
         for f_idx in frames_to_edit {
             let (ox, oy) = project_meta.frame_origin(f_idx);
-            for &(lx, ly) in &stamped {
-                if lx < 0 || ly < 0 || (lx as u32) >= fw || (ly as u32) >= fh {
+            for &(raw_lx, raw_ly) in &stamped {
+                let (lx, ly) = if tools.wrap_around && viewport.view_mode == CanvasViewMode::Frame {
+                    (raw_lx.rem_euclid(fw as i32), raw_ly.rem_euclid(fh as i32))
+                } else if raw_lx < 0 || raw_ly < 0 || (raw_lx as u32) >= fw || (raw_ly as u32) >= fh {
                     continue;
-                }
+                } else {
+                    (raw_lx, raw_ly)
+                };
                 if !selection.contains(lx, ly) {
                     continue;
                 }
@@ -816,12 +847,15 @@ impl CanvasRenderer {
             CanvasViewMode::Frame => canvas_rect,
             CanvasViewMode::Atlas => {
                 let (ox, oy) = project.metadata.frame_origin(project.active_frame);
-                let min = Pos2::new(
-                    canvas_rect.min.x + ox as f32 * viewport.zoom,
-                    canvas_rect.min.y + oy as f32 * viewport.zoom,
-                );
+                let fw_px = project.metadata.frame_width as f32 * viewport.zoom;
+                let min_x = if viewport.flip_view_h {
+                    canvas_rect.max.x - ox as f32 * viewport.zoom - fw_px
+                } else {
+                    canvas_rect.min.x + ox as f32 * viewport.zoom
+                };
+                let min = Pos2::new(min_x, canvas_rect.min.y + oy as f32 * viewport.zoom);
                 let size = Vec2::new(
-                    project.metadata.frame_width as f32 * viewport.zoom,
+                    fw_px,
                     project.metadata.frame_height as f32 * viewport.zoom,
                 );
                 Rect::from_min_size(min, size)
@@ -840,8 +874,13 @@ impl CanvasRenderer {
                     && self.active_stroke.is_none()
                     && ui.input(|i| i.pointer.button_pressed(PointerButton::Primary))
                 {
-                    let sym_cx = active_frame_rect_for_input.min.x
-                        + active_frame_rect_for_input.width() * viewport.symmetry_norm_x;
+                    let sym_cx = if viewport.flip_view_h {
+                        active_frame_rect_for_input.max.x
+                            - active_frame_rect_for_input.width() * viewport.symmetry_norm_x
+                    } else {
+                        active_frame_rect_for_input.min.x
+                            + active_frame_rect_for_input.width() * viewport.symmetry_norm_x
+                    };
                     let sym_cy = active_frame_rect_for_input.min.y
                         + active_frame_rect_for_input.height() * viewport.symmetry_norm_y;
                     let top_handle = Pos2::new(sym_cx, active_frame_rect_for_input.min.y);
@@ -871,9 +910,14 @@ impl CanvasRenderer {
                 }
 
                 if self.dragging_sym_x {
-                    let raw_nx = ((pos.x - active_frame_rect_for_input.min.x)
-                        / active_frame_rect_for_input.width().max(1.0))
-                    .clamp(0.05, 0.95);
+                    let norm = if viewport.flip_view_h {
+                        (active_frame_rect_for_input.max.x - pos.x)
+                            / active_frame_rect_for_input.width().max(1.0)
+                    } else {
+                        (pos.x - active_frame_rect_for_input.min.x)
+                            / active_frame_rect_for_input.width().max(1.0)
+                    };
+                    let raw_nx = norm.clamp(0.05, 0.95);
                     let steps = (project.metadata.frame_width.max(1) * 2) as f32;
                     viewport.symmetry_norm_x = (raw_nx * steps).round() / steps;
                 }
@@ -888,6 +932,203 @@ impl CanvasRenderer {
         } else {
             self.dragging_sym_x = false;
             self.dragging_sym_y = false;
+        }
+
+        // Check draggable, selectable & clickable Guides on Rulers
+        let mut consumed_by_ruler = false;
+        let primary_down_now = ui.input(|i| i.pointer.button_down(PointerButton::Primary));
+        if !primary_down_now
+            && (self.dragging_guide_x.is_some() || self.dragging_guide_y.is_some())
+        {
+            let dragged_x = self
+                .dragging_guide_x
+                .and_then(|i| viewport.guides_x.get(i).copied());
+            let dragged_y = self
+                .dragging_guide_y
+                .and_then(|i| viewport.guides_y.get(i).copied());
+            self.dragging_guide_x = None;
+            self.dragging_guide_y = None;
+            viewport.guides_x.sort_unstable();
+            viewport.guides_x.dedup();
+            viewport.guides_y.sort_unstable();
+            viewport.guides_y.dedup();
+            if let Some(vx) = dragged_x {
+                self.selected_guide = viewport
+                    .guides_x
+                    .iter()
+                    .position(|&v| v == vx)
+                    .map(SelectedGuide::X);
+            } else if let Some(vy) = dragged_y {
+                self.selected_guide = viewport
+                    .guides_y
+                    .iter()
+                    .position(|&v| v == vy)
+                    .map(SelectedGuide::Y);
+            }
+        }
+        if viewport.show_rulers {
+            const RULER_STRIP: f32 = 18.0;
+            const GUIDE_HIT_PX: f32 = 6.0;
+            let guide_x_screen = |gx: i32| -> f32 {
+                if viewport.flip_view_h {
+                    active_frame_rect_for_input.max.x - gx as f32 * viewport.zoom
+                } else {
+                    active_frame_rect_for_input.min.x + gx as f32 * viewport.zoom
+                }
+            };
+            let guide_y_screen = |gy: i32| -> f32 {
+                active_frame_rect_for_input.min.y + gy as f32 * viewport.zoom
+            };
+            let screen_x_to_guide = |px: f32| -> i32 {
+                let rel = if viewport.flip_view_h {
+                    active_frame_rect_for_input.max.x - px
+                } else {
+                    px - active_frame_rect_for_input.min.x
+                };
+                (rel / viewport.zoom.max(0.1))
+                    .round()
+                    .clamp(0.0, project.metadata.frame_width as f32) as i32
+            };
+            let screen_y_to_guide = |py: f32| -> i32 {
+                let rel = py - active_frame_rect_for_input.min.y;
+                (rel / viewport.zoom.max(0.1))
+                    .round()
+                    .clamp(0.0, project.metadata.frame_height as f32) as i32
+            };
+
+            if let Some(pos) = response.interact_pointer_pos().or_else(|| response.hover_pos()) {
+                let can_interact = self.active_stroke.is_none()
+                    && !self.dragging_sym_x
+                    && !self.dragging_sym_y
+                    && !space_down
+                    && !middle_drag;
+                let on_top_ruler = pos.y >= avail_rect.min.y
+                    && pos.y <= avail_rect.min.y + RULER_STRIP
+                    && pos.x > avail_rect.min.x + RULER_STRIP;
+                let on_left_ruler = pos.x >= avail_rect.min.x
+                    && pos.x <= avail_rect.min.x + RULER_STRIP
+                    && pos.y > avail_rect.min.y + RULER_STRIP;
+
+                let hit_x = if on_top_ruler {
+                    viewport
+                        .guides_x
+                        .iter()
+                        .enumerate()
+                        .filter_map(|(idx, &gx)| {
+                            let d = (guide_x_screen(gx) - pos.x).abs();
+                            (d <= GUIDE_HIT_PX).then_some((idx, d))
+                        })
+                        .min_by(|a, b| a.1.total_cmp(&b.1))
+                        .map(|(idx, _)| idx)
+                } else {
+                    None
+                };
+                let hit_y = if on_left_ruler {
+                    viewport
+                        .guides_y
+                        .iter()
+                        .enumerate()
+                        .filter_map(|(idx, &gy)| {
+                            let d = (guide_y_screen(gy) - pos.y).abs();
+                            (d <= GUIDE_HIT_PX).then_some((idx, d))
+                        })
+                        .min_by(|a, b| a.1.total_cmp(&b.1))
+                        .map(|(idx, _)| idx)
+                } else {
+                    None
+                };
+
+                if can_interact {
+                    if self.dragging_guide_x.is_some() || hit_x.is_some() {
+                        ui.ctx().set_cursor_icon(egui::CursorIcon::ResizeHorizontal);
+                    } else if self.dragging_guide_y.is_some() || hit_y.is_some() {
+                        ui.ctx().set_cursor_icon(egui::CursorIcon::ResizeVertical);
+                    }
+
+                    if ui.input(|i| i.pointer.button_pressed(PointerButton::Secondary)) {
+                        if let Some(idx) = hit_x {
+                            viewport.guides_x.remove(idx);
+                            self.selected_guide = None;
+                            consumed_by_ruler = true;
+                        } else if let Some(idx) = hit_y {
+                            viewport.guides_y.remove(idx);
+                            self.selected_guide = None;
+                            consumed_by_ruler = true;
+                        }
+                    }
+
+                    if ui.input(|i| i.pointer.button_pressed(PointerButton::Primary))
+                        && self.dragging_guide_x.is_none()
+                        && self.dragging_guide_y.is_none()
+                    {
+                        if let Some(idx) = hit_x {
+                            self.dragging_guide_x = Some(idx);
+                            self.selected_guide = Some(SelectedGuide::X(idx));
+                            viewport.show_guides = true;
+                            consumed_by_ruler = true;
+                        } else if let Some(idx) = hit_y {
+                            self.dragging_guide_y = Some(idx);
+                            self.selected_guide = Some(SelectedGuide::Y(idx));
+                            viewport.show_guides = true;
+                            consumed_by_ruler = true;
+                        } else if on_top_ruler {
+                            let gx = screen_x_to_guide(pos.x);
+                            let idx = if let Some(existing) =
+                                viewport.guides_x.iter().position(|&v| v == gx)
+                            {
+                                existing
+                            } else {
+                                viewport.guides_x.push(gx);
+                                viewport.guides_x.len() - 1
+                            };
+                            self.dragging_guide_x = Some(idx);
+                            self.selected_guide = Some(SelectedGuide::X(idx));
+                            viewport.show_guides = true;
+                            consumed_by_ruler = true;
+                        } else if on_left_ruler {
+                            let gy = screen_y_to_guide(pos.y);
+                            let idx = if let Some(existing) =
+                                viewport.guides_y.iter().position(|&v| v == gy)
+                            {
+                                existing
+                            } else {
+                                viewport.guides_y.push(gy);
+                                viewport.guides_y.len() - 1
+                            };
+                            self.dragging_guide_y = Some(idx);
+                            self.selected_guide = Some(SelectedGuide::Y(idx));
+                            viewport.show_guides = true;
+                            consumed_by_ruler = true;
+                        } else {
+                            self.selected_guide = None;
+                        }
+                    }
+
+                    if primary_down_now {
+                        if let Some(idx) = self.dragging_guide_x {
+                            if let Some(slot) = viewport.guides_x.get_mut(idx) {
+                                *slot = screen_x_to_guide(pos.x);
+                            }
+                            consumed_by_ruler = true;
+                        } else if let Some(idx) = self.dragging_guide_y {
+                            if let Some(slot) = viewport.guides_y.get_mut(idx) {
+                                *slot = screen_y_to_guide(pos.y);
+                            }
+                            consumed_by_ruler = true;
+                        }
+                    }
+                }
+            }
+        } else {
+            self.dragging_guide_x = None;
+            self.dragging_guide_y = None;
+            self.selected_guide = None;
+        }
+
+        match self.selected_guide {
+            Some(SelectedGuide::X(i)) if i >= viewport.guides_x.len() => self.selected_guide = None,
+            Some(SelectedGuide::Y(i)) if i >= viewport.guides_y.len() => self.selected_guide = None,
+            _ => {}
         }
 
         let mut hover_resolved: Option<(usize, i32, i32)> = None;
@@ -911,7 +1152,14 @@ impl CanvasRenderer {
 
         // Handle drawing / tool interactions when not panning with Space
         let layer_locked = project.active_layer_locked();
-        if !space_down && !middle_drag && !self.dragging_sym_x && !self.dragging_sym_y {
+        if !space_down
+            && !middle_drag
+            && !self.dragging_sym_x
+            && !self.dragging_sym_y
+            && self.dragging_guide_x.is_none()
+            && self.dragging_guide_y.is_none()
+            && !consumed_by_ruler
+        {
             if effective_tool != ToolKind::Curve
                 || ui.input(|i| i.key_pressed(egui::Key::Escape))
             {
@@ -928,7 +1176,40 @@ impl CanvasRenderer {
                 None
             };
 
-            if response.hovered() && effective_tool == ToolKind::Curve {
+            let mut consumed_by_outline = false;
+            if tools.click_outline_mode {
+                if let (Some(PointerButton::Primary), Some((f_idx, lx, ly))) = (pressed_btn, hover_resolved) {
+                    if !layer_locked {
+                        let snap = project.current_snapshot();
+                        let (ox, oy) = project.metadata.frame_origin(f_idx);
+                        let fw = project.metadata.frame_width;
+                        let fh = project.metadata.frame_height;
+                        if outline_connected_component_at(
+                            &mut project.atlas_rgba,
+                            ox,
+                            oy,
+                            fw,
+                            fh,
+                            lx,
+                            ly,
+                            tools.fg_color,
+                            1,
+                            OutlineCornerStyle::Diamond,
+                            OutlinePlacement::Outside,
+                        ) {
+                            history.push(snap);
+                            project.canvas_dirty = true;
+                            project.has_unsaved_changes = true;
+                        }
+                        if !shift_down {
+                            tools.click_outline_mode = false;
+                        }
+                    }
+                    consumed_by_outline = true;
+                }
+            }
+
+            if !consumed_by_outline && response.hovered() && effective_tool == ToolKind::Curve {
                 if let (Some(btn), Some((f_idx, lx, ly))) = (pressed_btn, hover_resolved) {
                     if !layer_locked {
                         match self.curve_state.take() {
@@ -992,7 +1273,7 @@ impl CanvasRenderer {
                         }
                     }
                 }
-            } else if response.hovered() {
+            } else if !consumed_by_outline && response.hovered() {
                 if let (Some(btn), Some((f_idx, lx, ly))) = (pressed_btn, hover_resolved) {
                     if self.active_stroke.is_none() {
                         project.active_frame = f_idx;
@@ -1253,11 +1534,21 @@ impl CanvasRenderer {
                         } else {
                             (fw - 1, fh - 1)
                         };
-                        let (raw_lx, raw_ly) = match viewport.view_mode {
+                        let (mut raw_lx, mut raw_ly) = match viewport.view_mode {
                             CanvasViewMode::Frame => {
-                                if viewport.tiled_preview_3x3 && stroke.tool != ToolKind::PivotPoint
+                                if viewport.tiled_preview.is_any() && stroke.tool != ToolKind::PivotPoint
                                 {
-                                    (cx.rem_euclid(fw), cy.rem_euclid(fh))
+                                    let nx = if viewport.tiled_preview.is_tiled_x() {
+                                        cx.rem_euclid(fw)
+                                    } else {
+                                        cx.clamp(0, max_lx)
+                                    };
+                                    let ny = if viewport.tiled_preview.is_tiled_y() {
+                                        cy.rem_euclid(fh)
+                                    } else {
+                                        cy.clamp(0, max_ly)
+                                    };
+                                    (nx, ny)
                                 } else {
                                     (cx.clamp(0, max_lx), cy.clamp(0, max_ly))
                                 }
@@ -1270,6 +1561,24 @@ impl CanvasRenderer {
                                 )
                             }
                         };
+                        if viewport.show_guides
+                            && viewport.snap_to_guides
+                            && matches!(
+                                stroke.tool,
+                                ToolKind::RectSelect
+                                    | ToolKind::Rectangle
+                                    | ToolKind::Ellipse
+                                    | ToolKind::Line
+                                    | ToolKind::PivotPoint
+                            )
+                        {
+                            if let Some(&gx) = viewport.guides_x.iter().find(|&&g| (g - raw_lx).abs() <= 1) {
+                                raw_lx = gx.clamp(0, max_lx);
+                            }
+                            if let Some(&gy) = viewport.guides_y.iter().find(|&&g| (g - raw_ly).abs() <= 1) {
+                                raw_ly = gy.clamp(0, max_ly);
+                            }
+                        }
 
                         let (lx, ly) = if matches!(
                             stroke.tool,
@@ -1727,8 +2036,13 @@ impl CanvasRenderer {
         painter.rect_filled(avail_rect, 0.0, ui.visuals().extreme_bg_color);
 
         let background_target =
-            if viewport.view_mode == CanvasViewMode::Frame && viewport.tiled_preview_3x3 {
-                Rect::from_center_size(canvas_rect.center(), canvas_rect.size() * 3.0)
+            if viewport.view_mode == CanvasViewMode::Frame && viewport.tiled_preview.is_any() {
+                let mult_x = if viewport.tiled_preview.is_tiled_x() { 3.0 } else { 1.0 };
+                let mult_y = if viewport.tiled_preview.is_tiled_y() { 3.0 } else { 1.0 };
+                Rect::from_center_size(
+                    canvas_rect.center(),
+                    Vec2::new(canvas_rect.width() * mult_x, canvas_rect.height() * mult_y),
+                )
             } else {
                 canvas_rect
             };
@@ -1740,12 +2054,15 @@ impl CanvasRenderer {
             CanvasViewMode::Frame => canvas_rect,
             CanvasViewMode::Atlas => {
                 let (ox, oy) = project.metadata.frame_origin(project.active_frame);
-                let min = Pos2::new(
-                    canvas_rect.min.x + ox as f32 * viewport.zoom,
-                    canvas_rect.min.y + oy as f32 * viewport.zoom,
-                );
+                let fw_px = project.metadata.frame_width as f32 * viewport.zoom;
+                let min_x = if viewport.flip_view_h {
+                    canvas_rect.max.x - ox as f32 * viewport.zoom - fw_px
+                } else {
+                    canvas_rect.min.x + ox as f32 * viewport.zoom
+                };
+                let min = Pos2::new(min_x, canvas_rect.min.y + oy as f32 * viewport.zoom);
                 let size = Vec2::new(
-                    project.metadata.frame_width as f32 * viewport.zoom,
+                    fw_px,
                     project.metadata.frame_height as f32 * viewport.zoom,
                 );
                 Rect::from_min_size(min, size)
@@ -1760,18 +2077,23 @@ impl CanvasRenderer {
         }
 
         // Layer 3: Multi-Frame Onion Skinning
-        self.draw_onion_skin_layers(&painter, active_frame_rect, project);
+        self.draw_onion_skin_layers(&painter, active_frame_rect, project, viewport.flip_view_h);
 
-        // Layer 4 & 5: Tiled 3x3 Preview + Active Frame / Full Atlas Pixel Layer
+        // Layer 4 & 5: Tiled Preview + Active Frame / Full Atlas Pixel Layer
         if let Some(tex) = &self.atlas_texture {
             match viewport.view_mode {
                 CanvasViewMode::Frame => {
-                    let uv = Self::frame_uv(project, project.active_frame);
+                    let uv = Self::flip_uv_x(
+                        Self::frame_uv(project, project.active_frame),
+                        viewport.flip_view_h,
+                    );
 
-                    if viewport.tiled_preview_3x3 {
+                    if viewport.tiled_preview.is_any() {
                         let size = canvas_rect.size();
-                        for dy in -1..=1 {
-                            for dx in -1..=1 {
+                        let rx = if viewport.tiled_preview.is_tiled_x() { -1..=1 } else { 0..=0 };
+                        let ry = if viewport.tiled_preview.is_tiled_y() { -1..=1 } else { 0..=0 };
+                        for dy in ry {
+                            for dx in rx.clone() {
                                 if dx == 0 && dy == 0 {
                                     continue;
                                 }
@@ -1790,7 +2112,10 @@ impl CanvasRenderer {
                     painter.image(tex.id(), canvas_rect, uv, Color32::WHITE);
                 }
                 CanvasViewMode::Atlas => {
-                    let full_uv = Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0));
+                    let full_uv = Self::flip_uv_x(
+                        Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)),
+                        viewport.flip_view_h,
+                    );
                     painter.image(tex.id(), canvas_rect, full_uv, Color32::WHITE);
                 }
             }
@@ -1815,7 +2140,7 @@ impl CanvasRenderer {
                     } else {
                         (project.metadata.frame_count as usize).saturating_sub(1)
                     };
-                    let uv = Self::frame_uv(project, prev_idx);
+                    let uv = Self::flip_uv_x(Self::frame_uv(project, prev_idx), viewport.flip_view_h);
                     let peek_alpha = if mode == QuickPeekMode::Both {
                         170
                     } else {
@@ -1922,12 +2247,15 @@ impl CanvasRenderer {
         {
             if let Some((f_idx, _, _)) = hover_resolved {
                 let (ox, oy) = project.metadata.frame_origin(f_idx);
-                let min = Pos2::new(
-                    canvas_rect.min.x + ox as f32 * viewport.zoom,
-                    canvas_rect.min.y + oy as f32 * viewport.zoom,
-                );
+                let fw_px = project.metadata.frame_width as f32 * viewport.zoom;
+                let min_x = if viewport.flip_view_h {
+                    canvas_rect.max.x - ox as f32 * viewport.zoom - fw_px
+                } else {
+                    canvas_rect.min.x + ox as f32 * viewport.zoom
+                };
+                let min = Pos2::new(min_x, canvas_rect.min.y + oy as f32 * viewport.zoom);
                 let size = Vec2::new(
-                    project.metadata.frame_width as f32 * viewport.zoom,
+                    fw_px,
                     project.metadata.frame_height as f32 * viewport.zoom,
                 );
                 Rect::from_min_size(min, size)
@@ -1951,8 +2279,13 @@ impl CanvasRenderer {
                         }
                         let px = off_x + rx;
                         let py = off_y + ry;
+                        let min_x = if viewport.flip_view_h {
+                            cursor_frame_rect.max.x - (px + 1) as f32 * viewport.zoom
+                        } else {
+                            cursor_frame_rect.min.x + px as f32 * viewport.zoom
+                        };
                         let min = egui::Pos2::new(
-                            cursor_frame_rect.min.x + px as f32 * viewport.zoom,
+                            min_x,
                             cursor_frame_rect.min.y + py as f32 * viewport.zoom,
                         );
                         let cell = egui::Rect::from_min_size(min, egui::Vec2::splat(viewport.zoom));
@@ -1963,8 +2296,13 @@ impl CanvasRenderer {
                             egui::Color32::from_rgba_unmultiplied(color[0], color[1], color[2], alpha),
                         );
                     }
+                    let box_x = if viewport.flip_view_h {
+                        cursor_frame_rect.max.x - (off_x as f32 + custom.width as f32) * viewport.zoom
+                    } else {
+                        cursor_frame_rect.min.x + off_x as f32 * viewport.zoom
+                    };
                     let min_box = egui::Pos2::new(
-                        cursor_frame_rect.min.x + off_x as f32 * viewport.zoom,
+                        box_x,
                         cursor_frame_rect.min.y + off_y as f32 * viewport.zoom,
                     );
                     let brush_box = egui::Rect::from_min_size(
@@ -2007,6 +2345,7 @@ impl CanvasRenderer {
             hover_for_cursor,
             cursor_brush_size,
             viewport.zoom,
+            viewport.flip_view_h,
         );
 
         if viewport.show_pixel_grid {
@@ -2028,6 +2367,7 @@ impl CanvasRenderer {
                 project.active_frame,
                 viewport.view_mode,
                 viewport.zoom,
+                viewport.flip_view_h,
             );
         }
 
@@ -2037,6 +2377,7 @@ impl CanvasRenderer {
             &self.selection,
             self.intersect_candidate.as_ref(),
             viewport.zoom,
+            viewport.flip_view_h,
         );
 
         // Curve 3-click handle markers
@@ -2044,7 +2385,7 @@ impl CanvasRenderer {
             match curve {
                 CurveState::WaitingForEnd { p0, .. } => {
                     let s0 = Pos2::new(
-                        active_frame_rect.min.x + (p0.0 as f32 + 0.5) * viewport.zoom,
+                        map_pixel_x(active_frame_rect, p0.0 as f32 + 0.5, viewport.zoom, viewport.flip_view_h),
                         active_frame_rect.min.y + (p0.1 as f32 + 0.5) * viewport.zoom,
                     );
                     painter.circle_filled(s0, 4.0, Color32::WHITE);
@@ -2057,15 +2398,15 @@ impl CanvasRenderer {
                 CurveState::WaitingForControl { p0, p2, .. } => {
                     let p1 = viewport.hover_pixel.unwrap_or(*p2);
                     let s0 = Pos2::new(
-                        active_frame_rect.min.x + (p0.0 as f32 + 0.5) * viewport.zoom,
+                        map_pixel_x(active_frame_rect, p0.0 as f32 + 0.5, viewport.zoom, viewport.flip_view_h),
                         active_frame_rect.min.y + (p0.1 as f32 + 0.5) * viewport.zoom,
                     );
                     let s1 = Pos2::new(
-                        active_frame_rect.min.x + (p1.0 as f32 + 0.5) * viewport.zoom,
+                        map_pixel_x(active_frame_rect, p1.0 as f32 + 0.5, viewport.zoom, viewport.flip_view_h),
                         active_frame_rect.min.y + (p1.1 as f32 + 0.5) * viewport.zoom,
                     );
                     let s2 = Pos2::new(
-                        active_frame_rect.min.x + (p2.0 as f32 + 0.5) * viewport.zoom,
+                        map_pixel_x(active_frame_rect, p2.0 as f32 + 0.5, viewport.zoom, viewport.flip_view_h),
                         active_frame_rect.min.y + (p2.1 as f32 + 0.5) * viewport.zoom,
                     );
                     painter.line_segment(
@@ -2108,11 +2449,11 @@ impl CanvasRenderer {
                     shift_down,
                 );
                 let p0 = Pos2::new(
-                    active_frame_rect.min.x + (stroke.start_local.0 as f32 + 0.5) * viewport.zoom,
+                    map_pixel_x(active_frame_rect, stroke.start_local.0 as f32 + 0.5, viewport.zoom, viewport.flip_view_h),
                     active_frame_rect.min.y + (stroke.start_local.1 as f32 + 0.5) * viewport.zoom,
                 );
                 let p1 = Pos2::new(
-                    active_frame_rect.min.x + (end_pt.0 as f32 + 0.5) * viewport.zoom,
+                    map_pixel_x(active_frame_rect, end_pt.0 as f32 + 0.5, viewport.zoom, viewport.flip_view_h),
                     active_frame_rect.min.y + (end_pt.1 as f32 + 0.5) * viewport.zoom,
                 );
                 painter.line_segment([p0, p1], egui::Stroke::new(2.5, egui::Color32::from_black_alpha(180)));
@@ -2131,6 +2472,7 @@ impl CanvasRenderer {
             tools.symmetry,
             viewport.symmetry_norm_x,
             viewport.symmetry_norm_y,
+            viewport.flip_view_h,
         );
         draw_pivot_gizmos(
             &painter,
@@ -2138,7 +2480,29 @@ impl CanvasRenderer {
             &project.metadata,
             project.active_frame,
             viewport.zoom,
+            viewport.flip_view_h,
         );
+        if viewport.show_guides {
+            draw_guides(
+                &painter,
+                avail_rect,
+                active_frame_rect,
+                (&viewport.guides_x, &viewport.guides_y, self.selected_guide),
+                viewport.zoom,
+                viewport.flip_view_h,
+            );
+        }
+        if viewport.show_rulers {
+            draw_rulers(
+                &painter,
+                avail_rect,
+                active_frame_rect,
+                (project.metadata.frame_width, project.metadata.frame_height),
+                (&viewport.guides_x, &viewport.guides_y, self.selected_guide),
+                viewport.zoom,
+                viewport.flip_view_h,
+            );
+        }
     }
 }
 

@@ -1,5 +1,5 @@
 use crate::canvas::renderer::CanvasRenderer;
-use crate::canvas::viewport::{BackgroundMode, CanvasViewMode, ViewportState};
+use crate::canvas::viewport::{BackgroundMode, CanvasViewMode, TiledPreviewMode, ViewportState};
 use crate::history::command::HistoryStack;
 use crate::i18n::I18n;
 use crate::model::project::Project;
@@ -96,11 +96,29 @@ pub fn show_center_workspace(
                             format!("{FA_GRID_PIXEL} {}", i18n.tr("viewport.grid.pixel")),
                         )
                         .on_hover_text(i18n.tr("tooltip.pixel_grid"));
-                        ui.toggle_value(
-                            &mut viewport.tiled_preview_3x3,
-                            format!("{FA_GRID_TILED} {}", i18n.tr("viewport.grid.tiled")),
-                        )
-                        .on_hover_text(i18n.tr("tooltip.tiled_3x3"));
+                        let tiled_label = match viewport.tiled_preview {
+                            TiledPreviewMode::None => i18n.tr("viewport.grid.tiled").to_string(),
+                            TiledPreviewMode::Grid3x3 => format!("{} (3×3)", i18n.tr("viewport.grid.tiled")),
+                            TiledPreviewMode::Horizontal => format!("{} (↔)", i18n.tr("viewport.grid.tiled")),
+                            TiledPreviewMode::Vertical => format!("{} (↕)", i18n.tr("viewport.grid.tiled")),
+                        };
+                        if ui
+                            .selectable_label(
+                                viewport.tiled_preview.is_any(),
+                                format!("{FA_GRID_TILED} {}", tiled_label),
+                            )
+                            .on_hover_text(i18n.tr("tooltip.tiled_3x3"))
+                            .clicked()
+                        {
+                            viewport.tiled_preview = viewport.tiled_preview.next();
+                        }
+                        if ui
+                            .selectable_label(viewport.flip_view_h, FA_FLIP_H)
+                            .on_hover_text(i18n.tr("menu.view.flip_view_h"))
+                            .clicked()
+                        {
+                            viewport.flip_view_h = !viewport.flip_view_h;
+                        }
 
                         ui.separator();
                         ui.small(i18n.tr("viewport.bg.label"));

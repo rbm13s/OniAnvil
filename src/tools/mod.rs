@@ -188,6 +188,8 @@ pub enum GradientKind {
     #[default]
     Linear,
     Radial,
+    Angular,
+    Diamond,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -225,6 +227,8 @@ pub struct ToolSettings {
     pub two_columns: bool,
     #[serde(skip)]
     pub custom_brush: Option<CustomBrush>,
+    #[serde(skip)]
+    pub click_outline_mode: bool,
     pub gradient_kind: GradientKind,
     pub gradient_dither: GradientDither,
     pub tolerance: u8,
@@ -249,6 +253,7 @@ impl Default for ToolSettings {
             batch_mode: false,
             two_columns: true,
             custom_brush: None,
+            click_outline_mode: false,
             gradient_kind: GradientKind::Linear,
             gradient_dither: GradientDither::None,
             tolerance: 0,
