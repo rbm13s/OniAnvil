@@ -180,6 +180,11 @@ impl PreviewState {
 
             if is_reverse_tag {
                 if self.current_frame <= start_f {
+                    if effective_mode == PlaybackMode::Once {
+                        self.is_playing = false;
+                        self.current_frame = start_f;
+                        break;
+                    }
                     self.current_frame = end_f;
                 } else {
                     self.current_frame -= 1;
@@ -341,6 +346,7 @@ pub fn show_right_dock(
                 // 1. Live Animation Preview Panel
 
                 egui::CollapsingHeader::new(format!("{FA_PLAY} {}", i18n.tr("panel.preview.title")))
+                    .id_salt("right_dock_preview")
                     .default_open(true)
                     .show(ui, |ui| {
                         let preview_box_h = 128.0;
@@ -581,6 +587,7 @@ pub fn show_right_dock(
 
                 // 2. Palette & Swaps Panel
                 egui::CollapsingHeader::new(format!("{FA_PALETTE} {}", i18n.tr("panel.palette.title")))
+                    .id_salt("right_dock_palette")
                     .default_open(true)
                     .show(ui, |ui| {
                         // Predefined Palette Selector
@@ -938,6 +945,7 @@ pub fn show_right_dock(
 
                         // Color Ramp Generator (Collapsible)
                         egui::CollapsingHeader::new(format!("{FA_SLIDERS} {}", i18n.tr("panel.palette.ramp_title")))
+                            .id_salt("right_dock_ramp")
                             .default_open(false)
                             .show(ui, |ui| {
                                 let max_slot_1 = project.metadata.palette.colors.len().max(1);
@@ -1003,7 +1011,7 @@ pub fn show_right_dock(
 
                         // Palette Swaps (Skins) (Collapsible)
                         egui::CollapsingHeader::new(format!("{FA_SWAP} {}", i18n.tr("panel.palette.swaps_title")))
-
+                            .id_salt("right_dock_swaps")
                             .default_open(true)
                             .show(ui, |ui| {
                                 let prev_idx = project
@@ -1115,6 +1123,7 @@ pub fn show_right_dock(
 
                 // 3. Sketch Reference & Onion Skin Panel
                 egui::CollapsingHeader::new(format!("{FA_EYE} {}", i18n.tr("panel.sketch.title")))
+                    .id_salt("right_dock_sketch")
                     .default_open(true)
                     .show(ui, |ui| {
 
@@ -1435,6 +1444,7 @@ pub fn show_right_dock(
 
                 // 4. Pivot & Action Points Panel
                 egui::CollapsingHeader::new(format!("{FA_PIVOT} {}", i18n.tr("panel.pivots.title")))
+                    .id_salt("right_dock_pivots")
                     .default_open(false)
                     .show(ui, |ui| {
 

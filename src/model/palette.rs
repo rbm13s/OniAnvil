@@ -915,18 +915,23 @@ pub fn apply_palette_swap_to_atlas(
         return false;
     }
 
+    let mut remap = std::collections::HashMap::with_capacity(len);
+    for (&src, &dst) in from_colors[..len].iter().zip(&to_colors[..len]) {
+        remap.entry(src).or_insert(dst);
+    }
+    remap.retain(|k, v| k != v);
+    if remap.is_empty() {
+        return false;
+    }
+
     let mut changed = false;
     for pixel in atlas_rgba.pixels_mut() {
         if pixel[3] == 0 {
             continue;
         }
-        let cur = [pixel[0], pixel[1], pixel[2], pixel[3]];
-        if let Some(idx) = from_colors[..len].iter().position(|c| *c == cur) {
-            let mapped = to_colors[idx];
-            if mapped != cur {
-                *pixel = Rgba(mapped);
-                changed = true;
-            }
+        if let Some(&mapped) = remap.get(&pixel.0) {
+            *pixel = Rgba(mapped);
+            changed = true;
         }
     }
     changed
@@ -961,14 +966,14 @@ pub const BAYER_2X2: [[f32; 2]; 2] = [
 ];
 
 pub const BLUE_NOISE_8X8: [[f32; 8]; 8] = [
-    [0.0 / 64.0, 48.0 / 64.0, 12.0 / 64.0, 60.0 / 64.0, 3.0 / 64.0, 51.0 / 64.0, 15.0 / 64.0, 63.0 / 64.0],
-    [32.0 / 64.0, 16.0 / 64.0, 44.0 / 64.0, 28.0 / 64.0, 35.0 / 64.0, 19.0 / 64.0, 47.0 / 64.0, 31.0 / 64.0],
-    [8.0 / 64.0, 56.0 / 64.0, 4.0 / 64.0, 52.0 / 64.0, 11.0 / 64.0, 59.0 / 64.0, 7.0 / 64.0, 55.0 / 64.0],
-    [40.0 / 64.0, 24.0 / 64.0, 36.0 / 64.0, 20.0 / 64.0, 43.0 / 64.0, 27.0 / 64.0, 39.0 / 64.0, 23.0 / 64.0],
-    [2.0 / 64.0, 50.0 / 64.0, 14.0 / 64.0, 62.0 / 64.0, 1.0 / 64.0, 49.0 / 64.0, 13.0 / 64.0, 61.0 / 64.0],
-    [34.0 / 64.0, 18.0 / 64.0, 46.0 / 64.0, 30.0 / 64.0, 33.0 / 64.0, 17.0 / 64.0, 45.0 / 64.0, 29.0 / 64.0],
-    [10.0 / 64.0, 58.0 / 64.0, 6.0 / 64.0, 54.0 / 64.0, 9.0 / 64.0, 57.0 / 64.0, 5.0 / 64.0, 53.0 / 64.0],
-    [42.0 / 64.0, 26.0 / 64.0, 38.0 / 64.0, 22.0 / 64.0, 41.0 / 64.0, 25.0 / 64.0, 37.0 / 64.0, 21.0 / 64.0],
+    [34.0 / 64.0, 29.0 / 64.0, 17.0 / 64.0, 21.0 / 64.0, 30.0 / 64.0, 35.0 / 64.0, 12.0 / 64.0,  6.0 / 64.0],
+    [10.0 / 64.0, 47.0 / 64.0, 61.0 / 64.0,  8.0 / 64.0, 57.0 / 64.0, 43.0 / 64.0, 55.0 / 64.0, 25.0 / 64.0],
+    [50.0 / 64.0,  2.0 / 64.0, 39.0 / 64.0, 52.0 / 64.0, 19.0 / 64.0,  4.0 / 64.0, 32.0 / 64.0, 62.0 / 64.0],
+    [23.0 / 64.0, 41.0 / 64.0, 15.0 / 64.0, 27.0 / 64.0, 45.0 / 64.0, 60.0 / 64.0, 14.0 / 64.0, 48.0 / 64.0],
+    [58.0 / 64.0, 33.0 / 64.0, 54.0 / 64.0,  0.0 / 64.0, 37.0 / 64.0, 24.0 / 64.0, 51.0 / 64.0,  9.0 / 64.0],
+    [ 7.0 / 64.0, 18.0 / 64.0, 44.0 / 64.0, 28.0 / 64.0, 13.0 / 64.0, 49.0 / 64.0,  3.0 / 64.0, 36.0 / 64.0],
+    [46.0 / 64.0, 63.0 / 64.0, 11.0 / 64.0, 56.0 / 64.0, 40.0 / 64.0, 20.0 / 64.0, 59.0 / 64.0, 26.0 / 64.0],
+    [22.0 / 64.0, 38.0 / 64.0,  5.0 / 64.0, 31.0 / 64.0, 16.0 / 64.0, 53.0 / 64.0,  1.0 / 64.0, 42.0 / 64.0],
 ];
 
 impl PaletteDitherMode {
@@ -1779,5 +1784,28 @@ mod tests {
     fn test_parse_palette_text_ignores_non_ascii_without_panic() {
         let parsed = parse_palette_text("#код\n#aééa\n#ff0000\n");
         assert_eq!(parsed, vec![[255, 0, 0, 255]]);
+    }
+
+    #[test]
+    fn test_blue_noise_and_palette_swap_hashmap() {
+        let mut seen = [false; 64];
+        for row in BLUE_NOISE_8X8 {
+            for val in row {
+                let idx = (val * 64.0).round() as usize;
+                assert!(idx < 64 && !seen[idx], "Duplicate/invalid value {}", val);
+                seen[idx] = true;
+            }
+        }
+        assert!(seen.iter().all(|&b| b));
+
+        let mut img = RgbaImage::from_pixel(2, 1, Rgba([10, 20, 30, 255]));
+        img.put_pixel(1, 0, Rgba([0, 0, 0, 0]));
+        assert!(apply_palette_swap_to_atlas(
+            &mut img,
+            &[[10, 20, 30, 255]],
+            &[[200, 100, 50, 255]]
+        ));
+        assert_eq!(*img.get_pixel(0, 0), Rgba([200, 100, 50, 255]));
+        assert_eq!(*img.get_pixel(1, 0), Rgba([0, 0, 0, 0]));
     }
 }

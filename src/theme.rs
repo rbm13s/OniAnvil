@@ -1421,23 +1421,31 @@ pub fn ensure_ttf_bytes(bytes: Vec<u8>) -> Vec<u8> {
         return bytes;
     }
     let face0_offset = u32::from_be_bytes([bytes[12], bytes[13], bytes[14], bytes[15]]) as usize;
-    if face0_offset + 12 > bytes.len() {
+    let Some(header_end) = face0_offset.checked_add(12) else {
+        return bytes;
+    };
+    if header_end > bytes.len() {
         return bytes;
     }
     let num_tables =
         u16::from_be_bytes([bytes[face0_offset + 4], bytes[face0_offset + 5]]) as usize;
-    let dir_end = face0_offset + 12 + num_tables * 16;
+    let Some(table_bytes_len) = num_tables.checked_mul(16) else {
+        return bytes;
+    };
+    let Some(dir_end) = header_end.checked_add(table_bytes_len) else {
+        return bytes;
+    };
     if dir_end > bytes.len() {
         return bytes;
     }
 
     let mut out = Vec::with_capacity(bytes.len() / 2);
-    out.extend_from_slice(&bytes[face0_offset..face0_offset + 12]);
+    out.extend_from_slice(&bytes[face0_offset..header_end]);
     let records_pos = out.len();
-    out.resize(records_pos + num_tables * 16, 0);
+    out.resize(records_pos + table_bytes_len, 0);
 
     for i in 0..num_tables {
-        let rec_src = face0_offset + 12 + i * 16;
+        let rec_src = header_end + i * 16;
         let tag = &bytes[rec_src..rec_src + 4];
         let checksum = &bytes[rec_src + 4..rec_src + 8];
         let orig_offset = u32::from_be_bytes([
@@ -1453,17 +1461,25 @@ pub fn ensure_ttf_bytes(bytes: Vec<u8>) -> Vec<u8> {
             bytes[rec_src + 15],
         ]) as usize;
 
-        if orig_offset + length > bytes.len() {
+        let Some(orig_end) = orig_offset.checked_add(length) else {
+            return bytes;
+        };
+        if orig_end > bytes.len() {
             return bytes;
         }
-        let new_offset = out.len() as u32;
+        let Ok(new_offset) = u32::try_from(out.len()) else {
+            return bytes;
+        };
+        let Ok(len_u32) = u32::try_from(length) else {
+            return bytes;
+        };
         let rec_dst = records_pos + i * 16;
         out[rec_dst..rec_dst + 4].copy_from_slice(tag);
         out[rec_dst + 4..rec_dst + 8].copy_from_slice(checksum);
         out[rec_dst + 8..rec_dst + 12].copy_from_slice(&new_offset.to_be_bytes());
-        out[rec_dst + 12..rec_dst + 16].copy_from_slice(&(length as u32).to_be_bytes());
+        out[rec_dst + 12..rec_dst + 16].copy_from_slice(&len_u32.to_be_bytes());
 
-        out.extend_from_slice(&bytes[orig_offset..orig_offset + length]);
+        out.extend_from_slice(&bytes[orig_offset..orig_end]);
         while out.len() % 4 != 0 {
             out.push(0);
         }
@@ -1491,6 +1507,104 @@ fn read_system_font_bytes(path: &str) -> Option<Vec<u8>> {
     std::fs::read(path).ok()
 }
 
+#[cfg(not(target_arch = "wasm32"))]
+struct CachedDesktopFont {
+    key: &'static str,
+    data: std::sync::Arc<FontData>,
+    insert_front_prop: bool,
+    insert_front_mono: bool,
+    push_both: bool,
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn cached_desktop_fonts() -> &'static [CachedDesktopFont] {
+    static CACHE: std::sync::OnceLock<Vec<CachedDesktopFont>> = std::sync::OnceLock::new();
+    CACHE.get_or_init(|| {
+        let mut loaded = Vec::new();
+        let mut loaded_keys = std::collections::HashSet::new();
+
+        // 1. Windows / Desktop system fonts for emoji and UI symbols
+        if let Some(bytes) = read_system_font_bytes("C:\\Windows\\Fonts\\seguiemj.ttf") {
+            loaded_keys.insert("seguiemj");
+            loaded.push(CachedDesktopFont {
+                key: "seguiemj",
+                data: std::sync::Arc::new(FontData::from_owned(bytes)),
+                insert_front_prop: true,
+                insert_front_mono: true,
+                push_both: false,
+            });
+        }
+
+        // 2. Proportional UI fonts (Segoe UI, SF/Arial, DejaVu/Noto)
+        for (font_key, path) in [
+            ("sys_sans_win", "C:\\Windows\\Fonts\\segoeui.ttf"),
+            ("sys_sans_mac", "/System/Library/Fonts/Supplemental/Arial.ttf"),
+            ("sys_sans_linux_dejavu", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+            ("sys_sans_linux_liberation", "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"),
+            ("sys_sans_linux_noto", "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"),
+        ] {
+            if let Some(raw) = read_system_font_bytes(path) {
+                let ttf = ensure_ttf_bytes(raw);
+                loaded_keys.insert(font_key);
+                loaded.push(CachedDesktopFont {
+                    key: font_key,
+                    data: std::sync::Arc::new(FontData::from_owned(ttf)),
+                    insert_front_prop: true,
+                    insert_front_mono: false,
+                    push_both: false,
+                });
+                break;
+            }
+        }
+
+        // 3. CJK and Caucasus (Georgian / Armenian) system fonts on Desktop
+        for (font_key, path) in [
+            ("caucasus_sylfaen", "C:\\Windows\\Fonts\\sylfaen.ttf"),
+            ("cjk_msyh", "C:\\Windows\\Fonts\\msyh.ttc"),
+            ("cjk_msjh", "C:\\Windows\\Fonts\\msjh.ttc"),
+            ("cjk_malgun", "C:\\Windows\\Fonts\\malgun.ttf"),
+            ("cjk_mac_pingfang", "/System/Library/Fonts/PingFang.ttc"),
+            ("cjk_mac_sdgothic", "/System/Library/Fonts/AppleSDGothicNeo.ttc"),
+            ("cjk_mac_arial_unicode", "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"),
+            ("cjk_linux_noto_ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
+            ("caucasus_linux_dejavu", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+        ] {
+            if let Some(raw) = read_system_font_bytes(path) {
+                let ttf = ensure_ttf_bytes(raw);
+                loaded_keys.insert(font_key);
+                loaded.push(CachedDesktopFont {
+                    key: font_key,
+                    data: std::sync::Arc::new(FontData::from_owned(ttf)),
+                    insert_front_prop: false,
+                    insert_front_mono: false,
+                    push_both: true,
+                });
+            }
+        }
+
+        // 4. Fallback to local web/fonts files if available on disk
+        for (font_key, path) in [
+            ("noto_sans_georgian", "web/fonts/NotoSansGeorgian-Regular.ttf"),
+            ("noto_sans_armenian", "web/fonts/NotoSansArmenian-Regular.ttf"),
+            ("noto_sans_ext", "web/fonts/NotoSans-Regular.ttf"),
+        ] {
+            if !loaded_keys.contains(font_key) {
+                if let Ok(bytes) = std::fs::read(path) {
+                    loaded.push(CachedDesktopFont {
+                        key: font_key,
+                        data: std::sync::Arc::new(FontData::from_owned(bytes)),
+                        insert_front_prop: false,
+                        insert_front_mono: false,
+                        push_both: true,
+                    });
+                }
+            }
+        }
+
+        loaded
+    })
+}
+
 /// Configures fonts including Font Awesome 6 Solid for icons, system fonts, and web fonts.
 pub fn setup_custom_fonts(ctx: &egui::Context) {
     let mut fonts = FontDefinitions::default();
@@ -1515,98 +1629,35 @@ pub fn setup_custom_fonts(ctx: &egui::Context) {
 
     #[cfg(not(target_arch = "wasm32"))]
     {
-        // 1. Windows / Desktop system fonts for emoji and UI symbols
-        if let Some(bytes) = read_system_font_bytes("C:\\Windows\\Fonts\\seguiemj.ttf") {
-            fonts.font_data.insert(
-                "seguiemj".to_owned(),
-                std::sync::Arc::new(FontData::from_owned(bytes)),
-            );
+        for entry in cached_desktop_fonts() {
             fonts
-                .families
-                .entry(FontFamily::Proportional)
-                .or_default()
-                .insert(0, "seguiemj".to_owned());
-            fonts
-                .families
-                .entry(FontFamily::Monospace)
-                .or_default()
-                .insert(0, "seguiemj".to_owned());
-        }
-
-        // 2. Proportional UI fonts (Segoe UI, SF/Arial, DejaVu/Noto)
-        for (font_key, path) in [
-            ("sys_sans_win", "C:\\Windows\\Fonts\\segoeui.ttf"),
-            ("sys_sans_mac", "/System/Library/Fonts/Supplemental/Arial.ttf"),
-            ("sys_sans_linux_dejavu", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
-            ("sys_sans_linux_liberation", "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"),
-            ("sys_sans_linux_noto", "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"),
-        ] {
-            if let Some(raw) = read_system_font_bytes(path) {
-                let ttf = ensure_ttf_bytes(raw);
-                fonts
-                    .font_data
-                    .insert(font_key.to_owned(), std::sync::Arc::new(FontData::from_owned(ttf)));
+                .font_data
+                .insert(entry.key.to_owned(), entry.data.clone());
+            if entry.insert_front_prop {
                 fonts
                     .families
                     .entry(FontFamily::Proportional)
                     .or_default()
-                    .insert(0, font_key.to_owned());
-                break;
+                    .insert(0, entry.key.to_owned());
             }
-        }
-
-        // 3. CJK and Caucasus (Georgian / Armenian) system fonts on Desktop
-        for (font_key, path) in [
-            ("caucasus_sylfaen", "C:\\Windows\\Fonts\\sylfaen.ttf"),
-            ("cjk_msyh", "C:\\Windows\\Fonts\\msyh.ttc"),
-            ("cjk_msjh", "C:\\Windows\\Fonts\\msjh.ttc"),
-            ("cjk_malgun", "C:\\Windows\\Fonts\\malgun.ttf"),
-            ("cjk_mac_pingfang", "/System/Library/Fonts/PingFang.ttc"),
-            ("cjk_mac_sdgothic", "/System/Library/Fonts/AppleSDGothicNeo.ttc"),
-            ("cjk_mac_arial_unicode", "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"),
-            ("cjk_linux_noto_ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
-            ("caucasus_linux_dejavu", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
-        ] {
-            if let Some(raw) = read_system_font_bytes(path) {
-                let ttf = ensure_ttf_bytes(raw);
-                fonts
-                    .font_data
-                    .insert(font_key.to_owned(), std::sync::Arc::new(FontData::from_owned(ttf)));
-                fonts
-                    .families
-                    .entry(FontFamily::Proportional)
-                    .or_default()
-                    .push(font_key.to_owned());
+            if entry.insert_front_mono {
                 fonts
                     .families
                     .entry(FontFamily::Monospace)
                     .or_default()
-                    .push(font_key.to_owned());
+                    .insert(0, entry.key.to_owned());
             }
-        }
-
-        // 4. Fallback to local web/fonts files if available on disk
-        for (font_key, path) in [
-            ("noto_sans_georgian", "web/fonts/NotoSansGeorgian-Regular.ttf"),
-            ("noto_sans_armenian", "web/fonts/NotoSansArmenian-Regular.ttf"),
-            ("noto_sans_ext", "web/fonts/NotoSans-Regular.ttf"),
-        ] {
-            if !fonts.font_data.contains_key(font_key) {
-                if let Ok(bytes) = std::fs::read(path) {
-                    fonts
-                        .font_data
-                        .insert(font_key.to_owned(), std::sync::Arc::new(FontData::from_owned(bytes)));
-                    fonts
-                        .families
-                        .entry(FontFamily::Proportional)
-                        .or_default()
-                        .push(font_key.to_owned());
-                    fonts
-                        .families
-                        .entry(FontFamily::Monospace)
-                        .or_default()
-                        .push(font_key.to_owned());
-                }
+            if entry.push_both {
+                fonts
+                    .families
+                    .entry(FontFamily::Proportional)
+                    .or_default()
+                    .push(entry.key.to_owned());
+                fonts
+                    .families
+                    .entry(FontFamily::Monospace)
+                    .or_default()
+                    .push(entry.key.to_owned());
             }
         }
     }
@@ -1691,5 +1742,11 @@ mod tests {
                 theme
             );
         }
+    }
+
+    #[test]
+    fn test_ensure_ttf_bytes_handles_malformed_ttc_safely() {
+        let truncated = b"ttcf\x00\x01\x00\x00\x00\x00\x00\x01\xff\xff\xff\xff".to_vec();
+        assert_eq!(ensure_ttf_bytes(truncated.clone()), truncated);
     }
 }

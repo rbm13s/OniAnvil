@@ -104,6 +104,30 @@ impl AutosaveService {
         }
     }
 
+    fn embed_layer_pngs(
+        meta: &mut crate::model::metadata::ProjectMetadata,
+        active_atlas: &image::RgbaImage,
+    ) {
+        if meta.layers.len() > 1 {
+            let active_idx = meta
+                .active_layer
+                .min(meta.layers.len().saturating_sub(1));
+            for (idx, layer) in meta.layers.iter_mut().enumerate() {
+                let src_opt = if idx == active_idx {
+                    Some(active_atlas)
+                } else {
+                    layer.layer_rgba.as_ref()
+                };
+                if let Some(img) = src_opt {
+                    if let Ok(l_png) = IoManager::encode_png_bytes(img) {
+                        layer.embedded_base64 =
+                            Some(base64::engine::general_purpose::STANDARD.encode(l_png));
+                    }
+                }
+            }
+        }
+    }
+
     pub fn save_recovery_snapshot(
         project: &Project,
         storage: Option<&mut (dyn eframe::Storage + '_)>,
@@ -118,33 +142,13 @@ impl AutosaveService {
             return false;
         }
 
-        // Ensure multi-layer projects embed all layers in base64 before autosaving metadata
         let mut meta_copy = project.metadata.clone();
-        if meta_copy.layers.len() > 1 {
-            let active_idx = project
-                .metadata
-                .active_layer
-                .min(meta_copy.layers.len().saturating_sub(1));
-            for (idx, layer) in meta_copy.layers.iter_mut().enumerate() {
-                let src_opt = if idx == active_idx {
-                    Some(&project.atlas_rgba)
-                } else {
-                    layer.layer_rgba.as_ref()
-                };
-                if let Some(img) = src_opt {
-                    if let Ok(l_png) = IoManager::encode_png_bytes(img) {
-                        layer.embedded_base64 =
-                            Some(base64::engine::general_purpose::STANDARD.encode(l_png));
-                    }
-                }
-            }
-        }
-
         let composited = project.composited_atlas_rgba();
 
         #[cfg(not(target_arch = "wasm32"))]
         {
             let _ = storage;
+            let active_atlas = project.atlas_rgba.clone();
             let generation = AUTOSAVE_GENERATION.load(std::sync::atomic::Ordering::SeqCst);
             if let Some((png_path, json_path)) = Self::native_recovery_paths() {
                 let _ = std::thread::Builder::new()
@@ -154,6 +158,7 @@ impl AutosaveService {
                         if AUTOSAVE_GENERATION.load(Ordering::SeqCst) != generation {
                             return;
                         }
+                        Self::embed_layer_pngs(&mut meta_copy, &active_atlas);
                         let tmp_png = png_path.with_extension("png.tmp");
                         let tmp_json = json_path.with_extension("json.tmp");
                         let wrote_png = IoManager::encode_png_bytes(&composited)
@@ -190,6 +195,7 @@ impl AutosaveService {
 
         #[cfg(target_arch = "wasm32")]
         {
+            Self::embed_layer_pngs(&mut meta_copy, &project.atlas_rgba);
             if let Some(store) = storage {
                 if let (Ok(png_bytes), Ok(json_str)) = (
                     IoManager::encode_png_bytes(&composited),

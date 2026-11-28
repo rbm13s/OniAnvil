@@ -274,10 +274,25 @@ fn draw_mask_marching_ants(
         return;
     }
 
+    let clip = painter.clip_rect().expand(4.0);
     let origin = active_frame_rect.min;
     for &[x0, y0, x1, y1] in &selection.contour_segments {
-        let p0 = Pos2::new(origin.x + x0 as f32 * zoom, origin.y + y0 as f32 * zoom);
-        let p1 = Pos2::new(origin.x + x1 as f32 * zoom, origin.y + y1 as f32 * zoom);
+        let mut p0 = Pos2::new(origin.x + x0 as f32 * zoom, origin.y + y0 as f32 * zoom);
+        let mut p1 = Pos2::new(origin.x + x1 as f32 * zoom, origin.y + y1 as f32 * zoom);
+        if p0.x.max(p1.x) < clip.min.x
+            || p0.x.min(p1.x) > clip.max.x
+            || p0.y.max(p1.y) < clip.min.y
+            || p0.y.min(p1.y) > clip.max.y
+        {
+            continue;
+        }
+        if (p0.x - p1.x).abs() < 0.01 {
+            p0.y = p0.y.clamp(clip.min.y, clip.max.y);
+            p1.y = p1.y.clamp(clip.min.y, clip.max.y);
+        } else if (p0.y - p1.y).abs() < 0.01 {
+            p0.x = p0.x.clamp(clip.min.x, clip.max.x);
+            p1.x = p1.x.clamp(clip.min.x, clip.max.x);
+        }
         draw_marching_ants_segment_colored(painter, p0, p1, phase, stroke_dark, stroke_light);
     }
 }

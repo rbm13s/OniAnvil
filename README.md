@@ -9,7 +9,7 @@
 [![Build & Release](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml/badge.svg)](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml)
 [![Downloads](https://img.shields.io/github/downloads/rbm13s/OniAnvil/total?logo=github&color=blue)](https://github.com/rbm13s/OniAnvil/releases)
 [![Rust](https://img.shields.io/badge/Rust-2021_Edition-orange?logo=rust)](https://www.rust-lang.org/)
-[![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.31-blue)](https://github.com/emilk/egui)
+[![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.37-blue)](https://github.com/emilk/egui)
 [![Renderer](https://img.shields.io/badge/Renderer-wgpu-green)](https://wgpu.rs/)
 [![Languages](https://img.shields.io/badge/Languages-37_Locales-purple)](#10-35-ergonomic-themes--multilingual-localization)
 [![Platform](https://img.shields.io/badge/Platform-Windows_%7C_Linux_%7C_macOS_%7C_Web-0078D6)](#getting-started)
@@ -98,7 +98,7 @@
 Most existing sprite editors treat animation as a stack of disconnected image files, forcing developers into tedious export, slicing, and repackaging steps. **OniAnvil flips this paradigm:** the game sprite sheet atlas texture (`atlas_rgba`) is the primary source of truth. Frame cells, layer tracks, animation tags, and collision pivots are non-destructively maintained in sync with the atlas at all times.
 
 ### Why OniAnvil?
-- 🚀 **Blazing Fast Native Rust Performance**: Instant sub-millisecond startup, crisp rendering powered by `wgpu` and `egui 0.31`, zero lag when scrubbing long timelines.
+- 🚀 **Blazing Fast Native Rust Performance**: Instant sub-millisecond startup, crisp rendering powered by `wgpu` and `egui 0.37`, zero lag when scrubbing long timelines.
 - 🎬 **Multi-Track Layer Timeline**: NLE-inspired layer tracks (`V1, V2, V3...`) with top-over-bottom compositing, merge down, linked frames, and variable hold durations.
 - 🧅 **First-Class Onion Skinning**: Multi-frame ghosting with independent forward/backward tinting, customizable opacity curves, and loop wrap-around.
 - 🎨 **Instant Character Palette Skins**: Create day/night variants, team colors, or elemental skins with live atlas remapping and GPL/PAL/HEX import and export.
@@ -450,7 +450,7 @@ Generate smooth sub-frame animations between keyframes directly on the timeline:
 | <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> | **Invert Selection** | Invert active selection mask |
 | <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> | **Duplicate Frame** | Duplicate active frame in timeline |
 | <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd> | **Canvas Resize** | Open 9-Grid canvas resize and anchor pinning modal |
-| <kbd>Space</kbd> | **Play / Pause** | Toggle animation playback in timeline |
+| <kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd> | **Play / Pause** | Toggle animation playback in timeline |
 | <kbd>Shift</kbd> + <kbd>R</kbd> | **Replace Color** | Open Color Replace modal with live preview |
 | <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd> | **Color Adjust** | Open HSV Hue / Saturation / Contrast modal |
 | <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> | **Free Rotate** | Open arbitrary angle rotation modal (RotSprite) |

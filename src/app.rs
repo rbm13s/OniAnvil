@@ -125,6 +125,8 @@ pub struct OniAnvilApp {
     pub modal_preview_backup: Option<(usize, usize, image::RgbaImage)>,
     pub modal_selection_preview_backup: Option<(usize, crate::tools::selection::SelectionMask)>,
     pub last_window_title: String,
+    #[allow(dead_code)]
+    pub enforced_min_window_size: bool,
 }
 
 impl OniAnvilApp {
@@ -209,6 +211,7 @@ impl OniAnvilApp {
             status_key: "app.status.ready",
             logo_texture,
             last_window_title: String::new(),
+            enforced_min_window_size: false,
         }
     }
 
@@ -1710,7 +1713,7 @@ impl eframe::App for OniAnvilApp {
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = &ui.ctx().clone();
         #[cfg(not(target_arch = "wasm32"))]
-        {
+        if !self.enforced_min_window_size {
             let is_minimized = ctx.input(|i| i.viewport().minimized.unwrap_or(false));
             if !is_minimized {
                 let current_size = ctx
@@ -1718,12 +1721,12 @@ impl eframe::App for OniAnvilApp {
                     .map(|r| r.size())
                     .unwrap_or_else(|| ctx.viewport_rect().size());
 
-                if (current_size.x < 900.0 || current_size.y < 560.0)
-                    && current_size.x > 0.0
-                    && current_size.y > 0.0
-                {
-                    ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(1360.0, 820.0)));
+                if current_size.x > 0.0 && current_size.y > 0.0 {
+                    if current_size.x < 900.0 || current_size.y < 560.0 {
+                        ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(1360.0, 820.0)));
+                    }
                     ctx.send_viewport_cmd(egui::ViewportCommand::MinInnerSize(egui::vec2(900.0, 560.0)));
+                    self.enforced_min_window_size = true;
                 }
             }
         }
@@ -1875,11 +1878,13 @@ impl eframe::App for OniAnvilApp {
                                                         .on_hover_text(self.i18n.tr("status.unsaved"));
                                                     }
 
+                                                    let rename_id = ui.make_persistent_id(("tab_rename", idx));
                                                     if doc.renaming_tab {
                                                         let resp = ui.add(
                                                             egui::TextEdit::singleline(
                                                                 &mut doc.project.metadata.project_name,
                                                             )
+                                                            .id(rename_id)
                                                             .desired_width(120.0),
                                                         );
                                                         if resp.lost_focus()
@@ -1919,6 +1924,7 @@ impl eframe::App for OniAnvilApp {
                                                             .double_clicked()
                                                         {
                                                             doc.renaming_tab = true;
+                                                            ui.ctx().memory_mut(|m| m.request_focus(rename_id));
                                                         }
                                                     }
 
@@ -3779,6 +3785,7 @@ mod tests {
             status_key: "app.status.ready",
             logo_texture: None,
             last_window_title: String::new(),
+            enforced_min_window_size: false,
         };
 
         // Copy entire frame (since no selection)
@@ -3879,6 +3886,7 @@ mod tests {
             status_key: "app.status.ready",
             logo_texture: None,
             last_window_title: String::new(),
+            enforced_min_window_size: false,
         };
 
         // Frame 0 is active
@@ -3986,6 +3994,7 @@ mod tests {
             status_key: "app.status.ready",
             logo_texture: None,
             last_window_title: String::new(),
+            enforced_min_window_size: false,
         };
 
         // Select the two pixels at (2, 2) and (3, 2)

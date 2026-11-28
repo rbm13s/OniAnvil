@@ -51,6 +51,7 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
+          targets: wasm32-unknown-unknown
 
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2
@@ -60,6 +61,9 @@ jobs:
 
       - name: Run Clippy
         run: cargo clippy --all-targets -- -D warnings
+
+      - name: Run Clippy (WASM)
+        run: cargo clippy --target wasm32-unknown-unknown -- -D warnings
 
   # ============================================================================
   # 0. WebAssembly (wasm32-unknown-unknown) — HTML5 Web Package
