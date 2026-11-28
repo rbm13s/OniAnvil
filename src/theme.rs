@@ -302,7 +302,7 @@ impl AppTheme {
                 Color32::from_rgb(15, 56, 15),
                 Color32::from_rgb(62, 117, 62),
                 Color32::from_rgb(82, 143, 82),
-                Color32::from_rgb(139, 172, 15),
+                Color32::from_rgb(32, 72, 32),
                 Color32::from_rgb(28, 68, 28),
                 Color32::from_rgb(155, 188, 15),
                 Color32::from_rgb(155, 188, 15),
@@ -1057,7 +1057,7 @@ impl AppTheme {
         visuals.widgets.active.bg_fill = p.bg_widget_active;
         visuals.widgets.active.weak_bg_fill = p.bg_widget_active;
         visuals.widgets.active.bg_stroke = Stroke::new(1.0, p.border_focused);
-        visuals.widgets.active.fg_stroke = Stroke::new(1.0, contrast_fg(p.bg_widget_active, strong_fg));
+        visuals.widgets.active.fg_stroke = Stroke::new(1.0, strong_fg);
         visuals.widgets.active.corner_radius = CornerRadius::same(3);
 
         visuals.widgets.open.bg_fill = p.bg_widget_hovered;
