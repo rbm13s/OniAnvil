@@ -1737,6 +1737,7 @@ mod tests {
 
         // 1. Oversized atlas (> 8192) must be rejected
         let oversized = serde_json::json!({
+            "format_version": "1.0",
             "project_name": "huge",
             "frame_width": 2048,
             "frame_height": 2048,
@@ -1750,6 +1751,7 @@ mod tests {
 
         // 2. Undersized rows and extreme hold_multiplier are sanitized safely
         let fixable = serde_json::json!({
+            "format_version": "1.0",
             "project_name": "fix",
             "frame_width": 8,
             "frame_height": 8,

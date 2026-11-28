@@ -224,8 +224,26 @@ pub fn show_start_screen(
                                         .color(sub_text_color),
                                 );
                             } else {
-                                for (idx, rpath) in recent_projects.iter().take(10).enumerate() {
-                                    let exists = rpath.exists();
+                                let now_sec = ui.input(|i| i.time);
+                                let cache_id =
+                                    ui.make_persistent_id("start_screen_recent_exists_cache");
+                                let recent_list: Vec<std::path::PathBuf> =
+                                    recent_projects.iter().take(10).cloned().collect();
+                                let cached_exists: Vec<(std::path::PathBuf, bool)> = ui.ctx().data_mut(|d| {
+                                    let entry = d.get_temp_mut_or_default::<(Vec<(std::path::PathBuf, bool)>, f64)>(cache_id);
+                                    let paths_match = entry.0.len() == recent_list.len()
+                                        && entry.0.iter().zip(recent_list.iter()).all(|((a, _), b)| a == b);
+                                    if !paths_match || (now_sec - entry.1).abs() > 3.0 {
+                                        entry.0 = recent_list
+                                            .iter()
+                                            .map(|p| (p.clone(), p.exists()))
+                                            .collect();
+                                        entry.1 = now_sec;
+                                    }
+                                    entry.0.clone()
+                                });
+                                for (idx, (rpath, exists)) in cached_exists.iter().enumerate() {
+                                    let exists = *exists;
                                     let file_title = rpath
                                         .file_name()
                                         .and_then(|n| n.to_str())

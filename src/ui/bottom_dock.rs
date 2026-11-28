@@ -384,7 +384,7 @@ pub fn show_bottom_dock(
             const RULER_H: f32 = 24.0;
             const TRACK_H: f32 = 58.0;
 
-            let scroll_output = ScrollArea::both()
+            ScrollArea::both()
                 .id_salt("bottom_timeline_frames_scroll")
                 .auto_shrink([false, false])
                 .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::VisibleWhenNeeded)
@@ -618,7 +618,10 @@ pub fn show_bottom_dock(
                             hdr_ui.horizontal(|ui| {
                                 let v_badge = format!("V{}", layer_idx + 1);
                                 let badge_text_col = if is_active_layer {
-                                    crate::theme::contrast_fg(colors.track_hdr_active_bg, colors.clip_hdr_active_text)
+                                    crate::theme::contrast_fg(
+                                        ui.visuals().selection.bg_fill,
+                                        colors.clip_hdr_active_text,
+                                    )
                                 } else {
                                     crate::theme::contrast_fg(colors.track_hdr_bg, colors.clip_hdr_text)
                                 };
@@ -639,6 +642,9 @@ pub fn show_bottom_dock(
                                             .desired_width(118.0)
                                             .font(egui::TextStyle::Small),
                                     );
+                                    if name_resp.changed() {
+                                        project.has_unsaved_changes = true;
+                                    }
                                     if name_resp.clicked() {
                                         deferred_select_layer = Some(layer_idx);
                                     }
@@ -1101,21 +1107,21 @@ pub fn show_bottom_dock(
                             }
                         });
                     }
-                });
-
-            // Smart mouse-wheel scrolling: if vertical tracks fit inside the dock (or Shift is held),
-            // mouse wheel scrolls horizontally across frames; otherwise vertical wheel scrolls layer tracks.
-            if let Some(hover_pos) = ui.input(|i| i.pointer.hover_pos()) {
-                if scroll_output.inner_rect.contains(hover_pos) {
-                    let wheel_delta = ui.input(|i| i.smooth_scroll_delta);
-                    let shift_held = ui.input(|i| i.modifiers.shift);
-                    let can_scroll_v =
-                        scroll_output.content_size.y > scroll_output.inner_rect.height() + 2.0;
-                    if wheel_delta.y != 0.0 && (!can_scroll_v || shift_held) {
-                        ui.scroll_with_delta(Vec2::new(wheel_delta.y, 0.0));
+                    // Smart mouse-wheel scrolling inside the timeline ScrollArea:
+                    // if vertical tracks fit (or Shift is held), vertical wheel scrolls horizontally across frames.
+                    if let Some(hover_pos) = ui.input(|i| i.pointer.hover_pos()) {
+                        let view_rect = ui.clip_rect();
+                        if view_rect.contains(hover_pos) {
+                            let wheel_delta = ui.input(|i| i.smooth_scroll_delta);
+                            let shift_held = ui.input(|i| i.modifiers.shift);
+                            let can_scroll_v =
+                                ui.min_rect().height() > view_rect.height() + 2.0;
+                            if wheel_delta.y != 0.0 && (!can_scroll_v || shift_held) {
+                                ui.scroll_with_delta(Vec2::new(wheel_delta.y, 0.0));
+                            }
+                        }
                     }
-                }
-            }
+                });
 
             if let Some(target_layer) = deferred_select_layer {
                 project.set_active_layer(target_layer);

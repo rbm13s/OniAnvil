@@ -809,7 +809,7 @@ pub fn show_top_bars(
 
                                 if resp.hovered() || is_selected {
                                     let fill = if is_selected {
-                                        ui.visuals().selection.bg_fill.gamma_multiply(0.35)
+                                        ui.visuals().selection.bg_fill
                                     } else {
                                         ui.visuals().widgets.hovered.bg_fill
                                     };
@@ -849,7 +849,7 @@ pub fn show_top_bars(
                                         egui::Align2::RIGHT_CENTER,
                                         "✓",
                                         egui::FontId::proportional(14.0),
-                                        ui.visuals().selection.bg_fill,
+                                        ui.visuals().selection.stroke.color,
                                     );
                                 }
 

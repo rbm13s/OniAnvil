@@ -152,7 +152,7 @@ pub fn interpolate_frame(
     }
 
     let (w, h) = source.dimensions();
-    if (w, h) != target.dimensions() || w == 0 || h == 0 {
+    if (w, h) != target.dimensions() || w == 0 || h == 0 || source == target {
         return source.clone();
     }
 
@@ -1164,7 +1164,8 @@ fn fill_flow_gaps(
                         } else if tp[3] > 0 {
                             tp
                         } else {
-                            majority_color(&neighbor_colors)
+                            // Genuine hole transparent in both source and target: do not fill
+                            [0, 0, 0, 0]
                         }
                     }
                 } else if ortho_bridge || diag_bridge || count_4 >= 3 || count_8 >= 5 {
@@ -1596,7 +1597,7 @@ fn interpolate_pixel_flow(
     );
 
     // Close any remaining 1-pixel rounding cracks and remove isolated detached stray pixels
-    close_cracks(&mut result, 2);
+    close_cracks(&mut result, 1);
     remove_stray_pixels(&mut result, &origin_solid);
 
     result
@@ -2215,6 +2216,33 @@ mod tests {
                     }
                 }
             }
+        }
+    }
+
+    #[test]
+    fn test_inbetween_identical_frames_preserves_intentional_holes() {
+        let mut ring = RgbaImage::from_pixel(9, 9, Rgba([0, 0, 0, 0]));
+        for y in 2..=6 {
+            for x in 2..=6 {
+                if x == 2 || x == 6 || y == 2 || y == 6 {
+                    ring.put_pixel(x, y, Rgba([255, 255, 0, 255]));
+                }
+            }
+        }
+        // Center (4, 4) and 3x3 inner hole (3..=5, 3..=5) are transparent
+        for alg in [
+            InbetweenAlgorithm::PixelFlow,
+            InbetweenAlgorithm::CoherentMotion,
+            InbetweenAlgorithm::DitherMorph,
+            InbetweenAlgorithm::CrossDissolve,
+        ] {
+            let mid = interpolate_frame(&ring, &ring, 0.5, alg, FlowDirection::Bidirectional, 8, None);
+            assert_eq!(
+                mid.get_pixel(4, 4)[3],
+                0,
+                "Center hole must stay transparent for {:?}",
+                alg
+            );
         }
     }
 }

@@ -567,12 +567,19 @@ impl ReGridModalState {
                 });
                 self.new_columns = self.new_columns.clamp(1, total.max(1));
                 let new_rows = total.div_ceil(self.new_columns);
-                let aw = self.new_columns * project.metadata.frame_width;
-                let ah = new_rows * project.metadata.frame_height;
+                let aw = (self.new_columns as u64).saturating_mul(project.metadata.frame_width as u64);
+                let ah = (new_rows as u64).saturating_mul(project.metadata.frame_height as u64);
+                let exceeds_limit = aw > 8192 || ah > 8192;
                 ui.horizontal(|ui| {
                     ui.label(i18n.tr("modal.regrid.resulting"));
                     ui.strong(format!("{}×{} px ({}×{})", aw, ah, self.new_columns, new_rows));
                 });
+                if exceeds_limit {
+                    ui.colored_label(
+                        Color32::from_rgb(255, 95, 95),
+                        format!("⚠ {}×{} px > 8192×8192", aw, ah),
+                    );
+                }
 
                 ui.separator();
                 ui.label(i18n.tr("modal.regrid.preview"));
@@ -625,7 +632,13 @@ impl ReGridModalState {
 
                 ui.separator();
                 ui.horizontal(|ui| {
-                    if ui.button(format!("{FA_CHECK} {}", i18n.tr("modal.regrid.apply"))).clicked() {
+                    if ui
+                        .add_enabled(
+                            !exceeds_limit,
+                            egui::Button::new(format!("{FA_CHECK} {}", i18n.tr("modal.regrid.apply"))),
+                        )
+                        .clicked()
+                    {
                         applied_cols = Some(self.new_columns);
                         close_requested = true;
                     }
@@ -646,6 +659,8 @@ pub struct Resize9GridModalState {
     pub current_height: u32,
     pub new_width: u32,
     pub new_height: u32,
+    pub columns: u32,
+    pub rows: u32,
     pub lock_aspect_ratio: bool,
     pub aspect_ratio: f32,
     pub anchor_col: u8,
@@ -660,6 +675,8 @@ impl Default for Resize9GridModalState {
             current_height: 32,
             new_width: 32,
             new_height: 32,
+            columns: 1,
+            rows: 1,
             lock_aspect_ratio: false,
             aspect_ratio: 1.0,
             anchor_col: 1,
@@ -676,6 +693,8 @@ impl Resize9GridModalState {
         self.current_height = h;
         self.new_width = w;
         self.new_height = h;
+        self.columns = project.metadata.columns.max(1);
+        self.rows = project.metadata.rows.max(1);
         self.aspect_ratio = w as f32 / h.max(1) as f32;
         self.open = true;
     }
@@ -862,12 +881,22 @@ impl Resize9GridModalState {
                     });
                 });
 
+                let atlas_w = (self.new_width as u64).saturating_mul(self.columns.max(1) as u64);
+                let atlas_h = (self.new_height as u64).saturating_mul(self.rows.max(1) as u64);
+                let exceeds_limit = atlas_w > 8192 || atlas_h > 8192;
+                if exceeds_limit {
+                    ui.colored_label(
+                        Color32::from_rgb(255, 95, 95),
+                        format!("⚠ {}×{} px > 8192×8192", atlas_w, atlas_h),
+                    );
+                }
+
                 ui.add_space(8.0);
                 ui.separator();
                 ui.horizontal(|ui| {
                     let apply_btn = egui::Button::new(format!("{FA_CHECK} {}", i18n.tr("modal.resize9.apply")))
                         .fill(Color32::from_rgb(38, 120, 70));
-                    if ui.add(apply_btn).clicked() {
+                    if ui.add_enabled(!exceeds_limit, apply_btn).clicked() {
                         applied = Some((
                             self.new_width,
                             self.new_height,
@@ -881,7 +910,10 @@ impl Resize9GridModalState {
                     }
                 });
 
-                if ui.input(|i| i.key_pressed(egui::Key::Enter)) {
+                if !exceeds_limit
+                    && !ui.ctx().egui_wants_keyboard_input()
+                    && ui.input(|i| i.key_pressed(egui::Key::Enter))
+                {
                     applied = Some((
                         self.new_width,
                         self.new_height,
@@ -1091,8 +1123,13 @@ impl SheetSlicerModalState {
     }
 
     pub fn sync_selected_frames(&mut self) {
+        const MAX_SLICER_CELLS: usize = 4096;
         let (cols, rows) = self.count_detected_frames();
-        let total = (cols * rows) as usize;
+        let total = (cols as usize).saturating_mul(rows as usize);
+        if total > MAX_SLICER_CELLS {
+            self.selected_frames.clear();
+            return;
+        }
         if self.selected_frames.len() != total {
             self.selected_frames = vec![true; total];
             if let Some(src) = &self.source_rgba {
@@ -1310,13 +1347,21 @@ impl SheetSlicerModalState {
                         ui.end_row();
                     });
 
+                const MAX_SLICER_CELLS: usize = 4096;
                 let (det_cols, det_rows) = self.count_detected_frames();
-                let total_det = (det_cols * det_rows).max(1);
+                let total_det = det_cols.saturating_mul(det_rows);
+                let too_many_cells = (total_det as usize) > MAX_SLICER_CELLS;
                 ui.separator();
                 ui.horizontal(|ui| {
                     ui.label(i18n.tr("modal.slicer.detected"));
                     ui.strong(format!("{} ({}×{})", total_det, det_cols, det_rows));
                 });
+                if too_many_cells {
+                    ui.colored_label(
+                        Color32::from_rgb(255, 95, 95),
+                        format!("⚠ {} > {}", total_det, MAX_SLICER_CELLS),
+                    );
+                }
 
                 ui.horizontal(|ui| {
                     if ui.button(format!("{FA_SLIDERS} {}", i18n.tr("modal.slicer.auto_detect"))).clicked() {
@@ -1330,7 +1375,11 @@ impl SheetSlicerModalState {
                     }
                 });
 
-                let selected_count = self.selected_frames.iter().filter(|&&v| v).count();
+                let selected_count = if too_many_cells {
+                    0
+                } else {
+                    self.selected_frames.iter().filter(|&&v| v).count()
+                };
                 ui.horizontal(|ui| {
                     ui.label(i18n.tr("modal.slicer.selected_count"));
                     ui.strong(format!("{} / {}", selected_count, total_det));
@@ -1342,7 +1391,7 @@ impl SheetSlicerModalState {
                     ui.horizontal(|ui| {
                         ui.label(RichText::new(i18n.tr("modal.slicer.preview")).strong());
                         ui.add_space(8.0);
-                        if ui.selectable_label(self.preview_zoom <= 0.0, i18n.tr("zoom.fit")).clicked() {
+                        if ui.selectable_label(self.preview_zoom <= 0.0, i18n.tr("viewport.zoom.fit")).clicked() {
                             self.preview_zoom = 0.0;
                         }
                         if ui.selectable_label(self.preview_zoom == 1.0, "100%").clicked() {
@@ -1357,14 +1406,14 @@ impl SheetSlicerModalState {
                         if ui.selectable_label(self.preview_zoom == 4.0, "400%").clicked() {
                             self.preview_zoom = 4.0;
                         }
-                        if ui.small_button(FA_MINUS).on_hover_text(i18n.tr("action.zoom_out")).clicked() {
+                        if ui.small_button(FA_MINUS).on_hover_text(i18n.tr("menu.view.zoom_out")).clicked() {
                             if self.preview_zoom <= 1.0 {
                                 self.preview_zoom = 0.0;
                             } else {
                                 self.preview_zoom = (self.preview_zoom - 1.0).max(1.0);
                             }
                         }
-                        if ui.small_button(FA_PLUS).on_hover_text(i18n.tr("action.zoom_in")).clicked() {
+                        if ui.small_button(FA_PLUS).on_hover_text(i18n.tr("menu.view.zoom_in")).clicked() {
                             if self.preview_zoom <= 0.0 {
                                 self.preview_zoom = 2.0;
                             } else {
@@ -1435,44 +1484,46 @@ impl SheetSlicerModalState {
                                 None
                             };
 
-                            for idx in 0..(total_det as usize) {
-                                let r = (idx as u32) / det_cols.max(1);
-                                let c = (idx as u32) % det_cols.max(1);
-                                let ox = self.margin_x + c * step_x;
-                                let oy = self.margin_y + r * step_y;
+                            if !too_many_cells && total_det > 0 {
+                                for idx in 0..(total_det as usize) {
+                                    let r = (idx as u32) / det_cols.max(1);
+                                    let c = (idx as u32) % det_cols.max(1);
+                                    let ox = self.margin_x + c * step_x;
+                                    let oy = self.margin_y + r * step_y;
 
-                                let cell_rect = egui::Rect::from_min_size(
-                                    egui::pos2(rect.min.x + ox as f32 * scale_x, rect.min.y + oy as f32 * scale_y),
-                                    egui::vec2(fw as f32 * scale_x, fh as f32 * scale_y),
-                                );
+                                    let cell_rect = egui::Rect::from_min_size(
+                                        egui::pos2(rect.min.x + ox as f32 * scale_x, rect.min.y + oy as f32 * scale_y),
+                                        egui::vec2(fw as f32 * scale_x, fh as f32 * scale_y),
+                                    );
 
-                                if let Some(cp) = click_pos {
-                                    if cell_rect.contains(cp) {
-                                        clicked_idx = Some(idx);
+                                    if let Some(cp) = click_pos {
+                                        if cell_rect.contains(cp) {
+                                            clicked_idx = Some(idx);
+                                        }
                                     }
-                                }
 
-                                let is_selected = self.selected_frames.get(idx).copied().unwrap_or(true);
-                                if is_selected {
-                                    painter.rect_stroke(
-                                        cell_rect,
-                                        0.0,
-                                        egui::Stroke::new(1.5, Color32::from_rgb(0, 230, 120)),
-                                        egui::StrokeKind::Inside,
-                                    );
-                                    painter.rect_filled(
-                                        cell_rect,
-                                        0.0,
-                                        Color32::from_rgba_unmultiplied(0, 230, 120, 25),
-                                    );
-                                } else {
-                                    painter.rect_filled(cell_rect, 0.0, Color32::from_black_alpha(170));
-                                    painter.rect_stroke(
-                                        cell_rect,
-                                        0.0,
-                                        egui::Stroke::new(1.0, Color32::from_rgba_unmultiplied(220, 60, 60, 140)),
-                                        egui::StrokeKind::Inside,
-                                    );
+                                    let is_selected = self.selected_frames.get(idx).copied().unwrap_or(true);
+                                    if is_selected {
+                                        painter.rect_stroke(
+                                            cell_rect,
+                                            0.0,
+                                            egui::Stroke::new(1.5, Color32::from_rgb(0, 230, 120)),
+                                            egui::StrokeKind::Inside,
+                                        );
+                                        painter.rect_filled(
+                                            cell_rect,
+                                            0.0,
+                                            Color32::from_rgba_unmultiplied(0, 230, 120, 25),
+                                        );
+                                    } else {
+                                        painter.rect_filled(cell_rect, 0.0, Color32::from_black_alpha(170));
+                                        painter.rect_stroke(
+                                            cell_rect,
+                                            0.0,
+                                            egui::Stroke::new(1.0, Color32::from_rgba_unmultiplied(220, 60, 60, 140)),
+                                            egui::StrokeKind::Inside,
+                                        );
+                                    }
                                 }
                             }
 
@@ -1486,7 +1537,14 @@ impl SheetSlicerModalState {
 
                 ui.add_space(6.0);
                 ui.horizontal(|ui| {
-                    if ui.button(format!("{FA_IMPORT} {}", i18n.tr("modal.slicer.import"))).clicked() {
+                    let can_import = selected_count > 0 && total_det > 0 && !too_many_cells;
+                    if ui
+                        .add_enabled(
+                            can_import,
+                            egui::Button::new(format!("{FA_IMPORT} {}", i18n.tr("modal.slicer.import"))),
+                        )
+                        .clicked()
+                    {
                         if let Some(src) = &self.source_rgba {
                             imported_project = Some(Project::from_sliced_sheet_selected(
                                 self.sheet_name.clone(),
@@ -5742,8 +5800,12 @@ impl InbetweenModalState {
                     // Count slider
                     ui.horizontal(|ui| {
                         ui.label(i18n.tr("inbetween.count"));
-                        let mut count = self.config.frame_count;
                         let max_count = if self.config.mode == InbetweenMode::AllFrames { 4 } else { 8 };
+                        if self.config.frame_count > max_count {
+                            self.config.frame_count = max_count;
+                            params_changed = true;
+                        }
+                        let mut count = self.config.frame_count;
                         if ui.add(egui::Slider::new(&mut count, 1..=max_count).suffix(format!(" {}", i18n.tr("inbetween.frames_unit")))).changed() {
                             self.config.frame_count = count;
                             params_changed = true;
@@ -5855,14 +5917,14 @@ impl InbetweenModalState {
                         // Render current frame
                         let cur_idx = self.current_preview_index.min(self.cached_textures.len().saturating_sub(1));
                         if let Some(tex) = self.cached_textures.get(cur_idx) {
-                            let fw = tex.size()[0] as f32;
-                            let fh = tex.size()[1] as f32;
-                            let scale = (preview_size.x / fw).min(preview_size.y / fh).clamp(1.0, 16.0);
+                            let fw = (tex.size()[0] as f32).max(1.0);
+                            let fh = (tex.size()[1] as f32).max(1.0);
+                            let scale = (preview_size.x / fw).min(preview_size.y / fh).clamp(0.1, 16.0);
                             let draw_w = (fw * scale).round();
                             let draw_h = (fh * scale).round();
                             let draw_rect = egui::Rect::from_center_size(rect.center(), vec2(draw_w, draw_h));
 
-                            ui.painter().image(
+                            ui.painter_at(rect).image(
                                 tex.id(),
                                 draw_rect,
                                 egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)),
@@ -6080,6 +6142,12 @@ impl InbetweenModalState {
             window_open = false;
         }
         self.open = window_open;
+        if !self.open {
+            self.cached_textures.clear();
+            self.cached_frames.clear();
+            self.gen_in_progress = false;
+            self.gen_pair_index = 0;
+        }
 
         triggered
     }

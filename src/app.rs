@@ -326,6 +326,9 @@ impl OniAnvilApp {
     pub fn apply_flip_horizontal(&mut self) {
         let batch = self.tools.batch_mode;
         if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            if doc.project.active_layer_locked() {
+                return;
+            }
             doc.record_history();
             let fw = doc.project.metadata.frame_width;
             let fh = doc.project.metadata.frame_height;
@@ -364,6 +367,9 @@ impl OniAnvilApp {
     pub fn apply_flip_vertical(&mut self) {
         let batch = self.tools.batch_mode;
         if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            if doc.project.active_layer_locked() {
+                return;
+            }
             doc.record_history();
             let fw = doc.project.metadata.frame_width;
             let fh = doc.project.metadata.frame_height;
@@ -402,6 +408,9 @@ impl OniAnvilApp {
     pub fn apply_rotate_90_cw(&mut self) {
         let batch = self.tools.batch_mode;
         if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            if doc.project.active_layer_locked() {
+                return;
+            }
             doc.record_history();
             let fw = doc.project.metadata.frame_width;
             let fh = doc.project.metadata.frame_height;
@@ -440,6 +449,9 @@ impl OniAnvilApp {
     pub fn apply_rotate_arbitrary(&mut self, action: RotateAction) {
         let batch = action.all_frames;
         if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            if doc.project.active_layer_locked() {
+                return;
+            }
             doc.record_history();
             let fw = doc.project.metadata.frame_width;
             let fh = doc.project.metadata.frame_height;
@@ -491,6 +503,9 @@ impl OniAnvilApp {
         let batch = self.tools.batch_mode;
         let outline_col = self.tools.fg_color;
         if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            if doc.project.active_layer_locked() {
+                return;
+            }
             let snap = doc.current_snapshot();
             let fw = doc.project.metadata.frame_width;
             let fh = doc.project.metadata.frame_height;
@@ -508,6 +523,7 @@ impl OniAnvilApp {
             }
             if changed {
                 doc.history.push(snap);
+                doc.project.has_unsaved_changes = true;
                 doc.project.canvas_dirty = true;
             }
         }
@@ -516,6 +532,9 @@ impl OniAnvilApp {
     pub fn apply_outline_fx(&mut self, action: OutlineFxAction) {
         let batch = action.all_frames;
         if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            if doc.project.active_layer_locked() {
+                return;
+            }
             let snap = doc.current_snapshot();
             let fw = doc.project.metadata.frame_width;
             let fh = doc.project.metadata.frame_height;
@@ -559,6 +578,9 @@ impl OniAnvilApp {
     pub fn apply_convolution(&mut self, action: ConvolutionAction) {
         let batch = action.all_frames;
         if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            if doc.project.active_layer_locked() {
+                return;
+            }
             let snap = doc.current_snapshot();
             let fw = doc.project.metadata.frame_width;
             let fh = doc.project.metadata.frame_height;
@@ -603,6 +625,9 @@ impl OniAnvilApp {
         self.reset_modal_preview_cache();
         let batch = action.all_frames;
         if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            if doc.project.active_layer_locked() {
+                return;
+            }
             let snap = doc.current_snapshot();
             let fw = doc.project.metadata.frame_width;
             let fh = doc.project.metadata.frame_height;
@@ -649,6 +674,9 @@ impl OniAnvilApp {
 
     pub fn apply_bake_sketch(&mut self, action: BakeSketchAction) {
         if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            if doc.project.active_layer_locked() {
+                return;
+            }
             let snap = doc.current_snapshot();
             let sel = doc.renderer.selection.clone();
             let frames: Vec<usize> = if action.settings.all_frames {
@@ -694,6 +722,9 @@ impl OniAnvilApp {
         let batch = self.tools.batch_mode;
         let wrap = self.tools.wrap_around;
         if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            if doc.project.active_layer_locked() {
+                return;
+            }
             doc.record_history();
             let fw = doc.project.metadata.frame_width;
             let fh = doc.project.metadata.frame_height;
@@ -837,6 +868,9 @@ impl OniAnvilApp {
                 return;
             }
             if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+                if doc.project.active_layer_locked() {
+                    return;
+                }
                 doc.record_history();
                 let fw = doc.project.metadata.frame_width;
                 let fh = doc.project.metadata.frame_height;
@@ -938,7 +972,7 @@ impl OniAnvilApp {
     fn delete_selected_pixels(&mut self) {
         let batch = self.tools.batch_mode;
         if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
-            if doc.renderer.selection.is_empty() {
+            if doc.project.active_layer_locked() || doc.renderer.selection.is_empty() {
                 return;
             }
             doc.record_history();
@@ -1016,8 +1050,40 @@ impl OniAnvilApp {
         }
     }
 
+    fn any_modal_open(&self) -> bool {
+        self.wizard.open
+            || self.regrid_modal.open
+            || self.inbetween_modal.open
+            || self.resize9_modal.open
+            || self.slicer_modal.open
+            || self.export_png_modal.open
+            || self.export_gif_modal.open
+            || self.replace_color_modal.open
+            || self.color_adjust_modal.open
+            || self.modify_selection_modal.open
+            || self.outline_fx_modal.open
+            || self.convolution_modal.open
+            || self.remap_palette_modal.open
+            || self.extract_palette_modal.open
+            || self.bake_sketch_modal.open
+            || self.rotate_modal.open
+            || self.pack_atlas_modal.open
+            || self.show_about_modal
+            || self.show_hotkeys_modal
+            || self.show_confirm_exit_modal
+            || self.pending_close_doc_idx.is_some()
+            || self.pending_delete_frame.is_some()
+            || self.pending_delete_layer.is_some()
+            || self.pending_delete_skin.is_some()
+            || self.pending_delete_palette_slot.is_some()
+            || self.pending_delete_pivot_point.is_some()
+            || self.pending_delete_tag.is_some()
+            || self.pending_delete_recent.is_some()
+            || self.autosave.recovery_candidate.is_some()
+    }
+
     fn handle_shortcuts(&mut self, ctx: &Context) {
-        if ctx.egui_wants_keyboard_input() {
+        if ctx.egui_wants_keyboard_input() || self.any_modal_open() {
             return;
         }
 
@@ -3368,6 +3434,7 @@ impl eframe::App for OniAnvilApp {
             if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
                 let snap = doc.current_snapshot();
                 if doc.project.delete_frame_at(confirmed_del_idx) {
+                    doc.project.has_unsaved_changes = true;
                     doc.history.push(snap);
                 }
             }
@@ -3413,6 +3480,7 @@ impl eframe::App for OniAnvilApp {
                         doc.project.metadata.palette.colors = new_colors;
                     }
                     doc.history.push(snap);
+                    doc.project.has_unsaved_changes = true;
                     self.status_key = "app.status.skin_deleted";
                 }
             }
@@ -3434,6 +3502,7 @@ impl eframe::App for OniAnvilApp {
                             swap.colors.remove(slot_idx);
                         }
                     }
+                    doc.project.has_unsaved_changes = true;
                     doc.history.push(snap);
                 }
             }
@@ -3455,6 +3524,7 @@ impl eframe::App for OniAnvilApp {
                             doc.preview.active_pivot_target = Some(cur - 1);
                         }
                     }
+                    doc.project.has_unsaved_changes = true;
                     doc.history.push(snap);
                 }
             }
@@ -3472,6 +3542,7 @@ impl eframe::App for OniAnvilApp {
                     if doc.preview.active_tag_index == Some(t_idx) {
                         doc.preview.active_tag_index = None;
                     }
+                    doc.project.has_unsaved_changes = true;
                     doc.history.push(snap);
                 }
             }

@@ -990,10 +990,14 @@ impl AppTheme {
         let mut style: Style = (*ctx.global_style()).clone();
 
         if self == Self::System {
-            let visuals = Visuals {
-                window_corner_radius: CornerRadius::same(4),
-                ..Default::default()
+            let mut visuals = match ctx.system_theme() {
+                Some(egui::Theme::Light) => Visuals::light(),
+                _ => Visuals::dark(),
             };
+            visuals.window_corner_radius = CornerRadius::same(4);
+            style.spacing.item_spacing = egui::vec2(5.0, 4.0);
+            style.spacing.button_padding = egui::vec2(6.0, 3.0);
+            style.spacing.window_margin = egui::Margin::same(8);
             style.visuals = visuals;
             ctx.set_global_style(style);
             return;
@@ -1053,7 +1057,7 @@ impl AppTheme {
         visuals.widgets.active.bg_fill = p.bg_widget_active;
         visuals.widgets.active.weak_bg_fill = p.bg_widget_active;
         visuals.widgets.active.bg_stroke = Stroke::new(1.0, p.border_focused);
-        visuals.widgets.active.fg_stroke = Stroke::new(1.0, strong_fg);
+        visuals.widgets.active.fg_stroke = Stroke::new(1.0, contrast_fg(p.bg_widget_active, strong_fg));
         visuals.widgets.active.corner_radius = CornerRadius::same(3);
 
         visuals.widgets.open.bg_fill = p.bg_widget_hovered;
@@ -1545,11 +1549,6 @@ pub fn setup_custom_fonts(ctx: &egui::Context) {
                 fonts
                     .families
                     .entry(FontFamily::Proportional)
-                    .or_default()
-                    .insert(0, font_key.to_owned());
-                fonts
-                    .families
-                    .entry(FontFamily::Monospace)
                     .or_default()
                     .insert(0, font_key.to_owned());
                 break;

@@ -45,6 +45,7 @@ impl ProjectDocument {
             .min((self.project.metadata.frame_count as usize).saturating_sub(1));
         self.project.canvas_dirty = true;
         self.project.layers_dirty = true;
+        self.project.has_unsaved_changes = true;
     }
 
     pub fn perform_undo(&mut self) {
@@ -75,11 +76,15 @@ mod tests {
         doc.project.metadata.project_name = "RenamedProject".to_string();
 
         assert!(doc.history.can_undo());
+        doc.project.has_unsaved_changes = false;
         doc.perform_undo();
         assert_eq!(doc.project.metadata.project_name, "sprite");
+        assert!(doc.project.has_unsaved_changes);
 
         assert!(doc.history.can_redo());
+        doc.project.has_unsaved_changes = false;
         doc.perform_redo();
         assert_eq!(doc.project.metadata.project_name, "RenamedProject");
+        assert!(doc.project.has_unsaved_changes);
     }
 }

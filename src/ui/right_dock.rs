@@ -1606,7 +1606,7 @@ pub fn show_right_dock(
                             let (mut cur_x, mut cur_y) = project
                                 .get_frame_action_point(cur_f, idx)
                                 .unwrap_or((0, 0));
-                            let mut cur_name =
+                            let cur_name =
                                 project.metadata.pivot.action_points[idx].name.clone();
                             let mut cur_color = project.metadata.pivot.action_points[idx].color;
 
@@ -1635,11 +1635,20 @@ pub fn show_right_dock(
                                     project.has_unsaved_changes = true;
                                 }
 
+                                let draft_id = ui.make_persistent_id(("ap_rename_draft", idx));
+                                let mut draft = ui
+                                    .ctx()
+                                    .data_mut(|d| d.get_temp::<String>(draft_id))
+                                    .unwrap_or(cur_name);
                                 let name_resp = ui.add(
-                                    egui::TextEdit::singleline(&mut cur_name).desired_width(68.0),
+                                    egui::TextEdit::singleline(&mut draft).desired_width(68.0),
                                 );
-                                if name_resp.changed() {
-                                    project.rename_action_point(idx, cur_name.clone());
+                                if name_resp.has_focus() {
+                                    ui.ctx()
+                                        .data_mut(|d| d.insert_temp(draft_id, draft.clone()));
+                                } else if name_resp.lost_focus() {
+                                    project.rename_action_point(idx, draft);
+                                    ui.ctx().data_mut(|d| d.remove::<String>(draft_id));
                                 }
 
                                 let x_resp =
