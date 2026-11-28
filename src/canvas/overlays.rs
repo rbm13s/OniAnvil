@@ -163,6 +163,39 @@ pub fn draw_frame_boundary_grid(
     );
 }
 
+fn clip_diagonal_to_rect(rect: Rect, cx: f32, cy: f32, slope: f32) -> Option<[Pos2; 2]> {
+    let eps = 0.01;
+    let mut hits: Vec<Pos2> = Vec::with_capacity(4);
+    let mut push_hit = |p: Pos2| {
+        if hits.iter().all(|h| h.distance(p) > 0.5) {
+            hits.push(p);
+        }
+    };
+
+    let y_left = cy + slope * (rect.min.x - cx);
+    if (rect.min.y - eps..=rect.max.y + eps).contains(&y_left) {
+        push_hit(Pos2::new(rect.min.x, y_left.clamp(rect.min.y, rect.max.y)));
+    }
+    let y_right = cy + slope * (rect.max.x - cx);
+    if (rect.min.y - eps..=rect.max.y + eps).contains(&y_right) {
+        push_hit(Pos2::new(rect.max.x, y_right.clamp(rect.min.y, rect.max.y)));
+    }
+    let x_top = cx + (rect.min.y - cy) / slope;
+    if (rect.min.x - eps..=rect.max.x + eps).contains(&x_top) {
+        push_hit(Pos2::new(x_top.clamp(rect.min.x, rect.max.x), rect.min.y));
+    }
+    let x_bottom = cx + (rect.max.y - cy) / slope;
+    if (rect.min.x - eps..=rect.max.x + eps).contains(&x_bottom) {
+        push_hit(Pos2::new(x_bottom.clamp(rect.min.x, rect.max.x), rect.max.y));
+    }
+
+    if hits.len() >= 2 {
+        Some([hits[0], hits[hits.len() - 1]])
+    } else {
+        None
+    }
+}
+
 pub fn draw_symmetry_axes(
     painter: &Painter,
     active_frame_rect: Rect,
@@ -212,6 +245,43 @@ pub fn draw_symmetry_axes(
                 ],
                 stroke,
             );
+            painter.circle_filled(Pos2::new(cx, active_frame_rect.min.y), 4.5, handle_col);
+            painter.circle_filled(Pos2::new(active_frame_rect.min.x, cy), 4.5, handle_col);
+        }
+        SymmetryMode::DiagonalMain => {
+            if let Some(seg) = clip_diagonal_to_rect(active_frame_rect, cx, cy, 1.0) {
+                painter.line_segment(seg, stroke);
+            }
+            painter.circle_filled(Pos2::new(cx, active_frame_rect.min.y), 4.5, handle_col);
+            painter.circle_filled(Pos2::new(active_frame_rect.min.x, cy), 4.5, handle_col);
+        }
+        SymmetryMode::DiagonalAnti => {
+            if let Some(seg) = clip_diagonal_to_rect(active_frame_rect, cx, cy, -1.0) {
+                painter.line_segment(seg, stroke);
+            }
+            painter.circle_filled(Pos2::new(cx, active_frame_rect.min.y), 4.5, handle_col);
+            painter.circle_filled(Pos2::new(active_frame_rect.min.x, cy), 4.5, handle_col);
+        }
+        SymmetryMode::Octal => {
+            painter.line_segment(
+                [
+                    Pos2::new(cx, active_frame_rect.min.y),
+                    Pos2::new(cx, active_frame_rect.max.y),
+                ],
+                stroke,
+            );
+            painter.line_segment(
+                [
+                    Pos2::new(active_frame_rect.min.x, cy),
+                    Pos2::new(active_frame_rect.max.x, cy),
+                ],
+                stroke,
+            );
+            for slope in [1.0, -1.0] {
+                if let Some(seg) = clip_diagonal_to_rect(active_frame_rect, cx, cy, slope) {
+                    painter.line_segment(seg, stroke);
+                }
+            }
             painter.circle_filled(Pos2::new(cx, active_frame_rect.min.y), 4.5, handle_col);
             painter.circle_filled(Pos2::new(active_frame_rect.min.x, cy), 4.5, handle_col);
         }

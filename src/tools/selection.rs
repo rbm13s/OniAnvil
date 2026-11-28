@@ -60,6 +60,69 @@ impl SelectionMask {
         self.update_rect_bounds_from_pixels();
     }
 
+    /// Selects all non-transparent pixels within the frame region.
+    pub fn select_opaque_pixels(
+        &mut self,
+        atlas_rgba: &RgbaImage,
+        origin_x: u32,
+        origin_y: u32,
+        w: u32,
+        h: u32,
+    ) {
+        self.pixels.clear();
+        let aw = atlas_rgba.width();
+        let ah = atlas_rgba.height();
+        for y in 0..h {
+            let ay = origin_y + y;
+            if ay >= ah {
+                break;
+            }
+            for x in 0..w {
+                let ax = origin_x + x;
+                if ax >= aw {
+                    break;
+                }
+                if atlas_rgba.get_pixel(ax, ay)[3] > 0 {
+                    self.pixels.insert((x as i32, y as i32));
+                }
+            }
+        }
+        self.update_rect_bounds_from_pixels();
+    }
+
+    /// Selects all pixels in the frame region matching `target` within `tolerance`.
+    #[allow(clippy::too_many_arguments)]
+    pub fn select_by_color(
+        &mut self,
+        atlas_rgba: &RgbaImage,
+        origin_x: u32,
+        origin_y: u32,
+        w: u32,
+        h: u32,
+        target: [u8; 4],
+        tolerance: u8,
+    ) {
+        self.pixels.clear();
+        let aw = atlas_rgba.width();
+        let ah = atlas_rgba.height();
+        for y in 0..h {
+            let ay = origin_y + y;
+            if ay >= ah {
+                break;
+            }
+            for x in 0..w {
+                let ax = origin_x + x;
+                if ax >= aw {
+                    break;
+                }
+                if color_matches(atlas_rgba.get_pixel(ax, ay).0, target, tolerance) {
+                    self.pixels.insert((x as i32, y as i32));
+                }
+            }
+        }
+        self.update_rect_bounds_from_pixels();
+    }
+
     pub fn is_empty(&self) -> bool {
         self.pixels.is_empty()
     }
@@ -867,5 +930,23 @@ mod tests {
         assert!(mask.contains(0, 0) && mask.contains(2, 2));
         mask.select_magic_wand(&img, 0, 0, 4, 4, 0, 0, false, 0, SelectionMode::Subtract);
         assert!(!mask.contains(0, 0) && mask.contains(2, 2));
+    }
+
+    #[test]
+    fn test_select_opaque_pixels_and_select_by_color() {
+        let mut img = RgbaImage::from_pixel(4, 4, image::Rgba([0, 0, 0, 0]));
+        img.put_pixel(1, 1, image::Rgba([255, 0, 0, 255]));
+        img.put_pixel(2, 2, image::Rgba([0, 255, 0, 255]));
+
+        let mut mask = SelectionMask::default();
+        mask.select_opaque_pixels(&img, 0, 0, 4, 4);
+        assert_eq!(mask.pixels.len(), 2);
+        assert!(mask.contains(1, 1));
+        assert!(mask.contains(2, 2));
+
+        mask.select_by_color(&img, 0, 0, 4, 4, [255, 0, 0, 255], 0);
+        assert_eq!(mask.pixels.len(), 1);
+        assert!(mask.contains(1, 1));
+        assert!(!mask.contains(2, 2));
     }
 }

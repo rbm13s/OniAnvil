@@ -10,6 +10,7 @@ use crate::model::project::Project;
 use crate::model::inbetween::InbetweenMode;
 use crate::theme::{setup_custom_fonts, AppTheme, FA_CLOSE, FA_PLUS};
 use crate::tools::fill::auto_outline_region;
+use crate::tools::filters::cleanup_stray_pixels_in_region;
 use crate::tools::transforms::{
     flip_region_horizontal, flip_region_vertical, flip_selection_horizontal,
     flip_selection_vertical, nudge_region, nudge_selection_region, rotate_region_90_cw,
@@ -547,6 +548,48 @@ impl OniAnvilApp {
         }
     }
 
+    pub fn apply_cleanup_stray_pixels(&mut self) {
+        let batch = self.tools.batch_mode;
+        if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            if doc.project.active_layer_locked() {
+                return;
+            }
+            let snap = doc.current_snapshot();
+            let fw = doc.project.metadata.frame_width;
+            let fh = doc.project.metadata.frame_height;
+            let frames: Vec<usize> = if batch {
+                (0..doc.project.metadata.frame_count as usize).collect()
+            } else {
+                vec![doc.project.active_frame]
+            };
+            let sel = if doc.renderer.selection.is_empty() {
+                None
+            } else {
+                Some(&doc.renderer.selection)
+            };
+            let mut total_removed = 0usize;
+            for f_idx in frames {
+                let (ox, oy) = doc.project.metadata.frame_origin(f_idx);
+                total_removed += cleanup_stray_pixels_in_region(
+                    &mut doc.project.atlas_rgba,
+                    ox,
+                    oy,
+                    fw,
+                    fh,
+                    sel,
+                );
+            }
+            if total_removed > 0 {
+                doc.history.push(snap);
+                doc.project.has_unsaved_changes = true;
+                doc.project.canvas_dirty = true;
+                self.status_key = "app.status.filter_applied";
+            } else {
+                self.status_key = "app.status.ready";
+            }
+        }
+    }
+
     pub fn apply_outline_fx(&mut self, action: OutlineFxAction) {
         self.reset_modal_preview_cache();
         let batch = action.all_frames;
@@ -1020,6 +1063,36 @@ impl OniAnvilApp {
             let fw = doc.project.metadata.frame_width;
             let fh = doc.project.metadata.frame_height;
             doc.renderer.selection.invert(fw, fh);
+        }
+    }
+
+    pub fn select_layer_content(&mut self) {
+        if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            let fw = doc.project.metadata.frame_width;
+            let fh = doc.project.metadata.frame_height;
+            let (ox, oy) = doc.project.metadata.frame_origin(doc.project.active_frame);
+            doc.renderer
+                .selection
+                .select_opaque_pixels(&doc.project.atlas_rgba, ox, oy, fw, fh);
+        }
+    }
+
+    pub fn select_primary_color(&mut self) {
+        let target = self.tools.fg_color;
+        let tolerance = self.tools.tolerance;
+        if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            let fw = doc.project.metadata.frame_width;
+            let fh = doc.project.metadata.frame_height;
+            let (ox, oy) = doc.project.metadata.frame_origin(doc.project.active_frame);
+            doc.renderer.selection.select_by_color(
+                &doc.project.atlas_rgba,
+                ox,
+                oy,
+                fw,
+                fh,
+                target,
+                tolerance,
+            );
         }
     }
 
@@ -2236,6 +2309,12 @@ impl eframe::App for OniAnvilApp {
         if top_actions.trigger_invert_selection {
             self.invert_selection();
         }
+        if top_actions.trigger_select_layer_content {
+            self.select_layer_content();
+        }
+        if top_actions.trigger_select_primary_color {
+            self.select_primary_color();
+        }
         if top_actions.trigger_deselect {
             self.deselect();
         }
@@ -2292,6 +2371,9 @@ impl eframe::App for OniAnvilApp {
         }
         if top_actions.trigger_auto_outline {
             self.apply_auto_outline();
+        }
+        if top_actions.trigger_cleanup_stray_pixels {
+            self.apply_cleanup_stray_pixels();
         }
         if top_actions.open_outline_fx_modal {
             if let Some(doc) = self.documents.get(self.active_doc_idx) {

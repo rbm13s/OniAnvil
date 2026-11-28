@@ -34,6 +34,8 @@ pub struct TopBarActions {
     pub trigger_paste: bool,
     pub trigger_select_all: bool,
     pub trigger_invert_selection: bool,
+    pub trigger_select_layer_content: bool,
+    pub trigger_select_primary_color: bool,
     pub trigger_deselect: bool,
     pub trigger_expand_selection: bool,
     pub trigger_contract_selection: bool,
@@ -45,6 +47,7 @@ pub struct TopBarActions {
     pub open_rotate_modal: bool,
     pub trigger_auto_outline: bool,
     pub open_outline_fx_modal: bool,
+    pub trigger_cleanup_stray_pixels: bool,
     pub trigger_replace_color: bool,
     pub trigger_color_adjust: bool,
     pub open_convolution_modal: bool,
@@ -403,11 +406,21 @@ pub fn show_top_bars(
                 if ui
                     .add_enabled(
                         has_doc,
-                        egui::Button::new(i18n.tr("menu.edit.auto_outline")),
+                        egui::Button::new(format!("{FA_OUTLINE} {}", i18n.tr("menu.edit.auto_outline"))),
                     )
                     .clicked()
                 {
                     actions.trigger_auto_outline = true;
+                    ui.close();
+                }
+                if ui
+                    .add_enabled(
+                        has_doc,
+                        egui::Button::new(format!("{FA_ERASER} {}", i18n.tr("menu.edit.cleanup_stray_pixels"))),
+                    )
+                    .clicked()
+                {
+                    actions.trigger_cleanup_stray_pixels = true;
                     ui.close();
                 }
                 if ui
@@ -514,6 +527,26 @@ pub fn show_top_bars(
                     .clicked()
                 {
                     actions.trigger_invert_selection = true;
+                    ui.close();
+                }
+                if ui
+                    .add_enabled(
+                        has_doc,
+                        egui::Button::new(i18n.tr("menu.select.layer_content")),
+                    )
+                    .clicked()
+                {
+                    actions.trigger_select_layer_content = true;
+                    ui.close();
+                }
+                if ui
+                    .add_enabled(
+                        has_doc,
+                        egui::Button::new(i18n.tr("menu.select.primary_color")),
+                    )
+                    .clicked()
+                {
+                    actions.trigger_select_primary_color = true;
                     ui.close();
                 }
                 if ui
@@ -1153,6 +1186,24 @@ pub fn show_top_bars(
                 &mut tools.symmetry,
                 SymmetryMode::Quad,
                 i18n.tr("context.sym_quad"),
+            )
+            .on_hover_text(i18n.tr("tooltip.symmetry"));
+            ui.selectable_value(
+                &mut tools.symmetry,
+                SymmetryMode::DiagonalMain,
+                i18n.tr("context.sym_diag_main"),
+            )
+            .on_hover_text(i18n.tr("tooltip.symmetry"));
+            ui.selectable_value(
+                &mut tools.symmetry,
+                SymmetryMode::DiagonalAnti,
+                i18n.tr("context.sym_diag_anti"),
+            )
+            .on_hover_text(i18n.tr("tooltip.symmetry"));
+            ui.selectable_value(
+                &mut tools.symmetry,
+                SymmetryMode::Octal,
+                i18n.tr("context.sym_octal"),
             )
             .on_hover_text(i18n.tr("tooltip.symmetry"));
             if tools.symmetry != SymmetryMode::None

@@ -110,14 +110,21 @@ pub fn expand_stamp_points(
 
     let axis_x2 = (sym_norm_x * frame_w as f32 * 2.0).round() as i32 - 1;
     let axis_y2 = (sym_norm_y * frame_h as f32 * 2.0).round() as i32 - 1;
+    let d_half = (axis_x2 - axis_y2) / 2;
+    let s_half = (axis_x2 + axis_y2) / 2;
 
-    let mut out = Vec::with_capacity(base_stamp.len() * 4);
+    let cap = if symmetry == SymmetryMode::Octal {
+        base_stamp.len() * 8
+    } else {
+        base_stamp.len() * 4
+    };
+    let mut out = Vec::with_capacity(cap);
     if symmetry == SymmetryMode::None {
         out.extend(base_stamp);
         return out;
     }
 
-    let mut seen = std::collections::HashSet::with_capacity(base_stamp.len() * 4);
+    let mut seen = std::collections::HashSet::with_capacity(cap);
     for (px, py) in base_stamp {
         let mut push_unique = |pt: (i32, i32)| {
             if seen.insert(pt) {
@@ -139,6 +146,20 @@ pub fn expand_stamp_points(
                 push_unique((mx, py));
                 push_unique((px, my));
                 push_unique((mx, my));
+            }
+            SymmetryMode::DiagonalMain => {
+                push_unique((py + d_half, px - d_half));
+            }
+            SymmetryMode::DiagonalAnti => {
+                push_unique((s_half - py, s_half - px));
+            }
+            SymmetryMode::Octal => {
+                let mx = axis_x2 - px;
+                let my = axis_y2 - py;
+                for (qx, qy) in [(px, py), (mx, py), (px, my), (mx, my)] {
+                    push_unique((qx, qy));
+                    push_unique((qy + d_half, qx - d_half));
+                }
             }
         }
     }
@@ -192,5 +213,27 @@ mod tests {
         let sym_axis = expand_stamp_points((4, 4), 2, SymmetryMode::Quad, 0.5, 0.5, 8, 8);
         let unique: std::collections::HashSet<_> = sym_axis.iter().copied().collect();
         assert_eq!(sym_axis.len(), unique.len());
+    }
+
+    #[test]
+    fn test_expand_stamp_points_diagonal_and_octal_symmetry() {
+        // 8x8 centered: axis_x2 = 7, axis_y2 = 7
+        let diag_main = expand_stamp_points((1, 2), 1, SymmetryMode::DiagonalMain, 0.5, 0.5, 8, 8);
+        assert_eq!(diag_main.len(), 2);
+        assert!(diag_main.contains(&(1, 2)));
+        assert!(diag_main.contains(&(2, 1)));
+
+        let diag_anti = expand_stamp_points((1, 2), 1, SymmetryMode::DiagonalAnti, 0.5, 0.5, 8, 8);
+        assert_eq!(diag_anti.len(), 2);
+        assert!(diag_anti.contains(&(1, 2)));
+        assert!(diag_anti.contains(&(5, 6)));
+
+        let octal = expand_stamp_points((1, 2), 1, SymmetryMode::Octal, 0.5, 0.5, 8, 8);
+        let unique: std::collections::HashSet<_> = octal.iter().copied().collect();
+        assert_eq!(octal.len(), 8);
+        assert_eq!(unique.len(), 8);
+        for pt in [(1, 2), (6, 2), (1, 5), (6, 5), (2, 1), (2, 6), (5, 1), (5, 6)] {
+            assert!(unique.contains(&pt), "missing octal point {pt:?}");
+        }
     }
 }

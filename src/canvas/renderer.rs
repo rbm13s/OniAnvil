@@ -849,13 +849,21 @@ impl CanvasRenderer {
 
                     if matches!(
                         tools.symmetry,
-                        crate::tools::SymmetryMode::Horizontal | crate::tools::SymmetryMode::Quad
+                        crate::tools::SymmetryMode::Horizontal
+                            | crate::tools::SymmetryMode::Quad
+                            | crate::tools::SymmetryMode::DiagonalMain
+                            | crate::tools::SymmetryMode::DiagonalAnti
+                            | crate::tools::SymmetryMode::Octal
                     ) && pos.distance(top_handle) <= 9.0
                     {
                         self.dragging_sym_x = true;
                     } else if matches!(
                         tools.symmetry,
-                        crate::tools::SymmetryMode::Vertical | crate::tools::SymmetryMode::Quad
+                        crate::tools::SymmetryMode::Vertical
+                            | crate::tools::SymmetryMode::Quad
+                            | crate::tools::SymmetryMode::DiagonalMain
+                            | crate::tools::SymmetryMode::DiagonalAnti
+                            | crate::tools::SymmetryMode::Octal
                     ) && pos.distance(left_handle) <= 9.0
                     {
                         self.dragging_sym_y = true;

@@ -167,6 +167,9 @@ pub enum SymmetryMode {
     Horizontal,
     Vertical,
     Quad,
+    DiagonalMain,
+    DiagonalAnti,
+    Octal,
 }
 
 

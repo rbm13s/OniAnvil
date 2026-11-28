@@ -205,6 +205,79 @@ pub fn apply_convolution_matrix(
     changed
 }
 
+/// Removes isolated 1px non-transparent pixels that have zero 8-connected opaque neighbors.
+pub fn cleanup_stray_pixels_in_region(
+    atlas_rgba: &mut RgbaImage,
+    origin_x: u32,
+    origin_y: u32,
+    w: u32,
+    h: u32,
+    selection: Option<&crate::tools::selection::SelectionMask>,
+) -> usize {
+    if w == 0 || h == 0 {
+        return 0;
+    }
+    let aw = atlas_rgba.width();
+    let ah = atlas_rgba.height();
+    let iw = w as i32;
+    let ih = h as i32;
+
+    let mut opaque = vec![false; (w * h) as usize];
+    for y in 0..h {
+        let ay = origin_y + y;
+        if ay >= ah {
+            break;
+        }
+        for x in 0..w {
+            let ax = origin_x + x;
+            if ax >= aw {
+                break;
+            }
+            opaque[(y * w + x) as usize] = atlas_rgba.get_pixel(ax, ay)[3] > 0;
+        }
+    }
+
+    let mut removed = 0usize;
+    for y in 0..ih {
+        for x in 0..iw {
+            if !opaque[(y as u32 * w + x as u32) as usize] {
+                continue;
+            }
+            if !selection.is_none_or(|s| s.contains(x, y)) {
+                continue;
+            }
+            let mut has_neighbor = false;
+            'neighbors: for dy in -1..=1 {
+                for dx in -1..=1 {
+                    if dx == 0 && dy == 0 {
+                        continue;
+                    }
+                    let nx = x + dx;
+                    let ny = y + dy;
+                    if nx >= 0
+                        && nx < iw
+                        && ny >= 0
+                        && ny < ih
+                        && opaque[(ny as u32 * w + nx as u32) as usize]
+                    {
+                        has_neighbor = true;
+                        break 'neighbors;
+                    }
+                }
+            }
+            if !has_neighbor {
+                let ax = origin_x + x as u32;
+                let ay = origin_y + y as u32;
+                if ax < aw && ay < ah {
+                    atlas_rgba.put_pixel(ax, ay, Rgba([0, 0, 0, 0]));
+                    removed += 1;
+                }
+            }
+        }
+    }
+    removed
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -282,5 +355,21 @@ mod tests {
         let kernel = [[0.0, 0.0, 0.0], [0.0, 2.0, 0.0], [0.0, 0.0, 0.0]];
         assert!(apply_convolution_matrix(&mut img, 0, 0, 3, 3, &kernel, 1.0, 0.0, true, None));
         assert_eq!(img.get_pixel(1, 1).0, [200, 200, 200, 255]);
+    }
+
+    #[test]
+    fn test_cleanup_stray_pixels_removes_isolated_preserves_clusters() {
+        let mut img = RgbaImage::from_pixel(5, 5, Rgba([0, 0, 0, 0]));
+        // Isolated stray pixel at (0, 0)
+        img.put_pixel(0, 0, Rgba([255, 0, 0, 255]));
+        // Diagonally connected pair at (2, 2) and (3, 3) must be preserved
+        img.put_pixel(2, 2, Rgba([0, 255, 0, 255]));
+        img.put_pixel(3, 3, Rgba([0, 255, 0, 255]));
+
+        let removed = cleanup_stray_pixels_in_region(&mut img, 0, 0, 5, 5, None);
+        assert_eq!(removed, 1);
+        assert_eq!(img.get_pixel(0, 0)[3], 0);
+        assert_eq!(img.get_pixel(2, 2)[3], 255);
+        assert_eq!(img.get_pixel(3, 3)[3], 255);
     }
 }
