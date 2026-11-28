@@ -890,6 +890,10 @@ pub fn show_top_bars(
     // Row 2: Contextual Tool Options Bar immediately below the main menu bar (when a document is open)
     if let Some((project, viewport, history)) = active_doc {
         Panel::top("onianvil_contextual_options_bar").show(ui, |ui: &mut Ui| {
+        egui::ScrollArea::horizontal()
+            .id_salt("top_context_options_scroll")
+            .auto_shrink([false, true])
+            .show(ui, |ui| {
         ui.horizontal_centered(|ui| {
             if ui
                 .add_enabled(history.can_undo(), egui::Button::new(FA_UNDO))
@@ -940,7 +944,10 @@ pub fn show_top_bars(
                                 h
                             ))
                             .strong()
-                            .color(ui.visuals().selection.bg_fill),
+                            .color(crate::theme::contrast_fg(
+                                ui.visuals().panel_fill,
+                                ui.visuals().selection.bg_fill,
+                            )),
                         );
                         if ui
                             .small_button(crate::theme::FA_CLOSE)
@@ -1190,38 +1197,38 @@ pub fn show_top_bars(
                 actions.trigger_auto_outline = true;
             }
 
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                egui::ComboBox::from_id_salt("context_quick_peek_combo")
-                    .selected_text(match project.metadata.onion_skin.quick_peek_mode {
-                        QuickPeekMode::PreviousFrame => i18n.tr("context.peek_prev_frame"),
-                        QuickPeekMode::SketchOverlay => i18n.tr("context.peek_sketch"),
-                        QuickPeekMode::Both => i18n.tr("context.peek_both"),
-                    })
-                    .show_ui(ui, |ui| {
-                        ui.selectable_value(
-                            &mut project.metadata.onion_skin.quick_peek_mode,
-                            QuickPeekMode::PreviousFrame,
-                            i18n.tr("context.peek_prev_frame"),
-                        );
-                        ui.selectable_value(
-                            &mut project.metadata.onion_skin.quick_peek_mode,
-                            QuickPeekMode::SketchOverlay,
-                            i18n.tr("context.peek_sketch"),
-                        );
-                        ui.selectable_value(
-                            &mut project.metadata.onion_skin.quick_peek_mode,
-                            QuickPeekMode::Both,
-                            i18n.tr("context.peek_both"),
-                        );
-                    })
-                    .response
-                    .on_hover_text(i18n.tr("tooltip.quick_peek"));
-                ui.label(i18n.tr("context.quick_peek"))
-                    .on_hover_text(i18n.tr("tooltip.quick_peek"));
-                ui.separator();
-                ui.checkbox(&mut tools.batch_mode, i18n.tr("context.batch_mode"))
-                    .on_hover_text(i18n.tr("tooltip.batch_mode"));
-            });
+            ui.separator();
+            ui.checkbox(&mut tools.batch_mode, i18n.tr("context.batch_mode"))
+                .on_hover_text(i18n.tr("tooltip.batch_mode"));
+            ui.separator();
+            ui.label(i18n.tr("context.quick_peek"))
+                .on_hover_text(i18n.tr("tooltip.quick_peek"));
+            egui::ComboBox::from_id_salt("context_quick_peek_combo")
+                .selected_text(match project.metadata.onion_skin.quick_peek_mode {
+                    QuickPeekMode::PreviousFrame => i18n.tr("context.peek_prev_frame"),
+                    QuickPeekMode::SketchOverlay => i18n.tr("context.peek_sketch"),
+                    QuickPeekMode::Both => i18n.tr("context.peek_both"),
+                })
+                .show_ui(ui, |ui| {
+                    ui.selectable_value(
+                        &mut project.metadata.onion_skin.quick_peek_mode,
+                        QuickPeekMode::PreviousFrame,
+                        i18n.tr("context.peek_prev_frame"),
+                    );
+                    ui.selectable_value(
+                        &mut project.metadata.onion_skin.quick_peek_mode,
+                        QuickPeekMode::SketchOverlay,
+                        i18n.tr("context.peek_sketch"),
+                    );
+                    ui.selectable_value(
+                        &mut project.metadata.onion_skin.quick_peek_mode,
+                        QuickPeekMode::Both,
+                        i18n.tr("context.peek_both"),
+                    );
+                })
+                .response
+                .on_hover_text(i18n.tr("tooltip.quick_peek"));
+        });
         });
         });
     }

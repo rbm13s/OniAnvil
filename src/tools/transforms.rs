@@ -336,10 +336,10 @@ pub fn rotate_selection_90_cw(
     let iw = w.max(1) as i32;
     let ih = h.max(1) as i32;
 
-    let min_x = selected_pixels.iter().map(|p| p.0).min().unwrap_or(0);
-    let max_x = selected_pixels.iter().map(|p| p.0).max().unwrap_or(0);
-    let min_y = selected_pixels.iter().map(|p| p.1).min().unwrap_or(0);
-    let max_y = selected_pixels.iter().map(|p| p.1).max().unwrap_or(0);
+    let Some((min_x, max_x, min_y, max_y)) = selection_in_bounds_bbox(selected_pixels, iw, ih)
+    else {
+        return HashSet::new();
+    };
 
     let sel_w = max_x - min_x + 1;
     let sel_h = max_y - min_y + 1;
@@ -467,18 +467,15 @@ pub fn rotate_image_nearest(src: &RgbaImage, angle_deg: f32) -> RgbaImage {
     dst
 }
 
-/// Rotates an image using the authentic RotSprite algorithm:
-/// 8x Scale2x upscale -> Direct inverse rotation & 8x8 dominant color voting (zero intermediate buffer/HashMap).
-pub fn rotate_image_rotsprite(src: &RgbaImage, angle_deg: f32) -> RgbaImage {
-    let w = src.width();
-    let h = src.height();
-    if w == 0 || h == 0 || !angle_deg.is_finite() {
-        return src.clone();
-    }
-    let upscaled = scale8x(src);
+fn rotate_upscaled_voting(
+    upscaled: &RgbaImage,
+    w: u32,
+    h: u32,
+    factor: u32,
+    angle_deg: f32,
+) -> RgbaImage {
     let uw = upscaled.width() as i32;
     let uh = upscaled.height() as i32;
-
     let rad = -angle_deg.to_radians();
     let cos_a = rad.cos();
     let sin_a = rad.sin();
@@ -487,19 +484,20 @@ pub fn rotate_image_rotsprite(src: &RgbaImage, angle_deg: f32) -> RgbaImage {
 
     let mut dst = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
     let mut counts = [([0u8; 4], 0u8); 64];
+    let total_samples = factor * factor;
 
     for y in 0..h {
-        let start_y = y * 8;
+        let start_y = y * factor;
         for x in 0..w {
-            let start_x = x * 8;
+            let start_x = x * factor;
             let mut unique_len = 0usize;
             let mut transparent_count = 0u32;
 
-            for by in 0..8 {
+            for by in 0..factor {
                 let dy = (start_y + by) as f32 - ucy;
                 let dy_sin = dy * sin_a;
                 let dy_cos = dy * cos_a;
-                for bx in 0..8 {
+                for bx in 0..factor {
                     let dx = (start_x + bx) as f32 - ucx;
                     let sx = (ucx + dx * cos_a - dy_sin).round() as i32;
                     let sy = (ucy + dx * sin_a + dy_cos).round() as i32;
@@ -516,7 +514,7 @@ pub fn rotate_image_rotsprite(src: &RgbaImage, angle_deg: f32) -> RgbaImage {
                                     break;
                                 }
                             }
-                            if !found {
+                            if !found && unique_len < counts.len() {
                                 counts[unique_len] = (p, 1);
                                 unique_len += 1;
                             }
@@ -527,7 +525,7 @@ pub fn rotate_image_rotsprite(src: &RgbaImage, angle_deg: f32) -> RgbaImage {
                 }
             }
 
-            if transparent_count >= 32 || unique_len == 0 {
+            if transparent_count * 2 >= total_samples || unique_len == 0 {
                 dst.put_pixel(x, y, Rgba([0, 0, 0, 0]));
             } else {
                 let mut best_col = counts[0].0;
@@ -544,6 +542,29 @@ pub fn rotate_image_rotsprite(src: &RgbaImage, angle_deg: f32) -> RgbaImage {
     }
 
     dst
+}
+
+/// Rotates an image using the RotSprite algorithm (adaptive Scale2x upscaling capped to prevent OOM on large frames).
+pub fn rotate_image_rotsprite(src: &RgbaImage, angle_deg: f32) -> RgbaImage {
+    let w = src.width();
+    let h = src.height();
+    if w == 0 || h == 0 || !angle_deg.is_finite() {
+        return src.clone();
+    }
+    let pixels = (w as u64) * (h as u64);
+    if pixels <= 128 * 128 {
+        let upscaled = scale8x(src);
+        rotate_upscaled_voting(&upscaled, w, h, 8, angle_deg)
+    } else if pixels <= 256 * 256 {
+        let s2 = scale2x(src);
+        let upscaled = scale2x(&s2);
+        rotate_upscaled_voting(&upscaled, w, h, 4, angle_deg)
+    } else if pixels <= 512 * 512 {
+        let upscaled = scale2x(src);
+        rotate_upscaled_voting(&upscaled, w, h, 2, angle_deg)
+    } else {
+        rotate_image_nearest(src, angle_deg)
+    }
 }
 
 /// Rotates an image using either RotSprite or Nearest-Neighbor algorithm.
@@ -591,6 +612,26 @@ pub fn rotate_region_arbitrary(
     }
 }
 
+fn selection_in_bounds_bbox(
+    selected_pixels: &HashSet<(i32, i32)>,
+    iw: i32,
+    ih: i32,
+) -> Option<(i32, i32, i32, i32)> {
+    let mut in_bounds = selected_pixels
+        .iter()
+        .copied()
+        .filter(|&(lx, ly)| lx >= 0 && ly >= 0 && lx < iw && ly < ih);
+    let first = in_bounds.next()?;
+    let (mut min_x, mut max_x, mut min_y, mut max_y) = (first.0, first.0, first.1, first.1);
+    for (lx, ly) in in_bounds {
+        min_x = min_x.min(lx);
+        max_x = max_x.max(lx);
+        min_y = min_y.min(ly);
+        max_y = max_y.max(ly);
+    }
+    Some((min_x, max_x, min_y, max_y))
+}
+
 /// Rotates selected pixels by an arbitrary angle within their bounding box.
 /// Returns the updated set of selected pixel coordinates.
 #[allow(clippy::too_many_arguments)]
@@ -610,10 +651,10 @@ pub fn rotate_selection_arbitrary(
     let iw = w as i32;
     let ih = h as i32;
 
-    let min_x = selected_pixels.iter().map(|p| p.0).min().unwrap_or(0);
-    let max_x = selected_pixels.iter().map(|p| p.0).max().unwrap_or(0);
-    let min_y = selected_pixels.iter().map(|p| p.1).min().unwrap_or(0);
-    let max_y = selected_pixels.iter().map(|p| p.1).max().unwrap_or(0);
+    let Some((min_x, max_x, min_y, max_y)) = selection_in_bounds_bbox(selected_pixels, iw, ih)
+    else {
+        return HashSet::new();
+    };
 
     let sel_w = (max_x - min_x + 1) as u32;
     let sel_h = (max_y - min_y + 1) as u32;
@@ -625,17 +666,19 @@ pub fn rotate_selection_arbitrary(
     let base_y = min_y - ((patch_h - sel_h) / 2) as i32;
 
     let mut patch = RgbaImage::from_pixel(patch_w, patch_h, Rgba([0, 0, 0, 0]));
+    let mut mask_patch = RgbaImage::from_pixel(patch_w, patch_h, Rgba([0, 0, 0, 0]));
 
-    // 1. Copy selected pixels to patch
+    // 1. Copy selected pixels and mask to patches
     for &(lx, ly) in selected_pixels {
         if lx >= 0 && ly >= 0 && lx < iw && ly < ih {
-            let ax = origin_x + lx as u32;
-            let ay = origin_y + ly as u32;
-            if ax < atlas_rgba.width() && ay < atlas_rgba.height() {
-                let p = *atlas_rgba.get_pixel(ax, ay);
-                let px = lx - base_x;
-                let py = ly - base_y;
-                if px >= 0 && px < patch_w as i32 && py >= 0 && py < patch_h as i32 {
+            let px = lx - base_x;
+            let py = ly - base_y;
+            if px >= 0 && px < patch_w as i32 && py >= 0 && py < patch_h as i32 {
+                mask_patch.put_pixel(px as u32, py as u32, Rgba([255, 255, 255, 255]));
+                let ax = origin_x + lx as u32;
+                let ay = origin_y + ly as u32;
+                if ax < atlas_rgba.width() && ay < atlas_rgba.height() {
+                    let p = *atlas_rgba.get_pixel(ax, ay);
                     patch.put_pixel(px as u32, py as u32, p);
                 }
             }
@@ -653,25 +696,29 @@ pub fn rotate_selection_arbitrary(
         }
     }
 
-    // 3. Rotate the patch
+    // 3. Rotate the pixel patch and the selection mask
     let rotated = rotate_image(&patch, angle_deg, algorithm);
+    let rotated_mask = rotate_image_nearest(&mask_patch, angle_deg);
 
-    // 4. Write back rotated pixels and collect new selection coordinates
+    // 4. Write back rotated pixels and preserve rotated mask (including transparent pixels)
     let mut new_pixels = HashSet::with_capacity(selected_pixels.len());
 
     for py in 0..patch_h {
         for px in 0..patch_w {
             let p = *rotated.get_pixel(px, py);
-            if p[3] > 0 {
+            let in_mask = rotated_mask.get_pixel(px, py)[3] > 0 || p[3] > 0;
+            if in_mask {
                 let nx = base_x + px as i32;
                 let ny = base_y + py as i32;
                 if nx >= 0 && nx < iw && ny >= 0 && ny < ih {
-                    let ax = origin_x + nx as u32;
-                    let ay = origin_y + ny as u32;
-                    if ax < atlas_rgba.width() && ay < atlas_rgba.height() {
-                        atlas_rgba.put_pixel(ax, ay, p);
-                        new_pixels.insert((nx, ny));
+                    if p[3] > 0 {
+                        let ax = origin_x + nx as u32;
+                        let ay = origin_y + ny as u32;
+                        if ax < atlas_rgba.width() && ay < atlas_rgba.height() {
+                            atlas_rgba.put_pixel(ax, ay, p);
+                        }
                     }
+                    new_pixels.insert((nx, ny));
                 }
             }
         }

@@ -146,7 +146,11 @@ pub fn show_start_screen(
                                             i18n.tr("start.open_demo")
                                         ))
                                         .size(13.0)
-                                        .color(Color32::from_rgb(240, 185, 75)),
+                                        .color(if is_light {
+                                            Color32::from_rgb(165, 95, 0)
+                                        } else {
+                                            Color32::from_rgb(240, 185, 75)
+                                        }),
                                     ),
                                 )
                                 .on_hover_text(i18n.tr("start.demo_cat_tooltip"));
@@ -323,7 +327,7 @@ pub fn show_start_screen(
                             let settings_msg = format!(
                                 "{}: {}",
                                 i18n.tr("start.settings_saved_in"),
-                                "Web Storage (LocalStorage & Cookie)"
+                                "LocalStorage / Cookie"
                             );
 
                             ui.label(

@@ -682,9 +682,13 @@ impl Project {
             None => false,
         };
 
-        let mut sampled_grid = if cache_valid {
-            self.sketch_sample_cache.as_ref().unwrap().grid.clone()
-        } else {
+        let needs_grid_mutation = settings.brightness != 0
+            || settings.contrast != 0
+            || settings.saturation != 0
+            || (settings.remove_background
+                && settings.bg_target == crate::model::sketch::BackgroundRemovalTarget::Original);
+
+        if !cache_valid {
             let sample_ctx = match self.metadata.sketch.get_sample_context(fw, fh, sw, sh) {
                 Some(ctx) => ctx,
                 None => return false,
@@ -713,93 +717,102 @@ impl Project {
                 frame_h: fh,
                 sketch_dims: (sw, sh),
                 transform_key,
-                grid: grid.clone(),
+                grid,
             });
-            grid
-        };
+        }
 
-        // Step 2: Pre-Bake Color Adjustments (Brightness, Contrast, Saturation) with 256-LUT
-        crate::model::sketch::adjust_color_grid(
-            &mut sampled_grid,
-            settings.brightness,
-            settings.contrast,
-            settings.saturation,
-        );
+        let sampled_grid: std::borrow::Cow<'_, [Option<[u8; 4]>]> = if needs_grid_mutation {
+            let mut grid = self.sketch_sample_cache.as_ref().unwrap().grid.clone();
 
-        // Step 2.5: Background Removal on ORIGINAL sampled sketch (if chosen)
-        if settings.remove_background && settings.bg_target == crate::model::sketch::BackgroundRemovalTarget::Original {
-            let bg = settings.bg_color;
-            let tol = settings.bg_tolerance as u32;
+            // Step 2: Pre-Bake Color Adjustments (Brightness, Contrast, Saturation) with 256-LUT
+            crate::model::sketch::adjust_color_grid(
+                &mut grid,
+                settings.brightness,
+                settings.contrast,
+                settings.saturation,
+            );
 
-            if settings.bg_contiguous_only {
-                let mut is_bg = vec![false; (fw * fh) as usize];
-                let mut queue = std::collections::VecDeque::new();
+            // Step 2.5: Background Removal on ORIGINAL sampled sketch (if chosen)
+            if settings.remove_background
+                && settings.bg_target == crate::model::sketch::BackgroundRemovalTarget::Original
+            {
+                let bg = settings.bg_color;
+                let tol = settings.bg_tolerance as u32;
 
-                for lx in 0..(fw as i32) {
-                    for &ly in &[0, fh as i32 - 1] {
-                        let idx = (ly as u32 * fw + lx as u32) as usize;
-                        let matches = match sampled_grid[idx] {
-                            None => true,
-                            Some(c) => crate::model::sketch::color_distance_rgb([c[0], c[1], c[2]], bg) <= tol,
-                        };
-                        if matches && !is_bg[idx] {
-                            is_bg[idx] = true;
-                            queue.push_back((lx, ly));
+                if settings.bg_contiguous_only {
+                    let mut is_bg = vec![false; (fw * fh) as usize];
+                    let mut queue = std::collections::VecDeque::new();
+
+                    for lx in 0..(fw as i32) {
+                        for &ly in &[0, fh as i32 - 1] {
+                            let idx = (ly as u32 * fw + lx as u32) as usize;
+                            let matches = match grid[idx] {
+                                None => true,
+                                Some(c) => crate::model::sketch::color_distance_rgb([c[0], c[1], c[2]], bg) <= tol,
+                            };
+                            if matches && !is_bg[idx] {
+                                is_bg[idx] = true;
+                                queue.push_back((lx, ly));
+                            }
                         }
                     }
-                }
-                for ly in 0..(fh as i32) {
-                    for &lx in &[0, fw as i32 - 1] {
-                        let idx = (ly as u32 * fw + lx as u32) as usize;
-                        let matches = match sampled_grid[idx] {
-                            None => true,
-                            Some(c) => crate::model::sketch::color_distance_rgb([c[0], c[1], c[2]], bg) <= tol,
-                        };
-                        if matches && !is_bg[idx] {
-                            is_bg[idx] = true;
-                            queue.push_back((lx, ly));
+                    for ly in 0..(fh as i32) {
+                        for &lx in &[0, fw as i32 - 1] {
+                            let idx = (ly as u32 * fw + lx as u32) as usize;
+                            let matches = match grid[idx] {
+                                None => true,
+                                Some(c) => crate::model::sketch::color_distance_rgb([c[0], c[1], c[2]], bg) <= tol,
+                            };
+                            if matches && !is_bg[idx] {
+                                is_bg[idx] = true;
+                                queue.push_back((lx, ly));
+                            }
                         }
                     }
-                }
 
-                while let Some((cx, cy)) = queue.pop_front() {
-                    for (nx, ny) in [
-                        (cx - 1, cy),
-                        (cx + 1, cy),
-                        (cx, cy - 1),
-                        (cx, cy + 1),
-                    ] {
-                        if nx >= 0 && nx < fw as i32 && ny >= 0 && ny < fh as i32 {
-                            let n_idx = (ny as u32 * fw + nx as u32) as usize;
-                            if !is_bg[n_idx] {
-                                let matches = match sampled_grid[n_idx] {
-                                    None => true,
-                                    Some(c) => crate::model::sketch::color_distance_rgb([c[0], c[1], c[2]], bg) <= tol,
-                                };
-                                if matches {
-                                    is_bg[n_idx] = true;
-                                    queue.push_back((nx, ny));
+                    while let Some((cx, cy)) = queue.pop_front() {
+                        for (nx, ny) in [
+                            (cx - 1, cy),
+                            (cx + 1, cy),
+                            (cx, cy - 1),
+                            (cx, cy + 1),
+                        ] {
+                            if nx >= 0 && nx < fw as i32 && ny >= 0 && ny < fh as i32 {
+                                let n_idx = (ny as u32 * fw + nx as u32) as usize;
+                                if !is_bg[n_idx] {
+                                    let matches = match grid[n_idx] {
+                                        None => true,
+                                        Some(c) => crate::model::sketch::color_distance_rgb([c[0], c[1], c[2]], bg) <= tol,
+                                    };
+                                    if matches {
+                                        is_bg[n_idx] = true;
+                                        queue.push_back((nx, ny));
+                                    }
                                 }
                             }
                         }
                     }
-                }
 
-                for idx in 0..sampled_grid.len() {
-                    if is_bg[idx] {
-                        sampled_grid[idx] = None;
+                    for idx in 0..grid.len() {
+                        if is_bg[idx] {
+                            grid[idx] = None;
+                        }
                     }
-                }
-            } else {
-                for entry in sampled_grid.iter_mut() {
-                    if let Some(c) = entry {
-                        if crate::model::sketch::color_distance_rgb([c[0], c[1], c[2]], bg) <= tol {
-                            *entry = None;
+                } else {
+                    for entry in grid.iter_mut() {
+                        if let Some(c) = entry {
+                            if crate::model::sketch::color_distance_rgb([c[0], c[1], c[2]], bg) <= tol {
+                                *entry = None;
+                            }
                         }
                     }
                 }
             }
-        }
+
+            std::borrow::Cow::Owned(grid)
+        } else {
+            std::borrow::Cow::Borrowed(self.sketch_sample_cache.as_ref().unwrap().grid.as_slice())
+        };
 
         // Step 3: Detect Edges & Outlines for Protection
         let mut is_edge_map = vec![false; (fw * fh) as usize];
@@ -1715,10 +1728,25 @@ impl Project {
     }
 
     pub fn unlink_frame(&mut self, index: usize) {
-        if let Some(meta) = self.metadata.frames.get_mut(index) {
-            meta.linked_from = None;
-            self.has_unsaved_changes = true;
+        if index >= self.metadata.frames.len() {
+            return;
         }
+        // If `index` is the root of a link group, promote its first child to root and reparent siblings.
+        if let Some(new_root) = self
+            .metadata
+            .frames
+            .iter()
+            .position(|m| m.linked_from == Some(index))
+        {
+            self.metadata.frames[new_root].linked_from = None;
+            for (i, meta) in self.metadata.frames.iter_mut().enumerate() {
+                if i != new_root && meta.linked_from == Some(index) {
+                    meta.linked_from = Some(new_root);
+                }
+            }
+        }
+        self.metadata.frames[index].linked_from = None;
+        self.has_unsaved_changes = true;
     }
 
     /// Links `source_frame` to share pixel content with `target_frame`.
@@ -1728,10 +1756,18 @@ impl Project {
             return;
         }
         let root = self.get_link_group_root(target_frame);
+        if root == source_frame {
+            return;
+        }
+        for (idx, meta) in self.metadata.frames.iter_mut().enumerate() {
+            if idx != root && meta.linked_from == Some(source_frame) {
+                meta.linked_from = Some(root);
+            }
+        }
         if let Some(meta) = self.metadata.frames.get_mut(source_frame) {
             meta.linked_from = Some(root);
         }
-        self.sync_linked_frames(target_frame);
+        self.sync_linked_frames(root);
         self.canvas_dirty = true;
         self.has_unsaved_changes = true;
     }
@@ -2356,6 +2392,7 @@ impl Project {
         self.sync_linked_frames(frame_index);
         self.canvas_dirty = true;
         self.layers_dirty = true;
+        self.has_unsaved_changes = true;
         true
     }
 
@@ -3257,5 +3294,24 @@ mod tests {
         assert_eq!(tproj.metadata.tags[0].end_frame, 2);
         assert_eq!(tproj.metadata.tags[1].start_frame, 4);
         assert_eq!(tproj.metadata.tags[1].end_frame, 4);
+    }
+
+    #[test]
+    fn test_link_frame_to_prevents_self_link_and_reparents_children() {
+        let meta = ProjectMetadata::new_config("LinkEdge".to_string(), 4, 4, 3, 3, None);
+        let mut proj = Project::new(meta);
+        proj.link_frame_to(2, 0);
+        // Relinking target to already-linked frame 2 must not create self-link on frame 0
+        proj.link_frame_to(0, 2);
+        assert_eq!(proj.metadata.frames[0].linked_from, None);
+        // Linking root 0 to independent frame 1 must reparent child 2 onto 1
+        proj.link_frame_to(0, 1);
+        assert_eq!(proj.metadata.frames[0].linked_from, Some(1));
+        assert_eq!(proj.metadata.frames[2].linked_from, Some(1));
+        // Unlinking root 1 must promote first remaining child and keep sibling linked
+        proj.unlink_frame(1);
+        assert!(!proj.is_frame_linked(1));
+        assert_eq!(proj.metadata.frames[0].linked_from, None);
+        assert_eq!(proj.metadata.frames[2].linked_from, Some(0));
     }
 }

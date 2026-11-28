@@ -93,7 +93,7 @@ impl ColorPickerInternalState {
         }
     }
 
-    pub fn sync_from_color(&mut self, current: [u8; 4]) {
+    pub fn sync_hsva_from_color(&mut self, current: [u8; 4]) {
         let hsva = Hsva::from(Color32::from_rgb(current[0], current[1], current[2]));
         // Keep current hue if saturation or value is zero to prevent slider jump
         if hsva.s > 0.001 && hsva.v > 0.001 {
@@ -103,8 +103,12 @@ impl ColorPickerInternalState {
         self.v = hsva.v;
         self.a = current[3] as f32 / 255.0;
         self.last_color = current;
-        self.hex_buffer = format_hex(current);
         self.hex_invalid = false;
+    }
+
+    pub fn sync_from_color(&mut self, current: [u8; 4]) {
+        self.sync_hsva_from_color(current);
+        self.hex_buffer = format_hex(current);
     }
 }
 
@@ -484,8 +488,7 @@ pub fn show_color_picker_content(
         if edit_resp.changed() {
             if let Some(parsed) = parse_hex(&state.hex_buffer) {
                 *color = parsed;
-                state.sync_from_color(*color);
-                state.hex_invalid = false;
+                state.sync_hsva_from_color(*color);
                 changed = true;
             } else {
                 state.hex_invalid = true;
@@ -830,5 +833,18 @@ mod tests {
             );
         });
         out2.textures_delta.clear();
+    }
+
+    #[test]
+    fn test_color_picker_sync_hsva_preserves_partial_hex_buffer() {
+        let mut state = ColorPickerInternalState::new([0, 0, 0, 255]);
+        state.hex_buffer = "#123".to_string();
+        let parsed = parse_hex(&state.hex_buffer).unwrap();
+        assert_eq!(parsed, [17, 34, 51, 255]);
+
+        state.sync_hsva_from_color(parsed);
+        assert_eq!(state.hex_buffer, "#123");
+        assert_eq!(state.last_color, [17, 34, 51, 255]);
+        assert!(!state.hex_invalid);
     }
 }

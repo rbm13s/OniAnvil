@@ -78,7 +78,7 @@ pub fn pack_project_atlas(
     let frame_count = project.metadata.frame_count.max(1) as usize;
     let fw = project.metadata.frame_width.max(1);
     let fh = project.metadata.frame_height.max(1);
-    let pad = settings.padding;
+    let pad = settings.padding.min(64);
 
     // 1. Extract and optionally trim frames from composited atlas (includes all visible layers)
     let composited = project.composited_atlas_rgba();
@@ -139,8 +139,8 @@ pub fn pack_project_atlas(
             trim_y,
             trimmed_w: trim_w,
             trimmed_h: trim_h,
-            pack_w: trim_w + pad * 2,
-            pack_h: trim_h + pad * 2,
+            pack_w: trim_w.saturating_add(pad.saturating_mul(2)),
+            pack_h: trim_h.saturating_add(pad.saturating_mul(2)),
         });
     }
 
@@ -155,6 +155,12 @@ pub fn pack_project_atlas(
     let min_dim = (total_area as f64).sqrt().ceil().min(8192.0) as u32;
     let max_item_w = items.iter().map(|i| i.pack_w).max().unwrap_or(1);
     let max_item_h = items.iter().map(|i| i.pack_h).max().unwrap_or(1);
+    if max_item_w > 8192 || max_item_h > 8192 {
+        return Err(format!(
+            "Packed frame dimensions ({}x{}) exceed 8192x8192 limit",
+            max_item_w, max_item_h
+        ));
+    }
 
     let candidate_sizes: Vec<(u32, u32)> = if settings.power_of_two {
         vec![
@@ -546,5 +552,22 @@ mod tests {
         assert_eq!(parsed["frames"][0]["origin"]["y"], 16);
         assert_eq!(parsed["frames"][0]["actionPoints"]["tip"]["x"], 20);
         assert_eq!(parsed["frames"][0]["actionPoints"]["tip"]["y"], 8);
+    }
+
+    #[test]
+    fn test_pack_project_atlas_rejects_oversized_padded_frame_without_panic() {
+        let meta = ProjectMetadata::new_config("maxw".to_string(), 8192, 1, 1, 1, None);
+        let mut proj = Project::new(meta);
+        proj.atlas_rgba.put_pixel(0, 0, Rgba([255, 0, 0, 255]));
+        proj.atlas_rgba.put_pixel(8191, 0, Rgba([0, 255, 0, 255]));
+
+        let settings = PackerSettings {
+            padding: 1,
+            trim: true,
+            power_of_two: false,
+            scale: 1,
+        };
+        let res = pack_project_atlas(&proj, &settings);
+        assert!(res.is_err());
     }
 }

@@ -51,9 +51,9 @@ pub struct PixelClipboard {
 #[allow(clippy::enum_variant_names)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PendingAfterSave {
-    CloseDoc(usize),
+    CloseDoc(u64),
     CloseApp,
-    CloseDocThenApp(usize),
+    CloseDocThenApp(u64),
 }
 
 pub struct OniAnvilApp {
@@ -102,10 +102,12 @@ pub struct OniAnvilApp {
     pub last_rotate_preview_action: Option<RotateAction>,
     pub last_rotate_preview_frame: Option<usize>,
     pub last_rotate_preview_enabled: bool,
+    pub fx_preview_debounce_until: Option<f64>,
     pub last_modify_selection_preview: Option<(ModifySelectionMode, SelectionModifyShape, i32, bool)>,
     pub rotate_modal: RotateModalState,
     pub pack_atlas_modal: ExportPackedAtlasModalState,
     pub pending_after_save: Option<PendingAfterSave>,
+    pub pending_delete_doc_id: Option<u64>,
     pub pending_delete_frame: Option<usize>,
     pub pending_delete_layer: Option<(usize, String)>,
     pub pending_delete_skin: Option<(usize, String)>,
@@ -188,12 +190,14 @@ impl OniAnvilApp {
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
+            fx_preview_debounce_until: None,
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
             pack_atlas_modal: ExportPackedAtlasModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
             pending_after_save: None,
+            pending_delete_doc_id: None,
             pending_delete_frame: None,
             pending_delete_layer: None,
             pending_delete_skin: None,
@@ -260,8 +264,26 @@ impl OniAnvilApp {
         }
     }
 
+    fn doc_index_by_id(&self, doc_id: u64) -> Option<usize> {
+        self.documents.iter().position(|d| d.id == doc_id)
+    }
+
+    fn clear_pending_document_deletes(&mut self) {
+        self.pending_delete_doc_id = None;
+        self.pending_delete_frame = None;
+        self.pending_delete_layer = None;
+        self.pending_delete_skin = None;
+        self.pending_delete_palette_slot = None;
+        self.pending_delete_pivot_point = None;
+        self.pending_delete_tag = None;
+    }
+
     pub fn close_doc_now(&mut self, idx: usize) {
         if idx < self.documents.len() {
+            let closed_id = self.documents[idx].id;
+            if self.pending_delete_doc_id == Some(closed_id) {
+                self.clear_pending_document_deletes();
+            }
             if let Some((b_idx, _, _)) = &mut self.modal_preview_backup {
                 if *b_idx == idx {
                     self.modal_preview_backup = None;
@@ -285,20 +307,12 @@ impl OniAnvilApp {
                     *p -= 1;
                 }
             }
-            match &mut self.pending_after_save {
-                Some(PendingAfterSave::CloseDoc(p)) => {
-                    if *p == idx {
-                        self.pending_after_save = None;
-                    } else if *p > idx {
-                        *p -= 1;
-                    }
+            match &self.pending_after_save {
+                Some(PendingAfterSave::CloseDoc(id)) if *id == closed_id => {
+                    self.pending_after_save = None;
                 }
-                Some(PendingAfterSave::CloseDocThenApp(p)) => {
-                    if *p == idx {
-                        self.pending_after_save = Some(PendingAfterSave::CloseApp);
-                    } else if *p > idx {
-                        *p -= 1;
-                    }
+                Some(PendingAfterSave::CloseDocThenApp(id)) if *id == closed_id => {
+                    self.pending_after_save = Some(PendingAfterSave::CloseApp);
                 }
                 _ => {}
             }
@@ -877,6 +891,36 @@ impl OniAnvilApp {
         self.last_rotate_preview_action = None;
         self.last_rotate_preview_frame = None;
         self.last_rotate_preview_enabled = false;
+        self.fx_preview_debounce_until = None;
+    }
+
+    fn should_run_fx_preview(
+        ctx: &Context,
+        debounce_until: &mut Option<f64>,
+        all_frames: bool,
+        frame_count: u32,
+    ) -> bool {
+        if !all_frames || frame_count <= 1 {
+            *debounce_until = None;
+            return true;
+        }
+        let now = ctx.input(|i| i.time);
+        match *debounce_until {
+            Some(deadline) if now >= deadline => {
+                *debounce_until = None;
+                true
+            }
+            Some(deadline) => {
+                let rem = (deadline - now).max(0.01);
+                ctx.request_repaint_after(std::time::Duration::from_secs_f64(rem));
+                false
+            }
+            None => {
+                *debounce_until = Some(now + 0.06);
+                ctx.request_repaint_after(std::time::Duration::from_millis(60));
+                false
+            }
+        }
     }
 
     pub fn restore_modal_preview_backup(&mut self, ctx: Option<&Context>) {
@@ -1200,43 +1244,55 @@ impl OniAnvilApp {
                                 trigger_copy = true;
                             }
                         }
-                        if modifiers.command && is(egui::Key::X) {
+                        if modifiers.command && !modifiers.alt && is(egui::Key::X) {
                             trigger_cut = true;
                         }
-                        if modifiers.command && is(egui::Key::V) {
+                        if modifiers.command && !modifiers.alt && is(egui::Key::V) {
                             trigger_paste = true;
                         }
-                        if modifiers.command && is(egui::Key::A) {
+                        if modifiers.command && !modifiers.alt && is(egui::Key::A) {
                             trigger_select_all = true;
                         }
-                        if modifiers.command && !modifiers.shift && is(egui::Key::Z) {
+                        if modifiers.command && !modifiers.alt && !modifiers.shift && is(egui::Key::Z) {
                             trigger_undo = true;
                         }
-                        if (modifiers.command && modifiers.shift && is(egui::Key::Z))
-                            || (modifiers.command && is(egui::Key::Y))
+                        if (modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::Z))
+                            || (modifiers.command && !modifiers.alt && is(egui::Key::Y))
                         {
                             trigger_redo = true;
                         }
-                        if modifiers.command && !modifiers.shift && is(egui::Key::D) {
+                        if modifiers.command && !modifiers.alt && !modifiers.shift && is(egui::Key::D) {
                             clear_selection = true;
                         }
-                        if modifiers.command && modifiers.shift && is(egui::Key::D) {
+                        if modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::D) {
                             trigger_dup_frame = true;
                         }
-                        if modifiers.command && modifiers.shift && is(egui::Key::I) {
+                        if modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::I) {
                             trigger_invert_selection = true;
                         }
-                        if modifiers.command && is(egui::Key::S) {
+                        if modifiers.command && !modifiers.alt && is(egui::Key::S) {
                             trigger_save = Some(modifiers.shift);
                         }
-                        if modifiers.command && is(egui::Key::N) {
+                        if modifiers.command && !modifiers.alt && is(egui::Key::N) {
                             trigger_new = true;
                         }
-                        if modifiers.command && is(egui::Key::O) {
+                        if modifiers.command && !modifiers.alt && is(egui::Key::O) {
                             trigger_open = true;
                         }
-                        if modifiers.command && is(egui::Key::W) {
+                        if modifiers.command && !modifiers.alt && is(egui::Key::W) {
                             trigger_close = true;
+                        }
+                        if modifiers.command && !modifiers.alt && (is(egui::Key::Plus) || is(egui::Key::Equals)) {
+                            trigger_zoom_in = true;
+                        }
+                        if modifiers.command && !modifiers.alt && is(egui::Key::Minus) {
+                            trigger_zoom_out = true;
+                        }
+                        if modifiers.command && !modifiers.alt && is(egui::Key::Num0) {
+                            trigger_zoom_reset = true;
+                        }
+                        if modifiers.command && !modifiers.alt && is(egui::Key::Space) {
+                            trigger_toggle_playback = true;
                         }
                         if !modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::R) {
                             trigger_replace_color = true;
@@ -1258,36 +1314,36 @@ impl OniAnvilApp {
                 }
             }
 
-            if i.modifiers.command && i.key_pressed(egui::Key::N) {
+            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::N) {
                 trigger_new = true;
             }
-            if i.modifiers.command && i.key_pressed(egui::Key::O) {
+            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::O) {
                 trigger_open = true;
             }
-            if i.modifiers.command && i.key_pressed(egui::Key::W) {
+            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::W) {
                 trigger_close = true;
             }
-            if i.modifiers.command && i.key_pressed(egui::Key::S) {
+            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::S) {
                 trigger_save = Some(i.modifiers.shift);
             }
-            if i.modifiers.command && !i.modifiers.shift && i.key_pressed(egui::Key::Z) {
+            if i.modifiers.command && !i.modifiers.alt && !i.modifiers.shift && i.key_pressed(egui::Key::Z) {
                 trigger_undo = true;
             }
-            if (i.modifiers.command && i.modifiers.shift && i.key_pressed(egui::Key::Z))
-                || (i.modifiers.command && i.key_pressed(egui::Key::Y))
+            if (i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::Z))
+                || (i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::Y))
             {
                 trigger_redo = true;
             }
-            if i.modifiers.command && i.key_pressed(egui::Key::D) && !i.modifiers.shift {
+            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::D) && !i.modifiers.shift {
                 clear_selection = true;
             }
-            if i.modifiers.command && i.modifiers.shift && i.key_pressed(egui::Key::D) {
+            if i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::D) {
                 trigger_dup_frame = true;
             }
-            if i.modifiers.command && i.key_pressed(egui::Key::A) {
+            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::A) {
                 trigger_select_all = true;
             }
-            if i.modifiers.command && i.modifiers.shift && i.key_pressed(egui::Key::I) {
+            if i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::I) {
                 trigger_invert_selection = true;
             }
             if i.modifiers.command && i.key_pressed(egui::Key::C) {
@@ -1297,22 +1353,22 @@ impl OniAnvilApp {
                     trigger_copy = true;
                 }
             }
-            if i.modifiers.command && i.key_pressed(egui::Key::X) {
+            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::X) {
                 trigger_cut = true;
             }
-            if i.modifiers.command && i.key_pressed(egui::Key::V) {
+            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::V) {
                 trigger_paste = true;
             }
-            if i.modifiers.command && (i.key_pressed(egui::Key::Plus) || i.key_pressed(egui::Key::Equals)) {
+            if i.modifiers.command && !i.modifiers.alt && (i.key_pressed(egui::Key::Plus) || i.key_pressed(egui::Key::Equals)) {
                 trigger_zoom_in = true;
             }
-            if i.modifiers.command && i.key_pressed(egui::Key::Minus) {
+            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::Minus) {
                 trigger_zoom_out = true;
             }
-            if i.modifiers.command && i.key_pressed(egui::Key::Num0) {
+            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::Num0) {
                 trigger_zoom_reset = true;
             }
-            if i.modifiers.command && i.key_pressed(egui::Key::Space) {
+            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::Space) {
                 trigger_toggle_playback = true;
             }
             if !i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::R) {
@@ -1427,7 +1483,8 @@ impl OniAnvilApp {
         if let Some(force_as) = trigger_save {
             if let Some(doc) = self.documents.get(self.active_doc_idx) {
                 let should_force_dialog = force_as || doc.project.file_path.is_none();
-                self.io.trigger_save(&doc.project, should_force_dialog, ctx.clone());
+                self.io
+                    .trigger_save(doc.id, &doc.project, should_force_dialog, ctx.clone());
             }
         }
         if trigger_undo {
@@ -1548,24 +1605,22 @@ impl OniAnvilApp {
         }
     }
 
-    fn process_io_events(&mut self, ctx: &Context, frame: &mut eframe::Frame) {
-        let dropped = ctx.input(|i| i.raw.dropped_files.clone());
-        if !dropped.is_empty() {
-            self.io.handle_dropped_files(&dropped);
-        }
-
-        for event in self.io.drain_events() {
-            match event {
-                IoEvent::ProjectLoaded(loaded) => {
-                    self.open_project_doc(loaded);
-                    self.status_key = "app.status.project_loaded";
-                }
-                IoEvent::ProjectSaved(maybe_path) => {
-                    let target_doc_idx = match self.pending_after_save {
-                        Some(PendingAfterSave::CloseDoc(idx))
-                        | Some(PendingAfterSave::CloseDocThenApp(idx)) => idx,
-                        _ => self.active_doc_idx,
-                    };
+    fn apply_io_event(
+        &mut self,
+        event: IoEvent,
+        ctx: Option<&Context>,
+        storage: Option<&mut (dyn eframe::Storage + '_)>,
+    ) {
+        match event {
+            IoEvent::ProjectLoaded(loaded) => {
+                self.open_project_doc(loaded);
+                self.status_key = "app.status.project_loaded";
+            }
+            IoEvent::ProjectSaved {
+                doc_id,
+                path: maybe_path,
+            } => {
+                if let Some(target_doc_idx) = self.doc_index_by_id(doc_id) {
                     if let Some(doc) = self.documents.get_mut(target_doc_idx) {
                         if let Some(p) = maybe_path.clone() {
                             doc.project.file_path = Some(p.clone());
@@ -1575,31 +1630,27 @@ impl OniAnvilApp {
                         }
                         doc.project.has_unsaved_changes = false;
                     }
-                    if self.documents.iter().all(|d| !d.project.has_unsaved_changes) {
-                        AutosaveService::clear_recovery(frame.storage_mut());
-                    }
-                    self.status_key = "app.status.project_saved";
-                    if let Some(pending) = self.pending_after_save.take() {
-                        match pending {
-                            PendingAfterSave::CloseDoc(idx) => {
-                                self.close_doc_now(idx);
-                            }
-                            PendingAfterSave::CloseDocThenApp(idx) => {
-                                self.close_doc_now(idx);
-                                if let Some(next_dirty) = self
-                                    .documents
-                                    .iter()
-                                    .position(|d| d.project.has_unsaved_changes)
-                                {
-                                    self.active_doc_idx = next_dirty;
-                                    self.pending_close_doc_idx = Some(next_dirty);
-                                    self.pending_after_save = Some(PendingAfterSave::CloseApp);
-                                } else {
-                                    self.confirmed_exit = true;
-                                    ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                }
+                if self.documents.iter().all(|d| !d.project.has_unsaved_changes) {
+                    AutosaveService::clear_recovery(storage);
+                }
+                self.status_key = "app.status.project_saved";
+                if let Some(pending) = self.pending_after_save.take() {
+                    match pending {
+                        PendingAfterSave::CloseDoc(pending_doc_id) => {
+                            if pending_doc_id == doc_id {
+                                if let Some(idx) = self.doc_index_by_id(pending_doc_id) {
+                                    self.close_doc_now(idx);
                                 }
+                            } else {
+                                self.pending_after_save = Some(PendingAfterSave::CloseDoc(pending_doc_id));
                             }
-                            PendingAfterSave::CloseApp => {
+                        }
+                        PendingAfterSave::CloseDocThenApp(pending_doc_id) => {
+                            if pending_doc_id == doc_id {
+                                if let Some(idx) = self.doc_index_by_id(pending_doc_id) {
+                                    self.close_doc_now(idx);
+                                }
                                 if let Some(next_dirty) = self
                                     .documents
                                     .iter()
@@ -1610,36 +1661,66 @@ impl OniAnvilApp {
                                     self.pending_after_save = Some(PendingAfterSave::CloseApp);
                                 } else {
                                     self.confirmed_exit = true;
-                                    ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                                    if let Some(c) = ctx {
+                                        c.send_viewport_cmd(egui::ViewportCommand::Close);
+                                    }
+                                }
+                            } else {
+                                self.pending_after_save =
+                                    Some(PendingAfterSave::CloseDocThenApp(pending_doc_id));
+                            }
+                        }
+                        PendingAfterSave::CloseApp => {
+                            if let Some(next_dirty) = self
+                                .documents
+                                .iter()
+                                .position(|d| d.project.has_unsaved_changes)
+                            {
+                                self.active_doc_idx = next_dirty;
+                                self.pending_close_doc_idx = Some(next_dirty);
+                                self.pending_after_save = Some(PendingAfterSave::CloseApp);
+                            } else {
+                                self.confirmed_exit = true;
+                                if let Some(c) = ctx {
+                                    c.send_viewport_cmd(egui::ViewportCommand::Close);
                                 }
                             }
                         }
                     }
                 }
-                IoEvent::SingleFrameLoaded { frame_index, rgba } => {
-                    if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            }
+            IoEvent::SingleFrameLoaded {
+                doc_id,
+                frame_index,
+                rgba,
+            } => {
+                if let Some(doc_idx) = self.doc_index_by_id(doc_id) {
+                    if let Some(doc) = self.documents.get_mut(doc_idx) {
                         doc.record_history();
                         if doc.project.replace_single_frame_rgba(frame_index, &rgba) {
                             self.status_key = "app.status.frame_imported";
                         }
                     }
                 }
-                IoEvent::SingleFrameExported => {
-                    self.status_key = "app.status.frame_exported";
-                }
-                IoEvent::FrameSequenceLoaded(loaded) => {
-                    self.open_project_doc(loaded);
-                    self.status_key = "app.status.seq_imported";
-                }
-                IoEvent::FrameSequenceExported => {
-                    self.status_key = "app.status.seq_exported";
-                }
-                IoEvent::SketchLoaded {
-                    rgba,
-                    path_str,
-                    base64_png,
-                } => {
-                    if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            }
+            IoEvent::SingleFrameExported => {
+                self.status_key = "app.status.frame_exported";
+            }
+            IoEvent::FrameSequenceLoaded(loaded) => {
+                self.open_project_doc(loaded);
+                self.status_key = "app.status.seq_imported";
+            }
+            IoEvent::FrameSequenceExported => {
+                self.status_key = "app.status.seq_exported";
+            }
+            IoEvent::SketchLoaded {
+                doc_id,
+                rgba,
+                path_str,
+                base64_png,
+            } => {
+                if let Some(doc_idx) = self.doc_index_by_id(doc_id) {
+                    if let Some(doc) = self.documents.get_mut(doc_idx) {
                         let b64_opt = if doc.project.metadata.sketch.embed_in_json {
                             Some(base64_png)
                         } else {
@@ -1650,19 +1731,21 @@ impl OniAnvilApp {
                         self.status_key = "app.status.sketch_loaded";
                     }
                 }
-                IoEvent::SlicerSheetLoaded { name, rgba } => {
-                    self.slicer_modal.open_with_sheet(name, rgba);
-                }
-                IoEvent::ImportPaletteImageLoaded { name, rgba } => {
-                    let limit = self
-                        .documents
-                        .get(self.active_doc_idx)
-                        .and_then(|d| d.project.metadata.target_color_limit)
-                        .unwrap_or(64) as usize;
-                    self.extract_palette_modal.open_with(name, &rgba, limit);
-                }
-                IoEvent::PaletteLoaded(colors) => {
-                    if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            }
+            IoEvent::SlicerSheetLoaded { name, rgba } => {
+                self.slicer_modal.open_with_sheet(name, rgba);
+            }
+            IoEvent::ImportPaletteImageLoaded { name, rgba } => {
+                let limit = self
+                    .documents
+                    .get(self.active_doc_idx)
+                    .and_then(|d| d.project.metadata.target_color_limit)
+                    .unwrap_or(64) as usize;
+                self.extract_palette_modal.open_with(name, &rgba, limit);
+            }
+            IoEvent::PaletteLoaded { doc_id, colors } => {
+                if let Some(doc_idx) = self.doc_index_by_id(doc_id) {
+                    if let Some(doc) = self.documents.get_mut(doc_idx) {
                         doc.record_history();
                         doc.project.metadata.palette.colors = colors.clone();
                         for swap in &mut doc.project.metadata.palette.swaps {
@@ -1671,34 +1754,45 @@ impl OniAnvilApp {
                         self.status_key = "app.status.palette_loaded";
                     }
                 }
-                IoEvent::PaletteSaved => {
-                    self.status_key = "app.status.palette_saved";
-                }
-                IoEvent::ExportedPngSaved => {
-                    self.status_key = "app.status.exported_png";
-                }
-                IoEvent::ExportedGifSaved => {
-                    self.status_key = "app.status.exported_gif";
-                }
-                IoEvent::ExportedSpriteSheetJsonSaved => {
-                    self.status_key = "app.status.exported_png";
-                }
-                IoEvent::ExportedAsepriteSaved => {
-                    self.status_key = "app.status.exported_aseprite";
-                }
-                IoEvent::ExportedGodotTresSaved => {
-                    self.status_key = "app.status.exported_godot_tres";
-                }
-                IoEvent::SaveCancelled => {
-                    self.pending_after_save = None;
-                    self.confirmed_exit = false;
-                }
-                IoEvent::Error(_err) => {
-                    self.pending_after_save = None;
-                    self.confirmed_exit = false;
-                    self.status_key = "app.status.load_error";
-                }
             }
+            IoEvent::PaletteSaved => {
+                self.status_key = "app.status.palette_saved";
+            }
+            IoEvent::ExportedPngSaved => {
+                self.status_key = "app.status.exported_png";
+            }
+            IoEvent::ExportedGifSaved => {
+                self.status_key = "app.status.exported_gif";
+            }
+            IoEvent::ExportedSpriteSheetJsonSaved => {
+                self.status_key = "app.status.exported_png";
+            }
+            IoEvent::ExportedAsepriteSaved => {
+                self.status_key = "app.status.exported_aseprite";
+            }
+            IoEvent::ExportedGodotTresSaved => {
+                self.status_key = "app.status.exported_godot_tres";
+            }
+            IoEvent::SaveCancelled => {
+                self.pending_after_save = None;
+                self.confirmed_exit = false;
+            }
+            IoEvent::Error(_err) => {
+                self.pending_after_save = None;
+                self.confirmed_exit = false;
+                self.status_key = "app.status.load_error";
+            }
+        }
+    }
+
+    fn process_io_events(&mut self, ctx: &Context, frame: &mut eframe::Frame) {
+        let dropped = ctx.input(|i| i.raw.dropped_files.clone());
+        if !dropped.is_empty() {
+            self.io.handle_dropped_files(&dropped, ctx.clone());
+        }
+
+        for event in self.io.drain_events() {
+            self.apply_io_event(event, Some(ctx), frame.storage_mut());
         }
     }
 }
@@ -1973,97 +2067,106 @@ impl eframe::App for OniAnvilApp {
         Panel::bottom("onianvil_status_bar")
             .exact_size(22.0)
             .show(ui, |ui| {
-                ui.horizontal_centered(|ui| {
-                    ui.label(egui::RichText::new(&status_text).small());
+                egui::ScrollArea::horizontal()
+                    .id_salt("status_bar_scroll")
+                    .auto_shrink([false, true])
+                    .show(ui, |ui| {
+                        ui.horizontal_centered(|ui| {
+                            ui.label(egui::RichText::new(&status_text).small());
 
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if let Some(doc) = self.documents.get(self.active_doc_idx) {
-                            let is_light = !ui.visuals().dark_mode;
-                            if doc.project.has_unsaved_changes {
-                                let unsaved_col = if is_light {
-                                    Color32::from_rgb(195, 95, 20)
-                                } else {
-                                    Color32::from_rgb(235, 160, 75)
-                                };
-                                ui.label(
-                                    egui::RichText::new(self.i18n.tr("status.unsaved"))
-                                        .color(unsaved_col)
-                                        .small(),
-                                );
-                            } else {
-                                let saved_col = if is_light {
-                                    Color32::from_rgb(25, 130, 45)
-                                } else {
-                                    Color32::from_rgb(110, 200, 110)
-                                };
-                                ui.label(
-                                    egui::RichText::new(self.i18n.tr("status.saved"))
-                                        .color(saved_col)
-                                        .small(),
-                                );
-                            }
-                            ui.separator();
-
-                            let (aw, ah) = doc.project.metadata.atlas_dimensions();
-                            ui.label(
-                                egui::RichText::new(format!("{}: {}×{} px", self.i18n.tr("status.atlas"), aw, ah))
-                                    .color(ui.visuals().text_color())
-                                    .small(),
-                            );
-                            ui.separator();
-
-                            let fw = doc.project.metadata.frame_width;
-                            let fh = doc.project.metadata.frame_height;
-                            let f_idx = doc.project.active_frame + 1;
-                            let f_total = doc.project.metadata.frame_count;
-                            ui.label(
-                                egui::RichText::new(format!(
-                                    "{}: {}/{} ({}×{})",
-                                    self.i18n.tr("status.frame"), f_idx, f_total, fw, fh
-                                ))
-                                .color(ui.visuals().text_color())
-                                .small(),
-                            );
-                            ui.separator();
-
-                            ui.label(
-                                egui::RichText::new(format!("{:.0}%", doc.viewport.zoom * 100.0))
-                                    .color(ui.visuals().text_color())
-                                    .small(),
-                            );
-                            ui.separator();
-
-                            let cursor_str = if let Some((hx, hy)) = doc.viewport.hover_pixel {
-                                format!("X: {}, Y: {}", hx, hy)
-                            } else {
-                                String::from("X: —, Y: —")
-                            };
-                            ui.label(
-                                egui::RichText::new(cursor_str)
-                                    .color(ui.visuals().text_color())
-                                    .small(),
-                            );
-
-                            if !doc.renderer.selection.is_empty() {
+                            if let Some(doc) = self.documents.get(self.active_doc_idx) {
+                                let spacer = (ui.available_width() - 420.0).max(0.0);
+                                if spacer > 0.0 {
+                                    ui.add_space(spacer);
+                                }
                                 ui.separator();
-                                let sel_col = if is_light {
-                                    Color32::from_rgb(25, 105, 205)
+
+                                let is_light = !ui.visuals().dark_mode;
+                                if !doc.renderer.selection.is_empty() {
+                                    let sel_col = if is_light {
+                                        Color32::from_rgb(25, 105, 205)
+                                    } else {
+                                        Color32::from_rgb(100, 180, 240)
+                                    };
+                                    ui.label(
+                                        egui::RichText::new(format!(
+                                            "{}: {} px",
+                                            self.i18n.tr("status.selection"),
+                                            doc.renderer.selection.pixels.len()
+                                        ))
+                                        .color(sel_col)
+                                        .small(),
+                                    );
+                                    ui.separator();
+                                }
+
+                                let cursor_str = if let Some((hx, hy)) = doc.viewport.hover_pixel {
+                                    format!("X: {}, Y: {}", hx, hy)
                                 } else {
-                                    Color32::from_rgb(100, 180, 240)
+                                    String::from("X: —, Y: —")
                                 };
+                                ui.label(
+                                    egui::RichText::new(cursor_str)
+                                        .color(ui.visuals().text_color())
+                                        .small(),
+                                );
+                                ui.separator();
+
+                                ui.label(
+                                    egui::RichText::new(format!("{:.0}%", doc.viewport.zoom * 100.0))
+                                        .color(ui.visuals().text_color())
+                                        .small(),
+                                );
+                                ui.separator();
+
+                                let fw = doc.project.metadata.frame_width;
+                                let fh = doc.project.metadata.frame_height;
+                                let f_idx = doc.project.active_frame + 1;
+                                let f_total = doc.project.metadata.frame_count;
                                 ui.label(
                                     egui::RichText::new(format!(
-                                        "{}: {} px",
-                                        self.i18n.tr("status.selection"),
-                                        doc.renderer.selection.pixels.len()
+                                        "{}: {}/{} ({}×{})",
+                                        self.i18n.tr("status.frame"), f_idx, f_total, fw, fh
                                     ))
-                                    .color(sel_col)
+                                    .color(ui.visuals().text_color())
                                     .small(),
                                 );
+                                ui.separator();
+
+                                let (aw, ah) = doc.project.metadata.atlas_dimensions();
+                                ui.label(
+                                    egui::RichText::new(format!("{}: {}×{} px", self.i18n.tr("status.atlas"), aw, ah))
+                                        .color(ui.visuals().text_color())
+                                        .small(),
+                                );
+                                ui.separator();
+
+                                if doc.project.has_unsaved_changes {
+                                    let unsaved_col = if is_light {
+                                        Color32::from_rgb(195, 95, 20)
+                                    } else {
+                                        Color32::from_rgb(235, 160, 75)
+                                    };
+                                    ui.label(
+                                        egui::RichText::new(self.i18n.tr("status.unsaved"))
+                                            .color(unsaved_col)
+                                            .small(),
+                                    );
+                                } else {
+                                    let saved_col = if is_light {
+                                        Color32::from_rgb(25, 130, 45)
+                                    } else {
+                                        Color32::from_rgb(110, 200, 110)
+                                    };
+                                    ui.label(
+                                        egui::RichText::new(self.i18n.tr("status.saved"))
+                                            .color(saved_col)
+                                            .small(),
+                                    );
+                                }
                             }
-                        }
+                        });
                     });
-                });
             });
 
         if top_actions.open_new_project_wizard {
@@ -2090,12 +2193,14 @@ impl eframe::App for OniAnvilApp {
         if top_actions.trigger_save_project {
             if let Some(doc) = self.documents.get(self.active_doc_idx) {
                 let should_force_dialog = doc.project.file_path.is_none();
-                self.io.trigger_save(&doc.project, should_force_dialog, ctx.clone());
+                self.io
+                    .trigger_save(doc.id, &doc.project, should_force_dialog, ctx.clone());
             }
         }
         if top_actions.trigger_save_project_as {
             if let Some(doc) = self.documents.get(self.active_doc_idx) {
-                self.io.trigger_save(&doc.project, true, ctx.clone());
+                self.io
+                    .trigger_save(doc.id, &doc.project, true, ctx.clone());
             }
         }
         if top_actions.open_export_png_modal {
@@ -2373,7 +2478,7 @@ impl eframe::App for OniAnvilApp {
                         doc.history.push(snap);
                     }
                     if right_actions.trigger_load_sketch {
-                        self.io.trigger_load_sketch_dialog(ctx.clone());
+                        self.io.trigger_load_sketch_dialog(doc.id, ctx.clone());
                     }
                     if right_actions.trigger_clear_sketch {
                         doc.project.set_sketch_image(None, None, None);
@@ -2442,7 +2547,7 @@ impl eframe::App for OniAnvilApp {
                         );
                     }
                     if right_actions.trigger_import_palette {
-                        self.io.trigger_import_palette_dialog(ctx.clone());
+                        self.io.trigger_import_palette_dialog(doc.id, ctx.clone());
                     }
                     if right_actions.trigger_export_palette_png {
                         self.io.trigger_export_palette_dialog(
@@ -2490,12 +2595,15 @@ impl eframe::App for OniAnvilApp {
                         );
                     }
                     if let Some(del_skin) = right_actions.request_delete_skin {
+                        self.pending_delete_doc_id = Some(doc.id);
                         self.pending_delete_skin = Some(del_skin);
                     }
                     if let Some(slot_info) = right_actions.request_delete_palette_slot {
+                        self.pending_delete_doc_id = Some(doc.id);
                         self.pending_delete_palette_slot = Some(slot_info);
                     }
                     if let Some(pt_info) = right_actions.request_delete_pivot_point {
+                        self.pending_delete_doc_id = Some(doc.id);
                         self.pending_delete_pivot_point = Some(pt_info);
                     }
                     if right_actions.trigger_copy_prev_action_points {
@@ -2527,7 +2635,8 @@ impl eframe::App for OniAnvilApp {
                         self.app_theme,
                     );
                     if let Some(f_idx) = bottom_actions.trigger_import_single_frame {
-                        self.io.trigger_import_single_frame_dialog(f_idx, ctx.clone());
+                        self.io
+                            .trigger_import_single_frame_dialog(doc.id, f_idx, ctx.clone());
                     }
                     if let Some(f_idx) = bottom_actions.trigger_export_single_frame {
                         let frame_img = doc.project.export_single_frame_rgba(f_idx);
@@ -2549,12 +2658,15 @@ impl eframe::App for OniAnvilApp {
                         self.inbetween_modal.open_for_all(&doc.project);
                     }
                     if let Some(del_idx) = bottom_actions.request_delete_frame {
+                        self.pending_delete_doc_id = Some(doc.id);
                         self.pending_delete_frame = Some(del_idx);
                     }
                     if let Some(tag_info) = bottom_actions.request_delete_tag {
+                        self.pending_delete_doc_id = Some(doc.id);
                         self.pending_delete_tag = Some(tag_info);
                     }
                     if let Some(layer_info) = bottom_actions.request_delete_layer {
+                        self.pending_delete_doc_id = Some(doc.id);
                         self.pending_delete_layer = Some(layer_info);
                     }
                 }
@@ -2699,11 +2811,14 @@ impl eframe::App for OniAnvilApp {
         };
         if let Some((scale, extrude)) = export_png_res {
             if let Some(doc) = self.documents.get(self.active_doc_idx) {
-                if let Ok(png_bytes) = encode_scaled_png_bytes(&doc.project, scale, extrude) {
-                    let default_name =
-                        format!("{}_{}x.png", doc.project.metadata.project_name, scale);
-                    self.io
-                        .trigger_save_exported_png(&default_name, png_bytes, ctx.clone());
+                match encode_scaled_png_bytes(&doc.project, scale, extrude) {
+                    Ok(png_bytes) => {
+                        let default_name =
+                            format!("{}_{}x.png", doc.project.metadata.project_name, scale);
+                        self.io
+                            .trigger_save_exported_png(&default_name, png_bytes, ctx.clone());
+                    }
+                    Err(e) => self.io.push_event(IoEvent::Error(e)),
                 }
             }
         }
@@ -2715,12 +2830,13 @@ impl eframe::App for OniAnvilApp {
         };
         if let Some((scale, start_f, end_f)) = export_gif_res {
             if let Some(doc) = self.documents.get(self.active_doc_idx) {
-                if let Ok(gif_bytes) =
-                    encode_animated_gif_bytes(&doc.project, scale, start_f, end_f)
-                {
-                    let default_name = format!("{}.gif", doc.project.metadata.project_name);
-                    self.io
-                        .trigger_save_exported_gif(&default_name, gif_bytes, ctx.clone());
+                match encode_animated_gif_bytes(&doc.project, scale, start_f, end_f) {
+                    Ok(gif_bytes) => {
+                        let default_name = format!("{}.gif", doc.project.metadata.project_name);
+                        self.io
+                            .trigger_save_exported_gif(&default_name, gif_bytes, ctx.clone());
+                    }
+                    Err(e) => self.io.push_event(IoEvent::Error(e)),
                 }
             }
         }
@@ -2729,22 +2845,28 @@ impl eframe::App for OniAnvilApp {
         let export_packed_res = self.pack_atlas_modal.show(ctx, &self.i18n, active_proj);
         if let Some(action) = export_packed_res {
             if let Some(doc) = self.documents.get(self.active_doc_idx) {
-                if let Ok(result) = crate::io::packer::pack_project_atlas(&doc.project, &action.settings) {
-                    let default_name = doc.project.metadata.project_name.clone();
-                    let json_text = crate::io::packer::encode_packed_atlas_json(
-                        &result,
-                        &doc.project,
-                        &format!("{}_packed.png", default_name),
-                    );
-                    if let Ok(png_bytes) = IoManager::encode_png_bytes(&result.atlas_image) {
-                        self.io.trigger_export_packed_atlas_dialog(
-                            &default_name,
-                            png_bytes,
-                            json_text,
-                            ctx.clone(),
+                match crate::io::packer::pack_project_atlas(&doc.project, &action.settings) {
+                    Ok(result) => {
+                        let default_name = doc.project.metadata.project_name.clone();
+                        let json_text = crate::io::packer::encode_packed_atlas_json(
+                            &result,
+                            &doc.project,
+                            &format!("{}_packed.png", default_name),
                         );
-                        self.status_key = "app.status.atlas_packed";
+                        match IoManager::encode_png_bytes(&result.atlas_image) {
+                            Ok(png_bytes) => {
+                                self.io.trigger_export_packed_atlas_dialog(
+                                    &default_name,
+                                    png_bytes,
+                                    json_text,
+                                    ctx.clone(),
+                                );
+                                self.status_key = "app.status.atlas_packed";
+                            }
+                            Err(e) => self.io.push_event(IoEvent::Error(e)),
+                        }
                     }
+                    Err(e) => self.io.push_event(IoEvent::Error(e)),
                 }
             }
         }
@@ -2810,7 +2932,8 @@ impl eframe::App for OniAnvilApp {
         ) {
             self.restore_modal_preview_backup(None);
             if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
-                let snap = doc.current_snapshot();
+                if !doc.project.active_layer_locked() {
+                    let snap = doc.current_snapshot();
                 let fw = doc.project.metadata.frame_width;
                 let fh = doc.project.metadata.frame_height;
                 let cols = doc.project.metadata.columns.max(1);
@@ -2862,10 +2985,11 @@ impl eframe::App for OniAnvilApp {
                     }
                 }
                 doc.project.canvas_dirty = true;
-                if changed {
-                    doc.history.push(snap);
-                    doc.project.has_unsaved_changes = true;
-                    self.status_key = "app.status.color_replaced";
+                    if changed {
+                        doc.history.push(snap);
+                        doc.project.has_unsaved_changes = true;
+                        self.status_key = "app.status.color_replaced";
+                    }
                 }
             }
         }
@@ -2873,7 +2997,8 @@ impl eframe::App for OniAnvilApp {
         if let Some(action) = self.color_adjust_modal.show(ctx, &self.i18n) {
             self.restore_modal_preview_backup(None);
             if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
-                let snap = doc.current_snapshot();
+                if !doc.project.active_layer_locked() {
+                    let snap = doc.current_snapshot();
                 let fw = doc.project.metadata.frame_width;
                 let fh = doc.project.metadata.frame_height;
                 let cols = doc.project.metadata.columns.max(1);
@@ -2931,6 +3056,7 @@ impl eframe::App for OniAnvilApp {
                     doc.history.push(snap);
                     doc.project.has_unsaved_changes = true;
                     self.status_key = "app.status.colors_adjusted";
+                }
                 }
             }
         }
@@ -3060,6 +3186,9 @@ impl eframe::App for OniAnvilApp {
         if any_fx_modal_open_after {
             if let Some((b_idx, _b_layer, ref orig_rgba)) = self.modal_preview_backup {
                 if let Some(doc) = self.documents.get_mut(b_idx) {
+                    if doc.project.active_layer_locked() {
+                        // Locked layers must never be mutated by FX live preview.
+                    } else {
                     let fw = doc.project.metadata.frame_width;
                     let fh = doc.project.metadata.frame_height;
 
@@ -3087,7 +3216,16 @@ impl eframe::App for OniAnvilApp {
                             let frame_changed = self.last_replace_color_preview_frame != Some(doc.project.active_frame);
                             let preview_toggled = !self.last_replace_color_preview_enabled;
 
-                            if action_changed || frame_changed || preview_toggled {
+                            if preview_toggled
+                                || frame_changed
+                                || (action_changed
+                                    && Self::should_run_fx_preview(
+                                        ctx,
+                                        &mut self.fx_preview_debounce_until,
+                                        current_action.all_frames,
+                                        doc.project.metadata.frame_count,
+                                    ))
+                            {
                                 doc.project.atlas_rgba = orig_rgba.clone();
                                 let sel_pixels = if current_action.in_selection_only {
                                     Some(&doc.renderer.selection.pixels)
@@ -3145,7 +3283,16 @@ impl eframe::App for OniAnvilApp {
                             let frame_changed = self.last_color_adjust_preview_frame != Some(doc.project.active_frame);
                             let preview_toggled = !self.last_color_adjust_preview_enabled;
 
-                            if action_changed || frame_changed || preview_toggled {
+                            if preview_toggled
+                                || frame_changed
+                                || (action_changed
+                                    && Self::should_run_fx_preview(
+                                        ctx,
+                                        &mut self.fx_preview_debounce_until,
+                                        current_action.all_frames,
+                                        doc.project.metadata.frame_count,
+                                    ))
+                            {
                                 doc.project.atlas_rgba = orig_rgba.clone();
                                 let sel_pixels = if current_action.in_selection_only {
                                     Some(&doc.renderer.selection.pixels)
@@ -3204,7 +3351,16 @@ impl eframe::App for OniAnvilApp {
                             let frame_changed = self.last_outline_fx_preview_frame != Some(doc.project.active_frame);
                             let preview_toggled = !self.last_outline_fx_preview_enabled;
 
-                            if action_changed || frame_changed || preview_toggled {
+                            if preview_toggled
+                                || frame_changed
+                                || (action_changed
+                                    && Self::should_run_fx_preview(
+                                        ctx,
+                                        &mut self.fx_preview_debounce_until,
+                                        current_action.all_frames,
+                                        doc.project.metadata.frame_count,
+                                    ))
+                            {
                                 doc.project.atlas_rgba = orig_rgba.clone();
                                 let sel_pixels = if current_action.in_selection_only {
                                     Some(&doc.renderer.selection.pixels)
@@ -3263,7 +3419,16 @@ impl eframe::App for OniAnvilApp {
                             let frame_changed = self.last_convolution_preview_frame != Some(doc.project.active_frame);
                             let preview_toggled = !self.last_convolution_preview_enabled;
 
-                            if action_changed || frame_changed || preview_toggled {
+                            if preview_toggled
+                                || frame_changed
+                                || (action_changed
+                                    && Self::should_run_fx_preview(
+                                        ctx,
+                                        &mut self.fx_preview_debounce_until,
+                                        current_action.all_frames,
+                                        doc.project.metadata.frame_count,
+                                    ))
+                            {
                                 doc.project.atlas_rgba = orig_rgba.clone();
                                 let sel_pixels = if current_action.in_selection_only {
                                     Some(&doc.renderer.selection.pixels)
@@ -3319,7 +3484,16 @@ impl eframe::App for OniAnvilApp {
                             let frame_changed = self.last_remap_palette_preview_frame != Some(doc.project.active_frame);
                             let preview_toggled = !self.last_remap_palette_preview_enabled;
 
-                            if action_changed || frame_changed || preview_toggled {
+                            if preview_toggled
+                                || frame_changed
+                                || (action_changed
+                                    && Self::should_run_fx_preview(
+                                        ctx,
+                                        &mut self.fx_preview_debounce_until,
+                                        current_action.all_frames,
+                                        doc.project.metadata.frame_count,
+                                    ))
+                            {
                                 doc.project.atlas_rgba = orig_rgba.clone();
                                 let sel_pixels = if current_action.in_selection_only {
                                     Some(&doc.renderer.selection.pixels)
@@ -3382,7 +3556,16 @@ impl eframe::App for OniAnvilApp {
                             let frame_changed = self.last_rotate_preview_frame != Some(doc.project.active_frame);
                             let preview_toggled = !self.last_rotate_preview_enabled;
 
-                            if action_changed || frame_changed || preview_toggled {
+                            if preview_toggled
+                                || frame_changed
+                                || (action_changed
+                                    && Self::should_run_fx_preview(
+                                        ctx,
+                                        &mut self.fx_preview_debounce_until,
+                                        current_action.all_frames,
+                                        doc.project.metadata.frame_count,
+                                    ))
+                            {
                                 doc.project.atlas_rgba = orig_rgba.clone();
                                 if let Some((_, ref orig_sel)) = self.modal_selection_preview_backup {
                                     doc.renderer.selection = orig_sel.clone();
@@ -3461,6 +3644,7 @@ impl eframe::App for OniAnvilApp {
                             }
                         }
                     }
+                    }
                 }
             }
         } else if self.modal_preview_backup.is_some() {
@@ -3499,11 +3683,13 @@ impl eframe::App for OniAnvilApp {
         if let Some(confirmed_del_idx) =
             show_confirm_delete_frame_modal(ctx, &self.i18n, &mut self.pending_delete_frame)
         {
-            if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
-                let snap = doc.current_snapshot();
-                if doc.project.delete_frame_at(confirmed_del_idx) {
-                    doc.project.has_unsaved_changes = true;
-                    doc.history.push(snap);
+            if let Some(doc_idx) = self.pending_delete_doc_id.and_then(|id| self.doc_index_by_id(id)) {
+                if let Some(doc) = self.documents.get_mut(doc_idx) {
+                    let snap = doc.current_snapshot();
+                    if doc.project.delete_frame_at(confirmed_del_idx) {
+                        doc.project.has_unsaved_changes = true;
+                        doc.history.push(snap);
+                    }
                 }
             }
         }
@@ -3511,13 +3697,15 @@ impl eframe::App for OniAnvilApp {
         if let Some(confirmed_del_idx) =
             show_confirm_delete_layer_modal(ctx, &self.i18n, &mut self.pending_delete_layer)
         {
-            if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
-                doc.project.sync_active_layer();
-                let snap = doc.current_snapshot();
-                if doc.project.delete_layer(confirmed_del_idx) {
-                    doc.history.push(snap);
-                    doc.project.has_unsaved_changes = true;
-                    doc.project.canvas_dirty = true;
+            if let Some(doc_idx) = self.pending_delete_doc_id.and_then(|id| self.doc_index_by_id(id)) {
+                if let Some(doc) = self.documents.get_mut(doc_idx) {
+                    doc.project.sync_active_layer();
+                    let snap = doc.current_snapshot();
+                    if doc.project.delete_layer(confirmed_del_idx) {
+                        doc.history.push(snap);
+                        doc.project.has_unsaved_changes = true;
+                        doc.project.canvas_dirty = true;
+                    }
                 }
             }
         }
@@ -3525,31 +3713,33 @@ impl eframe::App for OniAnvilApp {
         if let Some(confirmed_del_idx) =
             show_confirm_delete_skin_modal(ctx, &self.i18n, &mut self.pending_delete_skin)
         {
-            if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
-                if doc.project.metadata.palette.swaps.len() > 1
-                    && confirmed_del_idx < doc.project.metadata.palette.swaps.len()
-                {
-                    let snap = doc.current_snapshot();
-                    let old_colors = doc.project.metadata.palette.colors.clone();
-                    doc.project.metadata.palette.swaps.remove(confirmed_del_idx);
-                    let next_active = doc
-                        .project
-                        .metadata
-                        .palette
-                        .active_swap_index
-                        .min(doc.project.metadata.palette.swaps.len() - 1);
-                    doc.project.metadata.palette.active_swap_index = next_active;
-                    if let Some(target_swap) =
-                        doc.project.metadata.palette.swaps.get(next_active)
+            if let Some(doc_idx) = self.pending_delete_doc_id.and_then(|id| self.doc_index_by_id(id)) {
+                if let Some(doc) = self.documents.get_mut(doc_idx) {
+                    if doc.project.metadata.palette.swaps.len() > 1
+                        && confirmed_del_idx < doc.project.metadata.palette.swaps.len()
                     {
-                        let new_colors = target_swap.colors.clone();
-                        doc.project
-                            .apply_palette_swap_all_layers(&old_colors, &new_colors);
-                        doc.project.metadata.palette.colors = new_colors;
+                        let snap = doc.current_snapshot();
+                        let old_colors = doc.project.metadata.palette.colors.clone();
+                        doc.project.metadata.palette.swaps.remove(confirmed_del_idx);
+                        let next_active = doc
+                            .project
+                            .metadata
+                            .palette
+                            .active_swap_index
+                            .min(doc.project.metadata.palette.swaps.len() - 1);
+                        doc.project.metadata.palette.active_swap_index = next_active;
+                        if let Some(target_swap) =
+                            doc.project.metadata.palette.swaps.get(next_active)
+                        {
+                            let new_colors = target_swap.colors.clone();
+                            doc.project
+                                .apply_palette_swap_all_layers(&old_colors, &new_colors);
+                            doc.project.metadata.palette.colors = new_colors;
+                        }
+                        doc.history.push(snap);
+                        doc.project.has_unsaved_changes = true;
+                        self.status_key = "app.status.skin_deleted";
                     }
-                    doc.history.push(snap);
-                    doc.project.has_unsaved_changes = true;
-                    self.status_key = "app.status.skin_deleted";
                 }
             }
         }
@@ -3559,19 +3749,21 @@ impl eframe::App for OniAnvilApp {
             &self.i18n,
             &mut self.pending_delete_palette_slot,
         ) {
-            if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
-                if doc.project.metadata.palette.colors.len() > 1
-                    && slot_idx < doc.project.metadata.palette.colors.len()
-                {
-                    let snap = doc.current_snapshot();
-                    doc.project.metadata.palette.colors.remove(slot_idx);
-                    for swap in &mut doc.project.metadata.palette.swaps {
-                        if slot_idx < swap.colors.len() {
-                            swap.colors.remove(slot_idx);
+            if let Some(doc_idx) = self.pending_delete_doc_id.and_then(|id| self.doc_index_by_id(id)) {
+                if let Some(doc) = self.documents.get_mut(doc_idx) {
+                    if doc.project.metadata.palette.colors.len() > 1
+                        && slot_idx < doc.project.metadata.palette.colors.len()
+                    {
+                        let snap = doc.current_snapshot();
+                        doc.project.metadata.palette.colors.remove(slot_idx);
+                        for swap in &mut doc.project.metadata.palette.swaps {
+                            if slot_idx < swap.colors.len() {
+                                swap.colors.remove(slot_idx);
+                            }
                         }
+                        doc.project.has_unsaved_changes = true;
+                        doc.history.push(snap);
                     }
-                    doc.project.has_unsaved_changes = true;
-                    doc.history.push(snap);
                 }
             }
         }
@@ -3581,19 +3773,21 @@ impl eframe::App for OniAnvilApp {
             &self.i18n,
             &mut self.pending_delete_pivot_point,
         ) {
-            if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
-                if pt_idx < doc.project.metadata.pivot.action_points.len() {
-                    let snap = doc.current_snapshot();
-                    doc.project.remove_action_point(pt_idx);
-                    if doc.preview.active_pivot_target == Some(pt_idx) {
-                        doc.preview.active_pivot_target = None;
-                    } else if let Some(cur) = doc.preview.active_pivot_target {
-                        if cur > pt_idx {
-                            doc.preview.active_pivot_target = Some(cur - 1);
+            if let Some(doc_idx) = self.pending_delete_doc_id.and_then(|id| self.doc_index_by_id(id)) {
+                if let Some(doc) = self.documents.get_mut(doc_idx) {
+                    if pt_idx < doc.project.metadata.pivot.action_points.len() {
+                        let snap = doc.current_snapshot();
+                        doc.project.remove_action_point(pt_idx);
+                        if doc.preview.active_pivot_target == Some(pt_idx) {
+                            doc.preview.active_pivot_target = None;
+                        } else if let Some(cur) = doc.preview.active_pivot_target {
+                            if cur > pt_idx {
+                                doc.preview.active_pivot_target = Some(cur - 1);
+                            }
                         }
+                        doc.project.has_unsaved_changes = true;
+                        doc.history.push(snap);
                     }
-                    doc.project.has_unsaved_changes = true;
-                    doc.history.push(snap);
                 }
             }
         }
@@ -3603,21 +3797,33 @@ impl eframe::App for OniAnvilApp {
             &self.i18n,
             &mut self.pending_delete_tag,
         ) {
-            if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
-                if t_idx < doc.project.metadata.tags.len() {
-                    let snap = doc.current_snapshot();
-                    doc.project.metadata.tags.remove(t_idx);
-                    if doc.preview.active_tag_index == Some(t_idx) {
-                        doc.preview.active_tag_index = None;
-                    } else if let Some(cur) = doc.preview.active_tag_index {
-                        if cur > t_idx {
-                            doc.preview.active_tag_index = Some(cur - 1);
+            if let Some(doc_idx) = self.pending_delete_doc_id.and_then(|id| self.doc_index_by_id(id)) {
+                if let Some(doc) = self.documents.get_mut(doc_idx) {
+                    if t_idx < doc.project.metadata.tags.len() {
+                        let snap = doc.current_snapshot();
+                        doc.project.metadata.tags.remove(t_idx);
+                        if doc.preview.active_tag_index == Some(t_idx) {
+                            doc.preview.active_tag_index = None;
+                        } else if let Some(cur) = doc.preview.active_tag_index {
+                            if cur > t_idx {
+                                doc.preview.active_tag_index = Some(cur - 1);
+                            }
                         }
+                        doc.project.has_unsaved_changes = true;
+                        doc.history.push(snap);
                     }
-                    doc.project.has_unsaved_changes = true;
-                    doc.history.push(snap);
                 }
             }
+        }
+
+        if self.pending_delete_frame.is_none()
+            && self.pending_delete_layer.is_none()
+            && self.pending_delete_skin.is_none()
+            && self.pending_delete_palette_slot.is_none()
+            && self.pending_delete_pivot_point.is_none()
+            && self.pending_delete_tag.is_none()
+        {
+            self.pending_delete_doc_id = None;
         }
 
         if let Some(path) = show_confirm_delete_recent_modal(
@@ -3650,12 +3856,17 @@ impl eframe::App for OniAnvilApp {
                                 Some(PendingAfterSave::CloseApp | PendingAfterSave::CloseDocThenApp(_))
                             );
                             self.pending_after_save = Some(if was_closing_app {
-                                PendingAfterSave::CloseDocThenApp(idx)
+                                PendingAfterSave::CloseDocThenApp(doc.id)
                             } else {
-                                PendingAfterSave::CloseDoc(idx)
+                                PendingAfterSave::CloseDoc(doc.id)
                             });
                             let should_force_dialog = doc.project.file_path.is_none();
-                            self.io.trigger_save(&doc.project, should_force_dialog, ctx.clone());
+                            self.io.trigger_save(
+                                doc.id,
+                                &doc.project,
+                                should_force_dialog,
+                                ctx.clone(),
+                            );
                         }
                     }
                     ConfirmCloseDocAction::DiscardAndClose => {
@@ -3762,12 +3973,14 @@ mod tests {
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
+            fx_preview_debounce_until: None,
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
             pack_atlas_modal: ExportPackedAtlasModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
             pending_after_save: None,
+            pending_delete_doc_id: None,
             pending_delete_frame: None,
             pending_delete_layer: None,
             pending_delete_skin: None,
@@ -3863,12 +4076,14 @@ mod tests {
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
+            fx_preview_debounce_until: None,
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
             pack_atlas_modal: ExportPackedAtlasModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
             pending_after_save: None,
+            pending_delete_doc_id: None,
             pending_delete_frame: None,
             pending_delete_layer: None,
             pending_delete_skin: None,
@@ -3971,12 +4186,14 @@ mod tests {
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
+            fx_preview_debounce_until: None,
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
             pack_atlas_modal: ExportPackedAtlasModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
             pending_after_save: None,
+            pending_delete_doc_id: None,
             pending_delete_frame: None,
             pending_delete_layer: None,
             pending_delete_skin: None,
@@ -4013,5 +4230,110 @@ mod tests {
         assert_eq!(cb.pixels.len(), 2);
         assert_eq!(app.tools.active_tool, ToolKind::Pencil);
         assert!(app.documents[0].renderer.selection.is_empty());
+    }
+
+    #[test]
+    fn test_io_events_route_by_doc_id_even_after_tab_switch() {
+        let proj0 = Project::new(ProjectMetadata::new_config("doc0".to_string(), 8, 8, 1, 1, None));
+        let proj1 = Project::new(ProjectMetadata::new_config("doc1".to_string(), 8, 8, 1, 1, None));
+        let doc0 = crate::model::document::ProjectDocument::new(proj0);
+        let doc1 = crate::model::document::ProjectDocument::new(proj1);
+        let doc1_id = doc1.id;
+
+        let mut app = OniAnvilApp {
+            i18n: I18n::new(crate::i18n::Language::English),
+            clipboard: None,
+            documents: vec![doc0, doc1],
+            active_doc_idx: 0, // Active tab switched away from doc1
+            pending_close_doc_idx: None,
+            settings: AppSettings::default(),
+            tools: ToolSettings::default(),
+            io: IoManager::new(),
+            autosave: AutosaveService::default(),
+            update_checker: crate::io::updater::UpdateChecker::default(),
+            wizard: NewProjectWizardState::default(),
+            regrid_modal: ReGridModalState::default(),
+            inbetween_modal: InbetweenModalState::default(),
+            resize9_modal: Resize9GridModalState::default(),
+            slicer_modal: SheetSlicerModalState::default(),
+            export_png_modal: ExportScaledPngModalState::default(),
+            export_gif_modal: ExportGifModalState::default(),
+            replace_color_modal: ReplaceColorModalState::default(),
+            color_adjust_modal: ColorAdjustModalState::default(),
+            modify_selection_modal: ModifySelectionModalState::default(),
+            outline_fx_modal: OutlineFxModalState::default(),
+            convolution_modal: ConvolutionModalState::default(),
+            remap_palette_modal: RemapPaletteModalState::default(),
+            extract_palette_modal: ExtractPaletteModalState::default(),
+            bake_sketch_modal: BakeSketchModalState::default(),
+            last_bake_sketch_preview_settings: None,
+            last_bake_sketch_preview_frame: None,
+            last_remap_palette_preview_action: None,
+            last_remap_palette_preview_frame: None,
+            last_remap_palette_preview_enabled: false,
+            last_replace_color_preview_action: None,
+            last_replace_color_preview_frame: None,
+            last_replace_color_preview_enabled: false,
+            last_color_adjust_preview_action: None,
+            last_color_adjust_preview_frame: None,
+            last_color_adjust_preview_enabled: false,
+            last_outline_fx_preview_action: None,
+            last_outline_fx_preview_frame: None,
+            last_outline_fx_preview_enabled: false,
+            last_convolution_preview_action: None,
+            last_convolution_preview_frame: None,
+            last_convolution_preview_enabled: false,
+            last_rotate_preview_action: None,
+            last_rotate_preview_frame: None,
+            last_rotate_preview_enabled: false,
+            fx_preview_debounce_until: None,
+            last_modify_selection_preview: None,
+            rotate_modal: RotateModalState::default(),
+            pack_atlas_modal: ExportPackedAtlasModalState::default(),
+            modal_preview_backup: None,
+            modal_selection_preview_backup: None,
+            pending_after_save: None,
+            pending_delete_doc_id: None,
+            pending_delete_frame: None,
+            pending_delete_layer: None,
+            pending_delete_skin: None,
+            pending_delete_palette_slot: None,
+            pending_delete_pivot_point: None,
+            pending_delete_tag: None,
+            pending_delete_recent: None,
+            show_right_dock: true,
+            show_bottom_dock: true,
+            show_about_modal: false,
+            show_hotkeys_modal: false,
+            show_confirm_exit_modal: false,
+            confirmed_exit: false,
+            app_theme: crate::theme::AppTheme::StudioDark,
+            status_key: "app.status.ready",
+            logo_texture: None,
+            last_window_title: String::new(),
+            enforced_min_window_size: false,
+        };
+
+        // Route palette update to inactive doc1 by doc_id
+        app.apply_io_event(
+            IoEvent::PaletteLoaded {
+                doc_id: doc1_id,
+                colors: vec![[11, 22, 33, 255]],
+            },
+            None,
+            None,
+        );
+        // Stale doc_id must be ignored harmlessly
+        app.apply_io_event(
+            IoEvent::PaletteLoaded {
+                doc_id: 9_999_999,
+                colors: vec![[99, 99, 99, 255]],
+            },
+            None,
+            None,
+        );
+
+        assert_eq!(app.documents[1].project.metadata.palette.colors, vec![[11, 22, 33, 255]]);
+        assert_ne!(app.documents[0].project.metadata.palette.colors, vec![[11, 22, 33, 255]]);
     }
 }

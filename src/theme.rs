@@ -532,8 +532,8 @@ impl AppTheme {
                 Color32::from_rgb(22, 92, 78),
                 Color32::from_rgb(10, 52, 44),
                 Color32::from_rgb(32, 120, 102),
-                Color32::from_rgb(45, 155, 132),
-                Color32::from_rgb(58, 180, 154),
+                Color32::from_rgb(38, 136, 116),
+                Color32::from_rgb(48, 162, 138),
                 Color32::from_rgb(16, 74, 62),
                 Color32::from_rgb(72, 255, 216),
                 Color32::from_rgb(180, 255, 235),
@@ -1529,9 +1529,9 @@ fn cached_desktop_fonts() -> &'static [CachedDesktopFont] {
             loaded.push(CachedDesktopFont {
                 key: "seguiemj",
                 data: std::sync::Arc::new(FontData::from_owned(bytes)),
-                insert_front_prop: true,
-                insert_front_mono: true,
-                push_both: false,
+                insert_front_prop: false,
+                insert_front_mono: false,
+                push_both: true,
             });
         }
 
@@ -1683,13 +1683,6 @@ pub fn setup_custom_fonts(ctx: &egui::Context) {
     }
 
     ctx.set_fonts(fonts);
-}
-
-/// Applies the default studio theme.
-#[allow(dead_code)]
-pub fn apply_studio_theme(ctx: &egui::Context) {
-    setup_custom_fonts(ctx);
-    AppTheme::StudioDark.apply(ctx);
 }
 
 /// Loads the application logo texture from embedded assets (`assets/icon.ico`).

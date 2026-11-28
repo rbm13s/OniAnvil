@@ -40,6 +40,10 @@ pub fn show_bottom_dock(
             let mut deferred_add_layer = false;
 
             // Row 1: Playback transport, FPS, Frame & Layer operations, and Hold multiplier
+            ScrollArea::horizontal()
+                .id_salt("bottom_timeline_transport_scroll")
+                .auto_shrink([false, true])
+                .show(ui, |ui| {
             ui.horizontal(|ui| {
                 ui.label(
                     egui::RichText::new(i18n.tr("timeline.title"))
@@ -233,6 +237,7 @@ pub fn show_bottom_dock(
                             .suffix("x"),
                     );
                 }
+            });
             });
 
             // Row 2: Frame Tags bar (inline editing + active tag filter selection)

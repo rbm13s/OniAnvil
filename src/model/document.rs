@@ -4,7 +4,12 @@ use crate::history::command::{HistorySnapshot, HistoryStack};
 use crate::model::project::Project;
 use crate::ui::right_dock::PreviewState;
 
+use std::sync::atomic::{AtomicU64, Ordering};
+
+static NEXT_DOC_ID: AtomicU64 = AtomicU64::new(1);
+
 pub struct ProjectDocument {
+    pub id: u64,
     pub project: Project,
     pub viewport: ViewportState,
     pub history: HistoryStack,
@@ -16,6 +21,7 @@ pub struct ProjectDocument {
 impl ProjectDocument {
     pub fn new(project: Project) -> Self {
         Self {
+            id: NEXT_DOC_ID.fetch_add(1, Ordering::Relaxed),
             project,
             viewport: ViewportState::default(),
             history: HistoryStack::new(),
@@ -39,7 +45,6 @@ impl ProjectDocument {
         self.renderer.cancel_transient_state();
         self.project.atlas_rgba = snap.atlas_rgba;
         self.project.metadata = snap.metadata;
-        self.project.ensure_layers_initialized();
         self.project.sync_active_layer();
         self.project.active_frame = snap
             .active_frame

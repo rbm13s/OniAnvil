@@ -180,6 +180,56 @@ impl SelectionMask {
         self.update_rect_bounds_from_pixels();
     }
 
+    fn clip_segment_to_rect(
+        p0: (i32, i32),
+        p1: (i32, i32),
+        min_x: f64,
+        min_y: f64,
+        max_x: f64,
+        max_y: f64,
+    ) -> Option<((i32, i32), (i32, i32))> {
+        let x0 = p0.0 as f64;
+        let y0 = p0.1 as f64;
+        let x1 = p1.0 as f64;
+        let y1 = p1.1 as f64;
+        let dx = x1 - x0;
+        let dy = y1 - y0;
+
+        let mut t0 = 0.0_f64;
+        let mut t1 = 1.0_f64;
+        let checks = [
+            (-dx, x0 - min_x),
+            (dx, max_x - x0),
+            (-dy, y0 - min_y),
+            (dy, max_y - y0),
+        ];
+        for (p, q) in checks {
+            if p == 0.0 {
+                if q < 0.0 {
+                    return None;
+                }
+            } else {
+                let r = q / p;
+                if p < 0.0 {
+                    if r > t1 {
+                        return None;
+                    }
+                    t0 = t0.max(r);
+                } else {
+                    if r < t0 {
+                        return None;
+                    }
+                    t1 = t1.min(r);
+                }
+            }
+        }
+        let cx0 = (x0 + t0 * dx).round() as i32;
+        let cy0 = (y0 + t0 * dy).round() as i32;
+        let cx1 = (x0 + t1 * dx).round() as i32;
+        let cy1 = (y0 + t1 * dy).round() as i32;
+        Some(((cx0, cy0), (cx1, cy1)))
+    }
+
     pub fn rasterize_polygon(polygon: &[(i32, i32)], max_w: u32, max_h: u32) -> HashSet<(i32, i32)> {
         let mut pixels = HashSet::new();
         if polygon.is_empty() {
@@ -198,95 +248,42 @@ impl SelectionMask {
             return pixels;
         }
 
-        let raw_min_x = polygon.iter().map(|p| p.0).min().unwrap_or(0);
-        let raw_max_x = polygon.iter().map(|p| p.0).max().unwrap_or(0);
-        let raw_min_y = polygon.iter().map(|p| p.1).min().unwrap_or(0);
-        let raw_max_y = polygon.iter().map(|p| p.1).max().unwrap_or(0);
-
-        let grid_min_x = raw_min_x.min(0) - 1;
-        let grid_max_x = raw_max_x.max(iw - 1) + 1;
-        let grid_min_y = raw_min_y.min(0) - 1;
-        let grid_max_y = raw_max_y.max(ih - 1) + 1;
-
-        let w = (grid_max_x - grid_min_x + 1) as usize;
-        let h = (grid_max_y - grid_min_y + 1) as usize;
-
-        if w == 0 || h == 0 || w.checked_mul(h).is_none_or(|size| size > 16_000_000) {
-            return pixels;
-        }
-
-        let mut is_boundary = vec![false; w * h];
         let n = polygon.len();
+        // Rasterize frame-clipped boundary segments first so degenerate/thin spans still include edges.
         for i in 0..n {
             let p0 = polygon[i];
             let p1 = polygon[(i + 1) % n];
-            for (bx, by) in bresenham_line(p0, p1) {
-                if bx >= grid_min_x && bx <= grid_max_x && by >= grid_min_y && by <= grid_max_y {
-                    let gx = (bx - grid_min_x) as usize;
-                    let gy = (by - grid_min_y) as usize;
-                    is_boundary[gy * w + gx] = true;
-                }
-            }
-        }
-
-        let mut visited = vec![false; w * h];
-        let mut stack = Vec::with_capacity(2 * (w + h));
-
-        for x in 0..w {
-            let top_idx = x;
-            if !is_boundary[top_idx] && !visited[top_idx] {
-                visited[top_idx] = true;
-                stack.push((x as i32, 0));
-            }
-            let bot_idx = (h - 1) * w + x;
-            if !is_boundary[bot_idx] && !visited[bot_idx] {
-                visited[bot_idx] = true;
-                stack.push((x as i32, (h - 1) as i32));
-            }
-        }
-        for y in 0..h {
-            let left_idx = y * w;
-            if !is_boundary[left_idx] && !visited[left_idx] {
-                visited[left_idx] = true;
-                stack.push((0, y as i32));
-            }
-            let right_idx = y * w + (w - 1);
-            if !is_boundary[right_idx] && !visited[right_idx] {
-                visited[right_idx] = true;
-                stack.push(((w - 1) as i32, y as i32));
-            }
-        }
-
-        while let Some((cx, cy)) = stack.pop() {
-            let neighbors = [
-                (cx + 1, cy),
-                (cx - 1, cy),
-                (cx, cy + 1),
-                (cx, cy - 1),
-            ];
-            for (nx, ny) in neighbors {
-                if nx >= 0 && nx < w as i32 && ny >= 0 && ny < h as i32 {
-                    let nidx = ny as usize * w + nx as usize;
-                    if !visited[nidx] && !is_boundary[nidx] {
-                        visited[nidx] = true;
-                        stack.push((nx, ny));
+            if let Some((cp0, cp1)) =
+                Self::clip_segment_to_rect(p0, p1, -1.0, -1.0, iw as f64, ih as f64)
+            {
+                for (bx, by) in bresenham_line(cp0, cp1) {
+                    if bx >= 0 && bx < iw && by >= 0 && by < ih {
+                        pixels.insert((bx, by));
                     }
                 }
             }
         }
 
-        for gy in 0..h {
-            let y = gy as i32 + grid_min_y;
-            if y < 0 || y >= ih {
-                continue;
-            }
-            for gx in 0..w {
-                let x = gx as i32 + grid_min_x;
-                if x < 0 || x >= iw {
-                    continue;
+        // Scanline even-odd fill strictly over frame rows 0..ih (never allocates outside frame bounds).
+        let mut intersections = Vec::with_capacity(n);
+        for y in 0..ih {
+            let sy = y as f64 + 0.5;
+            intersections.clear();
+            for i in 0..n {
+                let (x0, y0) = polygon[i];
+                let (x1, y1) = polygon[(i + 1) % n];
+                let y0f = y0 as f64;
+                let y1f = y1 as f64;
+                if (y0f > sy) != (y1f > sy) {
+                    let ix = x0 as f64 + (sy - y0f) * (x1 as f64 - x0 as f64) / (y1f - y0f);
+                    intersections.push(ix);
                 }
-                let idx = gy * w + gx;
-                if !visited[idx] {
+            }
+            intersections.sort_by(|a, b| a.total_cmp(b));
+            for [xl, xr] in intersections.as_chunks::<2>().0 {
+                let start_x = ((xl - 0.5).ceil() as i32).max(0);
+                let end_x = ((xr - 0.5).floor() as i32).min(iw - 1);
+                for x in start_x..=end_x {
                     pixels.insert((x, y));
                 }
             }
@@ -373,69 +370,88 @@ impl SelectionMask {
         start_y: i32,
         global_match: bool,
         tolerance: u8,
+        mode: SelectionMode,
     ) {
-        self.clear();
-        if start_x < 0
-            || start_y < 0
-            || (start_x as u32) >= region_w
-            || (start_y as u32) >= region_h
+        let mut matched = HashSet::new();
+        if start_x >= 0
+            && start_y >= 0
+            && (start_x as u32) < region_w
+            && (start_y as u32) < region_h
         {
-            return;
-        }
+            let ax0 = origin_x + start_x as u32;
+            let ay0 = origin_y + start_y as u32;
+            if ax0 < atlas_rgba.width() && ay0 < atlas_rgba.height() {
+                let target = *atlas_rgba.get_pixel(ax0, ay0);
 
-        let ax0 = origin_x + start_x as u32;
-        let ay0 = origin_y + start_y as u32;
-        if ax0 >= atlas_rgba.width() || ay0 >= atlas_rgba.height() {
-            return;
-        }
-
-        let target = *atlas_rgba.get_pixel(ax0, ay0);
-
-        if global_match {
-            for y in 0..(region_h as i32) {
-                for x in 0..(region_w as i32) {
-                    let px = origin_x + x as u32;
-                    let py = origin_y + y as u32;
-                    if px < atlas_rgba.width()
-                        && py < atlas_rgba.height()
-                        && color_matches(atlas_rgba.get_pixel(px, py).0, target.0, tolerance)
-                    {
-                        self.pixels.insert((x, y));
-                    }
-                }
-            }
-        } else {
-            let w = region_w as usize;
-            let h = region_h as usize;
-            let mut visited = vec![false; w * h];
-            let mut queue = VecDeque::new();
-
-            visited[(start_y as usize) * w + (start_x as usize)] = true;
-            queue.push_back((start_x, start_y));
-            self.pixels.insert((start_x, start_y));
-
-            while let Some((cx, cy)) = queue.pop_front() {
-                for (nx, ny) in [(cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)] {
-                    if nx >= 0
-                        && ny >= 0
-                        && (nx as u32) < region_w
-                        && (ny as u32) < region_h
-                    {
-                        let idx = (ny as usize) * w + (nx as usize);
-                        if !visited[idx] {
-                            let px = origin_x + nx as u32;
-                            let py = origin_y + ny as u32;
+                if global_match {
+                    for y in 0..(region_h as i32) {
+                        for x in 0..(region_w as i32) {
+                            let px = origin_x + x as u32;
+                            let py = origin_y + y as u32;
                             if px < atlas_rgba.width()
                                 && py < atlas_rgba.height()
-                                && color_matches(atlas_rgba.get_pixel(px, py).0, target.0, tolerance)
+                                && color_matches(
+                                    atlas_rgba.get_pixel(px, py).0,
+                                    target.0,
+                                    tolerance,
+                                )
                             {
-                                visited[idx] = true;
-                                self.pixels.insert((nx, ny));
-                                queue.push_back((nx, ny));
+                                matched.insert((x, y));
+                            }
+                        }
+                    }
+                } else {
+                    let w = region_w as usize;
+                    let h = region_h as usize;
+                    let mut visited = vec![false; w * h];
+                    let mut queue = VecDeque::new();
+
+                    visited[(start_y as usize) * w + (start_x as usize)] = true;
+                    queue.push_back((start_x, start_y));
+                    matched.insert((start_x, start_y));
+
+                    while let Some((cx, cy)) = queue.pop_front() {
+                        for (nx, ny) in [(cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)]
+                        {
+                            if nx >= 0
+                                && ny >= 0
+                                && (nx as u32) < region_w
+                                && (ny as u32) < region_h
+                            {
+                                let idx = (ny as usize) * w + (nx as usize);
+                                if !visited[idx] {
+                                    let px = origin_x + nx as u32;
+                                    let py = origin_y + ny as u32;
+                                    if px < atlas_rgba.width()
+                                        && py < atlas_rgba.height()
+                                        && color_matches(
+                                            atlas_rgba.get_pixel(px, py).0,
+                                            target.0,
+                                            tolerance,
+                                        )
+                                    {
+                                        visited[idx] = true;
+                                        matched.insert((nx, ny));
+                                        queue.push_back((nx, ny));
+                                    }
+                                }
                             }
                         }
                     }
                 }
+            }
+        }
+
+        match mode {
+            SelectionMode::Replace => self.pixels = matched,
+            SelectionMode::Add => self.pixels.extend(matched),
+            SelectionMode::Subtract => {
+                for p in matched {
+                    self.pixels.remove(&p);
+                }
+            }
+            SelectionMode::Intersect => {
+                self.pixels.retain(|p| matched.contains(p));
             }
         }
         self.update_rect_bounds_from_pixels();
@@ -826,5 +842,24 @@ mod tests {
         mask.modify_rect((0, 0), (10, 10), 16, 16, SelectionMode::Subtract);
         assert!(mask.is_empty());
         assert_eq!(mask.rect_bounds, None);
+    }
+
+    #[test]
+    fn test_lasso_far_out_of_bounds_and_magic_wand_modes() {
+        // Huge far-out-of-bounds lasso must still select inside frame
+        let huge = vec![(-50000, -50000), (50000, -50000), (50000, 50000), (-50000, 50000)];
+        let pts = SelectionMask::rasterize_polygon(&huge, 8, 8);
+        assert_eq!(pts.len(), 64);
+
+        let mut img = RgbaImage::from_pixel(4, 4, image::Rgba([0, 0, 0, 0]));
+        img.put_pixel(0, 0, image::Rgba([255, 0, 0, 255]));
+        img.put_pixel(2, 2, image::Rgba([0, 255, 0, 255]));
+        let mut mask = SelectionMask::default();
+        mask.select_magic_wand(&img, 0, 0, 4, 4, 0, 0, false, 0, SelectionMode::Replace);
+        assert!(mask.contains(0, 0));
+        mask.select_magic_wand(&img, 0, 0, 4, 4, 2, 2, false, 0, SelectionMode::Add);
+        assert!(mask.contains(0, 0) && mask.contains(2, 2));
+        mask.select_magic_wand(&img, 0, 0, 4, 4, 0, 0, false, 0, SelectionMode::Subtract);
+        assert!(!mask.contains(0, 0) && mask.contains(2, 2));
     }
 }

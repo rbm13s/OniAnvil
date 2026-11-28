@@ -250,8 +250,29 @@ impl AppSettings {
             }
             let json = serde_json::to_string_pretty(self)
                 .map_err(|e| format!("Failed to serialize settings: {}", e))?;
-            std::fs::write(&path, json)
-                .map_err(|e| format!("Failed to write settings to {}: {}", path.display(), e))?;
+            let tmp_path = path.with_extension("json.tmp");
+            let write_res = (|| -> std::io::Result<()> {
+                use std::io::Write as _;
+                let mut f = std::fs::File::create(&tmp_path)?;
+                f.write_all(json.as_bytes())?;
+                f.sync_all()
+            })();
+            if let Err(e) = write_res {
+                let _ = std::fs::remove_file(&tmp_path);
+                return Err(format!(
+                    "Failed to write settings to {}: {}",
+                    tmp_path.display(),
+                    e
+                ));
+            }
+            if let Err(e) = std::fs::rename(&tmp_path, &path) {
+                let _ = std::fs::remove_file(&tmp_path);
+                return Err(format!(
+                    "Failed to write settings to {}: {}",
+                    path.display(),
+                    e
+                ));
+            }
         }
 
         #[cfg(target_arch = "wasm32")]

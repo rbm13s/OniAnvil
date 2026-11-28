@@ -8,8 +8,12 @@ use std::sync::{Arc, Mutex};
 
 pub enum IoEvent {
     ProjectLoaded(Project),
-    ProjectSaved(Option<PathBuf>),
+    ProjectSaved {
+        doc_id: u64,
+        path: Option<PathBuf>,
+    },
     SingleFrameLoaded {
+        doc_id: u64,
         frame_index: usize,
         rgba: RgbaImage,
     },
@@ -17,6 +21,7 @@ pub enum IoEvent {
     FrameSequenceLoaded(Project),
     FrameSequenceExported,
     SketchLoaded {
+        doc_id: u64,
         rgba: RgbaImage,
         path_str: Option<String>,
         base64_png: String,
@@ -29,7 +34,10 @@ pub enum IoEvent {
         name: String,
         rgba: RgbaImage,
     },
-    PaletteLoaded(Vec<[u8; 4]>),
+    PaletteLoaded {
+        doc_id: u64,
+        colors: Vec<[u8; 4]>,
+    },
     PaletteSaved,
     ExportedPngSaved,
     ExportedGifSaved,
@@ -38,6 +46,26 @@ pub enum IoEvent {
     ExportedGodotTresSaved,
     SaveCancelled,
     Error(String),
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn sanitize_sketch_rel_path(rel: &str) -> Option<&Path> {
+    let p = Path::new(rel);
+    if rel.is_empty()
+        || p.is_absolute()
+        || p.components().any(|c| {
+            matches!(
+                c,
+                std::path::Component::ParentDir
+                    | std::path::Component::RootDir
+                    | std::path::Component::Prefix(_)
+            )
+        })
+    {
+        None
+    } else {
+        Some(p)
+    }
 }
 
 fn cmp_natural(a: &str, b: &str) -> std::cmp::Ordering {
@@ -340,28 +368,17 @@ impl IoManager {
         #[cfg(not(target_arch = "wasm32"))]
         if project.sketch_rgba.is_none() {
             if let Some(rel) = &project.metadata.sketch.relative_path {
-                let candidate = PathBuf::from(rel);
-                let resolved = if candidate.is_absolute() {
-                    Some(candidate)
-                } else if let Some(parent) = file_path.as_ref().and_then(|p| p.parent()) {
-                    let project_rel = parent.join(rel);
+                if let (Some(parent), Some(safe_rel)) = (
+                    file_path.as_ref().and_then(|p| p.parent()),
+                    sanitize_sketch_rel_path(rel),
+                ) {
+                    let project_rel = parent.join(safe_rel);
                     if project_rel.exists() {
-                        Some(project_rel)
-                    } else if candidate.exists() {
-                        Some(candidate)
-                    } else {
-                        None
-                    }
-                } else if candidate.exists() {
-                    Some(candidate)
-                } else {
-                    None
-                };
-                if let Some(sketch_path) = resolved {
-                    if let Ok(bytes) = std::fs::read(&sketch_path) {
-                        if let Ok(sketch_img) = Self::decode_image_bytes(&bytes) {
-                            project.sketch_rgba = Some(sketch_img);
-                            project.sketch_dirty = true;
+                        if let Ok(bytes) = std::fs::read(&project_rel) {
+                            if let Ok(sketch_img) = Self::decode_image_bytes(&bytes) {
+                                project.sketch_rgba = Some(sketch_img);
+                                project.sketch_dirty = true;
+                            }
                         }
                     }
                 }
@@ -371,7 +388,7 @@ impl IoManager {
         Ok(project)
     }
 
-    pub fn trigger_load_sketch_dialog(&self, ctx: egui::Context) {
+    pub fn trigger_load_sketch_dialog(&self, doc_id: u64, ctx: egui::Context) {
         #[cfg(not(target_arch = "wasm32"))]
         {
             if let Some(path) = rfd::FileDialog::new()
@@ -386,6 +403,7 @@ impl IoManager {
                 }) {
                     Ok((rgba, base64_png)) => {
                         self.push_event(IoEvent::SketchLoaded {
+                            doc_id,
                             rgba,
                             path_str: Some(path.to_string_lossy().to_string()),
                             base64_png,
@@ -415,6 +433,7 @@ impl IoManager {
                     }) {
                         Ok((rgba, base64_png)) => {
                             io_clone.push_event(IoEvent::SketchLoaded {
+                                doc_id,
                                 rgba,
                                 path_str: Some(name),
                                 base64_png,
@@ -481,7 +500,56 @@ impl IoManager {
         }
     }
 
-    pub fn trigger_save(&self, project: &Project, force_dialog: bool, ctx: egui::Context) {
+    fn populate_embedded_media(
+        meta: &mut ProjectMetadata,
+        project: &Project,
+    ) -> Result<(), String> {
+        if meta.layers.len() > 1 {
+            let active_idx = project
+                .metadata
+                .active_layer
+                .min(meta.layers.len().saturating_sub(1));
+            for (idx, layer) in meta.layers.iter_mut().enumerate() {
+                let src_opt = if idx == active_idx {
+                    Some(&project.atlas_rgba)
+                } else {
+                    layer.layer_rgba.as_ref()
+                };
+                if let Some(img) = src_opt {
+                    let l_png = Self::encode_png_bytes(img).map_err(|e| {
+                        format!("Failed to encode layer '{}': {}", layer.name, e)
+                    })?;
+                    layer.embedded_base64 =
+                        Some(base64::engine::general_purpose::STANDARD.encode(l_png));
+                }
+            }
+        } else {
+            for layer in &mut meta.layers {
+                layer.embedded_base64 = None;
+            }
+        }
+        if meta.sketch.embed_in_json {
+            if meta.sketch.embedded_base64.is_none() {
+                if let Some(sketch_img) = &project.sketch_rgba {
+                    let s_png = Self::encode_png_bytes(sketch_img)
+                        .map_err(|e| format!("Failed to encode sketch: {}", e))?;
+                    meta.sketch.embedded_base64 =
+                        Some(base64::engine::general_purpose::STANDARD.encode(s_png));
+                }
+            }
+        } else {
+            meta.sketch.embedded_base64 = None;
+        }
+        Ok(())
+    }
+
+    pub fn trigger_save(
+        &self,
+        doc_id: u64,
+        project: &Project,
+        force_dialog: bool,
+        ctx: egui::Context,
+    ) {
         #[cfg(not(target_arch = "wasm32"))]
         {
             let should_show_dialog = force_dialog || project.file_path.is_none();
@@ -504,7 +572,10 @@ impl IoManager {
 
             if let Some(png_path) = resolved_path {
                 match Self::save_to_native_path(project, &png_path) {
-                    Ok(()) => self.push_event(IoEvent::ProjectSaved(Some(png_path))),
+                    Ok(()) => self.push_event(IoEvent::ProjectSaved {
+                        doc_id,
+                        path: Some(png_path),
+                    }),
                     Err(err) => self.push_event(IoEvent::Error(err)),
                 }
                 ctx.request_repaint();
@@ -521,36 +592,8 @@ impl IoManager {
             let composited = project.composited_atlas_rgba();
             let png_res = Self::encode_png_bytes(&composited);
             let mut meta_clone = project.metadata.clone();
-            if meta_clone.layers.len() > 1 {
-                let active_idx = project
-                    .metadata
-                    .active_layer
-                    .min(meta_clone.layers.len().saturating_sub(1));
-                for (idx, layer) in meta_clone.layers.iter_mut().enumerate() {
-                    let src_opt = if idx == active_idx {
-                        Some(&project.atlas_rgba)
-                    } else {
-                        layer.layer_rgba.as_ref()
-                    };
-                    if let Some(img) = src_opt {
-                        if let Ok(l_png) = Self::encode_png_bytes(img) {
-                            layer.embedded_base64 =
-                                Some(base64::engine::general_purpose::STANDARD.encode(l_png));
-                        }
-                    }
-                }
-            } else {
-                for layer in &mut meta_clone.layers {
-                    layer.embedded_base64 = None;
-                }
-            }
-            if let Some(sketch_img) = &project.sketch_rgba {
-                if let Ok(s_png) = Self::encode_png_bytes(sketch_img) {
-                    meta_clone.sketch.embedded_base64 =
-                        Some(base64::engine::general_purpose::STANDARD.encode(s_png));
-                }
-            }
-            let json_res = serde_json::to_vec_pretty(&meta_clone).map_err(|e| e.to_string());
+            let json_res = Self::populate_embedded_media(&mut meta_clone, project)
+                .and_then(|()| serde_json::to_vec_pretty(&meta_clone).map_err(|e| e.to_string()));
             let base_name = project.metadata.project_name.clone();
 
             wasm_bindgen_futures::spawn_local(async move {
@@ -569,7 +612,7 @@ impl IoManager {
                                 Err(e) => write_err = Some(e.to_string()),
                             }
                         }
-                        if write_err.is_none() {
+                        if saved_png && write_err.is_none() {
                             if let Some(handle) = rfd::AsyncFileDialog::new()
                                 .set_file_name(format!("{}.onianvil.json", base_name))
                                 .save_file()
@@ -584,7 +627,10 @@ impl IoManager {
                         if let Some(err) = write_err {
                             io_clone.push_event(IoEvent::Error(err));
                         } else if saved_png && saved_json {
-                            io_clone.push_event(IoEvent::ProjectSaved(None));
+                            io_clone.push_event(IoEvent::ProjectSaved {
+                                doc_id,
+                                path: None,
+                            });
                         } else {
                             io_clone.push_event(IoEvent::SaveCancelled);
                         }
@@ -599,7 +645,7 @@ impl IoManager {
         }
     }
 
-    pub fn handle_dropped_files(&self, dropped: &[egui::DroppedFileHandle]) {
+    pub fn handle_dropped_files(&self, dropped: &[egui::DroppedFileHandle], ctx: egui::Context) {
         if dropped.is_empty() {
             return;
         }
@@ -638,6 +684,7 @@ impl IoManager {
                 }
                 if let Some(proj) = Project::from_frame_sequence(base_name, &frames) {
                     self.push_event(IoEvent::FrameSequenceLoaded(proj));
+                    ctx.request_repaint();
                     return;
                 }
             }
@@ -647,12 +694,14 @@ impl IoManager {
                 if path.is_file() {
                     if let Ok(project) = Self::load_from_native_path(path) {
                         self.push_event(IoEvent::ProjectLoaded(project));
+                        ctx.request_repaint();
                         return;
                     }
                 } else if let Ok(bytes) = file.bytes() {
                     let name = file.path().file_name().and_then(|s| s.to_str()).unwrap_or("image.png");
                     if let Ok(project) = Self::build_project_from_bytes(&bytes, None, Some(PathBuf::from(name))) {
                         self.push_event(IoEvent::ProjectLoaded(project));
+                        ctx.request_repaint();
                         return;
                     }
                 }
@@ -661,20 +710,86 @@ impl IoManager {
 
         #[cfg(target_arch = "wasm32")]
         {
-            for file in dropped {
-                let f = file.clone();
-                let io_clone = self.clone();
-                let name = f.path().to_string_lossy().to_string();
-                wasm_bindgen_futures::spawn_local(async move {
+            let files: Vec<egui::DroppedFileHandle> = dropped.to_vec();
+            let io_clone = self.clone();
+            wasm_bindgen_futures::spawn_local(async move {
+                let mut pngs: Vec<(String, Vec<u8>)> = Vec::new();
+                let mut jsons: Vec<(String, Vec<u8>)> = Vec::new();
+                for f in files {
+                    let name = f.path().to_string_lossy().to_string();
                     if let Ok(bytes) = f.bytes_async().await {
-                        if name.to_lowercase().ends_with(".png") {
-                            if let Ok(project) = Self::build_project_from_bytes(&bytes, None, Some(PathBuf::from(name))) {
-                                io_clone.push_event(IoEvent::ProjectLoaded(project));
+                        let lower = name.to_lowercase();
+                        if lower.ends_with(".png") {
+                            pngs.push((name, bytes));
+                        } else if lower.ends_with(".json") {
+                            jsons.push((name, bytes));
+                        }
+                    }
+                }
+
+                if pngs.len() > 1 {
+                    pngs.sort_by(|a, b| cmp_natural(&a.0, &b.0));
+                    let first_stem = Path::new(&pngs[0].0)
+                        .file_stem()
+                        .and_then(|s| s.to_str())
+                        .unwrap_or("anim");
+                    let base_name = derive_sequence_base_name(first_stem);
+                    let mut frames = Vec::with_capacity(pngs.len());
+                    for (_, bytes) in &pngs {
+                        match Self::decode_png_bytes(bytes) {
+                            Ok(rgba) => frames.push(rgba),
+                            Err(e) => {
+                                io_clone.push_event(IoEvent::Error(e));
+                                ctx.request_repaint();
+                                return;
                             }
                         }
                     }
-                });
-            }
+                    if let Some(proj) = Project::from_frame_sequence(base_name, &frames) {
+                        io_clone.push_event(IoEvent::FrameSequenceLoaded(proj));
+                    } else {
+                        io_clone.push_event(IoEvent::Error(
+                            "No valid PNG frames dropped".to_string(),
+                        ));
+                    }
+                    ctx.request_repaint();
+                    return;
+                }
+
+                if let Some((png_name, png_bytes)) = pngs.into_iter().next() {
+                    let expected_companion = Self::companion_json_path(Path::new(&png_name))
+                        .to_string_lossy()
+                        .to_lowercase();
+                    let png_stem = Path::new(&png_name)
+                        .file_stem()
+                        .and_then(|s| s.to_str())
+                        .map(|s| s.to_lowercase())
+                        .unwrap_or_default();
+                    let json_bytes = jsons
+                        .iter()
+                        .find(|(jn, _)| jn.to_lowercase() == expected_companion)
+                        .or_else(|| {
+                            jsons.iter().find(|(jn, _)| {
+                                Path::new(jn)
+                                    .file_stem()
+                                    .and_then(|s| s.to_str())
+                                    .is_some_and(|s| s.to_lowercase() == png_stem)
+                            })
+                        })
+                        .or_else(|| (jsons.len() == 1).then(|| &jsons[0]))
+                        .map(|(_, b)| b.as_slice());
+
+                    match Self::build_project_from_bytes(
+                        &png_bytes,
+                        json_bytes,
+                        Some(PathBuf::from(png_name)),
+                    ) {
+                        Ok(project) => io_clone.push_event(IoEvent::ProjectLoaded(project)),
+                        Err(e) => io_clone.push_event(IoEvent::Error(e)),
+                    }
+                    ctx.request_repaint();
+                }
+            });
         }
     }
 
@@ -723,51 +838,21 @@ impl IoManager {
 
         let mut meta_to_save = project.metadata.clone();
         meta_to_save.project_name = Self::project_name_from_path(png_path);
-        if meta_to_save.layers.len() > 1 {
-            let active_idx = project
-                .metadata
-                .active_layer
-                .min(meta_to_save.layers.len().saturating_sub(1));
-            for (idx, layer) in meta_to_save.layers.iter_mut().enumerate() {
-                let src_opt = if idx == active_idx {
-                    Some(&project.atlas_rgba)
-                } else {
-                    layer.layer_rgba.as_ref()
-                };
-                if let Some(img) = src_opt {
-                    if let Ok(l_png) = Self::encode_png_bytes(img) {
-                        layer.embedded_base64 =
-                            Some(base64::engine::general_purpose::STANDARD.encode(l_png));
-                    }
-                }
-            }
-        } else {
-            for layer in &mut meta_to_save.layers {
-                layer.embedded_base64 = None;
-            }
-        }
-        if meta_to_save.sketch.embed_in_json {
-            if meta_to_save.sketch.embedded_base64.is_none() {
-                if let Some(sketch_img) = &project.sketch_rgba {
-                    if let Ok(s_png) = Self::encode_png_bytes(sketch_img) {
-                        meta_to_save.sketch.embedded_base64 =
-                            Some(base64::engine::general_purpose::STANDARD.encode(s_png));
-                    }
-                }
-            }
-        } else {
-            meta_to_save.sketch.embedded_base64 = None;
-        }
+        Self::populate_embedded_media(&mut meta_to_save, project)?;
 
-        // Convert absolute sketch path to relative path if in the same folder
+        // Convert absolute sketch path to relative path if in the same folder; clear unsafe paths.
         if let (Some(parent), Some(rel_str)) = (
             png_path.parent(),
             meta_to_save.sketch.relative_path.clone(),
         ) {
             let sp = Path::new(&rel_str);
-            if let Ok(stripped) = sp.strip_prefix(parent) {
-                meta_to_save.sketch.relative_path =
-                    Some(stripped.to_string_lossy().to_string());
+            if sp.is_absolute() {
+                meta_to_save.sketch.relative_path = sp
+                    .strip_prefix(parent)
+                    .ok()
+                    .map(|stripped| stripped.to_string_lossy().to_string());
+            } else if sanitize_sketch_rel_path(&rel_str).is_none() {
+                meta_to_save.sketch.relative_path = None;
             }
         }
 
@@ -904,7 +989,12 @@ impl IoManager {
         }
     }
 
-    pub fn trigger_import_single_frame_dialog(&self, frame_index: usize, ctx: egui::Context) {
+    pub fn trigger_import_single_frame_dialog(
+        &self,
+        doc_id: u64,
+        frame_index: usize,
+        ctx: egui::Context,
+    ) {
         #[cfg(not(target_arch = "wasm32"))]
         {
             if let Some(path) = rfd::FileDialog::new()
@@ -915,9 +1005,11 @@ impl IoManager {
                     .map_err(|e| e.to_string())
                     .and_then(|b| Self::decode_png_bytes(&b))
                 {
-                    Ok(rgba) => {
-                        self.push_event(IoEvent::SingleFrameLoaded { frame_index, rgba })
-                    }
+                    Ok(rgba) => self.push_event(IoEvent::SingleFrameLoaded {
+                        doc_id,
+                        frame_index,
+                        rgba,
+                    }),
                     Err(err) => self.push_event(IoEvent::Error(err)),
                 }
                 ctx.request_repaint();
@@ -935,8 +1027,11 @@ impl IoManager {
                 {
                     let data = file.read().await;
                     match Self::decode_png_bytes(&data) {
-                        Ok(rgba) => io_clone
-                            .push_event(IoEvent::SingleFrameLoaded { frame_index, rgba }),
+                        Ok(rgba) => io_clone.push_event(IoEvent::SingleFrameLoaded {
+                            doc_id,
+                            frame_index,
+                            rgba,
+                        }),
                         Err(err) => io_clone.push_event(IoEvent::Error(err)),
                     }
                     ctx.request_repaint();
@@ -955,15 +1050,22 @@ impl IoManager {
 
         #[cfg(not(target_arch = "wasm32"))]
         {
-            if let Ok(png_bytes) = png_res {
-                if let Some(path) = rfd::FileDialog::new()
-                    .set_file_name(default_name)
-                    .add_filter("Frame PNG", &["png"])
-                    .save_file()
-                {
-                    if std::fs::write(path, png_bytes).is_ok() {
-                        self.push_event(IoEvent::SingleFrameExported);
+            match png_res {
+                Ok(png_bytes) => {
+                    if let Some(path) = rfd::FileDialog::new()
+                        .set_file_name(default_name)
+                        .add_filter("Frame PNG", &["png"])
+                        .save_file()
+                    {
+                        match std::fs::write(path, png_bytes) {
+                            Ok(()) => self.push_event(IoEvent::SingleFrameExported),
+                            Err(e) => self.push_event(IoEvent::Error(e.to_string())),
+                        }
+                        ctx.request_repaint();
                     }
+                }
+                Err(e) => {
+                    self.push_event(IoEvent::Error(e));
                     ctx.request_repaint();
                 }
             }
@@ -974,15 +1076,22 @@ impl IoManager {
             let io_clone = self.clone();
             let file_name = default_name.to_string();
             wasm_bindgen_futures::spawn_local(async move {
-                if let Ok(png_bytes) = png_res {
-                    if let Some(handle) = rfd::AsyncFileDialog::new()
-                        .set_file_name(&file_name)
-                        .save_file()
-                        .await
-                    {
-                        if handle.write(&png_bytes).await.is_ok() {
-                            io_clone.push_event(IoEvent::SingleFrameExported);
+                match png_res {
+                    Ok(png_bytes) => {
+                        if let Some(handle) = rfd::AsyncFileDialog::new()
+                            .set_file_name(&file_name)
+                            .save_file()
+                            .await
+                        {
+                            match handle.write(&png_bytes).await {
+                                Ok(()) => io_clone.push_event(IoEvent::SingleFrameExported),
+                                Err(e) => io_clone.push_event(IoEvent::Error(e.to_string())),
+                            }
+                            ctx.request_repaint();
                         }
+                    }
+                    Err(e) => {
+                        io_clone.push_event(IoEvent::Error(e));
                         ctx.request_repaint();
                     }
                 }
@@ -1123,25 +1232,42 @@ impl IoManager {
             let io_clone = self.clone();
             let base_stem = project.metadata.project_name.clone();
             wasm_bindgen_futures::spawn_local(async move {
+                let mut all_ok = true;
                 for (i, frame_img) in frames.iter().enumerate() {
-                    if let Ok(png_bytes) = Self::encode_png_bytes(frame_img) {
-                        let fname = format!("{}{}.png", base_stem, i + 1);
-                        if let Some(handle) = rfd::AsyncFileDialog::new()
-                            .set_file_name(&fname)
-                            .save_file()
-                            .await
-                        {
-                            let _ = handle.write(&png_bytes).await;
+                    match Self::encode_png_bytes(frame_img) {
+                        Ok(png_bytes) => {
+                            let fname = format!("{}{}.png", base_stem, i + 1);
+                            if let Some(handle) = rfd::AsyncFileDialog::new()
+                                .set_file_name(&fname)
+                                .save_file()
+                                .await
+                            {
+                                if let Err(e) = handle.write(&png_bytes).await {
+                                    io_clone.push_event(IoEvent::Error(e.to_string()));
+                                    all_ok = false;
+                                    break;
+                                }
+                            } else {
+                                all_ok = false;
+                                break;
+                            }
+                        }
+                        Err(e) => {
+                            io_clone.push_event(IoEvent::Error(e));
+                            all_ok = false;
+                            break;
                         }
                     }
                 }
-                io_clone.push_event(IoEvent::FrameSequenceExported);
+                if all_ok {
+                    io_clone.push_event(IoEvent::FrameSequenceExported);
+                }
                 ctx.request_repaint();
             });
         }
     }
 
-    pub fn trigger_import_palette_dialog(&self, ctx: egui::Context) {
+    pub fn trigger_import_palette_dialog(&self, doc_id: u64, ctx: egui::Context) {
         use crate::model::palette::parse_palette_text;
 
         #[cfg(not(target_arch = "wasm32"))]
@@ -1187,10 +1313,28 @@ impl IoManager {
                                     )));
                                 }
                             }
-                        } else if let Ok(text) = String::from_utf8(bytes) {
-                            let cols = parse_palette_text(&text);
-                            if !cols.is_empty() {
-                                self.push_event(IoEvent::PaletteLoaded(cols));
+                        } else {
+                            match String::from_utf8(bytes) {
+                                Ok(text) => {
+                                    let cols = parse_palette_text(&text);
+                                    if cols.is_empty() {
+                                        self.push_event(IoEvent::Error(
+                                            "Palette file contains no recognizable colors"
+                                                .to_string(),
+                                        ));
+                                    } else {
+                                        self.push_event(IoEvent::PaletteLoaded {
+                                            doc_id,
+                                            colors: cols,
+                                        });
+                                    }
+                                }
+                                Err(e) => {
+                                    self.push_event(IoEvent::Error(format!(
+                                        "Failed to read palette text as UTF-8: {}",
+                                        e
+                                    )));
+                                }
                             }
                         }
                     }
@@ -1237,10 +1381,27 @@ impl IoManager {
                                 )));
                             }
                         }
-                    } else if let Ok(text) = String::from_utf8(bytes) {
-                        let cols = parse_palette_text(&text);
-                        if !cols.is_empty() {
-                            io_clone.push_event(IoEvent::PaletteLoaded(cols));
+                    } else {
+                        match String::from_utf8(bytes) {
+                            Ok(text) => {
+                                let cols = parse_palette_text(&text);
+                                if cols.is_empty() {
+                                    io_clone.push_event(IoEvent::Error(
+                                        "Palette file contains no recognizable colors".to_string(),
+                                    ));
+                                } else {
+                                    io_clone.push_event(IoEvent::PaletteLoaded {
+                                        doc_id,
+                                        colors: cols,
+                                    });
+                                }
+                            }
+                            Err(e) => {
+                                io_clone.push_event(IoEvent::Error(format!(
+                                    "Failed to read palette text as UTF-8: {}",
+                                    e
+                                )));
+                            }
                         }
                     }
                     ctx.request_repaint();
@@ -1441,8 +1602,9 @@ impl IoManager {
                 .add_filter("Aseprite File (.aseprite, .ase)", &["aseprite", "ase"])
                 .save_file()
             {
-                if std::fs::write(path, ase_bytes).is_ok() {
-                    self.push_event(IoEvent::ExportedAsepriteSaved);
+                match std::fs::write(path, ase_bytes) {
+                    Ok(()) => self.push_event(IoEvent::ExportedAsepriteSaved),
+                    Err(e) => self.push_event(IoEvent::Error(e.to_string())),
                 }
                 ctx.request_repaint();
             }
@@ -1457,8 +1619,9 @@ impl IoManager {
                     .save_file()
                     .await
                 {
-                    if handle.write(&ase_bytes).await.is_ok() {
-                        io_clone.push_event(IoEvent::ExportedAsepriteSaved);
+                    match handle.write(&ase_bytes).await {
+                        Ok(()) => io_clone.push_event(IoEvent::ExportedAsepriteSaved),
+                        Err(e) => io_clone.push_event(IoEvent::Error(e.to_string())),
                     }
                     ctx.request_repaint();
                 }
@@ -1470,10 +1633,18 @@ impl IoManager {
         use crate::io::export::encode_godot_sprite_frames_tres;
         let default_name = format!("{}.tres", project.metadata.project_name);
         let composited = project.composited_atlas_rgba();
-        let png_bytes_opt = Self::encode_png_bytes(&composited).ok();
+        let png_res = Self::encode_png_bytes(&composited);
 
         #[cfg(not(target_arch = "wasm32"))]
         {
+            let png_bytes = match png_res {
+                Ok(b) => b,
+                Err(e) => {
+                    self.push_event(IoEvent::Error(e));
+                    ctx.request_repaint();
+                    return;
+                }
+            };
             if let Some(path) = rfd::FileDialog::new()
                 .set_file_name(&default_name)
                 .add_filter("Godot SpriteFrames (.tres)", &["tres"])
@@ -1487,13 +1658,11 @@ impl IoManager {
                 let tres_text = encode_godot_sprite_frames_tres(project, &tex_res);
                 match std::fs::write(&path, tres_text) {
                     Ok(()) => {
-                        if let Some(png_bytes) = png_bytes_opt {
-                            let png_path = path.with_extension("png");
-                            if let Err(e) = std::fs::write(png_path, png_bytes) {
-                                self.push_event(IoEvent::Error(e.to_string()));
-                                ctx.request_repaint();
-                                return;
-                            }
+                        let png_path = path.with_extension("png");
+                        if let Err(e) = std::fs::write(png_path, png_bytes) {
+                            self.push_event(IoEvent::Error(e.to_string()));
+                            ctx.request_repaint();
+                            return;
                         }
                         self.push_event(IoEvent::ExportedGodotTresSaved);
                     }
@@ -1505,18 +1674,40 @@ impl IoManager {
 
         #[cfg(target_arch = "wasm32")]
         {
-            let _ = png_bytes_opt;
-            let default_tex = format!("res://{}.png", project.metadata.project_name);
+            let png_name = format!("{}.png", project.metadata.project_name);
+            let default_tex = format!("res://{png_name}");
             let tres_text = encode_godot_sprite_frames_tres(project, &default_tex);
             let io_clone = self.clone();
             wasm_bindgen_futures::spawn_local(async move {
+                let png_bytes = match png_res {
+                    Ok(b) => b,
+                    Err(e) => {
+                        io_clone.push_event(IoEvent::Error(e));
+                        ctx.request_repaint();
+                        return;
+                    }
+                };
                 if let Some(handle) = rfd::AsyncFileDialog::new()
                     .set_file_name(&default_name)
                     .save_file()
                     .await
                 {
-                    if handle.write(tres_text.as_bytes()).await.is_ok() {
-                        io_clone.push_event(IoEvent::ExportedGodotTresSaved);
+                    if let Err(e) = handle.write(tres_text.as_bytes()).await {
+                        io_clone.push_event(IoEvent::Error(e.to_string()));
+                        ctx.request_repaint();
+                        return;
+                    }
+                    if let Some(png_handle) = rfd::AsyncFileDialog::new()
+                        .set_file_name(&png_name)
+                        .save_file()
+                        .await
+                    {
+                        match png_handle.write(&png_bytes).await {
+                            Ok(()) => io_clone.push_event(IoEvent::ExportedGodotTresSaved),
+                            Err(e) => io_clone.push_event(IoEvent::Error(e.to_string())),
+                        }
+                    } else {
+                        io_clone.push_event(IoEvent::SaveCancelled);
                     }
                     ctx.request_repaint();
                 }
@@ -1531,8 +1722,6 @@ impl IoManager {
         json_text: String,
         ctx: egui::Context,
     ) {
-        #[cfg(target_arch = "wasm32")]
-        let _ = json_text;
         let file_name = format!("{}_packed.png", default_name);
         #[cfg(not(target_arch = "wasm32"))]
         {
@@ -1541,10 +1730,29 @@ impl IoManager {
                 .add_filter("PNG Image (.png)", &["png"])
                 .save_file()
             {
-                if std::fs::write(&path, png_bytes).is_ok() {
-                    let json_path = path.with_extension("json");
-                    let _ = std::fs::write(json_path, json_text);
-                    self.push_event(IoEvent::ExportedPngSaved);
+                let mut final_json = json_text;
+                if let Some(actual_png_name) = path.file_name().and_then(|s| s.to_str()) {
+                    if let Ok(mut val) = serde_json::from_str::<serde_json::Value>(&final_json) {
+                        if let Some(meta_obj) = val.get_mut("meta").and_then(|m| m.as_object_mut()) {
+                            meta_obj.insert(
+                                "image".to_string(),
+                                serde_json::Value::String(actual_png_name.to_string()),
+                            );
+                            if let Ok(updated) = serde_json::to_string_pretty(&val) {
+                                final_json = updated;
+                            }
+                        }
+                    }
+                }
+                match std::fs::write(&path, png_bytes) {
+                    Ok(()) => {
+                        let json_path = path.with_extension("json");
+                        match std::fs::write(json_path, final_json) {
+                            Ok(()) => self.push_event(IoEvent::ExportedPngSaved),
+                            Err(e) => self.push_event(IoEvent::Error(e.to_string())),
+                        }
+                    }
+                    Err(e) => self.push_event(IoEvent::Error(e.to_string())),
                 }
                 ctx.request_repaint();
             }
@@ -1552,6 +1760,7 @@ impl IoManager {
 
         #[cfg(target_arch = "wasm32")]
         {
+            let json_file_name = format!("{}_packed.json", default_name);
             let io_clone = self.clone();
             wasm_bindgen_futures::spawn_local(async move {
                 if let Some(handle) = rfd::AsyncFileDialog::new()
@@ -1559,8 +1768,22 @@ impl IoManager {
                     .save_file()
                     .await
                 {
-                    if handle.write(&png_bytes).await.is_ok() {
-                        io_clone.push_event(IoEvent::ExportedPngSaved);
+                    if let Err(e) = handle.write(&png_bytes).await {
+                        io_clone.push_event(IoEvent::Error(e.to_string()));
+                        ctx.request_repaint();
+                        return;
+                    }
+                    if let Some(json_handle) = rfd::AsyncFileDialog::new()
+                        .set_file_name(&json_file_name)
+                        .save_file()
+                        .await
+                    {
+                        match json_handle.write(json_text.as_bytes()).await {
+                            Ok(()) => io_clone.push_event(IoEvent::ExportedPngSaved),
+                            Err(e) => io_clone.push_event(IoEvent::Error(e.to_string())),
+                        }
+                    } else {
+                        io_clone.push_event(IoEvent::SaveCancelled);
                     }
                     ctx.request_repaint();
                 }
@@ -1581,8 +1804,9 @@ impl IoManager {
                 .add_filter("PNG Image", &["png"])
                 .save_file()
             {
-                if std::fs::write(path, png_bytes).is_ok() {
-                    self.push_event(IoEvent::ExportedPngSaved);
+                match std::fs::write(path, png_bytes) {
+                    Ok(()) => self.push_event(IoEvent::ExportedPngSaved),
+                    Err(e) => self.push_event(IoEvent::Error(e.to_string())),
                 }
                 ctx.request_repaint();
             }
@@ -1598,8 +1822,9 @@ impl IoManager {
                     .save_file()
                     .await
                 {
-                    if handle.write(&png_bytes).await.is_ok() {
-                        io_clone.push_event(IoEvent::ExportedPngSaved);
+                    match handle.write(&png_bytes).await {
+                        Ok(()) => io_clone.push_event(IoEvent::ExportedPngSaved),
+                        Err(e) => io_clone.push_event(IoEvent::Error(e.to_string())),
                     }
                     ctx.request_repaint();
                 }
@@ -1620,8 +1845,9 @@ impl IoManager {
                 .add_filter("Animated GIF", &["gif"])
                 .save_file()
             {
-                if std::fs::write(path, gif_bytes).is_ok() {
-                    self.push_event(IoEvent::ExportedGifSaved);
+                match std::fs::write(path, gif_bytes) {
+                    Ok(()) => self.push_event(IoEvent::ExportedGifSaved),
+                    Err(e) => self.push_event(IoEvent::Error(e.to_string())),
                 }
                 ctx.request_repaint();
             }
@@ -1637,8 +1863,9 @@ impl IoManager {
                     .save_file()
                     .await
                 {
-                    if handle.write(&gif_bytes).await.is_ok() {
-                        io_clone.push_event(IoEvent::ExportedGifSaved);
+                    match handle.write(&gif_bytes).await {
+                        Ok(()) => io_clone.push_event(IoEvent::ExportedGifSaved),
+                        Err(e) => io_clone.push_event(IoEvent::Error(e.to_string())),
                     }
                     ctx.request_repaint();
                 }
@@ -1675,6 +1902,7 @@ mod tests {
         assert_eq!(loaded.atlas_rgba.dimensions(), (32, 32));
     }
 
+    #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn test_atomic_save_to_native_path() {
         let temp_dir = std::env::temp_dir().join(format!(
@@ -1733,6 +1961,7 @@ mod tests {
         assert_eq!(IoManager::project_name_from_path(Path::new("")), "sprite");
     }
 
+    #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn test_save_to_native_path_updates_project_name() {
         let temp_dir = std::env::temp_dir().join(format!(

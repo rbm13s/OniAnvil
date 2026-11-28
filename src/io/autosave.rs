@@ -6,6 +6,8 @@ pub const AUTOSAVE_INTERVAL_SEC: f32 = 45.0;
 
 #[cfg(not(target_arch = "wasm32"))]
 static AUTOSAVE_GENERATION: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+#[cfg(not(target_arch = "wasm32"))]
+static AUTOSAVE_CLEAR_GEN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 
 #[cfg(target_arch = "wasm32")]
 const WEB_KEY_PNG_B64: &str = "onianvil_autosave_png_b64";
@@ -149,24 +151,33 @@ impl AutosaveService {
         {
             let _ = storage;
             let active_atlas = project.atlas_rgba.clone();
-            let generation = AUTOSAVE_GENERATION.load(std::sync::atomic::Ordering::SeqCst);
+            let generation =
+                AUTOSAVE_GENERATION.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1;
+            let clear_gen = AUTOSAVE_CLEAR_GEN.load(std::sync::atomic::Ordering::SeqCst);
             if let Some((png_path, json_path)) = Self::native_recovery_paths() {
                 let _ = std::thread::Builder::new()
                     .name("onianvil_autosave".into())
                     .spawn(move || {
                         use std::sync::atomic::Ordering;
-                        if AUTOSAVE_GENERATION.load(Ordering::SeqCst) != generation {
+                        if AUTOSAVE_GENERATION.load(Ordering::SeqCst) != generation
+                            || AUTOSAVE_CLEAR_GEN.load(Ordering::SeqCst) != clear_gen
+                        {
                             return;
                         }
                         Self::embed_layer_pngs(&mut meta_copy, &active_atlas);
-                        let tmp_png = png_path.with_extension("png.tmp");
-                        let tmp_json = json_path.with_extension("json.tmp");
+                        let tmp_png = png_path.with_file_name(format!(
+                            "autosave_recovery.{generation}.png.tmp"
+                        ));
+                        let tmp_json = json_path.with_file_name(format!(
+                            "autosave_recovery.{generation}.json.tmp"
+                        ));
                         let wrote_png = IoManager::encode_png_bytes(&composited)
                             .is_ok_and(|bytes| std::fs::write(&tmp_png, bytes).is_ok());
                         let wrote_json = serde_json::to_string(&meta_copy)
                             .is_ok_and(|s| std::fs::write(&tmp_json, s).is_ok());
 
                         if AUTOSAVE_GENERATION.load(Ordering::SeqCst) != generation
+                            || AUTOSAVE_CLEAR_GEN.load(Ordering::SeqCst) != clear_gen
                             || !wrote_png
                             || !wrote_json
                         {
@@ -175,15 +186,11 @@ impl AutosaveService {
                             return;
                         }
 
-                        if std::fs::rename(&tmp_png, &png_path).is_err()
-                            || std::fs::rename(&tmp_json, &json_path).is_err()
-                        {
-                            let _ = std::fs::remove_file(&tmp_png);
-                            let _ = std::fs::remove_file(&tmp_json);
+                        if !Self::commit_recovery_pair(&tmp_png, &png_path, &tmp_json, &json_path) {
                             return;
                         }
 
-                        if AUTOSAVE_GENERATION.load(Ordering::SeqCst) != generation {
+                        if AUTOSAVE_CLEAR_GEN.load(Ordering::SeqCst) != clear_gen {
                             let _ = std::fs::remove_file(&png_path);
                             let _ = std::fs::remove_file(&json_path);
                         }
@@ -208,6 +215,9 @@ impl AutosaveService {
                         store.set_string(WEB_KEY_PNG_B64, b64);
                         store.set_string(WEB_KEY_JSON, json_str);
                         return true;
+                    } else {
+                        // Clear stale smaller recovery snapshot so recovery does not resurrect outdated edits.
+                        Self::clear_recovery(Some(store));
                     }
                 }
             }
@@ -215,14 +225,45 @@ impl AutosaveService {
         }
     }
 
+    #[cfg(not(target_arch = "wasm32"))]
+    fn commit_recovery_pair(
+        tmp_png: &std::path::Path,
+        png_path: &std::path::Path,
+        tmp_json: &std::path::Path,
+        json_path: &std::path::Path,
+    ) -> bool {
+        if std::fs::rename(tmp_png, png_path).is_err() {
+            let _ = std::fs::remove_file(tmp_png);
+            let _ = std::fs::remove_file(tmp_json);
+            return false;
+        }
+        if std::fs::rename(tmp_json, json_path).is_err() {
+            // Roll back first rename so the recovery pair cannot become mismatched.
+            let _ = std::fs::remove_file(png_path);
+            let _ = std::fs::remove_file(tmp_json);
+            return false;
+        }
+        true
+    }
+
     pub fn clear_recovery(storage: Option<&mut (dyn eframe::Storage + '_)>) {
         #[cfg(not(target_arch = "wasm32"))]
         {
             let _ = storage;
             AUTOSAVE_GENERATION.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            AUTOSAVE_CLEAR_GEN.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
             if let Some((png_path, json_path)) = Self::native_recovery_paths() {
-                let _ = std::fs::remove_file(png_path.with_extension("png.tmp"));
-                let _ = std::fs::remove_file(json_path.with_extension("json.tmp"));
+                if let Some(dir) = png_path.parent() {
+                    if let Ok(entries) = std::fs::read_dir(dir) {
+                        for entry in entries.flatten() {
+                            let name = entry.file_name();
+                            let s = name.to_string_lossy();
+                            if s.starts_with("autosave_recovery") && s.ends_with(".tmp") {
+                                let _ = std::fs::remove_file(entry.path());
+                            }
+                        }
+                    }
+                }
                 let _ = std::fs::remove_file(png_path);
                 let _ = std::fs::remove_file(json_path);
             }

@@ -129,6 +129,65 @@ impl CanvasRenderer {
         self.intersect_candidate = None;
     }
 
+    fn sample_composited_pixel(project: &Project, ax: u32, ay: u32) -> Option<[u8; 4]> {
+        if ax >= project.atlas_rgba.width() || ay >= project.atlas_rgba.height() {
+            return None;
+        }
+        if project.metadata.layers.is_empty() {
+            let p = *project.atlas_rgba.get_pixel(ax, ay);
+            return (p[3] > 0).then_some([p[0], p[1], p[2], p[3]]);
+        }
+        let active_idx = project
+            .metadata
+            .active_layer
+            .min(project.metadata.layers.len().saturating_sub(1));
+        let mut dst_r = 0.0f32;
+        let mut dst_g = 0.0f32;
+        let mut dst_b = 0.0f32;
+        let mut dst_a = 0.0f32;
+        for (l_idx, layer) in project.metadata.layers.iter().enumerate().rev() {
+            if !layer.visible || layer.opacity <= 0.0 {
+                continue;
+            }
+            let src_buf = if l_idx == active_idx {
+                &project.atlas_rgba
+            } else if let Some(ref buf) = layer.layer_rgba {
+                buf
+            } else {
+                continue;
+            };
+            if ax >= src_buf.width() || ay >= src_buf.height() {
+                continue;
+            }
+            let p = *src_buf.get_pixel(ax, ay);
+            if p[3] == 0 {
+                continue;
+            }
+            let sa = (p[3] as f32 / 255.0) * layer.opacity.clamp(0.0, 1.0);
+            let sr = p[0] as f32 / 255.0;
+            let sg = p[1] as f32 / 255.0;
+            let sb = p[2] as f32 / 255.0;
+            let out_a = sa + dst_a * (1.0 - sa);
+            if out_a > 0.0 {
+                dst_r = (sr * sa + dst_r * dst_a * (1.0 - sa)) / out_a;
+                dst_g = (sg * sa + dst_g * dst_a * (1.0 - sa)) / out_a;
+                dst_b = (sb * sa + dst_b * dst_a * (1.0 - sa)) / out_a;
+                dst_a = out_a;
+            }
+        }
+        if dst_a > 0.0 {
+            let a_u8 = (dst_a * 255.0).round().clamp(1.0, 255.0) as u8;
+            Some([
+                (dst_r * 255.0).round().clamp(0.0, 255.0) as u8,
+                (dst_g * 255.0).round().clamp(0.0, 255.0) as u8,
+                (dst_b * 255.0).round().clamp(0.0, 255.0) as u8,
+                a_u8,
+            ])
+        } else {
+            None
+        }
+    }
+
     fn sample_eyedropper(
         project: &mut Project,
         tools: &mut ToolSettings,
@@ -145,64 +204,8 @@ impl CanvasRenderer {
         let sketch_on_top = project.metadata.sketch.visible
             && project.metadata.sketch.layer_mode == SketchLayerMode::Overlay;
 
-        if !sketch_on_top
-            && ax < project.atlas_rgba.width()
-            && ay < project.atlas_rgba.height()
-        {
-            if project.metadata.layers.len() <= 1 {
-                let p = *project.atlas_rgba.get_pixel(ax, ay);
-                if p[3] > 0 {
-                    picked_color = Some([p[0], p[1], p[2], p[3]]);
-                }
-            } else {
-                let active_idx = project
-                    .metadata
-                    .active_layer
-                    .min(project.metadata.layers.len().saturating_sub(1));
-                let mut dst_r = 0.0f32;
-                let mut dst_g = 0.0f32;
-                let mut dst_b = 0.0f32;
-                let mut dst_a = 0.0f32;
-                for (l_idx, layer) in project.metadata.layers.iter().enumerate().rev() {
-                    if !layer.visible || layer.opacity <= 0.0 {
-                        continue;
-                    }
-                    let src_buf = if l_idx == active_idx {
-                        &project.atlas_rgba
-                    } else if let Some(ref buf) = layer.layer_rgba {
-                        buf
-                    } else {
-                        continue;
-                    };
-                    if ax >= src_buf.width() || ay >= src_buf.height() {
-                        continue;
-                    }
-                    let p = *src_buf.get_pixel(ax, ay);
-                    if p[3] == 0 {
-                        continue;
-                    }
-                    let sa = (p[3] as f32 / 255.0) * layer.opacity.clamp(0.0, 1.0);
-                    let sr = p[0] as f32 / 255.0;
-                    let sg = p[1] as f32 / 255.0;
-                    let sb = p[2] as f32 / 255.0;
-                    let out_a = sa + dst_a * (1.0 - sa);
-                    if out_a > 0.0 {
-                        dst_r = (sr * sa + dst_r * dst_a * (1.0 - sa)) / out_a;
-                        dst_g = (sg * sa + dst_g * dst_a * (1.0 - sa)) / out_a;
-                        dst_b = (sb * sa + dst_b * dst_a * (1.0 - sa)) / out_a;
-                        dst_a = out_a;
-                    }
-                }
-                if dst_a > 0.0 {
-                    let a_u8 = (dst_a * 255.0).round().clamp(1.0, 255.0) as u8;
-                    picked_color = Some([
-                        (dst_r * 255.0).round().clamp(0.0, 255.0) as u8,
-                        (dst_g * 255.0).round().clamp(0.0, 255.0) as u8,
-                        (dst_b * 255.0).round().clamp(0.0, 255.0) as u8,
-                        a_u8,
-                    ]);
-                }
-            }
+        if !sketch_on_top {
+            picked_color = Self::sample_composited_pixel(project, ax, ay);
         }
 
         // Smart Sketch Sampling if canvas pixel is transparent or sketch is on top
@@ -229,14 +232,8 @@ impl CanvasRenderer {
             }
         }
 
-        if picked_color.is_none()
-            && ax < project.atlas_rgba.width()
-            && ay < project.atlas_rgba.height()
-        {
-            let p = *project.atlas_rgba.get_pixel(ax, ay);
-            if p[3] > 0 {
-                picked_color = Some([p[0], p[1], p[2], p[3]]);
-            }
+        if picked_color.is_none() {
+            picked_color = Self::sample_composited_pixel(project, ax, ay);
         }
 
         if let Some(col) = picked_color {
@@ -504,13 +501,18 @@ impl CanvasRenderer {
         viewport: &ViewportState,
         cx: i32,
         cy: i32,
+        allow_outer_edge: bool,
     ) -> Option<(usize, i32, i32)> {
         let fw = project.metadata.frame_width.max(1) as i32;
         let fh = project.metadata.frame_height.max(1) as i32;
 
         match viewport.view_mode {
             CanvasViewMode::Frame => {
-                if viewport.tiled_preview_3x3 {
+                if allow_outer_edge {
+                    if cx >= 0 && cx <= fw && cy >= 0 && cy <= fh {
+                        return Some((project.active_frame, cx, cy));
+                    }
+                } else if viewport.tiled_preview_3x3 {
                     if cx >= -fw && cx < fw * 2 && cy >= -fh && cy < fh * 2 {
                         return Some((
                             project.active_frame,
@@ -525,18 +527,43 @@ impl CanvasRenderer {
             }
             CanvasViewMode::Atlas => {
                 let (aw, ah) = project.metadata.atlas_dimensions();
-                if cx < 0 || cy < 0 || cx >= aw as i32 || cy >= ah as i32 {
-                    return None;
-                }
-                let col = (cx / fw) as u32;
-                let row = (cy / fh) as u32;
-                let idx = (row * project.metadata.columns.max(1) + col) as usize;
-                if idx < project.metadata.frame_count as usize {
-                    let lx = cx % fw;
-                    let ly = cy % fh;
-                    Some((idx, lx, ly))
+                let cols = project.metadata.columns.max(1);
+                if allow_outer_edge {
+                    if cx < 0 || cy < 0 || cx > aw as i32 || cy > ah as i32 {
+                        return None;
+                    }
+                    let col = if cx == aw as i32 {
+                        cols - 1
+                    } else {
+                        (cx / fw) as u32
+                    };
+                    let rows = project.metadata.frame_count.div_ceil(cols).max(1);
+                    let row = if cy == ah as i32 {
+                        rows - 1
+                    } else {
+                        (cy / fh) as u32
+                    };
+                    let idx = (row * cols + col) as usize;
+                    if idx < project.metadata.frame_count as usize {
+                        let (ox, oy) = project.metadata.frame_origin(idx);
+                        Some((idx, (cx - ox as i32).clamp(0, fw), (cy - oy as i32).clamp(0, fh)))
+                    } else {
+                        None
+                    }
                 } else {
-                    None
+                    if cx < 0 || cy < 0 || cx >= aw as i32 || cy >= ah as i32 {
+                        return None;
+                    }
+                    let col = (cx / fw) as u32;
+                    let row = (cy / fh) as u32;
+                    let idx = (row * cols + col) as usize;
+                    if idx < project.metadata.frame_count as usize {
+                        let lx = cx % fw;
+                        let ly = cy % fh;
+                        Some((idx, lx, ly))
+                    } else {
+                        None
+                    }
                 }
             }
         }
@@ -765,7 +792,10 @@ impl CanvasRenderer {
         let effective_tool = if let Some(stroke) = &self.active_stroke {
             stroke.tool
         } else if alt_down
-            && !(matches!(tools.active_tool, ToolKind::RectSelect | ToolKind::Lasso) && shift_down)
+            && !(matches!(
+                tools.active_tool,
+                ToolKind::RectSelect | ToolKind::Lasso | ToolKind::MagicWand
+            ) && shift_down)
         {
             ToolKind::Eyedropper
         } else {
@@ -855,9 +885,13 @@ impl CanvasRenderer {
         let mut hover_resolved: Option<(usize, i32, i32)> = None;
         if let Some(hover_pos) = response.hover_pos() {
             let (cx, cy) = viewport.screen_to_pixel(canvas_rect, hover_pos);
-            if let Some((f_idx, lx, ly)) =
-                Self::resolve_target_frame_and_local(project, viewport, cx, cy)
-            {
+            if let Some((f_idx, lx, ly)) = Self::resolve_target_frame_and_local(
+                project,
+                viewport,
+                cx,
+                cy,
+                effective_tool == ToolKind::PivotPoint,
+            ) {
                 viewport.hover_pixel = Some((lx, ly));
                 hover_resolved = Some((f_idx, lx, ly));
             } else {
@@ -1019,6 +1053,17 @@ impl CanvasRenderer {
                             }
                             ToolKind::MagicWand => {
                                 let (ox, oy) = project.metadata.frame_origin(f_idx);
+                                let wand_mode = if btn == PointerButton::Secondary {
+                                    SelectionMode::Subtract
+                                } else if ctrl_down && shift_down {
+                                    SelectionMode::Intersect
+                                } else if alt_down && shift_down {
+                                    SelectionMode::Subtract
+                                } else if shift_down {
+                                    SelectionMode::Add
+                                } else {
+                                    tools.selection_mode
+                                };
                                 self.selection.select_magic_wand(
                                     &project.atlas_rgba,
                                     ox,
@@ -1027,8 +1072,9 @@ impl CanvasRenderer {
                                     project.metadata.frame_height,
                                     lx,
                                     ly,
-                                    tools.wand_global || shift_down,
+                                    tools.wand_global,
                                     tools.tolerance,
+                                    wand_mode,
                                 );
                             }
                             ToolKind::PivotPoint => {
@@ -1194,19 +1240,25 @@ impl CanvasRenderer {
                         let btn = stroke.button;
                         let fw = project.metadata.frame_width.max(1) as i32;
                         let fh = project.metadata.frame_height.max(1) as i32;
+                        let (max_lx, max_ly) = if stroke.tool == ToolKind::PivotPoint {
+                            (fw, fh)
+                        } else {
+                            (fw - 1, fh - 1)
+                        };
                         let (raw_lx, raw_ly) = match viewport.view_mode {
                             CanvasViewMode::Frame => {
-                                if viewport.tiled_preview_3x3 {
+                                if viewport.tiled_preview_3x3 && stroke.tool != ToolKind::PivotPoint
+                                {
                                     (cx.rem_euclid(fw), cy.rem_euclid(fh))
                                 } else {
-                                    (cx.clamp(0, fw - 1), cy.clamp(0, fh - 1))
+                                    (cx.clamp(0, max_lx), cy.clamp(0, max_ly))
                                 }
                             }
                             CanvasViewMode::Atlas => {
                                 let (ox, oy) = project.metadata.frame_origin(stroke.frame_index);
                                 (
-                                    (cx - ox as i32).clamp(0, fw - 1),
-                                    (cy - oy as i32).clamp(0, fh - 1),
+                                    (cx - ox as i32).clamp(0, max_lx),
+                                    (cy - oy as i32).clamp(0, max_ly),
                                 )
                             }
                         };
@@ -1821,12 +1873,12 @@ impl CanvasRenderer {
                     (rasterize_quadratic_bezier(*p0, p1, *p2), *button)
                 }
             };
-            let base_pts = if tools.pixel_perfect {
+            let brush_size = ToolKind::Curve.effective_brush_size(tools.brush_size);
+            let base_pts = if tools.pixel_perfect && brush_size == 1 {
                 filter_pixel_perfect(&raw_pts)
             } else {
                 raw_pts
             };
-            let brush_size = ToolKind::Curve.effective_brush_size(tools.brush_size);
             let fw = project.metadata.frame_width.max(1);
             let fh = project.metadata.frame_height.max(1);
             let mut expanded = Vec::new();

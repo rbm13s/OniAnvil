@@ -117,20 +117,45 @@ pub fn generate_inbetween_sequence(
     if count == 0 {
         return Vec::new();
     }
-    let mut frames = Vec::with_capacity(count);
-    for step in 1..=count {
-        let t = (step as f32) / ((count + 1) as f32);
-        frames.push(interpolate_frame(
-            source,
-            target,
-            t,
-            algorithm,
-            flow_direction,
-            search_radius,
-            palette,
-        ));
+    let (w, h) = source.dimensions();
+    if (w, h) != target.dimensions() || w == 0 || h == 0 || source == target {
+        return vec![source.clone(); count];
     }
-    frames
+
+    match algorithm {
+        InbetweenAlgorithm::PixelFlow => {
+            let pre = precompute_pixel_flow(source, target, flow_direction, search_radius);
+            (1..=count)
+                .map(|step| {
+                    let t = ((step as f32) / ((count + 1) as f32)).clamp(0.0, 1.0);
+                    render_pixel_flow_step(source, target, t, &pre)
+                })
+                .collect()
+        }
+        InbetweenAlgorithm::CoherentMotion => {
+            let pre = precompute_coherent_motion(source, target, search_radius);
+            (1..=count)
+                .map(|step| {
+                    let t = ((step as f32) / ((count + 1) as f32)).clamp(0.0, 1.0);
+                    render_coherent_motion_step(w, h, target, t, &pre)
+                })
+                .collect()
+        }
+        _ => (1..=count)
+            .map(|step| {
+                let t = (step as f32) / ((count + 1) as f32);
+                interpolate_frame(
+                    source,
+                    target,
+                    t,
+                    algorithm,
+                    flow_direction,
+                    search_radius,
+                    palette,
+                )
+            })
+            .collect(),
+    }
 }
 
 /// Interpolates between `source` and `target` for normalized time `t` in (0.0..1.0).
@@ -820,55 +845,105 @@ fn compute_flow_field(
     // Step 2: Regularize boundary/feature vectors before propagating into interiors
     regularize_flow_field(&mut vx, &mut vy, &has_flow, w_usize, h_usize, 2);
 
-    // Step 3: Wavefront BFS propagation into Flat Interior and unmatched connected pixels
-    loop {
-        let mut updates: Vec<(usize, f32, f32)> = Vec::new();
-        for y in 0..h_i {
-            for x in 0..w_i {
-                let idx = (y as usize) * w_usize + (x as usize);
-                if has_flow[idx] || from_img.get_pixel(x as u32, y as u32)[3] == 0 {
-                    continue;
-                }
-
-                let mut sum_x = 0.0f32;
-                let mut sum_y = 0.0f32;
-                let mut weight_sum = 0.0f32;
-
-                for dy in -1..=1 {
-                    for dx in -1..=1 {
-                        if dx == 0 && dy == 0 {
-                            continue;
-                        }
-                        let nx = x + dx;
-                        let ny = y + dy;
-                        if nx >= 0 && nx < w_i && ny >= 0 && ny < h_i {
-                            let nidx = (ny as usize) * w_usize + (nx as usize);
-                            if has_flow[nidx] {
-                                let w_neighbor = if dx == 0 || dy == 0 { 1.5 } else { 1.0 };
-                                sum_x += vx[nidx] * w_neighbor;
-                                sum_y += vy[nidx] * w_neighbor;
-                                weight_sum += w_neighbor;
-                            }
+    // Step 3: Synchronous multi-source frontier BFS into Flat Interior and unmatched connected pixels (O(W * H))
+    let mut in_frontier = vec![false; w_usize * h_usize];
+    let mut frontier: Vec<(i32, i32)> = Vec::new();
+    for y in 0..h_i {
+        for x in 0..w_i {
+            let idx = (y as usize) * w_usize + (x as usize);
+            if has_flow[idx] || from_img.get_pixel(x as u32, y as u32)[3] == 0 {
+                continue;
+            }
+            let mut touches_flow = false;
+            'nbr: for dy in -1..=1 {
+                for dx in -1..=1 {
+                    if dx == 0 && dy == 0 {
+                        continue;
+                    }
+                    let nx = x + dx;
+                    let ny = y + dy;
+                    if nx >= 0 && nx < w_i && ny >= 0 && ny < h_i {
+                        let nidx = (ny as usize) * w_usize + (nx as usize);
+                        if has_flow[nidx] {
+                            touches_flow = true;
+                            break 'nbr;
                         }
                     }
                 }
-
-                if weight_sum > 0.0 {
-                    updates.push((idx, sum_x / weight_sum, sum_y / weight_sum));
-                }
+            }
+            if touches_flow {
+                in_frontier[idx] = true;
+                frontier.push((x, y));
             }
         }
+    }
 
+    let mut updates: Vec<(usize, i32, i32, f32, f32)> = Vec::new();
+    let mut next_frontier: Vec<(i32, i32)> = Vec::new();
+    while !frontier.is_empty() {
+        updates.clear();
+        for &(x, y) in &frontier {
+            let idx = (y as usize) * w_usize + (x as usize);
+            if has_flow[idx] {
+                continue;
+            }
+            let mut sum_x = 0.0f32;
+            let mut sum_y = 0.0f32;
+            let mut weight_sum = 0.0f32;
+            for dy in -1..=1 {
+                for dx in -1..=1 {
+                    if dx == 0 && dy == 0 {
+                        continue;
+                    }
+                    let nx = x + dx;
+                    let ny = y + dy;
+                    if nx >= 0 && nx < w_i && ny >= 0 && ny < h_i {
+                        let nidx = (ny as usize) * w_usize + (nx as usize);
+                        if has_flow[nidx] {
+                            let w_neighbor = if dx == 0 || dy == 0 { 1.5 } else { 1.0 };
+                            sum_x += vx[nidx] * w_neighbor;
+                            sum_y += vy[nidx] * w_neighbor;
+                            weight_sum += w_neighbor;
+                        }
+                    }
+                }
+            }
+            if weight_sum > 0.0 {
+                updates.push((idx, x, y, sum_x / weight_sum, sum_y / weight_sum));
+            }
+        }
         if updates.is_empty() {
             break;
         }
-
-        for (idx, nx, ny) in updates {
-            vx[idx] = nx;
-            vy[idx] = ny;
+        next_frontier.clear();
+        for &(idx, _, _, nx_v, ny_v) in &updates {
+            vx[idx] = nx_v;
+            vy[idx] = ny_v;
             has_flow[idx] = true;
             is_inpainted[idx] = true;
         }
+        for &(_, x, y, _, _) in &updates {
+            for dy in -1..=1 {
+                for dx in -1..=1 {
+                    if dx == 0 && dy == 0 {
+                        continue;
+                    }
+                    let nx = x + dx;
+                    let ny = y + dy;
+                    if nx >= 0 && nx < w_i && ny >= 0 && ny < h_i {
+                        let nidx = (ny as usize) * w_usize + (nx as usize);
+                        if !has_flow[nidx]
+                            && !in_frontier[nidx]
+                            && from_img.get_pixel(nx as u32, ny as u32)[3] > 0
+                        {
+                            in_frontier[nidx] = true;
+                            next_frontier.push((nx, ny));
+                        }
+                    }
+                }
+            }
+        }
+        std::mem::swap(&mut frontier, &mut next_frontier);
     }
 
     // Harmonic (Laplacian) relaxation on inpainted interior pixels so velocity gradients are smooth
@@ -1211,16 +1286,19 @@ fn remove_stray_pixels(result: &mut RgbaImage, origin_solid: &[bool]) {
 
 /// Pixel Flow algorithm: boundary-guided vector matching with harmonic interior flow inpainting,
 /// forward-backward consistency, watertight bilinear quad rasterization, and inverse-flow gap fill.
-fn interpolate_pixel_flow(
+struct PrecomputedPixelFlow {
+    flow_direction: FlowDirection,
+    fwd: Option<FlowField>,
+    rev: Option<FlowField>,
+}
+
+fn precompute_pixel_flow(
     source: &RgbaImage,
     target: &RgbaImage,
-    t: f32,
     flow_direction: FlowDirection,
     search_radius: u32,
-) -> RgbaImage {
+) -> PrecomputedPixelFlow {
     let (w, h) = source.dimensions();
-    let mut result = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
-
     let radius = search_radius.clamp(2, 64) as i32;
     let radius_sq = (radius * radius) as u32;
     let cell_size = (radius.max(4) as usize).clamp(4, 32);
@@ -1232,6 +1310,135 @@ fn interpolate_pixel_flow(
 
     let source_centroid = calculate_centroid(source);
     let target_centroid = calculate_centroid(target);
+
+    let w_i = w as i32;
+    let h_i = h as i32;
+    let w_usize = w as usize;
+    let h_usize = h as usize;
+
+    match flow_direction {
+        FlowDirection::Forward => {
+            let fwd = compute_flow_field(
+                source,
+                target,
+                &target_grid,
+                grid_cols,
+                grid_rows,
+                cell_size,
+                radius,
+                radius_sq,
+                false,
+                target_centroid,
+            );
+            PrecomputedPixelFlow {
+                flow_direction,
+                fwd: Some(fwd),
+                rev: None,
+            }
+        }
+        FlowDirection::Reverse => {
+            let rev = compute_flow_field(
+                target,
+                source,
+                &source_grid,
+                grid_cols,
+                grid_rows,
+                cell_size,
+                radius,
+                radius_sq,
+                true,
+                source_centroid,
+            );
+            PrecomputedPixelFlow {
+                flow_direction,
+                fwd: None,
+                rev: Some(rev),
+            }
+        }
+        FlowDirection::Bidirectional => {
+            let mut fwd = compute_flow_field(
+                source,
+                target,
+                &target_grid,
+                grid_cols,
+                grid_rows,
+                cell_size,
+                radius,
+                radius_sq,
+                false,
+                target_centroid,
+            );
+            let mut rev = compute_flow_field(
+                target,
+                source,
+                &source_grid,
+                grid_cols,
+                grid_rows,
+                cell_size,
+                radius,
+                radius_sq,
+                true,
+                source_centroid,
+            );
+
+            // Mutually align forward and reverse flow fields so trajectories never split into ghost copies
+            for sy in 0..h_i {
+                for sx in 0..w_i {
+                    let s_idx = (sy as usize) * w_usize + (sx as usize);
+                    if !fwd.has_flow[s_idx] {
+                        continue;
+                    }
+                    let tx = ((sx as f32) + fwd.vx[s_idx]).round() as i32;
+                    let ty = ((sy as f32) + fwd.vy[s_idx]).round() as i32;
+                    if tx >= 0 && tx < w_i && ty >= 0 && ty < h_i {
+                        let t_idx = (ty as usize) * w_usize + (tx as usize);
+                        if rev.has_flow[t_idx] {
+                            let r_vx = -rev.vx[t_idx];
+                            let r_vy = -rev.vy[t_idx];
+                            fwd.vx[s_idx] = 0.5 * (fwd.vx[s_idx] + r_vx);
+                            fwd.vy[s_idx] = 0.5 * (fwd.vy[s_idx] + r_vy);
+                        }
+                    }
+                }
+            }
+            regularize_flow_field(&mut fwd.vx, &mut fwd.vy, &fwd.has_flow, w_usize, h_usize, 1);
+
+            for ty in 0..h_i {
+                for tx in 0..w_i {
+                    let t_idx = (ty as usize) * w_usize + (tx as usize);
+                    if !rev.has_flow[t_idx] {
+                        continue;
+                    }
+                    let sx = ((tx as f32) + rev.vx[t_idx]).round() as i32;
+                    let sy = ((ty as f32) + rev.vy[t_idx]).round() as i32;
+                    if sx >= 0 && sx < w_i && sy >= 0 && sy < h_i {
+                        let s_idx = (sy as usize) * w_usize + (sx as usize);
+                        if fwd.has_flow[s_idx] {
+                            rev.vx[t_idx] = -fwd.vx[s_idx];
+                            rev.vy[t_idx] = -fwd.vy[s_idx];
+                        }
+                    }
+                }
+            }
+            regularize_flow_field(&mut rev.vx, &mut rev.vy, &rev.has_flow, w_usize, h_usize, 1);
+
+            PrecomputedPixelFlow {
+                flow_direction,
+                fwd: Some(fwd),
+                rev: Some(rev),
+            }
+        }
+    }
+}
+
+fn render_pixel_flow_step(
+    source: &RgbaImage,
+    target: &RgbaImage,
+    t: f32,
+    pre: &PrecomputedPixelFlow,
+) -> RgbaImage {
+    let (w, h) = source.dimensions();
+    let mut result = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
 
     let w_i = w as i32;
     let h_i = h as i32;
@@ -1478,111 +1685,26 @@ fn interpolate_pixel_flow(
         }
     };
 
-    match flow_direction {
+    match pre.flow_direction {
         FlowDirection::Forward => {
-            let fwd = compute_flow_field(
-                source,
-                target,
-                &target_grid,
-                grid_cols,
-                grid_rows,
-                cell_size,
-                radius,
-                radius_sq,
-                false,
-                target_centroid,
-            );
-            splat_flow_mesh(source, &fwd, true, 0.0, &mut result);
+            if let Some(fwd) = &pre.fwd {
+                splat_flow_mesh(source, fwd, true, 0.0, &mut result);
+            }
         }
-
         FlowDirection::Reverse => {
-            let rev = compute_flow_field(
-                target,
-                source,
-                &source_grid,
-                grid_cols,
-                grid_rows,
-                cell_size,
-                radius,
-                radius_sq,
-                true,
-                source_centroid,
-            );
-            splat_flow_mesh(target, &rev, false, 0.0, &mut result);
+            if let Some(rev) = &pre.rev {
+                splat_flow_mesh(target, rev, false, 0.0, &mut result);
+            }
         }
-
         FlowDirection::Bidirectional => {
-            let mut fwd = compute_flow_field(
-                source,
-                target,
-                &target_grid,
-                grid_cols,
-                grid_rows,
-                cell_size,
-                radius,
-                radius_sq,
-                false,
-                target_centroid,
-            );
-            let mut rev = compute_flow_field(
-                target,
-                source,
-                &source_grid,
-                grid_cols,
-                grid_rows,
-                cell_size,
-                radius,
-                radius_sq,
-                true,
-                source_centroid,
-            );
-
-            // Mutually align forward and reverse flow fields so trajectories never split into ghost copies
-            for sy in 0..h_i {
-                for sx in 0..w_i {
-                    let s_idx = (sy as usize) * w_usize + (sx as usize);
-                    if !fwd.has_flow[s_idx] {
-                        continue;
-                    }
-                    let tx = ((sx as f32) + fwd.vx[s_idx]).round() as i32;
-                    let ty = ((sy as f32) + fwd.vy[s_idx]).round() as i32;
-                    if tx >= 0 && tx < w_i && ty >= 0 && ty < h_i {
-                        let t_idx = (ty as usize) * w_usize + (tx as usize);
-                        if rev.has_flow[t_idx] {
-                            let r_vx = -rev.vx[t_idx];
-                            let r_vy = -rev.vy[t_idx];
-                            fwd.vx[s_idx] = 0.5 * (fwd.vx[s_idx] + r_vx);
-                            fwd.vy[s_idx] = 0.5 * (fwd.vy[s_idx] + r_vy);
-                        }
-                    }
-                }
-            }
-            regularize_flow_field(&mut fwd.vx, &mut fwd.vy, &fwd.has_flow, w_usize, h_usize, 1);
-
-            for ty in 0..h_i {
-                for tx in 0..w_i {
-                    let t_idx = (ty as usize) * w_usize + (tx as usize);
-                    if !rev.has_flow[t_idx] {
-                        continue;
-                    }
-                    let sx = ((tx as f32) + rev.vx[t_idx]).round() as i32;
-                    let sy = ((ty as f32) + rev.vy[t_idx]).round() as i32;
-                    if sx >= 0 && sx < w_i && sy >= 0 && sy < h_i {
-                        let s_idx = (sy as usize) * w_usize + (sx as usize);
-                        if fwd.has_flow[s_idx] {
-                            rev.vx[t_idx] = -fwd.vx[s_idx];
-                            rev.vy[t_idx] = -fwd.vy[s_idx];
-                        }
-                    }
-                }
-            }
-            regularize_flow_field(&mut rev.vx, &mut rev.vy, &rev.has_flow, w_usize, h_usize, 1);
-
             let fwd_bias = if t < 0.5 { 0.0 } else { 0.25 };
             let rev_bias = if t >= 0.5 { 0.0 } else { 0.25 };
-
-            splat_flow_mesh(source, &fwd, true, fwd_bias, &mut result);
-            splat_flow_mesh(target, &rev, false, rev_bias, &mut result);
+            if let Some(fwd) = &pre.fwd {
+                splat_flow_mesh(source, fwd, true, fwd_bias, &mut result);
+            }
+            if let Some(rev) = &pre.rev {
+                splat_flow_mesh(target, rev, false, rev_bias, &mut result);
+            }
         }
     }
 
@@ -1604,6 +1726,17 @@ fn interpolate_pixel_flow(
     remove_stray_pixels(&mut result, &origin_solid);
 
     result
+}
+
+fn interpolate_pixel_flow(
+    source: &RgbaImage,
+    target: &RgbaImage,
+    t: f32,
+    flow_direction: FlowDirection,
+    search_radius: u32,
+) -> RgbaImage {
+    let pre = precompute_pixel_flow(source, target, flow_direction, search_radius);
+    render_pixel_flow_step(source, target, t, &pre)
 }
 
 /// 8x8 normalized Bayer dithering matrix in range [0.0, 63.0 / 64.0].
@@ -1739,26 +1872,64 @@ fn interpolate_cross_dissolve(
     result
 }
 
-/// Coherent Motion algorithm:
-/// Extracts connected component clusters from the source sprite and calculates their dominant displacement
-/// vector against the target frame. Moves entire body parts, limbs, and facial features as solid rigid pieces,
-/// completely eliminating tearing and smearing on characters.
-fn interpolate_coherent_motion(
+struct CoherentCluster {
+    pixels: Vec<(i32, i32, [u8; 4])>,
+    vx: i32,
+    vy: i32,
+}
+
+struct PrecomputedCoherentMotion {
+    clusters: Vec<CoherentCluster>,
+    target_covered: Vec<bool>,
+}
+
+fn score_cluster_shift(
+    points: &[(i32, i32, [u8; 4])],
+    target: &RgbaImage,
+    w_i: i32,
+    h_i: i32,
+    vx: i32,
+    vy: i32,
+) -> (i64, usize) {
+    let mut score = 0i64;
+    let mut valid_matches = 0usize;
+    for &(px, py, pc) in points {
+        let tx = px + vx;
+        let ty = py + vy;
+        if tx >= 0 && tx < w_i && ty >= 0 && ty < h_i {
+            let tp = target.get_pixel(tx as u32, ty as u32).0;
+            if tp[3] > 0 {
+                let dist = color_dist_sq(pc, tp);
+                if dist <= MAX_COLOR_DIST {
+                    score += 20 - ((dist / 2000) as i64);
+                    valid_matches += 1;
+                } else {
+                    score -= 5;
+                }
+            } else {
+                score -= 8;
+            }
+        } else {
+            score -= 15;
+        }
+    }
+    let dist_penalty = ((vx * vx + vy * vy) as i64) / 4;
+    (score - dist_penalty, valid_matches)
+}
+
+fn precompute_coherent_motion(
     source: &RgbaImage,
     target: &RgbaImage,
-    t: f32,
     search_radius: u32,
-) -> RgbaImage {
+) -> PrecomputedCoherentMotion {
     let (w, h) = source.dimensions();
-    let mut result = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
-
     let w_i = w as i32;
     let h_i = h as i32;
     let radius = search_radius.clamp(2, 32) as i32;
 
     // 1. Identify 8-connected clusters in source
     let mut visited = vec![false; (w as usize) * (h as usize)];
-    let mut clusters: Vec<Vec<(i32, i32, [u8; 4])>> = Vec::new();
+    let mut raw_clusters: Vec<Vec<(i32, i32, [u8; 4])>> = Vec::new();
 
     for y in 0..h_i {
         for x in 0..w_i {
@@ -1803,83 +1974,122 @@ fn interpolate_coherent_motion(
                 }
             }
 
-            clusters.push(cluster);
+            raw_clusters.push(cluster);
         }
     }
 
     // 2. For each cluster, find the consensus translation vector (vx, vy)
     let mut target_covered = vec![false; (w as usize) * (h as usize)];
+    let mut clusters = Vec::with_capacity(raw_clusters.len());
 
-    for cluster in &clusters {
+    for cluster in raw_clusters {
         let mut best_vx = 0i32;
         let mut best_vy = 0i32;
-        let mut best_score = i64::MIN;
 
-        // Test candidate translations within search radius
-        for vy in -radius..=radius {
-            for vx in -radius..=radius {
-                let mut score = 0i64;
-                let mut valid_matches = 0usize;
-
-                for &(px, py, pc) in cluster {
-                    let tx = px + vx;
-                    let ty = py + vy;
-                    if tx >= 0 && tx < w_i && ty >= 0 && ty < h_i {
-                        let tp = target.get_pixel(tx as u32, ty as u32).0;
-                        if tp[3] > 0 {
-                            let dist = color_dist_sq(pc, tp);
-                            if dist <= MAX_COLOR_DIST {
-                                score += 20 - ((dist / 2000) as i64);
-                                valid_matches += 1;
-                            } else {
-                                score -= 5;
-                            }
-                        } else {
-                            score -= 8;
-                        }
-                    } else {
-                        score -= 15;
+        if cluster.len() > 128 {
+            let step = (cluster.len() / 128).max(1);
+            let sample: Vec<(i32, i32, [u8; 4])> =
+                cluster.iter().step_by(step).copied().collect();
+            let mut coarse_vx = 0i32;
+            let mut coarse_vy = 0i32;
+            let mut coarse_score = i64::MIN;
+            for vy in -radius..=radius {
+                for vx in -radius..=radius {
+                    let (final_score, valid_matches) =
+                        score_cluster_shift(&sample, target, w_i, h_i, vx, vy);
+                    if valid_matches > (sample.len() / 4) && final_score > coarse_score {
+                        coarse_score = final_score;
+                        coarse_vx = vx;
+                        coarse_vy = vy;
                     }
                 }
-
-                // Penalize large displacements slightly to prefer smaller motions
-                let dist_penalty = ((vx * vx + vy * vy) as i64) / 4;
-                let final_score = score - dist_penalty;
-
-                if valid_matches > (cluster.len() / 4) && final_score > best_score {
-                    best_score = final_score;
-                    best_vx = vx;
-                    best_vy = vy;
+            }
+            let min_vx = (coarse_vx - 2).max(-radius);
+            let max_vx = (coarse_vx + 2).min(radius);
+            let min_vy = (coarse_vy - 2).max(-radius);
+            let max_vy = (coarse_vy + 2).min(radius);
+            let mut best_score = i64::MIN;
+            for vy in min_vy..=max_vy {
+                for vx in min_vx..=max_vx {
+                    let (final_score, valid_matches) =
+                        score_cluster_shift(&cluster, target, w_i, h_i, vx, vy);
+                    if valid_matches > (cluster.len() / 4) && final_score > best_score {
+                        best_score = final_score;
+                        best_vx = vx;
+                        best_vy = vy;
+                    }
+                }
+            }
+        } else {
+            let mut best_score = i64::MIN;
+            for vy in -radius..=radius {
+                for vx in -radius..=radius {
+                    let (final_score, valid_matches) =
+                        score_cluster_shift(&cluster, target, w_i, h_i, vx, vy);
+                    if valid_matches > (cluster.len() / 4) && final_score > best_score {
+                        best_score = final_score;
+                        best_vx = vx;
+                        best_vy = vy;
+                    }
                 }
             }
         }
 
-        // 3. Move cluster as a single solid rigid unit
-        let shift_x = ((best_vx as f32) * t).round() as i32;
-        let shift_y = ((best_vy as f32) * t).round() as i32;
-
-        for &(px, py, pc) in cluster {
-            let rx = px + shift_x;
-            let ry = py + shift_y;
-            if rx >= 0 && rx < w_i && ry >= 0 && ry < h_i {
-                result.put_pixel(rx as u32, ry as u32, Rgba(pc));
-            }
-
-            // Mark destination in target as covered
+        for &(px, py, _) in &cluster {
             let dest_tx = px + best_vx;
             let dest_ty = py + best_vy;
             if dest_tx >= 0 && dest_tx < w_i && dest_ty >= 0 && dest_ty < h_i {
                 target_covered[(dest_ty as usize) * (w as usize) + (dest_tx as usize)] = true;
             }
         }
+        clusters.push(CoherentCluster {
+            pixels: cluster,
+            vx: best_vx,
+            vy: best_vy,
+        });
     }
 
-    // 4. Any newly emerging target pixels not covered by source clusters fade in smoothly
-    if t >= 0.5 {
-        for ty in 0..h_i {
-            for tx in 0..w_i {
-                let idx = (ty as usize) * (w as usize) + (tx as usize);
-                if !target_covered[idx] {
+    PrecomputedCoherentMotion {
+        clusters,
+        target_covered,
+    }
+}
+
+fn render_coherent_motion_step(
+    w: u32,
+    h: u32,
+    target: &RgbaImage,
+    t: f32,
+    pre: &PrecomputedCoherentMotion,
+) -> RgbaImage {
+    let mut result = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
+    let w_i = w as i32;
+    let h_i = h as i32;
+
+    // 3. Move cluster as a single solid rigid unit
+    for cluster in &pre.clusters {
+        let shift_x = ((cluster.vx as f32) * t).round() as i32;
+        let shift_y = ((cluster.vy as f32) * t).round() as i32;
+
+        for &(px, py, pc) in &cluster.pixels {
+            let rx = px + shift_x;
+            let ry = py + shift_y;
+            if rx >= 0 && rx < w_i && ry >= 0 && ry < h_i {
+                result.put_pixel(rx as u32, ry as u32, Rgba(pc));
+            }
+        }
+    }
+
+    close_cracks(&mut result, 2);
+
+    // 4. Any newly emerging target pixels not covered by source clusters fade in via Bayer dither
+    for ty in 0..h_i {
+        let bayer_row = BAYER_8X8[(ty as usize) % 8];
+        for tx in 0..w_i {
+            let idx = (ty as usize) * (w as usize) + (tx as usize);
+            if !pre.target_covered[idx] {
+                let threshold = bayer_row[(tx as usize) % 8] + (0.5 / 64.0);
+                if t >= threshold && result.get_pixel(tx as u32, ty as u32)[3] == 0 {
                     let tp = target.get_pixel(tx as u32, ty as u32).0;
                     if tp[3] > 0 {
                         result.put_pixel(tx as u32, ty as u32, Rgba(tp));
@@ -1889,9 +2099,22 @@ fn interpolate_coherent_motion(
         }
     }
 
-    close_cracks(&mut result, 2);
-
     result
+}
+
+/// Coherent Motion algorithm:
+/// Extracts connected component clusters from the source sprite and calculates their dominant displacement
+/// vector against the target frame. Moves entire body parts, limbs, and facial features as solid rigid pieces,
+/// completely eliminating tearing and smearing on characters.
+fn interpolate_coherent_motion(
+    source: &RgbaImage,
+    target: &RgbaImage,
+    t: f32,
+    search_radius: u32,
+) -> RgbaImage {
+    let (w, h) = source.dimensions();
+    let pre = precompute_coherent_motion(source, target, search_radius);
+    render_coherent_motion_step(w, h, target, t, &pre)
 }
 
 #[cfg(test)]

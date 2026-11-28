@@ -26,6 +26,10 @@ pub fn show_center_workspace(
                 .stroke(ui.visuals().widgets.noninteractive.bg_stroke)
                 .inner_margin(egui::Margin::symmetric(8, 4))
                 .show(ui, |ui| {
+                    egui::ScrollArea::horizontal()
+                        .id_salt("center_viewport_strip_scroll")
+                        .auto_shrink([false, true])
+                        .show(ui, |ui| {
                     ui.horizontal(|ui| {
                         // Frame vs Atlas mode switch
                         ui.selectable_value(
@@ -154,26 +158,30 @@ pub fn show_center_workspace(
                             );
                         }
 
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            let (aw, ah) = project.metadata.atlas_dimensions();
-                            let xy_text = match viewport.hover_pixel {
-                                Some((x, y)) => format!("{}, {}", x, y),
-                                None => String::from("—"),
-                            };
-                            ui.small(format!(
-                                "{} {}  |  {} {}×{}px  |  {} {}×{}px ({}/{})",
-                                i18n.tr("viewport.info.cursor"),
-                                xy_text,
-                                i18n.tr("viewport.info.atlas"),
-                                aw,
-                                ah,
-                                i18n.tr("viewport.info.frame"),
-                                project.metadata.frame_width,
-                                project.metadata.frame_height,
-                                project.active_frame + 1,
-                                project.metadata.frame_count
-                            ));
-                        });
+                        ui.separator();
+                        let spacer = (ui.available_width() - 260.0).max(0.0);
+                        if spacer > 0.0 {
+                            ui.add_space(spacer);
+                        }
+                        let (aw, ah) = project.metadata.atlas_dimensions();
+                        let xy_text = match viewport.hover_pixel {
+                            Some((x, y)) => format!("{}, {}", x, y),
+                            None => String::from("—"),
+                        };
+                        ui.small(format!(
+                            "{} {}  |  {} {}×{}px  |  {} {}×{}px ({}/{})",
+                            i18n.tr("viewport.info.cursor"),
+                            xy_text,
+                            i18n.tr("viewport.info.atlas"),
+                            aw,
+                            ah,
+                            i18n.tr("viewport.info.frame"),
+                            project.metadata.frame_width,
+                            project.metadata.frame_height,
+                            project.active_frame + 1,
+                            project.metadata.frame_count
+                        ));
+                    });
                     });
                 });
 

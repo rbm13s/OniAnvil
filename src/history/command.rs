@@ -11,6 +11,9 @@ fn snapshot_bytes(snapshot: &HistorySnapshot) -> usize {
             bytes = bytes.saturating_add(img.as_raw().len());
         }
     }
+    if let Some(ref b64) = snapshot.metadata.sketch.embedded_base64 {
+        bytes = bytes.saturating_add(b64.len());
+    }
     bytes
 }
 
@@ -48,7 +51,7 @@ impl HistoryStack {
         Self::default()
     }
 
-    fn enforce_memory_budget(&mut self) {
+    fn enforce_memory_budget(&mut self, prefer_evict_redo: bool) {
         let mut total_bytes: usize = self
             .undo_stack
             .iter()
@@ -57,9 +60,17 @@ impl HistoryStack {
             .fold(0usize, usize::saturating_add);
         while total_bytes > MAX_HISTORY_BYTES && (self.undo_stack.len() + self.redo_stack.len()) > 1
         {
-            if let Some(evicted) = self.redo_stack.pop_front() {
-                total_bytes = total_bytes.saturating_sub(snapshot_bytes(&evicted));
+            if prefer_evict_redo {
+                if let Some(evicted) = self.redo_stack.pop_front() {
+                    total_bytes = total_bytes.saturating_sub(snapshot_bytes(&evicted));
+                } else if let Some(evicted) = self.undo_stack.pop_front() {
+                    total_bytes = total_bytes.saturating_sub(snapshot_bytes(&evicted));
+                } else {
+                    break;
+                }
             } else if let Some(evicted) = self.undo_stack.pop_front() {
+                total_bytes = total_bytes.saturating_sub(snapshot_bytes(&evicted));
+            } else if let Some(evicted) = self.redo_stack.pop_front() {
                 total_bytes = total_bytes.saturating_sub(snapshot_bytes(&evicted));
             } else {
                 break;
@@ -78,7 +89,7 @@ impl HistoryStack {
         }
         self.undo_stack.push_back(snapshot);
         self.redo_stack.clear();
-        self.enforce_memory_budget();
+        self.enforce_memory_budget(true);
     }
 
     pub fn can_undo(&self) -> bool {
@@ -100,7 +111,7 @@ impl HistoryStack {
             self.redo_stack.pop_front();
         }
         self.redo_stack.push_back(current);
-        self.enforce_memory_budget();
+        self.enforce_memory_budget(false);
         Some(prev)
     }
 
@@ -115,7 +126,7 @@ impl HistoryStack {
             self.undo_stack.pop_front();
         }
         self.undo_stack.push_back(current);
-        self.enforce_memory_budget();
+        self.enforce_memory_budget(true);
         Some(next)
     }
 
@@ -123,5 +134,33 @@ impl HistoryStack {
     pub fn clear(&mut self) {
         self.undo_stack.clear();
         self.redo_stack.clear();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_undo_over_budget_preserves_fresh_redo() {
+        // Each 2048x2048 snapshot = 16 MB; 9 snapshots = 144 MB > 128 MB cap
+        let mut stack = HistoryStack::new();
+        let meta = ProjectMetadata::new_config("big".to_string(), 2048, 2048, 1, 1, None);
+        for i in 0..8u8 {
+            let img = RgbaImage::from_pixel(2048, 2048, image::Rgba([i, 0, 0, 255]));
+            stack.push(HistorySnapshot {
+                atlas_rgba: img,
+                metadata: meta.clone(),
+                active_frame: 0,
+            });
+        }
+        assert!(stack.can_undo());
+        let current = HistorySnapshot {
+            atlas_rgba: RgbaImage::from_pixel(2048, 2048, image::Rgba([99, 0, 0, 255])),
+            metadata: meta,
+            active_frame: 0,
+        };
+        let _ = stack.undo(current).expect("undo");
+        assert!(stack.can_redo(), "Undo over budget must keep fresh redo entry");
     }
 }

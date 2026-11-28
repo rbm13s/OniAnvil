@@ -2,50 +2,99 @@ use crate::io::storage::IoManager;
 use crate::model::project::Project;
 use image::{Rgba, RgbaImage};
 
-/// Builds a Nearest-Neighbor scaled atlas `RgbaImage` with optional edge pixel extrusion (`extrude_px` around each frame).
-pub fn build_scaled_and_extruded_atlas(
+const MAX_EXPORT_ATLAS_DIM: u32 = 8192;
+
+fn build_scaled_and_extruded_atlas_checked(
     project: &Project,
     scale_factor: u32,
     extrude_px: u32,
-) -> RgbaImage {
-    let scale = scale_factor.clamp(1, 16);
+    clamp_oversized: bool,
+) -> Result<RgbaImage, String> {
+    let mut scale = scale_factor.clamp(1, 16);
     let pad = extrude_px.min(8);
 
     let frames = project.extract_all_frames();
     let fw = project.metadata.frame_width.max(1);
     let fh = project.metadata.frame_height.max(1);
-    let sfw = fw * scale;
-    let sfh = fh * scale;
-
-    let cell_w = sfw + pad * 2;
-    let cell_h = sfh + pad * 2;
     let cols = project.metadata.columns.max(1);
     let rows = project.metadata.rows.max(1);
 
-    let out_w = (cell_w * cols).max(1);
-    let out_h = (cell_h * rows).max(1);
-    let mut out_img = RgbaImage::from_pixel(out_w, out_h, Rgba([0, 0, 0, 0]));
+    if clamp_oversized {
+        while scale > 1 {
+            let cw = (fw as u64) * (scale as u64) + (pad as u64) * 2;
+            let ch = (fh as u64) * (scale as u64) + (pad as u64) * 2;
+            if cw * (cols as u64) <= MAX_EXPORT_ATLAS_DIM as u64
+                && ch * (rows as u64) <= MAX_EXPORT_ATLAS_DIM as u64
+            {
+                break;
+            }
+            scale -= 1;
+        }
+    }
 
-    for (idx, frame_buf) in frames.iter().enumerate() {
+    let sfw = (fw as u64).saturating_mul(scale as u64);
+    let sfh = (fh as u64).saturating_mul(scale as u64);
+    let cell_w = sfw.saturating_add((pad as u64) * 2);
+    let cell_h = sfh.saturating_add((pad as u64) * 2);
+    let out_w_u64 = cell_w.saturating_mul(cols as u64).max(1);
+    let out_h_u64 = cell_h.saturating_mul(rows as u64).max(1);
+
+    if out_w_u64 > MAX_EXPORT_ATLAS_DIM as u64 || out_h_u64 > MAX_EXPORT_ATLAS_DIM as u64 {
+        return Err(format!(
+            "Exported atlas dimensions ({}x{}) exceed {}x{} limit",
+            out_w_u64, out_h_u64, MAX_EXPORT_ATLAS_DIM, MAX_EXPORT_ATLAS_DIM
+        ));
+    }
+
+    let sfw = sfw as u32;
+    let sfh = sfh as u32;
+    let cell_w = cell_w as u32;
+    let cell_h = cell_h as u32;
+    let out_w = out_w_u64 as u32;
+    let out_h = out_h_u64 as u32;
+
+    let mut out_img = RgbaImage::from_pixel(out_w, out_h, Rgba([0, 0, 0, 0]));
+    let max_cells = (cols as usize).saturating_mul(rows as usize);
+
+    for (idx, frame_buf) in frames.iter().take(max_cells).enumerate() {
         let col = (idx as u32) % cols;
         let row = (idx as u32) / cols;
         let cell_ox = col * cell_w;
         let cell_oy = row * cell_h;
 
         for cy in 0..cell_h {
+            let ay = cell_oy + cy;
+            if ay >= out_h {
+                break;
+            }
             for cx in 0..cell_w {
+                let ax = cell_ox + cx;
+                if ax >= out_w {
+                    break;
+                }
                 // Clamp into [0..sfw-1, 0..sfh-1] so padding duplicates edge pixels (extrusion)
                 let clamped_sx = (cx as i32 - pad as i32).clamp(0, sfw as i32 - 1) as u32;
                 let clamped_sy = (cy as i32 - pad as i32).clamp(0, sfh as i32 - 1) as u32;
                 let src_x = (clamped_sx / scale).min(fw - 1);
                 let src_y = (clamped_sy / scale).min(fh - 1);
                 let pixel = *frame_buf.get_pixel(src_x, src_y);
-                out_img.put_pixel(cell_ox + cx, cell_oy + cy, pixel);
+                out_img.put_pixel(ax, ay, pixel);
             }
         }
     }
 
-    out_img
+    Ok(out_img)
+}
+
+/// Builds a Nearest-Neighbor scaled atlas `RgbaImage` with optional edge pixel extrusion (`extrude_px` around each frame).
+#[allow(dead_code)]
+pub fn build_scaled_and_extruded_atlas(
+    project: &Project,
+    scale_factor: u32,
+    extrude_px: u32,
+) -> RgbaImage {
+    build_scaled_and_extruded_atlas_checked(project, scale_factor, extrude_px, true)
+        .unwrap_or_else(|_| RgbaImage::from_pixel(1, 1, Rgba([0, 0, 0, 0])))
 }
 
 pub fn encode_scaled_png_bytes(
@@ -53,7 +102,7 @@ pub fn encode_scaled_png_bytes(
     scale_factor: u32,
     extrude_px: u32,
 ) -> Result<Vec<u8>, String> {
-    let img = build_scaled_and_extruded_atlas(project, scale_factor, extrude_px);
+    let img = build_scaled_and_extruded_atlas_checked(project, scale_factor, extrude_px, false)?;
     IoManager::encode_png_bytes(&img)
 }
 

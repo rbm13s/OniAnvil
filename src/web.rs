@@ -200,7 +200,7 @@ fn try_fetch_next_url(
     let url = urls[idx];
     let req = ehttp::Request::get(url);
     ehttp::fetch(req, move |result| match result {
-        Ok(resp) if resp.ok && !resp.bytes.is_empty() => {
+        Ok(resp) if resp.ok && crate::theme::is_valid_font_bytes(&resp.bytes) => {
             state.store(2, Ordering::SeqCst);
             queue_pending_font(font_name.to_string(), resp.bytes);
         }
@@ -294,6 +294,7 @@ pub fn check_and_fetch_web_fonts(lang: Language) -> bool {
 mod tests {
     use super::*;
 
+    #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn test_web_fonts_files_exist_and_non_empty() {
         let manifest_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));

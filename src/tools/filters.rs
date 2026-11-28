@@ -167,10 +167,16 @@ pub fn apply_convolution_matrix(
                 [0, 0, 0, 0]
             } else if all_non_negative && bias.abs() < 0.001 {
                 if sum_wa > 0.0001 {
+                    let kernel_sum: f32 = kernel.iter().flatten().sum();
+                    let scale = if kernel_sum > 0.0001 {
+                        kernel_sum / div
+                    } else {
+                        1.0
+                    };
                     [
-                        (sum_r / sum_wa).clamp(0.0, 255.0).round() as u8,
-                        (sum_g / sum_wa).clamp(0.0, 255.0).round() as u8,
-                        (sum_b / sum_wa).clamp(0.0, 255.0).round() as u8,
+                        ((sum_r / sum_wa) * scale).clamp(0.0, 255.0).round() as u8,
+                        ((sum_g / sum_wa) * scale).clamp(0.0, 255.0).round() as u8,
+                        ((sum_b / sum_wa) * scale).clamp(0.0, 255.0).round() as u8,
                         a,
                     ]
                 } else {
@@ -268,5 +274,13 @@ mod tests {
         assert_eq!(edge[0], 255);
         assert_eq!(edge[1], 0);
         assert_eq!(edge[2], 0);
+    }
+
+    #[test]
+    fn test_convolution_custom_divisor_scales_non_negative_kernel() {
+        let mut img = RgbaImage::from_pixel(3, 3, Rgba([100, 100, 100, 255]));
+        let kernel = [[0.0, 0.0, 0.0], [0.0, 2.0, 0.0], [0.0, 0.0, 0.0]];
+        assert!(apply_convolution_matrix(&mut img, 0, 0, 3, 3, &kernel, 1.0, 0.0, true, None));
+        assert_eq!(img.get_pixel(1, 1).0, [200, 200, 200, 255]);
     }
 }

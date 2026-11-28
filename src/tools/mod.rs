@@ -92,27 +92,6 @@ impl ToolKind {
         }
     }
 
-    #[allow(dead_code)]
-    pub fn i18n_btn_key(self) -> &'static str {
-        match self {
-            Self::Pencil => "tools.pencil.btn",
-            Self::Eraser => "tools.eraser.btn",
-            Self::Eyedropper => "tools.eyedropper.btn",
-            Self::FloodFill => "tools.fill.btn",
-            Self::Gradient => "tools.gradient.btn",
-            Self::Line => "tools.line.btn",
-            Self::Curve => "tools.curve.btn",
-            Self::Rectangle => "tools.rect.btn",
-            Self::Ellipse => "tools.ellipse.btn",
-            Self::DitherBrush => "tools.dither.btn",
-            Self::Shading => "tools.shading.btn",
-            Self::RectSelect => "tools.select_rect.btn",
-            Self::Lasso => "tools.lasso.btn",
-            Self::MagicWand => "tools.magic_wand.btn",
-            Self::PivotPoint => "tools.pivot.btn",
-        }
-    }
-
     pub fn i18n_short_key(self) -> &'static str {
         match self {
             Self::Pencil => "tools.pencil.short",

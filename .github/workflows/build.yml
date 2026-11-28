@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   CARGO_TERM_COLOR: always
@@ -63,7 +63,7 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
 
       - name: Run Clippy (WASM)
-        run: cargo clippy --target wasm32-unknown-unknown -- -D warnings
+        run: cargo clippy --target wasm32-unknown-unknown --all-targets -- -D warnings
 
   # ============================================================================
   # 0. WebAssembly (wasm32-unknown-unknown) — HTML5 Web Package
@@ -347,8 +347,10 @@ jobs:
   # ============================================================================
   release:
     name: Publish GitHub Release & Deploy to itch.io
-    needs: [build-wasm, build-linux, build-macos, build-windows]
+    needs: [ci-check, build-wasm, build-linux, build-macos, build-windows]
     if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository with full history

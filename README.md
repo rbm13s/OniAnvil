@@ -11,7 +11,7 @@
 [![Rust](https://img.shields.io/badge/Rust-2021_Edition-orange?logo=rust)](https://www.rust-lang.org/)
 [![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.37-blue)](https://github.com/emilk/egui)
 [![Renderer](https://img.shields.io/badge/Renderer-wgpu-green)](https://wgpu.rs/)
-[![Languages](https://img.shields.io/badge/Languages-37_Locales-purple)](#10-35-ergonomic-themes--multilingual-localization)
+[![Languages](https://img.shields.io/badge/Languages-37_Locales-purple)](#10-35-ergonomic-themes-draggable-dialogs--multilingual-localization)
 [![Platform](https://img.shields.io/badge/Platform-Windows_%7C_Linux_%7C_macOS_%7C_Web-0078D6)](#getting-started)
 [![Web Demo](https://img.shields.io/badge/Online_App-Try_in_Browser_(Experimental)-yellow?logo=webassembly)](https://rbm13s.github.io/OniAnvil/app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -80,14 +80,17 @@
   - [7. Live FX, Filters & RotSprite](#7-live-fx-filters--rotsprite)
   - [8. Palette Management, Swapping & Character Skins](#8-palette-management-swapping--character-skins)
   - [9. Sheet Slicer, 9-Grid UI & Game Engine Export](#9-sheet-slicer-9-grid-ui--game-engine-export)
-  - [10. 35 Ergonomic Themes & Multilingual Localization](#10-35-ergonomic-themes--multilingual-localization)
+  - [10. 35 Ergonomic Themes & Multilingual Localization](#10-35-ergonomic-themes-draggable-dialogs--multilingual-localization)
+  - [11. 9-Grid Canvas Resize & Anchor Pinning](#11-9-grid-canvas-resize--anchor-pinning)
+  - [12. Frame Inbetweening & Motion Interpolation](#12-frame-inbetweening--motion-interpolation-experimental)
+  - [13. Recent Projects History & Workflow Ergonomics](#13-recent-projects-history--workflow-ergonomics)
 - [Controls & Keyboard Shortcuts](#controls--keyboard-shortcuts)
 - [Getting Started](#getting-started)
   - [Standalone Binaries](#standalone-binaries)
   - [Building from Source](#building-from-source)
 - [File Format & Companion Architecture](#file-format--companion-architecture)
 - [Contributing & Acknowledgements](#contributing--acknowledgements)
-- [License](#license)
+- [License](#license--disclaimer)
 
 ---
 
@@ -281,20 +284,20 @@ OniAnvil includes 15 precision drawing, shape, selection, and metadata tools. Ic
 | Tool | Icon | Hotkey | Brush Size | Pixel Perfect | Description |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **Pencil** | ✏️ | <kbd>B</kbd> | 1..32 px | Yes | Primary drawing tool. 1px mode supports **Pixel-Perfect** drawing (automatically eliminates ugly staircase L-corners). Supports custom selection stamp brushes (<kbd>Ctrl</kbd> on Windows/Linux, <kbd>Command (⌘)</kbd> on macOS + <kbd>B</kbd>). |
-| **Eraser** | 🧹 | <kbd>E</kbd> | 1..32 px | No | Erases pixels back to transparent (`[0, 0, 0, 0]`). Bounded by selection mask if active. |
+| **Eraser** | 🧹 | <kbd>E</kbd> | 1..32 px | Yes | Erases pixels back to transparent (`[0, 0, 0, 0]`). Supports Pixel-Perfect mode at 1px and right-click color replacement. Bounded by selection mask if active. |
 | **Eyedropper** | 💉 | <kbd>I</kbd> / <kbd>Alt</kbd> | 1 px | No | Left-click samples color to Primary (Foreground); Right-click samples to Secondary (Background). Can sample from canvas pixels, layers, or reference sketch. |
-| **Flood Fill** | 🪣 | <kbd>G</kbd> | N/A | No | High-speed queue-based BFS fill with configurable Color Tolerance (`0..=255`). Supports Contiguous vs Global fill and selection bounding. |
-| **Gradient** | 🌈 | <kbd>G</kbd> *(toggle)* | N/A | No | Linear and Radial gradients between Primary and Secondary colors. Supports Bayer (2x2, 4x4, 8x8) and Blue Noise dithering with strength control. |
-| **Line** | 📏 | <kbd>L</kbd> | 1..32 px | Yes | Bresenham line algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 45°/90° increments. |
-| **Curve** | 〰️ | <kbd>C</kbd> | 1..32 px | Yes | 3-click quadratic Bézier curve. Click 1 sets Start Point, Click 2 sets End Point, mouse motion bends curvature, Click 3 commits the curve. |
-| **Rectangle** | ⬜ | <kbd>U</kbd> | 1..32 px | No | Outlined or Filled geometric rectangles. Hold <kbd>Shift</kbd> to constrain to a 1:1 square. |
-| **Ellipse** | ⭕ | <kbd>O</kbd> | 1..32 px | No | Outlined or Filled ellipses using midpoint rasterization. Hold <kbd>Shift</kbd> to constrain to a perfect circle. |
+| **Flood Fill** | 🪣 | <kbd>G</kbd> | N/A | No | High-speed queue-based BFS fill with configurable Color Tolerance (`0..=255`). Supports selection bounding. |
+| **Gradient** | 🌈 | <kbd>G</kbd> *(toggle)* | N/A | No | Linear and Radial gradients between Primary and Secondary colors. Supports None, Bayer (4×4, 8×8), and Dither 50% dithering. |
+| **Line** | 📏 | <kbd>L</kbd> | 1..16 px | No | Bresenham line algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 45°/90° increments. |
+| **Curve** | 〰️ | <kbd>C</kbd> | 1..16 px | Yes | 3-click quadratic Bézier curve (Pixel-Perfect supported at 1px). Click 1 sets Start Point, Click 2 sets End Point, mouse motion bends curvature, Click 3 commits the curve. |
+| **Rectangle** | ⬜ | <kbd>U</kbd> | 1..16 px | No | Outlined or Filled geometric rectangles. Hold <kbd>Shift</kbd> to constrain to a 1:1 square. |
+| **Ellipse** | ⭕ | <kbd>O</kbd> | 1..16 px | No | Outlined or Filled ellipses using midpoint rasterization. Hold <kbd>Shift</kbd> to constrain to a perfect circle. |
 | **Dither Brush** | 🏁 | <kbd>D</kbd> | 1..32 px | No | Paints alternating checkerboard dither patterns between Foreground and Background colors without introducing extra palette entries. |
 | **Shading Brush** | 🌓 | <kbd>S</kbd> | 1..32 px | No | Incremental Dodge (lighten) and Burn (darken) shading based on active palette swatch ordering. |
-| **Rect Select** | ⬚ | <kbd>M</kbd> | N/A | No | Rectangular marquee selection with animated marching ants boundary. Supports Add (<kbd>Shift</kbd>) and Subtract (<kbd>Alt</kbd>). |
-| **Lasso Select** | ➰ | <kbd>Q</kbd> | N/A | No | Freehand polygon lasso. Uses 8-connected boundary rasterization with 4-connected exterior flood fill, guaranteeing 100% solid, hole-free selections even on loops. |
-| **Magic Wand** | 🪄 | <kbd>W</kbd> | N/A | No | Selects contiguous (or global) regions of matching color with adjustable tolerance threshold. |
-| **Pivot & Action** | 🎯 | <kbd>P</kbd> | N/A | No | Interactive canvas placement of Sprite Origin and custom gameplay Action Points (`weapon`, `head`, `feet`, `hitbox`) exported to JSON metadata. |
+| **Rect Select** | ⬚ | <kbd>M</kbd> | N/A | No | Rectangular marquee selection with animated marching ants boundary. Supports Add (<kbd>Shift</kbd>), Subtract (<kbd>Alt</kbd>+<kbd>Shift</kbd> / RMB), and Intersect (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>). |
+| **Lasso Select** | ➰ | <kbd>Q</kbd> | N/A | No | Freehand polygon lasso using frame-clipped scanline even-odd polygon fill, guaranteeing solid selections across arbitrary and self-intersecting loops. Supports Add (<kbd>Shift</kbd>), Subtract (<kbd>Alt</kbd>+<kbd>Shift</kbd> / RMB), and Intersect (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>). |
+| **Magic Wand** | 🪄 | <kbd>W</kbd> | N/A | No | Selects contiguous (or global) regions of matching color with adjustable tolerance threshold. Supports Add (<kbd>Shift</kbd>), Subtract (<kbd>Alt</kbd>+<kbd>Shift</kbd> / RMB), and Intersect (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>). |
+| **Pivot & Action** | 🎯 | <kbd>P</kbd> | N/A | No | Interactive canvas placement of Sprite Origin (`0..=fw`, `0..=fh`) and custom gameplay Action Points (`weapon`, `head`, `feet`, `hitbox`) exported to JSON metadata. |
 
 ---
 
@@ -351,7 +354,7 @@ Accelerate your workflow by tracing hand-drawn sketches or reference photographs
 ### 6. Precision Selection Suite & Marching Ants
 
 - **Animated Marching Ants**: Active selections display animated high-visibility dual-tone dashed perimeters.
-- **Solid Flood-Fill Lasso Selection**: Unlike naive ray-casting algorithms that create unselected holes when drawing overlapping loops, OniAnvil's lasso rasterizes a closed 8-connected boundary and flood-fills the exterior, guaranteeing 100% solid, hole-free selections.
+- **Scanline Polygon Lasso Selection**: Unlike naive exterior flood-fill rasterizers that stall or zero out on far out-of-bounds strokes, OniAnvil's lasso uses frame-clipped scanline even-odd polygon fill strictly inside the active frame bounds, guaranteeing solid selections across arbitrary and self-intersecting loops.
 - **Selection Operations**: Expand, Contract, Border (with Circle, Square, and Diamond kernel shapes), Translate, Invert, Delete, Free Rotate, and System Clipboard Copy/Cut/Paste.
 - **Cross-Frame Copy & Paste**: Select regions on one frame, press <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd>, switch frames, and press <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>V</kbd> to paste at identical relative coordinates across any keyboard layout.
 
@@ -363,7 +366,7 @@ All image effects include a real-time **Live Preview** checkbox that previews mo
   - Quick-pick palette strip: left-click to pick "From" color, right-click to pick "To" color.
   - Tolerance slider and batch replacement across all animation frames.
 - **Color Adjust (<kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd>)**: Real-time HSV Hue shift, Saturation, Value brightness, and Contrast adjustment.
-- **Auto-Outline Generator**: Create pixel-crisp character outlines (Outside, Inside, Centered) with Square or Diamond corner joins.
+- **Auto-Outline Generator**: Create pixel-crisp character outlines (Outside, Inside) with Circle, Square, or Diamond corner joins.
 - **3×3 Convolution Filters**: Blur, Sharpen, Edge Detect, and Emboss filters with preserve-alpha toggle.
 - **Arbitrary Rotation (<kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>)**: Rotate selected regions or full frames by any degree using the classic **RotSprite** or **Nearest Neighbor** algorithms.
 - **Remap to Palette**: Dither canvas colors into active palette using Bayer 2x2, 4x4, 8x8, or Blue Noise.
@@ -387,7 +390,7 @@ All image effects include a real-time **Live Preview** checkbox that previews mo
 
 ### 10. 35 Ergonomic Themes, Draggable Dialogs & Multilingual Localization
 
-- **Curated Themes**: Studio Dark, Studio Light, Pitch Black, Cyberpunk Neon, Synthwave, Nord Frost, Dracula, Tokyo Night, Catppuccin Mocha, Gruvbox Dark, Monokai Pro, Solarized Dark, Solarized Light, Amber CRT, Green CRT, Cyan CRT, Retro Consoles (Game Boy, Game Boy Light, Super Game Boy, NES/Famicom, SNES, Genesis/Mega Drive, PlayStation 1, PlayStation 2, Dreamcast), and Retro Computers (C64, ZX Spectrum, Amiga Workbench, Atari ST, MSX, Apple II, DOS CGA, Mac Classic, Windows 98) with full high-contrast optimization.
+- **Curated Themes**: Studio Dark, Studio Light, System, Cyberpunk Neon, Synthwave, Nord Frost, Dracula, Tokyo Night, Catppuccin Mocha, Gruvbox Dark, Monokai Pro, Solarized Dark, Solarized Light, Amber CRT, Green CRT, Cyan CRT, Retro Consoles (Game Boy, Game Boy Light, Super Game Boy, NES/Famicom, SNES, Genesis/Mega Drive, PlayStation 1, PlayStation 2, Dreamcast), and Retro Computers (C64, ZX Spectrum, Amiga Workbench, Atari ST, MSX, Apple II, DOS CGA, Mac Classic, Windows 98) with full high-contrast optimization.
 - **DaisyUI Swatches & Compact Selector**: 4-color dot swatches in the theme dropdown menu with a compact scrollable list.
 - **Draggable Modals**: All popup windows and tool settings dialogs can be freely dragged across the canvas by their title bars.
 - **37 Languages**: Comprehensive native UI localization across 37 languages with 100% dictionary key parity.
@@ -413,7 +416,7 @@ Generate smooth sub-frame animations between keyframes directly on the timeline:
 
 ### 13. Recent Projects History & Workflow Ergonomics
 
-- **File → Open Recent**: Quick access to the last 10 opened `.cf` and `.png` projects.
+- **File → Open Recent**: Quick access to the last 10 opened `.onianvil.json` and `.png` projects.
 - **Automatic Pruning**: Detects moved or deleted files and provides a one-click "Clear Recent Projects" action.
 
 ---
@@ -458,7 +461,7 @@ Generate smooth sub-frame animations between keyframes directly on the timeline:
 | <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Y</kbd> / <kbd>Ctrl</kbd>/<kbd>Command (⌘)</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | **Redo** | Redo previously undone action |
 | <kbd>Space</kbd> + Drag / MMB | **Pan Canvas** | Smooth infinite panning across canvas coordinates |
 | <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + Wheel / <kbd>+</kbd> / <kbd>-</kbd> | **Zoom** | Pixel-crisp zoom centered around mouse cursor |
-| <kbd>Num 1</kbd> / <kbd>Num 2</kbd> | **View Mode** | Toggle between Frame View (<kbd>1</kbd>) and Atlas View (<kbd>2</kbd>) |
+| <kbd>1</kbd> / <kbd>2</kbd> | **View Mode** | Toggle between Frame View (<kbd>1</kbd>) and Atlas View (<kbd>2</kbd>) |
 | <kbd>F</kbd> | **Fit Canvas** | Auto-fit active frame to workspace center |
 | <kbd>F1</kbd> | **Help** | Open Keyboard Shortcuts modal |
 
@@ -485,7 +488,7 @@ Download pre-compiled, self-contained binaries from **[GitHub Releases](https://
 ### Building from Source
 
 #### Prerequisites
-- **Rust Toolchain**: Install Rust (1.80+ recommended) via [rustup.rs](https://rustup.rs/):
+- **Rust Toolchain**: Install Rust (1.88+ recommended) via [rustup.rs](https://rustup.rs/):
   ```bash
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
   ```
