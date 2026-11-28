@@ -29,8 +29,8 @@ Most existing pixel art tools (such as Aseprite) store projects in opaque, propr
 
 | Layer | Component | Version / Target | Details |
 | :--- | :--- | :--- | :--- |
-| **Language** | Rust | 2021 Edition (1.88+) | Safe memory management, zero-cost abstractions, multi-threading. |
-| **GUI Framework** | `egui` / `eframe` | `0.37` | Immediate mode GUI library with custom vector widgets and low latency. |
+| **Language** | Rust | 2021 Edition (1.80+) | Safe memory management, zero-cost abstractions, multi-threading. |
+| **GUI Framework** | `egui` / `eframe` | `0.31` | Immediate mode GUI library with custom vector widgets and low latency. |
 | **Desktop Graphics** | `wgpu` | Via `eframe` desktop feature | DirectX 12, Vulkan, and Metal hardware-accelerated pipeline. |
 | **Web Graphics** | `glow` (WebGL2) | Via `eframe` wasm32 feature | Hardware-accelerated OpenGL ES 3.0 / WebGL2 canvas in modern browsers. |
 | **Image Processing** | `image` | `0.25` | Lossless PNG encoding/decoding, GIF animation, WebP, JPEG, ICO. |
@@ -142,7 +142,7 @@ Instead of storing isolated individual frame images in memory and stitching them
 
 ### 4.2. Multi-Layer Compositing Engine
 - Each frame in the atlas supports multiple discrete layers (`src/model/frame.rs`):
-  - Layer properties: `name`, `visible`, `opacity` ($0.0..=1.0$), `locked`.
+  - Layer properties: `name`, `visible`, `opacity` ($0.0..=1.0$), `locked`, `blend_mode` (Normal, Multiply, Screen, Overlay, Darken, Lighten, Color Dodge, Color Burn).
   - When editing a specific layer, strokes only mutate pixels belonging to that layer.
   - The composite view is generated on CPU via multi-layer pixel blend equations and uploaded to the GPU texture cache.
 
@@ -150,24 +150,21 @@ Instead of storing isolated individual frame images in memory and stitching them
 - Projects are saved as `filename.png` and `filename.onianvil.json`.
 - **Atomic File Writing (`src/io/storage.rs`):**
   - To prevent file corruption during OS crashes, unexpected power loss, or write interruptions, OniAnvil writes both the `.png` and `.json` to `.tmp` files first (`filename.png.tmp`, `filename.json.tmp`).
-  - Pre-existing files are safely backed up to `.bak` before finalizing replacements, guaranteeing zero data loss or partial saves if any write or rename step fails.
+  - Once both writes succeed, the files are atomically renamed to their final targets via `std::fs::rename`. If any write fails, all temporary files are cleaned up and the original project remains untouched.
 - **Background Autosave & Crash Recovery (`src/io/autosave.rs`):**
   - Runs in the background on a 45-second timer.
   - Skips disk writes if no changes occurred (`unsaved_changes == false`).
-  - Scans across all open tabs, preserving background unsaved documents.
-  - Generates complete multi-layer `embedded_base64` payloads so crash recovery restores full multi-layer projects.
+  - Uses raw byte comparisons (`chunks_exact(4)`) to minimize overhead.
   - Native recovery files are stored in OS app-data directories (`directories::ProjectDirs`). WebAssembly builds serialize to browser `LocalStorage`.
 
 ### 4.4. Adaptive History Stack (OOM Prevention)
 - History snapshots (`HistorySnapshot` in `src/history/command.rs`) store atlas state and metadata diffs for undo/redo.
-- Storing full copies of large multi-layer atlases would consume several gigabytes and trigger Out-Of-Memory (OOM) crashes.
-- OniAnvil employs **resolution- and layer-count adaptive depth scaling**:
-  - `pixels = frame_width * frame_height * layer_count`
-  - $\le 256 \times 256$ pixels $\rightarrow$ **100 undo steps** (`MAX_HISTORY_DEPTH`)
+- Storing 100 full copies of huge atlases ($2048 \times 2048$ RGBA) would consume several gigabytes and trigger Out-Of-Memory (OOM) crashes.
+- OniAnvil employs **resolution-adaptive depth scaling**:
+  - $\le 256 \times 256$ pixels $\rightarrow$ **100 undo steps**
   - $\le 512 \times 512$ pixels $\rightarrow$ **60 undo steps**
   - $\le 1024 \times 1024$ pixels $\rightarrow$ **30 undo steps**
   - $> 1024 \times 1024$ pixels $\rightarrow$ **15 undo steps**
-- Active layer buffers are deduplicated (`layer_rgba = None` in `HistorySnapshot`), eliminating double-memory storage.
 
 ### 4.5. Hardware Canvas & Viewport Rendering
 - Infinite sub-pixel panning with mouse wheel drag or middle mouse button.
@@ -182,15 +179,13 @@ Instead of storing isolated individual frame images in memory and stitching them
 ### 4.6. Precision Pixel Tools & Algorithms
 1. **Pixel-Perfect Pencil (`src/tools/stroke.rs`):**
    - Automatically eliminates undesirable $2 \times 2$ "staircase L-corners" on 1-pixel line strokes while preserving intended pixel clusters.
-   - Fully integrated with symmetry axes and batch timeline mode, reverting all mirrored stamps cleanly.
 2. **Robust Polygon Lasso (`src/tools/selection.rs`):**
    - Implements 8-connected boundary rasterization with 4-connected exterior flood-fill.
    - Eliminates interior hole dropouts even on complex self-intersecting lasso loops.
 3. **Queue-Based BFS Flood Fill (`src/tools/fill.rs`):**
-   - High-performance queue-based breadth-first search with configurable color tolerance ($0..=255$). Supports contiguous vs. global color replacement across all project layers.
+   - High-performance queue-based breadth-first search with configurable color tolerance ($0..=255$). Supports contiguous vs. global color replacement.
 4. **RotSprite Arbitrary Rotation (`src/tools/transforms.rs`):**
    - Implements the classic RotSprite algorithm (Scale8x + directional sampling + intermediate error reduction), allowing arbitrary angle rotation of pixel art without blurring.
-   - Memory-optimized: directly samples upscaled buffers without redundant 33 MB intermediate allocations, using stack-based frequency tables.
 5. **3x3 Matrix Convolutions (`src/tools/filters.rs`):**
    - Blur, Sharpen, Edge Detect, and Emboss filters with transparency/alpha preservation.
 6. **Extruded Atlas & Direct Game Engine Exports (`src/io/export.rs`):**
@@ -204,7 +199,7 @@ Instead of storing isolated individual frame images in memory and stitching them
   - **DawnBringer:** DB8 (8 colors), DB16 (16 colors), DB32 (32 colors) by Richard Fhager.
   - **Windows 95 (256):** Complete classic 256-color system palette.
   - **Retro Consoles & Systems:** PICO-8, NES (55), SNES (32), Game Boy (4), GBC (31), Sega Genesis (34), Atari 2600 (104), Commodore 64 (16), ZX Spectrum (15), CGA (16), EGA (64), Amstrad CPC (27), MSX (15), Apple II (15).
-- **Instant Palette Swapping (Skins):** Allows defining multiple skin variants (e.g. Default, Golden Armor, Shadow, Frozen). Swapping skins performs an instant single-pass remap across all project layers with undo history recording.
+- **Instant Palette Swapping (Skins):** Allows defining multiple skin variants (e.g. Default, Golden Armor, Shadow, Frozen). Swapping skins performs an instant single-pass remap across the entire atlas buffer.
 - **Quantization & Dithering:** Converts arbitrary art into active palettes using Bayer 2x2, 4x4, 8x8, or Blue Noise dithering with strength control.
 - **Two-Point Color Ramp Generator:** Generates smooth perceptual gradients between two selected colors.
 - **Import/Export:** Full support for `.gpl` (GIMP Palette), `.pal` (JASC PAL), `.hex`, and PNG palette image swatches.
@@ -236,14 +231,13 @@ Instead of storing isolated individual frame images in memory and stitching them
 ### 4.10. Pixel Art Frame Inbetweening & Animation Tweening Engine (`src/model/inbetween.rs`)
 - **Objective:** Generate smooth intermediate inbetween frames between consecutive keyframes without introducing subpixel blurring, fuzzy interpolation artifacts, or non-palette colors.
 - **Core Algorithms (`InbetweenAlgorithm`):**
-  1. **Pixel Flow (`PixelFlow`):** Discrete particle matching engine with strict color thresholding (`MAX_COLOR_DIST`), 4-neighbor context scoring, and vector median field regularization. Accelerates pixel vector lookups using a spatial 2D cell grid (8×8 px buckets) within a configurable search radius (default 16 px).
+  1. **Pixel Flow (`PixelFlow`):** Discrete particle matching engine. Accelerates pixel vector lookups using a spatial 2D cell grid (8×8 px buckets) within a configurable search radius (default 16 px). Matches source pixels to target pixels using combined spatial distance and color difference weighting, then steps them discretely along their displacement vectors. Single-pixel pinhole gaps are cleaned up with an intelligent 1-pixel dilation pass.
      - **Flow Directions (`FlowDirection`):**
-       - `Bidirectional`: Forward pass from Frame A to B, combined with a reverse fill pass from B to A and centroid radial projection to eliminate empty holes (best for motion, jumps, walk cycles).
-       - `Forward`: Frame A $\rightarrow$ Frame B vector projection with context filtering preventing dark border artifacts.
-       - `Reverse`: Matches target pixels back to source pixels (Frame B $\leftarrow$ Frame A), smoothly expanding unmatched particles outward from the source centroid. **Essential for explosions, particle bursts, and blooming magic effects**.
-  2. **Coherent Motion (`CoherentMotion`):** Connected component cluster matching engine. Detects 8-connected sprite components (head, torso, limbs, weapons) and calculates consensus translation vectors. Moves complete features as solid rigid pieces, **completely eliminating face tearing and smearing on character walk cycles**.
-  3. **Dither Morph (`DitherMorph`):** Authentic 8×8 Bayer threshold matrix dithering without color blending or arbitrary RGB offsets. Transparent backgrounds dissolve cleanly without generating stray black dots or dirty edges.
-  4. **Cross Dissolve (`CrossDissolve`):** Linear color blend $(1 - t) A + t B$ with safe alpha fading and perceptual redmean distance snapping against the active palette, ensuring zero out-of-gamut colors.
+       - `Bidirectional`: Forward pass from Frame A to B, combined with a reverse fill pass from B to A to eliminate blank unmapped holes (best for motion, jumps, walk cycles).
+       - `Forward`: Classic Frame A $\rightarrow$ Frame B vector projection (best for morphing/disappearing shapes).
+       - `Reverse`: Matches target pixels back to source pixels (Frame B $\leftarrow$ Frame A). **Essential for explosions, particle bursts, and blooming magic effects**, allowing a tiny single-pixel spark to smoothly expand outward into a large smoke/fire cloud without premature popping.
+  2. **Dither Morph (`DitherMorph`):** Uses an ordered 8×8 Bayer dithering threshold matrix to cross-fade pixels organically between Frame A and Frame B. Preserves exact pixel boundaries and sharp silhouette integrity without generating unindexed transitional colors.
+  3. **Cross Dissolve (`CrossDissolve`):** Linear color blend $(1 - t) A + t B$ combined with perceptual redmean distance snapping against the active palette, ensuring zero out-of-gamut colors.
 - **Timeline Modes & Multi-Frame Generation (`InbetweenMode`):**
   - `SinglePair`: Interpolates $N$ inbetweens between the current frame and the next frame (wraps seamlessly to frame 0 if on the final frame).
   - `AllFrames`: Mass batch interpolation across the complete animation. Automatically expands animation tag boundaries (`tag.from`, `tag.to`), shifts frame indices, adjusts clip metadata, and rebuilds the composite texture atlas.
@@ -326,6 +320,76 @@ These items were analyzed, designed, or discussed during development and intenti
 7. **Real-Time P2P Collaborative Editing:**
    - Multi-cursor networked painting using CRDT (Conflict-free Replicated Data Types) or state synchronization over WebRTC for pair sprite art.
 
+### 6.1. Technical Debt & Code Audit Findings (Audit of v1.2.1, November 2026)
+
+Baseline at audit time: `cargo clippy --all-targets` is clean for `src/` (only 2 `unused variable` warnings for `target_os`/`target_env` in `build.rs` on non-Windows hosts); `cargo test` passes 106/106. Items are grouped by priority.
+
+#### 🔴 Critical — Data Loss Risks
+
+1. **Corrupted JSON silently replaced with defaults** (`src/io/storage.rs`, `build_project_from_bytes`):
+   - A `serde_json::from_slice` failure falls back to `ProjectMetadata::new_config(...)` (1×1 grid) without notifying the user. The next save overwrites all tags, frames, pivots and layers in the companion JSON.
+   - *Fix:* surface the parse error to the user and block silent overwrite of the original JSON.
+2. **Failed active-layer decode duplicates the composite** (`src/io/storage.rs`, `build_project_from_bytes`):
+   - If the active layer's `embedded_base64` fails to decode, `active_rgba` stays equal to the PNG, which is the **composite of all layers**. All layers then render twice. Broken inactive layers silently become blank.
+   - *Fix:* validate every layer decode (and its dimensions) and report failures.
+3. **Non-atomic PNG + JSON save** (`src/io/storage.rs`, `save_to_native_path`):
+   - On `rename` failure the fallback calls `remove_file(original)` and retries. If the retry also fails, the original is already gone. A crash between the two renames leaves a new PNG paired with an old JSON.
+   - *Fix:* use a replacing rename (`tempfile::persist` / `MoveFileEx` on Windows), never delete the original first; consider a version/checksum link between the pair.
+4. **Autosave protects only one document** (`src/app.rs`, `src/io/autosave.rs`):
+   - Only the active document is autosaved, and all documents share one `autosave_recovery.*` slot.
+   - Saving **any** document calls `clear_recovery`, which wipes recovery data of other unsaved tabs.
+   - *Fix:* one recovery slot per document (e.g. keyed by a document ID).
+5. **Web autosave loses layers and hits storage limits** (`src/io/autosave.rs`, wasm branch):
+   - Only `project.atlas_rgba` (the active layer) is encoded. Metadata is written without layer `embedded_base64` (`layer_rgba` is `#[serde(skip)]`), so restoring a multi-layer project yields blank inactive layers.
+   - Base64 is stored via eframe `Storage` (localStorage, ~5 MB limit), so autosave silently fails for large atlases.
+   - *Fix:* reuse the layer-embedding logic of the regular save; consider IndexedDB.
+
+#### 🟠 Serious — Stability & Correctness
+
+6. **No input size limits:** `decode_png_bytes`, `decode_image_bytes` and base64 layers are decoded without `image::Limits`. `ProjectMetadata::frame_origin` computes `col * frame_width` without `saturating_mul`, so huge JSON values overflow (panic in debug, wrong coordinates in release).
+7. **Wrong sketch lookup order** (`build_project_from_bytes`): a relative sketch path is first checked against the **current working directory** (`candidate.exists()`) and only then against the project folder, so an unrelated file with the same name can be picked up. Sketches outside the project folder are saved as absolute paths, which breaks portability and exposes the local disk layout.
+8. **Linked frames sync only the active layer:** `Project::sync_linked_frames` operates on `atlas_rgba` only, so linked frames diverge in other layers.
+9. **Panic on a broken embedded locale:** `expect("Failed to parse assets/locales/en.json")` in `src/i18n.rs` runs outside tests. *Fix:* fall back to keys or an empty map.
+
+#### 🟡 Performance Bottlenecks
+
+10. **Every canvas change rebuilds everything** (main bottleneck). On `canvas_dirty`, i.e. on every brush stamp, `CanvasRenderer::ensure_texture` does:
+    - `ensure_layers_initialized()` — a full atlas clone into the active layer;
+    - `sync_linked_frames()` — frame copying;
+    - `sync_active_layer()` — **another** full atlas clone;
+    - `to_color_image()` — a CPU composite of all layers via `get_pixel`/`put_pixel` with f32 blending;
+    - a full GPU upload of the atlas **and all L layers**, each copied into a `ColorImage`.
+
+    That is ~3+2L full-image copies, one composite and L+1 texture uploads per painting frame. *Fix:* dirty-rect tracking with `TextureHandle::set_partial`, re-upload only the modified layer.
+11. **The active layer is stored twice** (`atlas_rgba` and `layers[active].layer_rgba`). Each history snapshot (`ProjectDocument::current_snapshot`) clones the atlas, all layers and the active layer again. The depth limit (`max_depth_for_resolution`) ignores layer count: a 1024² canvas with 8 layers costs ~36 MB per step, ~1 GB at 30 steps. *Fix:* delta/tile-based snapshots or `Arc` copy-on-write layers; single source of truth for the active layer.
+12. **`HistoryStack::push`** evicts with `Vec::remove(0)` (O(n)); use `VecDeque`. Snapshots are often taken **before** checking whether anything changed (e.g. action-point operations in `app.rs`), wasting a full clone when nothing changes.
+13. **Selections as `HashSet<(i32, i32)>`** (`src/tools/fill.rs`, filters) are slow and memory-heavy for large selections. A bitmask (`Vec<bool>` / bitset) would be an order of magnitude faster.
+14. **Heavy work on the UI thread:** saving (PNG + base64 per layer + pretty JSON), autosave every 45 s, sketch loading (decode → re-encode PNG → base64) and sketch baking all cause visible freezes. *Fix:* move to a worker thread and deliver results via `IoEvent`.
+15. **Sketch sample cache** (`Project::bake_sketch_advanced`) performs a redundant `grid.clone()` on both cache hit and miss.
+16. **Minor:**
+    - the window title (`ViewportCommand::Title`) is sent every frame even when unchanged;
+    - per-pixel `get_pixel`/`put_pixel` loops are used everywhere (`packer`, `export`, `merge_layer_down`, `ensure_layers_initialized`) where row-slice copies would do.
+
+#### 🔵 Maintainability & Infrastructure
+
+17. **Oversized files:** `src/ui/modals.rs` (~5.7k lines), `src/app.rs` (~3.5k), `src/model/project.rs` (~2.7k), `src/canvas/renderer.rs` (~2k). Split by modal and subsystem.
+18. **Two ways to record history:** some code calls `doc.history.push(snap)`, other code calls `record_history()`. Only `record_history()` sets `has_unsaved_changes = true`, so operations that use `push` may leave the project marked as clean, skipping the close warning and autosave. *Fix:* a single transaction/command entry point (`src/history/command.rs` is a starting point).
+19. **Duplicated code:** the layer/sketch base64 embedding logic is repeated in the native and wasm branches of `storage.rs`. The alpha-blending formula is duplicated in `merge_layer_down` and `composited_atlas_rgba`.
+20. **CI gaps:** `.github/workflows/build.yml` runs only on `v*` tags and manual dispatch. It has no `cargo test`, `clippy` or `fmt --check` steps and does not run on push/PR, so regressions surface only at release time.
+21. **`Cargo.toml`:**
+    - no `[profile.release]` (`lto`, `codegen-units = 1`, `strip`; `opt-level = "z"` for wasm);
+    - no `rust-version`;
+    - `gen_locales` is a `[[bin]]` and gets built and installed with the app (move to `examples/` or an `xtask`);
+    - `MAX_HISTORY_DEPTH` is marked `#[allow(dead_code)]` and unused.
+22. **Tests depend on the working directory:** they read fixtures by relative paths (`web/fonts/*.ttf`, `cat_walk.png`). Use `env!("CARGO_MANIFEST_DIR")`.
+
+#### Recommended Order of Work
+
+1. Items 1–3: explicit error on broken JSON, validated layer decoding, atomic save without deleting the original.
+2. Items 4, 5 and 18: a recovery slot per document, layers in web autosave, a single history entry point.
+3. Items 10–11: partial texture updates and a single source of truth for the active layer (largest performance win).
+4. Item 20: run `cargo test` + `clippy` in CI on every push/PR.
+
 ---
 
 ## 7. Mandatory Release Protocol & Operational Rules
@@ -392,7 +456,7 @@ Whenever preparing or cutting a new release, all contributors and agents **must 
 
 - **Dedicated Palette Extraction Dialog:**
   - Replaced immediate 64-color extraction with an interactive dialog for both *Extract from Sheet* and *Import from (png)*.
-  - Added support for extracting up to 1024 colors with customizable limit slider and quick-select buttons (`16`, `32`, `64`, `128`, `256`, `1024`).
+  - Added support for extracting up to 1024 colors with customizable limit slider and quick-select buttons (`16`, `32`, `64`, `128`, `256`, `512`, `1024`).
   - Added four color extraction algorithms: *Most Frequent* (default), *Median Cut* (color box quantization), *Perceptual Diversity* (max-distance emphasis for rare accents), and *First Appearance* (scanline order).
   - Live interactive swatch preview with hover tooltips showing slot, hex, pixel count, and image coverage percentage.
   - Zero UI latency: single-pass occurrence histogram aggregation on modal open ensures sub-millisecond slider and algorithm adjustments.
@@ -423,185 +487,3 @@ Whenever preparing or cutting a new release, all contributors and agents **must 
   - Timeline identification for generated frames with `(g)` indicator and amber filmstrip badges.
   - Interactive two-column modal dialog with live preview player and horizontal filmstrip thumbnails.
   - Full 37-language localization parity.
-- **Post-v1.2.1 UI Polish & Core Performance Passes (`60d7b1f`, `408f737`):**
-  - Added `256×256` and `480×270` frame size presets, direct PNG palette import in the New Project Wizard (`+ Import...`), persistent New Project settings with a Reset button, and 3 chromakey solid background presets (`#FF00FF`, `#00FF00`, `#0000FF`).
-  - Cached live preview rasterization across 5 FX modal dialogs (`Outline`, `DropShadow`, `ColorRamp`, `ShiftHsl`, `ProceduralTexture`) and added a 120 ms slider debounce to the `Inbetween` modal.
-  - Fixed Sheet Slicer division-by-zero panic, offloaded native recovery autosave PNG encoding to a background thread, added WASM `localStorage` quota check, converted `HistoryStack` to `VecDeque` (`max_depth: 50`), and optimized `composited_atlas_rgba`, `transform_all_layers_frames`, `SelectionMask::expand`, and GIF frame scaling.
-
----
-
-## 11. Deep Technical Audit Resolutions (All 8 Issues Resolved)
-
-All 8 technical issues identified during deep codebase audits (CPU/RAM/GPU bottlenecks, multi-layer synchronization, Pixel-Perfect symmetry artifacts, and 90° rotation geometry) have been resolved:
-
-### 11.1. Performance & Memory Optimizations (CPU / RAM / GPU)
-
-- [x] **1. Eliminated Unconditional 60 FPS `atlas_rgba` Cloning in `show_bottom_dock`**
-  - In `Project::ensure_layers_initialized` (`src/model/project.rs`), the active layer's `layer_rgba` buffer is only initialized by cloning `atlas_rgba` when `needs_init == true` (`None` or dimension mismatch), completely eliminating idle allocations during regular UI rendering.
-- [x] **2. Cached Live Preview in `ModifySelectionModal`**
-  - Added `last_modify_selection_preview: Option<(ModifySelectionMode, SelectionModifyShape, i32, bool)>` to `OniAnvilApp` (`src/app.rs`), ensuring mask morphology operations (`expand` / `contract` / `border`) and marching-ants boundary recomputation only execute when modal parameters change.
-- [x] **3. Unified `HistorySnapshot` Memory Deduplication Across All Modules**
-  - Added `Project::current_snapshot(&self)` (`src/model/project.rs`), which sets active layer `layer_rgba = None` in undo snapshots (preventing duplicate storage alongside `atlas_rgba`). All 21 manual `HistorySnapshot { ... }` constructions in `src/canvas/renderer.rs` and `src/ui/bottom_dock.rs` now call `project.current_snapshot()`.
-- [x] **4. Optimized Peak RAM & Removed `HashMap` Overhead in `RotSprite`**
-  - In `rotate_image_rotsprite` (`src/tools/transforms.rs`), removed the intermediate 64x upscale buffer `rotated_up` (coordinate transforms sample directly from `upscaled` in the `8×8` downscale loop), and replaced `HashMap<[u8; 4], u32>` with a stack-allocated `[([0u8; 4], 0u8); 64]` array.
-
-### 11.2. Multi-Layering, Rendering & State Synchronization
-
-- [x] **5. Fixed GPU Texture Synchronization for Inactive Layers (`layer_textures`)**
-  - Added `layers_dirty: bool` to `Project`, set on all layer mutations (`add_layer`, `duplicate_layer`, `delete_layer`, `swap_layers`, `merge_layer_down`, `rebuild_atlas_from_frames`, `restore_snapshot`). In `CanvasRenderer::ensure_texture` (`src/canvas/renderer.rs`), layer textures re-upload whenever `project.layers_dirty` is true or texture dimensions mismatch.
-- [x] **6. Fixed Incremental `Pixel-Perfect` Reverts with `Symmetry`, `Batch Mode`, and `Custom Brush`**
-  - In `CanvasRenderer::render` (`src/canvas/renderer.rs`), disabled `Pixel-Perfect` when a custom brush is active (`custom_brush.is_some()`), and updated incremental L-corner reverts to restore all `expand_stamp_points` (including mirror axes) across all affected frames (`frames_to_revert` in `batch_mode`).
-- [x] **7. Multi-Layer Color Replacement & Undo Recording for `Global Color Replace` and `Palette Swaps`**
-  - Added `Project::replace_color_all_layers` and `Project::apply_palette_swap_all_layers` (`src/model/project.rs`), updating both `atlas_rgba` and all inactive `layer.layer_rgba` buffers while marking `layers_dirty = true`. In `src/ui/right_dock.rs` and `src/app.rs`, undo snapshots are pushed to `doc.history` prior to color/skin changes.
-
-### 11.3. Algorithmic & Geometric Corrections
-
-- [x] **8. Eliminated 1-Pixel Gap when Rotating Mixed-Parity Selections/Regions by 90°**
-  - In `rotate_region_90_cw` and `rotate_selection_90_cw` (`src/tools/transforms.rs`), replaced floating-point `.round()` center arithmetic with exact integer index offsets (`offset_x = (w - h) / 2`, `offset_y = (h - w) / 2`), preventing skipped coordinate `0` on odd-by-even regions (verified by unit test `test_rotate_selection_90_cw_mixed_parity_no_gap`).
-
----
-
-## 12. Stability, Data Loss Prevention & Infrastructure Hardening
-
-Architectural improvements and resolutions for critical data loss risks, autosave edge cases, multi-layer linked frame divergence, and project infrastructure:
-
-### 12.1. Data Loss & Corruption Prevention
-- [x] **Protection Against Silent Overwrite of Corrupted `.onianvil.json` (`src/io/storage.rs`)**
-  - When companion JSON parsing fails, `build_project_from_bytes` now returns `Err(format!("Corrupted companion metadata JSON: {}", e))` instead of silently substituting a blank `1×1` default project. This prevents accidental permanent overwrites on subsequent `Ctrl+S` operations (`test_corrupted_companion_json_returns_error`).
-- [x] **Protection Against Layer Duplication on Corrupted Base64 (`src/io/storage.rs`)**
-  - Layer decoding returns explicit errors on invalid base64 or corrupted PNG streams (`test_corrupted_layer_base64_returns_error`). The active layer is no longer replaced with the flattened composite when layer data is corrupt.
-- [x] **Two-File Atomic Commit with Backup & Rollback (`src/io/storage.rs`)**
-  - When saving `png` + `json` companion files, existing files are first renamed to `.bak`. If any step of writing or renaming temporary files fails, automatic rollback restores originals from backups. Prevents file loss and companion pair mismatch.
-- [x] **Multi-Document Autosave & Safe Recovery Clearing (`src/app.rs`)**
-  - Autosave scans across all open documents and backs up unsaved tabs, ensuring background tabs are preserved even when the user is focused on a clean tab.
-  - `AutosaveService::clear_recovery` is only triggered when all open documents are clean (`documents.iter().all(|d| !d.project.has_unsaved_changes)`).
-- [x] **Full Layer Preservation in Crash Recovery (`src/io/autosave.rs`)**
-  - Prior to autosaving metadata, `embedded_base64` strings are generated for all layers, and the full multi-layer composite is encoded to PNG. On recovery, projects restore with their complete layer hierarchy intact.
-
-### 12.2. Synchronization & Robustness
-- [x] **Multi-Layer Synchronization for Linked Frames (`src/model/project.rs`)**
-  - `Project::sync_linked_frames` precomputes target group frames and synchronizes pixels in `atlas_rgba` as well as all inactive layers (`layer.layer_rgba`), preventing linked frame divergence across layers (`test_sync_linked_frames_multi_layer`).
-- [x] **Project Directory Prioritized in Reference Sketch Search (`src/io/storage.rs`)**
-  - Relative sketch paths are resolved against the project parent directory (`parent.join(rel)`) before falling back to the process CWD.
-- [x] **Image Decoding Limits & Overflow Protection (`src/io/storage.rs`, `src/model/metadata.rs`)**
-  - Added `image::Limits` (max `8192×8192` dimensions and `256 MB` RAM) to `decode_image_bytes` and `decode_png_bytes`.
-  - Converted offset coordinate multiplications in `ProjectMetadata::frame_origin` to `saturating_mul`.
-- [x] **Safe Embedded Locale Parsing (`src/i18n.rs`)**
-  - Replaced `.expect(...)` during fallback `en.json` parsing with `unwrap_or_default()`.
-
-### 12.3. Performance & Infrastructure
-- [x] **Layer-Aware Resolution-Adaptive History Depth (`src/history/command.rs`)**
-  - History depth calculation now accounts for total pixel volume: `pixels = w * h * layers`. The constant `MAX_HISTORY_DEPTH = 100` is directly utilized without dead-code allowances.
-- [x] **Window Title IPC Optimization (`src/app.rs`)**
-  - `send_viewport_cmd(ViewportCommand::Title)` is only invoked when the formatted title string changes (`last_window_title`).
-- [x] **Clean Non-Windows Build Diagnostics (`build.rs`)**
-  - Scoped `target_os` and `target_env` inside `#[cfg(windows)]`, eliminating `unused variable` compiler warnings on Linux and macOS.
-- [x] **CWD-Independent Web Font Unit Tests (`src/web.rs`)**
-  - Web font disk existence tests resolve paths using `env!("CARGO_MANIFEST_DIR")`.
-- [x] **Cargo.toml & GitHub Actions CI (`Cargo.toml`, `.github/workflows/build.yml`)**
-  - Pinned `rust-version = "1.88"`, moved `gen_locales` to `[[example]]`, and configured `[profile.release]` with `lto = "thin"`, `codegen-units = 1`, and `strip = true`.
-  - Added a fast `ci-check` job (`cargo test --all-targets`, `cargo clippy --all-targets -- -D warnings`) to GitHub Actions CI running on every `push` to `main` and pull request.
-
----
-
-## 13. Inbetween PixelFlow Enhancements & Live Preview Responsiveness
-
-Comprehensive overhaul of the `PixelFlow` inbetweening algorithm in `src/model/inbetween.rs` and live preview pipeline in `src/ui/modals.rs`:
-
-### 13.1. Optical Flow & Pixel Morphing Hardening (`src/model/inbetween.rs`)
-- **Aperture Problem & Hole Elimination:**
-  - Flat interior pixels (`is_flat_interior_pixel`) are protected against 0-displacement false matches and instead inherit smooth displacement vectors from surrounding boundary/feature edges via BFS wavefront propagation and harmonic Laplacian relaxation.
-  - Added watertight bilinear rasterization (`splat_flow_mesh`) across expanding, rotating, and shearing `2×2` quads, preventing tearing and interior gaps.
-  - Added multi-zone velocity gradient smoothing across color boundaries within the same connected component (e.g. yellow core vs orange flame vs dark smoke in explosions), eliminating interior tears on fireball expansion (`test_pixel_flow_explosion_fireball_multi_zone_no_holes`).
-  - Implemented multi-pixel inverse (backward) flow reconstruction in `fill_flow_gaps` to close sub-pixel coordinate stepping gaps and internal cavities up to 4 px wide.
-- **Stray Pixel & Outlier Suppression:**
-  - Multi-pass local median vector field regularization (`regularize_flow_field`) now applies uniformly across all three flow directions (`Bidirectional`, `Forward`, and `Reverse`), including canvas boundaries.
-  - Replaced arbitrary centroid projections with component-coherent prior offsets in `extract_components_and_priors`.
-  - Added `remove_stray_pixels` to clean up isolated 1-pixel artifacts that detach from solid source/target regions while preserving authentic sparks and particles.
-- **Performance Optimization:**
-  - Implemented branch-and-bound pruning in `find_grid_match` and early-exit thresholds in `neighbor_context_diff`, cutting redundant distance evaluations by ~90%.
-  - Added two-stage coarse-to-fine displacement estimation (step 2 px + refinement) in `extract_components_and_priors` with precomputed flat-interior boolean masks (`compute_flat_interior_mask`).
-
-### 13.2. Asynchronous Live Preview & UI Progress Indicator (`src/ui/modals.rs`)
-- **Non-blocking Live Preview Computation:**
-  - Live preview regeneration is executed incrementally (1 frame pair per UI tick via `gen_in_progress`, `gen_pair_index`, `gen_total_pairs`), keeping the modal and timeline completely interactive without freezing the main thread.
-- **Visual Progress & Status Feedback:**
-  - Added an interactive progress overlay on the preview viewport with a smooth progress bar, frame step counters `(k/N)`, and spinning indicator (`egui::Spinner`), providing immediate visual feedback when switching algorithms, directions, or parameters.
-
----
-
-## 14. Interactive Canvas Size & 9-Grid Anchor Dialog (Crop & Expand)
-
-Dedicated, full-featured Canvas Size dialog allowing artists to enlarge or crop their existing sprite frames with 9-point directional anchoring, proportional constraints, and instant visual layout preview:
-
-### 14.1. Core Engine & Safety Guards (`src/model/project.rs`, `src/canvas/renderer.rs`)
-- **Multi-Layer Frame Resizing & Anchor Offset (`src/model/project.rs`):**
-  - `resize_frames_9grid` resizes all animation frames across every layer according to the 3×3 anchor grid:
-    - Anchor columns: 0 (Left), 1 (Center), 2 (Right).
-    - Anchor rows: 0 (Top), 1 (Center), 2 (Bottom).
-  - Shifts sprite origin (`pivot.origin_x`, `pivot.origin_y`) and gameplay action points across all frames by `(offset_x, offset_y)`.
-  - Accurately triggers `canvas_dirty = true`, `layers_dirty = true`, and `has_unsaved_changes = true`.
-- **Texture Size Invalidation & egui Dimension Safety (`src/canvas/renderer.rs`):**
-  - Added `CanvasRenderer::invalidate_textures(&mut self)` to drop atlas and layer GPU texture handles upon canvas dimension changes.
-  - Hardened `ensure_texture` to compare `handle.size() == color_image.size` before invoking `handle.set()`, dynamically reloading GPU textures if dimensions differ to prevent `egui` texture dimension mismatch panics.
-
-### 14.2. Modal Window & Visual Layout Diagram (`src/ui/modals.rs`)
-- **Proportional Constraints & Dimension Controls:**
-  - Width and Height inputs with drag values (range `1..=2048`).
-  - Proportional lock toggle (`FA_LOCK` / `FA_LOCK_OPEN`) maintaining the canvas aspect ratio on width/height edit.
-  - Quick delta indicators (`(+ΔW, +ΔH)` in green, `(-ΔW, -ΔH)` in warning orange/red).
-  - Quick presets: `+8`, `+16`, `×2`, `/2`, and `Reset`.
-  - Prominent warning banner when new canvas is smaller than the original, alerting that out-of-bounds pixels will be clipped.
-- **Interactive 9-Point Anchor Selector & Visual Layout Diagram:**
-  - 3×3 grid selector (`↖`, `↑`, `↗`, `←`, `•`, `→`, `↙`, `↓`, `↘`).
-  - Real-time layout diagram (`draw_canvas_resize_preview`):
-    - White boundary outline for the target canvas.
-    - Blue fill for retained original sprite content.
-    - Green fill & border for expansion margins (added space).
-    - Red fill & border for truncated regions outside the new bounds.
-    - Yellow pin indicating the selected anchor point.
-
-### 14.3. Navigation, Hotkeys & Internationalization (`src/ui/top_bar.rs`, `src/app.rs`, `assets/locales/`)
-- Accessible via:
-  - `Project -> Canvas Size (Crop / Expand)...`
-  - `Edit -> Canvas Size...`
-  - Global keyboard shortcut: `Ctrl+Alt+C` (Windows/Linux) / `Cmd+Alt+C` (macOS).
-- Clears active selection, triggers fit-to-view, records undo history, and displays status notification.
-- 100% key parity across all 37 languages verified by `test_locale_dictionaries_key_parity`.
-
----
-
-## 15. Dynamic Project Title Synchronization & First-Save Workflow
-
-Hardened project title synchronization and first-save semantics across desktop and web:
-
-### 15.1. Dynamic Title Synchronization on "Save As" (`src/io/storage.rs`, `src/app.rs`)
-- **Metadata Synchronization:**
-  - `IoManager::save_to_native_path` automatically updates `meta_to_save.project_name` to match the target file stem (using `IoManager::project_name_from_path`), ensuring the companion `.onianvil.json` file is written with the exact newly selected name.
-  - When `IoEvent::ProjectSaved(Some(path))` is received, `doc.project.metadata.project_name` is updated to the chosen file stem.
-  - The document tab header and main window title immediately update from default `"sprite"` (or previous name) to the new saved project name.
-
-### 15.2. First-Time "Save Project" Delegation to "Save Project As" (`src/app.rs`, `src/io/storage.rs`)
-- **Seamless First Save Experience:**
-  - If a user creates a new project (or restores a recovery snapshot) where `project.file_path` is `None`, invoking "Save Project" (via menu or `Ctrl+S` / `Cmd+S`) automatically delegates to "Save Project As" (`force_dialog = true`), opening the native file dialog to choose target folder and name.
-  - Pre-populates the dialog starting folder with the existing file's directory if previously saved elsewhere.
-  - Upon saving, `project.file_path` is established so subsequent `Ctrl+S` invocations save directly to disk without prompting.
-
----
-
-## 16. DaisyUI-Style Theme Swatch Icons & Scrollable Menu
-
-Overhaul of the theme selector in `src/theme.rs` and `src/ui/top_bar.rs`:
-
-### 16.1. DaisyUI-Style Theme Preview Swatches (`src/theme.rs`)
-- **Visual Identity Swatch (`AppTheme::swatch_colors`):**
-  - Each of the 35 retro, console, classic computer, and modern studio themes defines a background color matching its panel surface and a signature 4-color palette tuple (`[Color32; 4]`).
-  - Rendered via `draw_theme_swatch_icon`: a rounded capsule (`4 px` corner radius) with subtle stroke and a 2×2 grid of distinct circular accent dots.
-  - Active theme highlights with an accent checkmark (`✓`) at the right edge of the row.
-  - Authentic light console palettes and swatches for SNES (light lavender chassis + ABXY buttons), Sony PlayStation 1 (1994 light gray console + Green/Red/Blue/Pink gamepad symbols), and Sega Dreamcast (chalk white/gray + spiral orange/blue/yellow/green).
-  - Windows 98 theme features authentic light gray panels (`#C6C6C6`), standard Win32 `COLOR_APPWORKSPACE` medium gray canvas backdrop (`#808080`, replacing distracting teal), navy blue titlebar highlights (`#000080`), and high-contrast white text on selection.
-
-### 16.2. Viewport-Adaptive Scrollable Theme Menu (`src/ui/top_bar.rs`)
-- **Overflow & Clipping Elimination:**
-  - Wrapped theme items in `egui::ScrollArea::vertical()` with dynamic max height constrained by `(viewport_rect().height() - 30.0).clamp(480.0, 780.0)` and `.auto_shrink([true, false])`.
-  - Fixed compact width of `245.0 px` (eliminating wide empty margins) with spacious `24.0 px` row height, readable `13.0 pt` typography, and standard `18×18 px` swatches, showing 20+ themes simultaneously with zero horizontal waste.
