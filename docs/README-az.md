@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <img src="assets/icon_256x256.jpg" alt="OniAnvil Logo" width="128" height="128" style="border-radius: 24px;" />
 
@@ -160,9 +160,9 @@ Rust-da yazılmış yüksək məhsuldarlıqlı piksel-art iş stansiyası. Çoxc
 ## Getting Started
 
 ### Standalone Binaries
-- **Windows**: Download `OniAnvil-1.3.0-windows-x86_64.zip`, extract, and launch `onianvil.exe`.
-- **Linux**: Download `OniAnvil-1.3.0-linux-x86_64.tar.gz` (portable) or install `onianvil_1.3.0_amd64.deb`.
-- **macOS**: Download `OniAnvil-1.3.0-macos-universal.zip`, extract, and drag `OniAnvil.app` to Applications.
+- **Windows**: Download `OniAnvil-1.3.1-windows-x86_64.zip`, extract, and launch `onianvil.exe`.
+- **Linux**: Download `OniAnvil-1.3.1-linux-x86_64.tar.gz` (portable) or install `onianvil_1.3.1_amd64.deb`.
+- **macOS**: Download `OniAnvil-1.3.1-macos-universal.zip`, extract, and drag `OniAnvil.app` to Applications.
 - **Web**: Run directly in your browser without installing anything: **[Launch WebAssembly App](https://rbm13s.github.io/OniAnvil/app/?lang=az)**.
   > [!WARNING]
   > The WebAssembly (browser) build has an **Experimental** status. Due to browser sandbox constraints, WebGL/WebGPU differences, and clipboard limitations, you may encounter minor graphical glitches or performance bottlenecks. For production work, native desktop builds are strongly recommended.

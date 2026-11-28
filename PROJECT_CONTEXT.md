@@ -9,7 +9,7 @@
 
 - **Project Name:** OniAnvil (`onianvil`)
 - **Repository:** `https://github.com/rbm13s/OniAnvil`
-- **Current Version:** `v1.3.0` (Production Release)
+- **Current Version:** `v1.3.1` (Production Maintenance Release)
 - **License:** MIT License
 - **Author/Maintainer:** rbm13s & OniAnvil Contributors
 
@@ -639,3 +639,15 @@ Overhaul of the theme selector in `src/theme.rs` and `src/ui/top_bar.rs`:
   - Added `AutosaveService::project_has_any_pixels` to inspect all layers (preventing skipped recovery saves when active layer is blank).
   - Updated `pack_project_atlas` to pack from `composited_atlas_rgba()`.
   - Fixed `OutlinePlacement::Outside` in `generate_outline_in_region` to respect selections and avoid overwriting unselected opaque art; resolved `wasm32` Clippy warnings in `src/app.rs` and `src/ui/modals.rs`.
+
+### 17.3. v1.3.1 Maintenance Release (`2ba4440`, Stages 2–4 Audit Fixes)
+- **Stage 2 High-Priority Fixes (`f19993e`, `546a2bf`, `5a47dbb`):**
+  - Hardened storage validation (`build_project_from_bytes`, atomic native saves via `.tmp`, `decode_image_bytes` limits, document-ID ownership checks for async `IoEvent`s and delete modals).
+  - Fixed `flood_fill_region` (`lock_alpha`, `SelectionMask`, tolerance metric), `apply_convolution_matrix` (`preserve_alpha` & alpha-weighted blur), and `rotate_selection_arbitrary` (even-sized centroid drift).
+  - Fixed `Inbetween` flow-gap hole preservation and performance, `Sheet Slicer` 1×1 clamp & zero-frame handling, `StartScreen` cached path checks, `ActionPoint` inline editing, timeline horizontal wheel scroll, `LeftDock` vertical `ScrollArea`, and WCAG theme contrast / `Monospace` font separation.
+- **Stage 3 Medium-Priority Fixes (`e96b798`, `a3eb4ef`, `1013310`):**
+  - Expanded Theme dropdown height (`min_scrolled_height`) & width, and replaced Canvas Size 3×3 anchor Unicode glyphs with uniform painted vector arrows.
+  - Fixed `packer.rs` non-POT elongated sprites, `scale > 1` JSON/dimension bounds, `.aseprite` bottom-to-top layer order and uninitialized layer fallback, `auto_crop_canvas` hidden-layer bounds, redmean weights in `inbetween.rs`, symmetry stamp deduplication, and premultiplied gradient interpolation.
+  - Fixed multi-layer Eyedropper compositing, `Alt+Shift` Lasso Subtract, pointer capture outside canvas bounds, clipboard cut/paste/non-pixel text safety, Cyrillic `physical_key` hotkeys, `Recovery` `Esc` safety, `ColorPicker` external sync, WASM `localStorage` Base64 quota guard, and added `app.status.copied`/`app.status.pasted` across all 37 locales.
+- **Stage 4 Performance, Minor Fixes & CI (`63c466c`):**
+  - Added Marching Ants viewport culling (`overlays.rs`), `128 MB` `HistoryStack` memory cap (`command.rs`), `O(1)` `HashMap` palette swaps, async desktop autosave layer encoding, cached desktop system fonts (`OnceLock`), genuine void-and-cluster `BLUE_NOISE_8X8`, one-shot startup min-window sizing, stable `CollapsingHeader` `.id_salt`s, checked `.ttc` parser math, synced `cat_walk.onianvil.json`, and `wasm32` Clippy gating in `.github/workflows/build.yml`.
