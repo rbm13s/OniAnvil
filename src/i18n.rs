@@ -522,6 +522,8 @@ mod tests {
     fn test_locale_dictionaries_key_parity() {
         let i18n = I18n::new(Language::En);
         assert!(!i18n.en_map.is_empty());
+        assert!(i18n.en_map.contains_key("app.status.copied"));
+        assert!(i18n.en_map.contains_key("app.status.pasted"));
 
         for lang in Language::ALL {
             let json_str = load_locale_json(lang);

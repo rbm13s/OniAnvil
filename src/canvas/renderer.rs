@@ -122,6 +122,13 @@ pub struct CanvasRenderer {
 }
 
 impl CanvasRenderer {
+    pub fn cancel_transient_state(&mut self) {
+        self.selection.clear();
+        self.active_stroke = None;
+        self.curve_state = None;
+        self.intersect_candidate = None;
+    }
+
     fn sample_eyedropper(
         project: &mut Project,
         tools: &mut ToolSettings,
@@ -142,9 +149,59 @@ impl CanvasRenderer {
             && ax < project.atlas_rgba.width()
             && ay < project.atlas_rgba.height()
         {
-            let p = *project.atlas_rgba.get_pixel(ax, ay);
-            if p[3] > 0 {
-                picked_color = Some([p[0], p[1], p[2], p[3]]);
+            if project.metadata.layers.len() <= 1 {
+                let p = *project.atlas_rgba.get_pixel(ax, ay);
+                if p[3] > 0 {
+                    picked_color = Some([p[0], p[1], p[2], p[3]]);
+                }
+            } else {
+                let active_idx = project
+                    .metadata
+                    .active_layer
+                    .min(project.metadata.layers.len().saturating_sub(1));
+                let mut dst_r = 0.0f32;
+                let mut dst_g = 0.0f32;
+                let mut dst_b = 0.0f32;
+                let mut dst_a = 0.0f32;
+                for (l_idx, layer) in project.metadata.layers.iter().enumerate().rev() {
+                    if !layer.visible || layer.opacity <= 0.0 {
+                        continue;
+                    }
+                    let src_buf = if l_idx == active_idx {
+                        &project.atlas_rgba
+                    } else if let Some(ref buf) = layer.layer_rgba {
+                        buf
+                    } else {
+                        continue;
+                    };
+                    if ax >= src_buf.width() || ay >= src_buf.height() {
+                        continue;
+                    }
+                    let p = *src_buf.get_pixel(ax, ay);
+                    if p[3] == 0 {
+                        continue;
+                    }
+                    let sa = (p[3] as f32 / 255.0) * layer.opacity.clamp(0.0, 1.0);
+                    let sr = p[0] as f32 / 255.0;
+                    let sg = p[1] as f32 / 255.0;
+                    let sb = p[2] as f32 / 255.0;
+                    let out_a = sa + dst_a * (1.0 - sa);
+                    if out_a > 0.0 {
+                        dst_r = (sr * sa + dst_r * dst_a * (1.0 - sa)) / out_a;
+                        dst_g = (sg * sa + dst_g * dst_a * (1.0 - sa)) / out_a;
+                        dst_b = (sb * sa + dst_b * dst_a * (1.0 - sa)) / out_a;
+                        dst_a = out_a;
+                    }
+                }
+                if dst_a > 0.0 {
+                    let a_u8 = (dst_a * 255.0).round().clamp(1.0, 255.0) as u8;
+                    picked_color = Some([
+                        (dst_r * 255.0).round().clamp(0.0, 255.0) as u8,
+                        (dst_g * 255.0).round().clamp(0.0, 255.0) as u8,
+                        (dst_b * 255.0).round().clamp(0.0, 255.0) as u8,
+                        a_u8,
+                    ]);
+                }
             }
         }
 
@@ -695,9 +752,10 @@ impl CanvasRenderer {
             }
         }
 
+        let wants_kb = ui.ctx().egui_wants_keyboard_input();
         let (space_down, alt_down, shift_down, ctrl_down) = ui.input(|i| {
             (
-                i.key_down(egui::Key::Space),
+                !wants_kb && i.key_down(egui::Key::Space),
                 i.modifiers.alt,
                 i.modifiers.shift,
                 i.modifiers.ctrl || i.modifiers.command,
@@ -706,7 +764,9 @@ impl CanvasRenderer {
 
         let effective_tool = if let Some(stroke) = &self.active_stroke {
             stroke.tool
-        } else if alt_down && !(tools.active_tool == ToolKind::RectSelect && shift_down) {
+        } else if alt_down
+            && !(matches!(tools.active_tool, ToolKind::RectSelect | ToolKind::Lasso) && shift_down)
+        {
             ToolKind::Eyedropper
         } else {
             tools.active_tool
@@ -714,7 +774,8 @@ impl CanvasRenderer {
 
         let middle_drag = response.dragged_by(PointerButton::Middle);
         let space_left_drag = space_down && response.dragged_by(PointerButton::Primary);
-        let quick_peek_active = space_down && !space_left_drag && !middle_drag;
+        let quick_peek_active =
+            space_down && !ctrl_down && !space_left_drag && !middle_drag && self.active_stroke.is_none();
 
         if middle_drag || space_left_drag {
             viewport.pan_offset += response.drag_delta();
@@ -743,7 +804,7 @@ impl CanvasRenderer {
             if !primary_down {
                 self.dragging_sym_x = false;
                 self.dragging_sym_y = false;
-            } else if let Some(pos) = response.hover_pos() {
+            } else if let Some(pos) = response.interact_pointer_pos().or_else(|| response.hover_pos()) {
                 if !self.dragging_sym_x
                     && !self.dragging_sym_y
                     && self.active_stroke.is_none()
@@ -820,16 +881,6 @@ impl CanvasRenderer {
             let pressed_btn = if primary_pressed {
                 Some(PointerButton::Primary)
             } else if secondary_pressed {
-                Some(PointerButton::Secondary)
-            } else {
-                None
-            };
-
-            let primary_down = ui.input(|i| i.pointer.button_down(PointerButton::Primary));
-            let secondary_down = ui.input(|i| i.pointer.button_down(PointerButton::Secondary));
-            let active_btn = if primary_down {
-                Some(PointerButton::Primary)
-            } else if secondary_down {
                 Some(PointerButton::Secondary)
             } else {
                 None
@@ -1128,11 +1179,19 @@ impl CanvasRenderer {
                 }
             }
 
-            // Update active stroke if mouse button is still held
-            if let Some(btn) = active_btn {
-                if let Some(hover_pos) = response.hover_pos() {
-                    let (cx, cy) = viewport.screen_to_pixel(canvas_rect, hover_pos);
+            // Update active stroke if its initiating mouse button is still held
+            let stroke_still_held = self
+                .active_stroke
+                .as_ref()
+                .is_some_and(|s| ui.input(|i| i.pointer.button_down(s.button)));
+            if stroke_still_held {
+                if let Some(pointer_pos) = response
+                    .interact_pointer_pos()
+                    .or_else(|| response.hover_pos())
+                {
+                    let (cx, cy) = viewport.screen_to_pixel(canvas_rect, pointer_pos);
                     if let Some(stroke) = &mut self.active_stroke {
+                        let btn = stroke.button;
                         let fw = project.metadata.frame_width.max(1) as i32;
                         let fh = project.metadata.frame_height.max(1) as i32;
                         let (raw_lx, raw_ly) = match viewport.view_mode {
@@ -1797,6 +1856,28 @@ impl CanvasRenderer {
             (Vec::new(), tools.fg_color)
         };
 
+        let cursor_frame_rect = if viewport.view_mode == CanvasViewMode::Atlas
+            && self.active_stroke.is_none()
+            && self.curve_state.is_none()
+        {
+            if let Some((f_idx, _, _)) = hover_resolved {
+                let (ox, oy) = project.metadata.frame_origin(f_idx);
+                let min = Pos2::new(
+                    canvas_rect.min.x + ox as f32 * viewport.zoom,
+                    canvas_rect.min.y + oy as f32 * viewport.zoom,
+                );
+                let size = Vec2::new(
+                    project.metadata.frame_width as f32 * viewport.zoom,
+                    project.metadata.frame_height as f32 * viewport.zoom,
+                );
+                Rect::from_min_size(min, size)
+            } else {
+                active_frame_rect
+            }
+        } else {
+            active_frame_rect
+        };
+
         let (hover_for_cursor, cursor_brush_size) = if alt_down {
             (viewport.hover_pixel, 1)
         } else if tools.active_tool == ToolKind::Pencil && tools.custom_brush.is_some() {
@@ -1811,8 +1892,8 @@ impl CanvasRenderer {
                         let px = off_x + rx;
                         let py = off_y + ry;
                         let min = egui::Pos2::new(
-                            active_frame_rect.min.x + px as f32 * viewport.zoom,
-                            active_frame_rect.min.y + py as f32 * viewport.zoom,
+                            cursor_frame_rect.min.x + px as f32 * viewport.zoom,
+                            cursor_frame_rect.min.y + py as f32 * viewport.zoom,
                         );
                         let cell = egui::Rect::from_min_size(min, egui::Vec2::splat(viewport.zoom));
                         let alpha = (color[3] as f32 * 0.7) as u8;
@@ -1823,8 +1904,8 @@ impl CanvasRenderer {
                         );
                     }
                     let min_box = egui::Pos2::new(
-                        active_frame_rect.min.x + off_x as f32 * viewport.zoom,
-                        active_frame_rect.min.y + off_y as f32 * viewport.zoom,
+                        cursor_frame_rect.min.x + off_x as f32 * viewport.zoom,
+                        cursor_frame_rect.min.y + off_y as f32 * viewport.zoom,
                     );
                     let brush_box = egui::Rect::from_min_size(
                         min_box,
@@ -1860,7 +1941,7 @@ impl CanvasRenderer {
 
         draw_preview_pixels_and_cursor(
             &painter,
-            active_frame_rect,
+            cursor_frame_rect,
             &preview_pixels,
             preview_color,
             hover_for_cursor,

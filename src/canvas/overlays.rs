@@ -543,15 +543,16 @@ pub fn draw_pivot_gizmos(
                     );
                     let falloff = (base_opacity / (step as f32)).clamp(0.12, 0.85);
                     let alpha = (falloff * 255.0) as u8;
-                    let ghost_col = if onion.color_tint {
-                        Color32::from_rgba_unmultiplied(255, 95, 95, alpha)
+                    let (base_r, base_g, base_b) = if onion.color_tint {
+                        (255, 95, 95)
                     } else {
-                        Color32::from_rgba_unmultiplied(r, g, b, alpha)
+                        (r, g, b)
                     };
+                    let ghost_col = Color32::from_rgba_unmultiplied(base_r, base_g, base_b, alpha);
                     let line_col = Color32::from_rgba_unmultiplied(
-                        ghost_col.r(),
-                        ghost_col.g(),
-                        ghost_col.b(),
+                        base_r,
+                        base_g,
+                        base_b,
                         alpha / 2,
                     );
                     if (ghost_pos - prev_chain_pos).length_sq() > 1.0 {
@@ -590,15 +591,16 @@ pub fn draw_pivot_gizmos(
                     );
                     let falloff = (base_opacity / (step as f32)).clamp(0.12, 0.85);
                     let alpha = (falloff * 255.0) as u8;
-                    let ghost_col = if onion.color_tint {
-                        Color32::from_rgba_unmultiplied(95, 240, 145, alpha)
+                    let (base_r, base_g, base_b) = if onion.color_tint {
+                        (95, 240, 145)
                     } else {
-                        Color32::from_rgba_unmultiplied(r, g, b, alpha)
+                        (r, g, b)
                     };
+                    let ghost_col = Color32::from_rgba_unmultiplied(base_r, base_g, base_b, alpha);
                     let line_col = Color32::from_rgba_unmultiplied(
-                        ghost_col.r(),
-                        ghost_col.g(),
-                        ghost_col.b(),
+                        base_r,
+                        base_g,
+                        base_b,
                         alpha / 2,
                     );
                     if (ghost_pos - next_chain_pos).length_sq() > 1.0 {

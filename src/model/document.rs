@@ -36,6 +36,7 @@ impl ProjectDocument {
     }
 
     pub fn restore_snapshot(&mut self, snap: HistorySnapshot) {
+        self.renderer.cancel_transient_state();
         self.project.atlas_rgba = snap.atlas_rgba;
         self.project.metadata = snap.metadata;
         self.project.ensure_layers_initialized();
@@ -86,5 +87,14 @@ mod tests {
         doc.perform_redo();
         assert_eq!(doc.project.metadata.project_name, "RenamedProject");
         assert!(doc.project.has_unsaved_changes);
+    }
+
+    #[test]
+    fn test_restore_snapshot_clears_transient_selection() {
+        let mut doc = ProjectDocument::new(Project::default());
+        doc.record_history();
+        doc.renderer.selection.pixels.insert((2, 2));
+        doc.perform_undo();
+        assert!(doc.renderer.selection.is_empty());
     }
 }

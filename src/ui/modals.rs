@@ -844,21 +844,43 @@ impl Resize9GridModalState {
                     // Right Column: 3x3 Anchor & Diagram Preview
                     ui.vertical(|ui| {
                         ui.label(i18n.tr("modal.resize9.anchor"));
-                        let arrows = [
-                            ["↖", "↑", "↗"],
-                            ["←", "•", "→"],
-                            ["↙", "↓", "↘"],
-                        ];
                         egui::Grid::new("resize_9grid_selector")
                             .spacing([4.0, 4.0])
                             .show(ui, |ui| {
                                 for r in 0..3_u8 {
                                     for c in 0..3_u8 {
                                         let selected = self.anchor_col == c && self.anchor_row == r;
-                                        let btn = egui::Button::new(arrows[r as usize][c as usize])
-                                            .selected(selected)
-                                            .min_size(Vec2::splat(28.0));
-                                        if ui.add(btn).clicked() {
+                                        let resp = ui.add(
+                                            egui::Button::new("")
+                                                .selected(selected)
+                                                .min_size(Vec2::splat(28.0)),
+                                        );
+                                        let icon_color = if selected {
+                                            ui.visuals().selection.stroke.color
+                                        } else if resp.hovered() {
+                                            ui.visuals().widgets.hovered.fg_stroke.color
+                                        } else {
+                                            ui.visuals().text_color()
+                                        };
+                                        let center = resp.rect.center();
+                                        let dx = c as i32 - 1;
+                                        let dy = r as i32 - 1;
+                                        if dx == 0 && dy == 0 {
+                                            ui.painter().circle_filled(center, 2.2, icon_color);
+                                        } else {
+                                            let dir = Vec2::new(dx as f32, dy as f32).normalized();
+                                            let perp = Vec2::new(-dir.y, dir.x);
+                                            let half = 4.5;
+                                            let tail = center - dir * half;
+                                            let tip = center + dir * half;
+                                            let wing1 = tip - dir * 3.2 + perp * 2.6;
+                                            let wing2 = tip - dir * 3.2 - perp * 2.6;
+                                            let stroke = Stroke::new(1.5, icon_color);
+                                            ui.painter().line_segment([tail, tip], stroke);
+                                            ui.painter().line_segment([tip, wing1], stroke);
+                                            ui.painter().line_segment([tip, wing2], stroke);
+                                        }
+                                        if resp.clicked() {
                                             self.anchor_col = c;
                                             self.anchor_row = r;
                                         }
@@ -3571,6 +3593,8 @@ impl ExtractPaletteModalState {
                     .corner_radius(4.0)
                     .inner_margin(egui::Margin::same(6))
                     .show(ui, |ui| {
+                        let occ_map: std::collections::HashMap<[u8; 4], u32> =
+                            self.occurrences.iter().map(|o| (o.color, o.count)).collect();
                         egui::ScrollArea::vertical()
                             .max_height(140.0)
                             .auto_shrink([false, true])
@@ -3589,7 +3613,7 @@ impl ExtractPaletteModalState {
                                             StrokeKind::Inside,
                                         );
 
-                                        let occ_count = self.occurrences.iter().find(|o| o.color == *color).map(|o| o.count).unwrap_or(0);
+                                        let occ_count = occ_map.get(color).copied().unwrap_or(0);
                                         let pct = (occ_count as f64 / total_px as f64) * 100.0;
                                         resp.on_hover_text(format!(
                                             "#{:02X}{:02X}{:02X}\nSlot #{}\n{} px ({:.1}%)",
@@ -3604,25 +3628,32 @@ impl ExtractPaletteModalState {
 
                 // Action buttons
                 ui.horizontal(|ui| {
+                    let count_word = i18n
+                        .tr("panel.palette.colors_count")
+                        .trim_end_matches(':')
+                        .trim()
+                        .to_lowercase();
                     let apply_btn = egui::Button::new(
                         RichText::new(format!(
                             "{FA_CHECK} {} ({} {})",
                             i18n.tr("modal.extract_palette.apply"),
                             self.cached_palette.len(),
-                            i18n.tr("panel.palette.colors_count").to_lowercase()
+                            count_word
                         ))
                         .strong()
                         .color(Color32::WHITE),
                     )
                     .fill(ui.visuals().selection.bg_fill);
 
-                    if ui.add_sized([200.0, 26.0], apply_btn).clicked() {
-                        triggered = Some(ExtractPaletteAction::Apply {
-                            colors: self.cached_palette.clone(),
-                            append: self.append_mode,
-                        });
-                        close_requested = true;
-                    }
+                    ui.add_enabled_ui(!self.cached_palette.is_empty(), |ui| {
+                        if ui.add_sized([200.0, 26.0], apply_btn).clicked() {
+                            triggered = Some(ExtractPaletteAction::Apply {
+                                colors: self.cached_palette.clone(),
+                                append: self.append_mode,
+                            });
+                            close_requested = true;
+                        }
+                    });
 
                     if ui.add_sized([100.0, 26.0], egui::Button::new(format!("{FA_CLOSE} {}", i18n.tr("modal.extract_palette.cancel")))).clicked() {
                         triggered = Some(ExtractPaletteAction::Cancel);
@@ -3630,7 +3661,7 @@ impl ExtractPaletteModalState {
                     }
                 });
 
-                if ui.input(|i| i.key_pressed(egui::Key::Enter)) {
+                if !self.cached_palette.is_empty() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
                     triggered = Some(ExtractPaletteAction::Apply {
                         colors: self.cached_palette.clone(),
                         append: self.append_mode,
@@ -4286,7 +4317,7 @@ impl RotateModalState {
                 ui.horizontal(|ui| {
                     ui.label(i18n.tr("modal.rotate.angle"));
                     ui.add(egui::DragValue::new(&mut self.angle_deg).range(-180.0..=180.0).suffix("°"));
-                    ui.add(egui::Slider::new(&mut self.angle_deg, -180.0..=180.0).suffix("°"));
+                    ui.add(egui::Slider::new(&mut self.angle_deg, -180.0..=180.0).show_value(false));
                 });
 
                 ui.add_space(4.0);
@@ -4436,10 +4467,6 @@ pub fn show_recovery_modal(
                 }
             });
             ui.add_space(4.0);
-
-            if ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-                action = Some(RecoveryAction::Discard);
-            }
         });
     action
 }
@@ -5312,11 +5339,11 @@ pub fn show_hotkeys_modal(ctx: &Context, open: &mut bool, i18n: &I18n) {
     let canvas_items = [
         ("Space + Drag", i18n.tr("modal.hotkeys.pan_canvas")),
         ("Wheel", i18n.tr("modal.hotkeys.zoom_canvas")),
-        ("Ctrl/Cmd + +/-/0", i18n.tr("modal.hotkeys.zoom_keys")),
+        ("Ctrl/Cmd + = / - / 0", i18n.tr("modal.hotkeys.zoom_keys")),
         ("F", i18n.tr("modal.hotkeys.fit_canvas")),
         ("1 / 2", i18n.tr("modal.hotkeys.switch_view_mode")),
         ("Esc / Ctrl/Cmd+D", i18n.tr("modal.hotkeys.deselect")),
-        ("Ctrl/Cmd+A / Shift+I", i18n.tr("modal.hotkeys.select_all")),
+        ("Ctrl/Cmd+A / Ctrl/Cmd+Shift+I", i18n.tr("modal.hotkeys.select_all")),
         ("Ctrl/Cmd+C / X / V", i18n.tr("modal.hotkeys.copy_paste")),
         ("Delete / Backspace", i18n.tr("modal.hotkeys.delete_selection")),
         ("Arrows (← ↑ → ↓)", i18n.tr("modal.hotkeys.nudge")),

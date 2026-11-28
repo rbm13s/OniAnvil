@@ -69,6 +69,7 @@ pub struct ColorPickerInternalState {
     pub v: f32,
     pub a: f32,
     pub initial_color: [u8; 4],
+    pub last_color: [u8; 4],
     pub hex_buffer: String,
     pub hex_invalid: bool,
     pub copied_timer: f32,
@@ -84,6 +85,7 @@ impl ColorPickerInternalState {
             v: hsva.v,
             a: current[3] as f32 / 255.0,
             initial_color: current,
+            last_color: current,
             hex_buffer: format_hex(current),
             hex_invalid: false,
             copied_timer: 0.0,
@@ -100,6 +102,7 @@ impl ColorPickerInternalState {
         self.s = hsva.s;
         self.v = hsva.v;
         self.a = current[3] as f32 / 255.0;
+        self.last_color = current;
         self.hex_buffer = format_hex(current);
         self.hex_invalid = false;
     }
@@ -260,6 +263,8 @@ pub fn show_color_picker_content(
 
     if !state.initialized {
         state = ColorPickerInternalState::new(*color);
+    } else if state.last_color != *color {
+        state.sync_from_color(*color);
     }
 
     if state.copied_timer > 0.0 {
@@ -487,7 +492,9 @@ pub fn show_color_picker_content(
             }
         }
 
-        if edit_resp.lost_focus() || ui.input(|i| i.key_pressed(egui::Key::Enter)) {
+        if edit_resp.lost_focus()
+            || (edit_resp.has_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)))
+        {
             if let Some(parsed) = parse_hex(&state.hex_buffer) {
                 *color = parsed;
                 state.sync_from_color(*color);
@@ -633,6 +640,7 @@ pub fn show_color_picker_content(
         commit_recent_color(ui.ctx(), settings, *color);
     }
 
+    state.last_color = *color;
     ui.ctx().data_mut(|d| d.insert_temp(state_id, state));
 
     changed

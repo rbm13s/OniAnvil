@@ -322,7 +322,7 @@ pub fn show_bottom_dock(
 
                             if ui
                                 .small_button(FA_TRASH)
-                                .on_hover_text(i18n.tr("start.remove_recent"))
+                                .on_hover_text(i18n.tr("timeline.confirm_del_tag.title"))
                                 .clicked()
                             {
                                 actions.request_delete_tag = Some((t_idx, tag.name.clone()));

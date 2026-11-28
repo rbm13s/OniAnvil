@@ -195,8 +195,9 @@ impl AutosaveService {
                     IoManager::encode_png_bytes(&composited),
                     serde_json::to_string(&meta_copy),
                 ) {
-                    // Guard against localStorage quota overflow (safe limit 3.5 MB)
-                    if png_bytes.len() < 3 * 1024 * 1024 && json_str.len() < 1024 * 1024 {
+                    // Guard against localStorage quota overflow (Base64 expands PNG by ~4/3; keep total <= 3.5 MB)
+                    let b64_len = png_bytes.len().div_ceil(3) * 4;
+                    if b64_len + json_str.len() < 3_500_000 {
                         let b64 = base64::engine::general_purpose::STANDARD.encode(png_bytes);
                         store.set_string(WEB_KEY_PNG_B64, b64);
                         store.set_string(WEB_KEY_JSON, json_str);
