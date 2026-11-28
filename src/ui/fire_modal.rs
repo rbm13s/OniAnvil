@@ -1,3 +1,5 @@
+use crate::canvas::overlays::draw_preview_background;
+use crate::canvas::viewport::BackgroundMode;
 use crate::i18n::I18n;
 use crate::io::settings::AppSettings;
 use crate::model::fire_gen::{
@@ -217,6 +219,7 @@ impl FireGenModalState {
         ctx: &Context,
         i18n: &I18n,
         project: &Project,
+        bg: (BackgroundMode, [u8; 4]),
         mut settings: Option<&mut AppSettings>,
     ) -> Option<FireApplyAction> {
         if !self.open {
@@ -290,7 +293,7 @@ impl FireGenModalState {
                     cols[0].vertical(|ui| {
                         let canvas_sz = Vec2::splat(236.0);
                         let (rect, resp) = ui.allocate_exact_size(canvas_sz, Sense::click_and_drag());
-                        ui.painter().rect_filled(rect, 4.0, Color32::from_rgb(24, 26, 34));
+                        draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
                         let draw_rect = rect.shrink(8.0);
                         let img_rect = if let Some(tex) = &self.texture {
                             draw_fitted_texture(ui.painter(), draw_rect, tex)

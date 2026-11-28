@@ -1,3 +1,5 @@
+use crate::canvas::overlays::draw_preview_background;
+use crate::canvas::viewport::BackgroundMode;
 use crate::i18n::I18n;
 use crate::io::packer::{pack_project_atlas, PackerSettings};
 use crate::io::settings::AppSettings;
@@ -1312,7 +1314,12 @@ impl SheetSlicerModalState {
         self.sync_selected_frames();
     }
 
-    pub fn show(&mut self, ctx: &Context, i18n: &I18n) -> Option<Project> {
+    pub fn show(
+        &mut self,
+        ctx: &Context,
+        i18n: &I18n,
+        bg: (BackgroundMode, [u8; 4]),
+    ) -> Option<Project> {
         if !self.open || self.source_rgba.is_none() {
             return None;
         }
@@ -1486,8 +1493,8 @@ impl SheetSlicerModalState {
                             let (rect, response) = ui.allocate_exact_size(egui::vec2(pw, ph), egui::Sense::click());
                             let painter = ui.painter_at(rect);
 
-                            // Checkerboard background
-                            painter.rect_filled(rect, 2.0, Color32::from_rgb(24, 26, 32));
+                            // Background matching active viewport mode
+                            draw_preview_background(&painter, rect, bg.0, bg.1, 10.0);
 
                             // Sheet texture
                             painter.image(
@@ -5470,6 +5477,7 @@ impl InbetweenModalState {
         ctx: &Context,
         i18n: &I18n,
         project: &Project,
+        bg: (BackgroundMode, [u8; 4]),
     ) -> Option<InbetweenConfig> {
         if !self.open {
             return None;
@@ -5870,8 +5878,8 @@ impl InbetweenModalState {
                         let preview_size = vec2(170.0, 170.0);
                         let (rect, _response) = ui.allocate_exact_size(preview_size, Sense::hover());
 
-                        // Checkers background
-                        crate::ui::color_picker::draw_checkers(ui.painter(), rect, 8.0);
+                        // Background matching active viewport mode
+                        draw_preview_background(ui.painter(), rect, bg.0, bg.1, 8.0);
                         ui.painter().rect_stroke(rect, 0.0, Stroke::new(1.0, Color32::from_gray(80)), StrokeKind::Outside);
 
                         // Render current frame
@@ -6028,7 +6036,7 @@ impl InbetweenModalState {
                                         let is_active = i == self.current_preview_index;
                                         let thumb_size = vec2(22.0, 22.0);
                                         let (th_rect, th_resp) = ui.allocate_exact_size(thumb_size, Sense::click());
-                                        crate::ui::color_picker::draw_checkers(ui.painter(), th_rect, 4.0);
+                                        draw_preview_background(ui.painter(), th_rect, bg.0, bg.1, 4.0);
                                         ui.painter().image(
                                             tex.id(),
                                             th_rect,

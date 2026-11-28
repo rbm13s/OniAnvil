@@ -1,4 +1,6 @@
+use crate::canvas::overlays::draw_preview_background;
 use crate::canvas::renderer::CanvasRenderer;
+use crate::canvas::viewport::BackgroundMode;
 use crate::history::command::HistorySnapshot;
 use crate::i18n::I18n;
 use crate::io::settings::AppSettings;
@@ -327,6 +329,7 @@ fn draw_scrolling_motion_backdrop(painter: &egui::Painter, rect: Rect, scroll_of
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 pub fn show_right_dock(
     ui: &mut Ui,
     i18n: &I18n,
@@ -334,6 +337,7 @@ pub fn show_right_dock(
     tools: &mut ToolSettings,
     preview: &mut PreviewState,
     renderer: &CanvasRenderer,
+    bg: (BackgroundMode, [u8; 4]),
     mut settings: Option<&mut AppSettings>,
 ) -> RightDockActions {
     let mut actions = RightDockActions::default();
@@ -365,7 +369,7 @@ pub fn show_right_dock(
                         if preview.motion_test {
                             draw_scrolling_motion_backdrop(&painter, rect, preview.scroll_offset);
                         } else {
-                            painter.rect_filled(rect, 3.0, Color32::from_rgb(20, 20, 20));
+                            draw_preview_background(&painter, rect, bg.0, bg.1, 8.0);
                         }
 
                         painter.rect_stroke(
@@ -1847,6 +1851,7 @@ mod tests {
     #[test]
     fn test_right_dock_locales_layout_and_clipping() {
         use crate::canvas::renderer::CanvasRenderer;
+        use crate::canvas::viewport::BackgroundMode;
         use crate::model::metadata::ProjectMetadata;
         use crate::model::project::Project;
 
@@ -1874,6 +1879,7 @@ mod tests {
                     &mut tools,
                     &mut preview,
                     &renderer,
+                    (BackgroundMode::DarkCheckerboard, [40, 40, 48, 255]),
                     None,
                 );
             });

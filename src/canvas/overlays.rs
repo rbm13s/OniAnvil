@@ -70,6 +70,64 @@ pub fn draw_canvas_background(
     }
 }
 
+/// Fills a preview box (modals, filmstrips, live animation dock) matching the active canvas `BackgroundMode`.
+pub fn draw_preview_background(
+    painter: &Painter,
+    rect: Rect,
+    mode: BackgroundMode,
+    custom_bg: [u8; 4],
+    tile_size: f32,
+) {
+    if !rect.is_positive() {
+        return;
+    }
+    match mode {
+        BackgroundMode::SolidColor => {
+            let [r, g, b, a] = custom_bg;
+            painter.rect_filled(rect, 3.0, Color32::from_rgba_unmultiplied(r, g, b, a));
+        }
+        BackgroundMode::SolidMagenta => {
+            painter.rect_filled(rect, 3.0, Color32::from_rgb(255, 0, 255));
+        }
+        BackgroundMode::SolidGreen => {
+            painter.rect_filled(rect, 3.0, Color32::from_rgb(0, 255, 0));
+        }
+        BackgroundMode::SolidBlue => {
+            painter.rect_filled(rect, 3.0, Color32::from_rgb(0, 0, 255));
+        }
+        BackgroundMode::DarkCheckerboard | BackgroundMode::LightCheckerboard => {
+            let (c1, c2) = match mode {
+                BackgroundMode::DarkCheckerboard => (
+                    Color32::from_rgb(34, 34, 34),
+                    Color32::from_rgb(46, 46, 46),
+                ),
+                _ => (
+                    Color32::from_rgb(185, 185, 185),
+                    Color32::from_rgb(220, 220, 220),
+                ),
+            };
+            painter.rect_filled(rect, 3.0, c1);
+            let step = tile_size.max(4.0);
+            let cols = (rect.width() / step).ceil() as i32;
+            let rows = (rect.height() / step).ceil() as i32;
+            for r in 0..rows {
+                for c in 0..cols {
+                    if (r + c) % 2 == 1 {
+                        let cell = Rect::from_min_size(
+                            Pos2::new(rect.min.x + c as f32 * step, rect.min.y + r as f32 * step),
+                            Vec2::splat(step),
+                        )
+                        .intersect(rect);
+                        if cell.is_positive() {
+                            painter.rect_filled(cell, 0.0, c2);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 pub fn draw_pixel_grid(
     painter: &Painter,
     viewport_rect: Rect,

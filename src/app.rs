@@ -1,4 +1,5 @@
 use crate::canvas::overlays::SelectedGuide;
+use crate::canvas::viewport::BackgroundMode;
 use crate::i18n::I18n;
 use crate::io::autosave::AutosaveService;
 use crate::io::export::{encode_animated_gif_bytes, encode_scaled_png_bytes};
@@ -3012,6 +3013,7 @@ impl eframe::App for OniAnvilApp {
 
             if self.show_right_dock {
                 if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+                    let bg = (doc.viewport.background_mode, doc.viewport.custom_bg_color);
                     let right_actions = show_right_dock(
                         ui,
                         &self.i18n,
@@ -3019,6 +3021,7 @@ impl eframe::App for OniAnvilApp {
                         &mut self.tools,
                         &mut doc.preview,
                         &doc.renderer,
+                        bg,
                         Some(&mut self.settings),
                     );
                     if let Some(snap) = right_actions.snapshot_to_record {
@@ -3356,7 +3359,8 @@ impl eframe::App for OniAnvilApp {
         }
 
         let inbetween_res = if let Some(doc) = self.documents.get(self.active_doc_idx) {
-            self.inbetween_modal.show(ctx, &self.i18n, &doc.project)
+            let bg = (doc.viewport.background_mode, doc.viewport.custom_bg_color);
+            self.inbetween_modal.show(ctx, &self.i18n, &doc.project, bg)
         } else {
             None
         };
@@ -3810,12 +3814,14 @@ impl eframe::App for OniAnvilApp {
         }
 
         if let Some(doc) = self.documents.get(self.active_doc_idx) {
-            self.fullscreen_preview_modal.show(ctx, &self.i18n, &doc.project);
-            self.nine_slice_modal.show(ctx, &self.i18n, &doc.project);
+            let bg = (doc.viewport.background_mode, doc.viewport.custom_bg_color);
+            self.fullscreen_preview_modal.show(ctx, &self.i18n, &doc.project, bg);
+            self.nine_slice_modal.show(ctx, &self.i18n, &doc.project, bg);
         }
 
         let proc_action = if let Some(doc) = self.documents.get(self.active_doc_idx) {
-            self.proc_anim_modal.show(ctx, &self.i18n, &doc.project, Some(&mut self.settings))
+            let bg = (doc.viewport.background_mode, doc.viewport.custom_bg_color);
+            self.proc_anim_modal.show(ctx, &self.i18n, &doc.project, bg, Some(&mut self.settings))
         } else {
             None
         };
@@ -3824,7 +3830,8 @@ impl eframe::App for OniAnvilApp {
         }
 
         let slash_action = if let Some(doc) = self.documents.get(self.active_doc_idx) {
-            self.slash_arc_modal.show(ctx, &self.i18n, &doc.project, Some(&mut self.settings))
+            let bg = (doc.viewport.background_mode, doc.viewport.custom_bg_color);
+            self.slash_arc_modal.show(ctx, &self.i18n, &doc.project, bg, Some(&mut self.settings))
         } else {
             None
         };
@@ -3833,7 +3840,8 @@ impl eframe::App for OniAnvilApp {
         }
 
         let fire_action = if let Some(doc) = self.documents.get(self.active_doc_idx) {
-            self.fire_gen_modal.show(ctx, &self.i18n, &doc.project, Some(&mut self.settings))
+            let bg = (doc.viewport.background_mode, doc.viewport.custom_bg_color);
+            self.fire_gen_modal.show(ctx, &self.i18n, &doc.project, bg, Some(&mut self.settings))
         } else {
             None
         };
@@ -4330,7 +4338,12 @@ impl eframe::App for OniAnvilApp {
             }
         }
 
-        if let Some(sliced_proj) = self.slicer_modal.show(ctx, &self.i18n) {
+        let active_bg = self
+            .documents
+            .get(self.active_doc_idx)
+            .map(|d| (d.viewport.background_mode, d.viewport.custom_bg_color))
+            .unwrap_or((BackgroundMode::DarkCheckerboard, [40, 40, 48, 255]));
+        if let Some(sliced_proj) = self.slicer_modal.show(ctx, &self.i18n, active_bg) {
             self.open_project_doc(sliced_proj);
             self.status_key = "app.status.project_loaded";
         }

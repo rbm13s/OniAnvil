@@ -358,8 +358,8 @@ pub fn render_fire_step(
                     } else {
                         let w_u = (half_w * (1.0 - u_clamped * cfg.taper * 0.68)).max(0.55);
                         let lat = (effective_across.abs() / w_u).powf(1.55);
-                        let cap = (u_clamped * 0.92).min(1.1);
-                        ((1.0 - lat * 0.85) * (1.0 - cap)).max(0.0) * 1.15
+                        let cap = (u_clamped * 0.92).min(1.0);
+                        ((1.0 - lat * 0.85).max(0.0) * (1.0 - cap).max(0.0)) * 1.15
                     }
                 }
                 FireEmitterShape::Line => {
@@ -368,9 +368,14 @@ pub fn render_fire_step(
                     } else {
                         let w_u = (half_w * (1.0 - u_clamped * cfg.taper * 0.52)).max(0.75);
                         let lat = (effective_across.abs() / w_u).powf(2.0);
-                        let base_fade = if along < 0.0 { 1.0 + along / 2.0 } else { 1.0 };
-                        ((1.0 - lat * 0.85) * (1.0 - (u_clamped * 0.88).min(1.0)) * base_fade)
-                            .max(0.0)
+                        let base_fade = if along < 0.0 {
+                            (1.0 + along / 2.0).max(0.0)
+                        } else {
+                            1.0
+                        };
+                        ((1.0 - lat * 0.85).max(0.0)
+                            * (1.0 - (u_clamped * 0.88).min(1.0)).max(0.0)
+                            * base_fade)
                             * 1.15
                     }
                 }
@@ -389,7 +394,18 @@ pub fn render_fire_step(
                 }
             };
 
-            if shape_heat <= 0.01 && !cfg.smoke_enabled {
+            let smoke_shape = if cfg.smoke_enabled && u > 0.45 && u <= 1.42 {
+                let lat = effective_across.abs() / (half_w * 1.15);
+                if lat < 1.0 {
+                    (1.0 - lat) * (1.0 - ((u - 0.45) / 0.98).clamp(0.0, 1.0))
+                } else {
+                    0.0
+                }
+            } else {
+                0.0
+            };
+
+            if shape_heat <= 0.01 && smoke_shape <= 0.01 {
                 continue;
             }
 
@@ -412,7 +428,11 @@ pub fn render_fire_step(
                 + cfg.flicker * 0.12 * (t_loop * 2.0 * std::f32::consts::TAU + across * 0.35).cos();
 
             let edge_erosion = (noise - 0.48) * cfg.turbulence * (0.42 + 0.78 * u_clamped.min(1.0));
-            let heat = shape_heat * flicker_wave + edge_erosion;
+            let heat = if shape_heat > 0.01 {
+                shape_heat * flicker_wave + edge_erosion
+            } else {
+                0.0
+            };
 
             let thresh = dither_threshold(px, py, cfg.dither);
             let dither_amp = match cfg.dither {
@@ -428,14 +448,8 @@ pub fn render_fire_step(
                 Some(cfg.mid_color)
             } else if heat >= 0.20 + bias && u <= 1.08 {
                 Some(cfg.outer_color)
-            } else if cfg.smoke_enabled && u > 0.45 && u <= 1.42 {
-                let smoke_shape = (1.0 - (effective_across.abs() / (half_w * 1.15)).min(1.0))
-                    * (1.0 - ((u - 0.45) / 0.98).clamp(0.0, 1.0));
-                if smoke_shape + (noise - 0.5) * 0.45 >= 0.28 + bias {
-                    Some(cfg.smoke_color)
-                } else {
-                    None
-                }
+            } else if smoke_shape > 0.01 && smoke_shape + (noise - 0.5) * 0.45 >= 0.28 + bias {
+                Some(cfg.smoke_color)
             } else {
                 None
             };
@@ -662,5 +676,34 @@ mod tests {
         assert!(frames[0]
             .pixels()
             .any(|p| p.0 == [12, 10, 16, 255]));
+    }
+
+    #[test]
+    fn test_fire_gen_smoke_no_stray_pixels_outside_plume() {
+        let src = RgbaImage::from_pixel(64, 64, Rgba([0, 0, 0, 0]));
+        let cfg = FireGenConfig {
+            origin: [0.5, 0.7],
+            base_width: 8.0,
+            flame_length: 14.0,
+            turbulence: 1.0,
+            ember_density: 0.0,
+            smoke_enabled: true,
+            composite_over_sprite: false,
+            frame_count: 6,
+            ..Default::default()
+        };
+        let frames = generate_fire_frames(&src, &cfg);
+        assert_eq!(frames.len(), 6);
+        for frame in &frames {
+            for y in 0..64 {
+                for x in (0..12).chain(52..64) {
+                    assert_eq!(
+                        frame.get_pixel(x, y)[3],
+                        0,
+                        "Stray pixel at ({x}, {y}) when smoke is enabled"
+                    );
+                }
+            }
+        }
     }
 }

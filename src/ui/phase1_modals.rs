@@ -1,3 +1,5 @@
+use crate::canvas::overlays::draw_preview_background;
+use crate::canvas::viewport::BackgroundMode;
 use crate::history::command::HistoryStack;
 use crate::i18n::I18n;
 use crate::io::settings::AppSettings;
@@ -381,7 +383,6 @@ pub struct FullscreenPreviewModalState {
     pub current_frame: usize,
     pub zoom_override: Option<f32>,
     pub acc_sec: f64,
-    pub dark_bg: bool,
     texture: Option<TextureHandle>,
     last_frame_key: Option<(usize, usize, u32, u32)>,
 }
@@ -394,7 +395,6 @@ impl Default for FullscreenPreviewModalState {
             current_frame: 0,
             zoom_override: None,
             acc_sec: 0.0,
-            dark_bg: true,
             texture: None,
             last_frame_key: None,
         }
@@ -409,7 +409,13 @@ impl FullscreenPreviewModalState {
         self.last_frame_key = None;
     }
 
-    pub fn show(&mut self, ctx: &Context, i18n: &I18n, project: &Project) {
+    pub fn show(
+        &mut self,
+        ctx: &Context,
+        i18n: &I18n,
+        project: &Project,
+        bg: (BackgroundMode, [u8; 4]),
+    ) {
         if !self.open {
             return;
         }
@@ -471,8 +477,6 @@ impl FullscreenPreviewModalState {
                     for z in [1.0, 2.0, 4.0, 8.0] {
                         ui.selectable_value(&mut self.zoom_override, Some(z), format!("{}×", z as u32));
                     }
-                    ui.separator();
-                    ui.checkbox(&mut self.dark_bg, i18n.tr("menu.view.bg_dark"));
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if ui.button(format!("{FA_CLOSE} Esc")).clicked() {
                             close_requested = true;
@@ -482,12 +486,7 @@ impl FullscreenPreviewModalState {
                 ui.separator();
 
                 let area = ui.available_rect_before_wrap();
-                let bg = if self.dark_bg {
-                    Color32::from_rgb(24, 26, 32)
-                } else {
-                    Color32::from_rgb(210, 214, 222)
-                };
-                ui.painter().rect_filled(area, 4.0, bg);
+                draw_preview_background(ui.painter(), area, bg.0, bg.1, 16.0);
 
                 if let Some(tex) = &self.texture {
                     let zoom = self.zoom_override.unwrap_or_else(|| {
@@ -664,6 +663,7 @@ impl ProcAnimModalState {
         ctx: &Context,
         i18n: &I18n,
         project: &Project,
+        bg: (BackgroundMode, [u8; 4]),
         settings: Option<&mut AppSettings>,
     ) -> Option<ProcAnimApplyAction> {
         if !self.open {
@@ -807,7 +807,7 @@ impl ProcAnimModalState {
                     cols[1].vertical(|ui| {
                         let box_size = Vec2::splat(200.0);
                         let (rect, _) = ui.allocate_exact_size(box_size, Sense::hover());
-                        ui.painter().rect_filled(rect, 4.0, Color32::from_rgb(26, 28, 36));
+                        draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
                         if let Some(tex) = &self.texture {
                             draw_fitted_texture(ui.painter(), rect.shrink(8.0), tex);
                         }
@@ -954,6 +954,7 @@ impl SlashArcModalState {
         ctx: &Context,
         i18n: &I18n,
         project: &Project,
+        bg: (BackgroundMode, [u8; 4]),
         mut settings: Option<&mut AppSettings>,
     ) -> Option<(Vec<RgbaImage>, bool)> {
         if !self.open {
@@ -1050,7 +1051,7 @@ impl SlashArcModalState {
                     cols[0].vertical(|ui| {
                         let canvas_sz = Vec2::splat(220.0);
                         let (rect, resp) = ui.allocate_exact_size(canvas_sz, Sense::click_and_drag());
-                        ui.painter().rect_filled(rect, 4.0, Color32::from_rgb(24, 26, 34));
+                        draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
                         let draw_rect = rect.shrink(8.0);
                         if let Some(tex) = &self.texture {
                             draw_fitted_texture(ui.painter(), draw_rect, tex);
@@ -1211,7 +1212,13 @@ impl NineSliceModalState {
         self.last_cfg = None;
     }
 
-    pub fn show(&mut self, ctx: &Context, i18n: &I18n, project: &Project) {
+    pub fn show(
+        &mut self,
+        ctx: &Context,
+        i18n: &I18n,
+        project: &Project,
+        bg: (BackgroundMode, [u8; 4]),
+    ) {
         if !self.open {
             return;
         }
@@ -1251,7 +1258,7 @@ impl NineSliceModalState {
                     cols[0].vertical(|ui| {
                         let box_sz = Vec2::splat(200.0);
                         let (rect, _) = ui.allocate_exact_size(box_sz, Sense::hover());
-                        ui.painter().rect_filled(rect, 4.0, Color32::from_rgb(24, 26, 34));
+                        draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
                         let inner = rect.shrink(8.0);
                         if let Some(tex) = &self.src_tex {
                             let img_rect = draw_fitted_texture(ui.painter(), inner, tex);
@@ -1286,7 +1293,7 @@ impl NineSliceModalState {
                     cols[1].vertical(|ui| {
                         let box_sz = Vec2::splat(200.0);
                         let (rect, _) = ui.allocate_exact_size(box_sz, Sense::hover());
-                        ui.painter().rect_filled(rect, 4.0, Color32::from_rgb(24, 26, 34));
+                        draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
                         if let Some(tex) = &self.dst_tex {
                             draw_fitted_texture(ui.painter(), rect.shrink(8.0), tex);
                         }
