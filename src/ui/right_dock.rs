@@ -66,6 +66,7 @@ pub struct PreviewState {
     /// `None` = clicking with Pivot tool sets Origin, `Some(idx)` = sets `action_points[idx]`.
     pub active_pivot_target: Option<usize>,
     pub color_edit_in_progress: Option<usize>,
+    pub palette_expanded: bool,
 }
 
 impl Default for PreviewState {
@@ -91,6 +92,7 @@ impl Default for PreviewState {
             ramp_hue_shift: 12.0,
             active_pivot_target: None,
             color_edit_in_progress: None,
+            palette_expanded: false,
         }
     }
 }
@@ -648,13 +650,30 @@ pub fn show_right_dock(
                             Some(lim) => lim.to_string(),
                             None => i18n.tr("panel.palette.unlimited").to_string(),
                         };
-                        ui.small(format!(
-                            "{} {}  •  {} {}",
-                            i18n.tr("panel.palette.colors_count"),
-                            count,
-                            i18n.tr("panel.palette.limit"),
-                            limit_str
-                        ));
+                        ui.horizontal(|ui| {
+                            ui.small(format!(
+                                "{} {}  •  {} {}",
+                                i18n.tr("panel.palette.colors_count"),
+                                count,
+                                i18n.tr("panel.palette.limit"),
+                                limit_str
+                            ));
+                            if count > 32 || preview.palette_expanded {
+                                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                    let toggle_label = if preview.palette_expanded {
+                                        format!("{FA_ARROW_UP} {}", i18n.tr("panel.palette.collapse"))
+                                    } else {
+                                        format!("{FA_ARROW_DOWN} {}", i18n.tr("panel.palette.expand"))
+                                    };
+                                    if ui
+                                        .add(egui::Button::new(toggle_label).small().truncate())
+                                        .clicked()
+                                    {
+                                        preview.palette_expanded = !preview.palette_expanded;
+                                    }
+                                });
+                            }
+                        });
 
 
                         ui.add_space(2.0);
@@ -809,67 +828,74 @@ pub fn show_right_dock(
                                 preview.selected_palette_slot.min(pal_len - 1);
                         }
 
-                        // Sunken well for swatches with vertical scrolling if many colors
+                        // Sunken well for swatches: scrollable by default, or full-height when expanded
+                        let palette_expanded = preview.palette_expanded;
                         egui::Frame::canvas(ui.style())
                             .fill(ui.visuals().extreme_bg_color)
                             .stroke(ui.visuals().widgets.noninteractive.bg_stroke)
                             .corner_radius(4.0)
                             .inner_margin(egui::Margin::same(5))
                             .show(ui, |ui| {
-                                egui::ScrollArea::vertical()
-                                    .max_height(140.0)
-                                    .auto_shrink([false, true])
-                                    .show(ui, |ui| {
-                                        ui.horizontal_wrapped(|ui| {
-                                            ui.spacing_mut().item_spacing = Vec2::splat(3.0);
-                                            for (idx, color) in project.metadata.palette.colors.iter().enumerate() {
-                                                let [r, g, b, a] = *color;
-                                                let c32 = Color32::from_rgba_unmultiplied(r, g, b, a);
-                                                let (rect, resp) = ui
-                                                    .allocate_exact_size(Vec2::splat(19.0), egui::Sense::click());
-                                                ui.painter().rect_filled(rect, 2.0, c32);
+                                let mut render_swatches = |ui: &mut Ui| {
+                                    ui.horizontal_wrapped(|ui| {
+                                        ui.spacing_mut().item_spacing = Vec2::splat(3.0);
+                                        for (idx, color) in project.metadata.palette.colors.iter().enumerate() {
+                                            let [r, g, b, a] = *color;
+                                            let c32 = Color32::from_rgba_unmultiplied(r, g, b, a);
+                                            let (rect, resp) = ui
+                                                .allocate_exact_size(Vec2::splat(19.0), egui::Sense::click());
+                                            ui.painter().rect_filled(rect, 2.0, c32);
 
-                                                let is_selected = preview.selected_palette_slot == idx;
-                                                let stroke_col = if is_selected {
-                                                    ui.visuals().widgets.active.bg_fill
-                                                } else {
-                                                    ui.visuals().widgets.noninteractive.bg_stroke.color
-                                                };
+                                            let is_selected = preview.selected_palette_slot == idx;
+                                            let stroke_col = if is_selected {
+                                                ui.visuals().widgets.active.bg_fill
+                                            } else {
+                                                ui.visuals().widgets.noninteractive.bg_stroke.color
+                                            };
+                                            ui.painter().rect_stroke(
+                                                rect,
+                                                2.0,
+                                                Stroke::new(if is_selected { 2.0 } else { 1.0 }, stroke_col),
+                                                egui::StrokeKind::Inside,
+                                            );
+
+                                            if is_selected {
+                                                let lum = (r as u32 * 299 + g as u32 * 587 + b as u32 * 114) / 1000;
+                                                let inner_col = if lum > 140 { Color32::BLACK } else { Color32::WHITE };
                                                 ui.painter().rect_stroke(
-                                                    rect,
-                                                    2.0,
-                                                    Stroke::new(if is_selected { 2.0 } else { 1.0 }, stroke_col),
+                                                    rect.shrink(1.5),
+                                                    1.0,
+                                                    Stroke::new(1.0, inner_col),
                                                     egui::StrokeKind::Inside,
                                                 );
-
-                                                if is_selected {
-                                                    let lum = (r as u32 * 299 + g as u32 * 587 + b as u32 * 114) / 1000;
-                                                    let inner_col = if lum > 140 { Color32::BLACK } else { Color32::WHITE };
-                                                    ui.painter().rect_stroke(
-                                                        rect.shrink(1.5),
-                                                        1.0,
-                                                        Stroke::new(1.0, inner_col),
-                                                        egui::StrokeKind::Inside,
-                                                    );
-                                                }
-
-                                                let resp = resp.on_hover_text(format!(
-                                                    "#{:02X}{:02X}{:02X}\n{}",
-                                                    r,
-                                                    g,
-                                                    b,
-                                                    i18n.tr("tooltip.palette_slot")
-                                                ));
-                                                if resp.clicked() {
-                                                    preview.selected_palette_slot = idx;
-                                                    tools.fg_color = *color;
-                                                } else if resp.secondary_clicked() {
-                                                    preview.selected_palette_slot = idx;
-                                                    tools.bg_color = *color;
-                                                }
                                             }
-                                        });
+
+                                            let resp = resp.on_hover_text(format!(
+                                                "#{:02X}{:02X}{:02X}\n{}",
+                                                r,
+                                                g,
+                                                b,
+                                                i18n.tr("tooltip.palette_slot")
+                                            ));
+                                            if resp.clicked() {
+                                                preview.selected_palette_slot = idx;
+                                                tools.fg_color = *color;
+                                            } else if resp.secondary_clicked() {
+                                                preview.selected_palette_slot = idx;
+                                                tools.bg_color = *color;
+                                            }
+                                        }
                                     });
+                                };
+                                if palette_expanded {
+                                    render_swatches(ui);
+                                } else {
+                                    egui::ScrollArea::vertical()
+                                        .id_salt("palette_swatches_scroll")
+                                        .max_height(140.0)
+                                        .auto_shrink([false, true])
+                                        .show(ui, render_swatches);
+                                }
                             });
 
 
