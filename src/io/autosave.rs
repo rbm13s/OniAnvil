@@ -43,6 +43,25 @@ impl AutosaveService {
         ))
     }
 
+    fn project_has_any_pixels(project: &Project) -> bool {
+        if project
+            .atlas_rgba
+            .as_raw()
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .any(|p| p[3] > 0)
+        {
+            return true;
+        }
+        project.metadata.layers.iter().any(|layer| {
+            layer
+                .layer_rgba
+                .as_ref()
+                .is_some_and(|img| img.as_raw().as_chunks::<4>().0.iter().any(|p| p[3] > 0))
+        })
+    }
+
     pub fn load_recovery(storage: Option<&(dyn eframe::Storage + '_)>) -> Option<Project> {
         #[cfg(not(target_arch = "wasm32"))]
         {
@@ -55,7 +74,7 @@ impl AutosaveService {
             let json_bytes = std::fs::read(&json_path).ok()?;
             let proj =
                 IoManager::build_project_from_bytes(&png_bytes, Some(&json_bytes), None).ok()?;
-            if proj.atlas_rgba.as_raw().as_chunks::<4>().0.iter().any(|p| p[3] > 0) {
+            if Self::project_has_any_pixels(&proj) {
                 return Some(proj);
             }
             None
@@ -75,7 +94,7 @@ impl AutosaveService {
                 None,
             )
             .ok()?;
-            if proj.atlas_rgba.as_raw().as_chunks::<4>().0.iter().any(|p| p[3] > 0) {
+            if Self::project_has_any_pixels(&proj) {
                 return Some(proj);
             }
             None
@@ -91,8 +110,8 @@ impl AutosaveService {
             return false;
         }
 
-        // Fast chunk-based alpha check without per-pixel point allocations
-        if !project.atlas_rgba.as_raw().as_chunks::<4>().0.iter().any(|p| p[3] > 0) {
+        // Fast chunk-based alpha check across all layers without per-pixel point allocations
+        if !Self::project_has_any_pixels(project) {
             return false;
         }
 
@@ -190,5 +209,23 @@ impl AutosaveService {
             return Self::save_recovery_snapshot(project, storage);
         }
         false
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::model::metadata::ProjectMetadata;
+
+    #[test]
+    fn test_project_has_any_pixels_checks_inactive_layers() {
+        let meta = ProjectMetadata::new_config("Multi".to_string(), 8, 8, 1, 1, None);
+        let mut proj = Project::new(meta);
+        proj.atlas_rgba.put_pixel(0, 0, image::Rgba([255, 0, 0, 255]));
+        proj.sync_active_layer();
+        // Adding a new blank layer makes the active layer empty while Layer 1 still has art
+        proj.add_layer("Blank Top".to_string());
+        assert!(!proj.atlas_rgba.as_raw().as_chunks::<4>().0.iter().any(|p| p[3] > 0));
+        assert!(AutosaveService::project_has_any_pixels(&proj));
     }
 }

@@ -33,8 +33,10 @@ pub enum IoEvent {
     PaletteSaved,
     ExportedPngSaved,
     ExportedGifSaved,
+    ExportedSpriteSheetJsonSaved,
     ExportedAsepriteSaved,
     ExportedGodotTresSaved,
+    SaveCancelled,
     Error(String),
 }
 
@@ -457,6 +459,9 @@ impl IoManager {
                     Err(err) => self.push_event(IoEvent::Error(err)),
                 }
                 ctx.request_repaint();
+            } else {
+                self.push_event(IoEvent::SaveCancelled);
+                ctx.request_repaint();
             }
         }
 
@@ -502,21 +507,38 @@ impl IoManager {
             wasm_bindgen_futures::spawn_local(async move {
                 match (png_res, json_res) {
                     (Ok(png_bytes), Ok(json_bytes)) => {
+                        let mut saved_png = false;
+                        let mut saved_json = false;
+                        let mut write_err: Option<String> = None;
                         if let Some(handle) = rfd::AsyncFileDialog::new()
                             .set_file_name(format!("{}.png", base_name))
                             .save_file()
                             .await
                         {
-                            let _ = handle.write(&png_bytes).await;
+                            match handle.write(&png_bytes).await {
+                                Ok(()) => saved_png = true,
+                                Err(e) => write_err = Some(e.to_string()),
+                            }
                         }
-                        if let Some(handle) = rfd::AsyncFileDialog::new()
-                            .set_file_name(format!("{}.onianvil.json", base_name))
-                            .save_file()
-                            .await
-                        {
-                            let _ = handle.write(&json_bytes).await;
+                        if write_err.is_none() {
+                            if let Some(handle) = rfd::AsyncFileDialog::new()
+                                .set_file_name(format!("{}.onianvil.json", base_name))
+                                .save_file()
+                                .await
+                            {
+                                match handle.write(&json_bytes).await {
+                                    Ok(()) => saved_json = true,
+                                    Err(e) => write_err = Some(e.to_string()),
+                                }
+                            }
                         }
-                        io_clone.push_event(IoEvent::ProjectSaved(None));
+                        if let Some(err) = write_err {
+                            io_clone.push_event(IoEvent::Error(err));
+                        } else if saved_png && saved_json {
+                            io_clone.push_event(IoEvent::ProjectSaved(None));
+                        } else {
+                            io_clone.push_event(IoEvent::SaveCancelled);
+                        }
                         ctx.request_repaint();
                     }
                     (Err(e), _) | (_, Err(e)) => {
@@ -1291,8 +1313,9 @@ impl IoManager {
                 .add_filter("Sprite Sheet JSON (.json)", &["json"])
                 .save_file()
             {
-                if std::fs::write(path, json_text).is_ok() {
-                    self.push_event(IoEvent::ProjectSaved(None));
+                match std::fs::write(path, json_text) {
+                    Ok(()) => self.push_event(IoEvent::ExportedSpriteSheetJsonSaved),
+                    Err(e) => self.push_event(IoEvent::Error(e.to_string())),
                 }
                 ctx.request_repaint();
             }
@@ -1307,8 +1330,9 @@ impl IoManager {
                     .save_file()
                     .await
                 {
-                    if handle.write(json_text.as_bytes()).await.is_ok() {
-                        io_clone.push_event(IoEvent::ProjectSaved(None));
+                    match handle.write(json_text.as_bytes()).await {
+                        Ok(()) => io_clone.push_event(IoEvent::ExportedSpriteSheetJsonSaved),
+                        Err(e) => io_clone.push_event(IoEvent::Error(e.to_string())),
                     }
                     ctx.request_repaint();
                 }

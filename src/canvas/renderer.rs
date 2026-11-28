@@ -14,7 +14,6 @@ use crate::tools::shapes::{
 use crate::tools::stroke::{
     bresenham_line, dither_passes, expand_stamp_points, filter_pixel_perfect,
 };
-use crate::tools::transforms::nudge_selection_region;
 use crate::tools::{SelectionMode, ToolKind, ToolSettings};
 use egui::epaint::{Mesh, Vertex};
 use egui::{
@@ -86,6 +85,7 @@ struct ActiveStroke {
     base_atlas: RgbaImage,
     moving_selection: bool,
     base_selection: SelectionMask,
+    floating_pixels: Vec<((i32, i32), Rgba<u8>)>,
     axis_constraint: Option<AxisConstraint>,
 }
 
@@ -122,6 +122,75 @@ pub struct CanvasRenderer {
 }
 
 impl CanvasRenderer {
+    fn sample_eyedropper(
+        project: &mut Project,
+        tools: &mut ToolSettings,
+        f_idx: usize,
+        lx: i32,
+        ly: i32,
+        btn: PointerButton,
+    ) {
+        let (ox, oy) = project.metadata.frame_origin(f_idx);
+        let ax = ox + lx as u32;
+        let ay = oy + ly as u32;
+        let mut picked_color: Option<[u8; 4]> = None;
+
+        let sketch_on_top = project.metadata.sketch.visible
+            && project.metadata.sketch.layer_mode == SketchLayerMode::Overlay;
+
+        if !sketch_on_top
+            && ax < project.atlas_rgba.width()
+            && ay < project.atlas_rgba.height()
+        {
+            let p = *project.atlas_rgba.get_pixel(ax, ay);
+            if p[3] > 0 {
+                picked_color = Some([p[0], p[1], p[2], p[3]]);
+            }
+        }
+
+        // Smart Sketch Sampling if canvas pixel is transparent or sketch is on top
+        if picked_color.is_none() && project.metadata.sketch.visible {
+            if let Some(sketch_img) = &project.sketch_rgba {
+                if let Some(sampled) = project.metadata.sketch.sample_rgba_at_frame_pos(
+                    sketch_img,
+                    project.metadata.frame_width,
+                    project.metadata.frame_height,
+                    lx as f32 + 0.5,
+                    ly as f32 + 0.5,
+                ) {
+                    let final_col = if project.metadata.sketch.snap_sample_to_palette {
+                        nearest_palette_color(sampled, &project.metadata.palette.colors)
+                    } else {
+                        let exact = [sampled[0], sampled[1], sampled[2], 255];
+                        if !project.metadata.palette.colors.contains(&exact) {
+                            project.metadata.palette.colors.push(exact);
+                        }
+                        exact
+                    };
+                    picked_color = Some(final_col);
+                }
+            }
+        }
+
+        if picked_color.is_none()
+            && ax < project.atlas_rgba.width()
+            && ay < project.atlas_rgba.height()
+        {
+            let p = *project.atlas_rgba.get_pixel(ax, ay);
+            if p[3] > 0 {
+                picked_color = Some([p[0], p[1], p[2], p[3]]);
+            }
+        }
+
+        if let Some(col) = picked_color {
+            if btn == PointerButton::Secondary {
+                tools.bg_color = col;
+            } else {
+                tools.fg_color = col;
+            }
+        }
+    }
+
     pub fn invalidate_textures(&mut self) {
         self.atlas_texture = None;
         self.layer_textures.clear();
@@ -675,7 +744,11 @@ impl CanvasRenderer {
                 self.dragging_sym_x = false;
                 self.dragging_sym_y = false;
             } else if let Some(pos) = response.hover_pos() {
-                if !self.dragging_sym_x && !self.dragging_sym_y && self.active_stroke.is_none() {
+                if !self.dragging_sym_x
+                    && !self.dragging_sym_y
+                    && self.active_stroke.is_none()
+                    && ui.input(|i| i.pointer.button_pressed(PointerButton::Primary))
+                {
                     let sym_cx = active_frame_rect_for_input.min.x
                         + active_frame_rect_for_input.width() * viewport.symmetry_norm_x;
                     let sym_cy = active_frame_rect_for_input.min.y
@@ -827,83 +900,25 @@ impl CanvasRenderer {
                     }
                 }
             } else if response.hovered() {
-                if let (Some(btn), Some((f_idx, lx, ly))) = (active_btn, hover_resolved) {
+                if let (Some(btn), Some((f_idx, lx, ly))) = (pressed_btn, hover_resolved) {
                     if self.active_stroke.is_none() {
                         project.active_frame = f_idx;
                         match effective_tool {
                             ToolKind::Eyedropper => {
-                                let (ox, oy) = project.metadata.frame_origin(f_idx);
-                                let ax = ox + lx as u32;
-                                let ay = oy + ly as u32;
-                                let mut picked_color: Option<[u8; 4]> = None;
-
-                                let sketch_on_top = project.metadata.sketch.visible
-                                    && project.metadata.sketch.layer_mode
-                                        == SketchLayerMode::Overlay;
-
-                                if !sketch_on_top
-                                    && ax < project.atlas_rgba.width()
-                                    && ay < project.atlas_rgba.height()
-                                {
-                                    let p = *project.atlas_rgba.get_pixel(ax, ay);
-                                    if p[3] > 0 {
-                                        picked_color = Some([p[0], p[1], p[2], p[3]]);
-                                    }
-                                }
-
-                                // Smart Sketch Sampling if canvas pixel is transparent or sketch is on top
-                                if picked_color.is_none() && project.metadata.sketch.visible {
-                                    if let Some(sketch_img) = &project.sketch_rgba {
-                                        if let Some(sampled) =
-                                            project.metadata.sketch.sample_rgba_at_frame_pos(
-                                                sketch_img,
-                                                project.metadata.frame_width,
-                                                project.metadata.frame_height,
-                                                lx as f32 + 0.5,
-                                                ly as f32 + 0.5,
-                                            )
-                                        {
-                                            let final_col =
-                                                if project.metadata.sketch.snap_sample_to_palette {
-                                                    nearest_palette_color(
-                                                        sampled,
-                                                        &project.metadata.palette.colors,
-                                                    )
-                                                } else {
-                                                    let exact =
-                                                        [sampled[0], sampled[1], sampled[2], 255];
-                                                    if !project
-                                                        .metadata
-                                                        .palette
-                                                        .colors
-                                                        .contains(&exact)
-                                                    {
-                                                        project.metadata.palette.colors.push(exact);
-                                                    }
-                                                    exact
-                                                };
-                                            picked_color = Some(final_col);
-                                        }
-                                    }
-                                }
-
-                                if picked_color.is_none()
-                                    && ax < project.atlas_rgba.width()
-                                    && ay < project.atlas_rgba.height()
-                                {
-                                    let p = *project.atlas_rgba.get_pixel(ax, ay);
-                                    if p[3] > 0 {
-                                        picked_color = Some([p[0], p[1], p[2], p[3]]);
-                                    }
-                                }
-
-                                if let Some(col) = picked_color {
-                                    if btn == PointerButton::Secondary {
-                                        tools.bg_color = col;
-                                    } else {
-                                        tools.fg_color = col;
-                                    }
-                                }
+                                Self::sample_eyedropper(project, tools, f_idx, lx, ly, btn);
+                                self.active_stroke = Some(ActiveStroke {
+                                    tool: ToolKind::Eyedropper,
+                                    button: btn,
+                                    frame_index: f_idx,
+                                    start_local: (lx, ly),
+                                    last_local: (lx, ly),
+                                    raw_points: vec![(lx, ly)],
+                                    base_atlas: RgbaImage::new(1, 1),
+                                    moving_selection: false,
+                                    base_selection: SelectionMask::default(),
+                                    floating_pixels: Vec::new(),
+                                    axis_constraint: None,
+                                });
                             }
                             ToolKind::FloodFill => {
                                 if !layer_locked {
@@ -985,6 +1000,7 @@ impl CanvasRenderer {
                                     base_atlas: RgbaImage::new(1, 1),
                                     moving_selection: false,
                                     base_selection: SelectionMask::default(),
+                                    floating_pixels: Vec::new(),
                                     axis_constraint: None,
                                 });
                             }
@@ -1017,8 +1033,26 @@ impl CanvasRenderer {
                                         && !self.selection.is_empty()
                                         && self.selection.contains(lx, ly);
 
+                                    let mut floating_pixels = Vec::new();
+                                    let mut lifted_bg = None;
                                     if moving_sel {
                                         history.push(project.current_snapshot());
+                                        let (ox, oy) = project.metadata.frame_origin(f_idx);
+                                        let iw = project.metadata.frame_width.max(1) as i32;
+                                        let ih = project.metadata.frame_height.max(1) as i32;
+                                        let mut bg = project.atlas_rgba.clone();
+                                        for &(sx, sy) in &self.selection.pixels {
+                                            if sx >= 0 && sy >= 0 && sx < iw && sy < ih {
+                                                let ax = ox + sx as u32;
+                                                let ay = oy + sy as u32;
+                                                if ax < bg.width() && ay < bg.height() {
+                                                    let px = *bg.get_pixel(ax, ay);
+                                                    floating_pixels.push(((sx, sy), px));
+                                                    bg.put_pixel(ax, ay, Rgba([0, 0, 0, 0]));
+                                                }
+                                            }
+                                        }
+                                        lifted_bg = Some(bg);
                                     } else if matches!(
                                         effective_tool,
                                         ToolKind::Pencil
@@ -1044,8 +1078,13 @@ impl CanvasRenderer {
                                     let needs_base_atlas = matches!(
                                         effective_tool,
                                         ToolKind::Pencil | ToolKind::Eraser
-                                    ) && !moving_sel;
-                                    let needs_base_selection = is_sel_tool && !moving_sel;
+                                    ) && !moving_sel
+                                        && tools.is_pixel_perfect_for(effective_tool)
+                                        && effective_tool.effective_brush_size(tools.brush_size)
+                                            == 1
+                                        && !(effective_tool == ToolKind::Pencil
+                                            && tools.custom_brush.is_some());
+                                    let needs_base_selection = is_sel_tool;
                                     self.active_stroke = Some(ActiveStroke {
                                         tool: effective_tool,
                                         button: btn,
@@ -1053,7 +1092,9 @@ impl CanvasRenderer {
                                         start_local: (lx, ly),
                                         last_local: (lx, ly),
                                         raw_points: vec![(lx, ly)],
-                                        base_atlas: if needs_base_atlas {
+                                        base_atlas: if let Some(bg) = lifted_bg {
+                                            bg
+                                        } else if needs_base_atlas {
                                             project.atlas_rgba.clone()
                                         } else {
                                             RgbaImage::new(1, 1)
@@ -1064,6 +1105,7 @@ impl CanvasRenderer {
                                         } else {
                                             SelectionMask::default()
                                         },
+                                        floating_pixels,
                                         axis_constraint: if shift_down {
                                             Some(AxisConstraint {
                                                 anchor: (lx, ly),
@@ -1124,29 +1166,63 @@ impl CanvasRenderer {
 
                         if (lx, ly) != stroke.last_local {
                             if stroke.moving_selection {
-                                let dx = lx - stroke.last_local.0;
-                                let dy = ly - stroke.last_local.1;
-                                if dx != 0 || dy != 0 {
-                                    let (ox, oy) =
-                                        project.metadata.frame_origin(stroke.frame_index);
-                                    let fw = project.metadata.frame_width;
-                                    let fh = project.metadata.frame_height;
-                                    nudge_selection_region(
-                                        &mut project.atlas_rgba,
-                                        ox,
-                                        oy,
-                                        fw,
-                                        fh,
-                                        dx,
-                                        dy,
-                                        tools.wrap_around,
-                                        &self.selection.pixels,
-                                    );
-                                    self.selection.translate(dx, dy, fw, fh, tools.wrap_around);
-                                    project.canvas_dirty = true;
-                                    project.has_unsaved_changes = true;
-                                    stroke.last_local = (lx, ly);
+                                let total_dx = lx - stroke.start_local.0;
+                                let total_dy = ly - stroke.start_local.1;
+                                let (ox, oy) = project.metadata.frame_origin(stroke.frame_index);
+                                let fw = project.metadata.frame_width.max(1);
+                                let fh = project.metadata.frame_height.max(1);
+                                let iw = fw as i32;
+                                let ih = fh as i32;
+
+                                // Restore frame background from lifted base_atlas
+                                let max_x = fw
+                                    .min(project.atlas_rgba.width().saturating_sub(ox))
+                                    .min(stroke.base_atlas.width().saturating_sub(ox));
+                                let max_y = fh
+                                    .min(project.atlas_rgba.height().saturating_sub(oy))
+                                    .min(stroke.base_atlas.height().saturating_sub(oy));
+                                for y in 0..max_y {
+                                    for x in 0..max_x {
+                                        let ax = ox + x;
+                                        let ay = oy + y;
+                                        project
+                                            .atlas_rgba
+                                            .put_pixel(ax, ay, *stroke.base_atlas.get_pixel(ax, ay));
+                                    }
                                 }
+
+                                // Stamp floating pixels at translated offset
+                                for &((px, py), p) in &stroke.floating_pixels {
+                                    if p[3] == 0 {
+                                        continue;
+                                    }
+                                    let nx = if tools.wrap_around {
+                                        (px + total_dx).rem_euclid(iw)
+                                    } else {
+                                        px + total_dx
+                                    };
+                                    let ny = if tools.wrap_around {
+                                        (py + total_dy).rem_euclid(ih)
+                                    } else {
+                                        py + total_dy
+                                    };
+                                    if nx >= 0 && nx < iw && ny >= 0 && ny < ih {
+                                        let ax = ox + nx as u32;
+                                        let ay = oy + ny as u32;
+                                        if ax < project.atlas_rgba.width()
+                                            && ay < project.atlas_rgba.height()
+                                        {
+                                            project.atlas_rgba.put_pixel(ax, ay, p);
+                                        }
+                                    }
+                                }
+
+                                let mut new_sel = stroke.base_selection.clone();
+                                new_sel.translate(total_dx, total_dy, fw, fh, tools.wrap_around);
+                                self.selection = new_sel;
+                                project.canvas_dirty = true;
+                                project.has_unsaved_changes = true;
+                                stroke.last_local = (lx, ly);
                             } else {
                                 match stroke.tool {
                                     ToolKind::Pencil
@@ -1203,6 +1279,8 @@ impl CanvasRenderer {
                                                             let ay = oy + sy as u32;
                                                             if ax < project.atlas_rgba.width()
                                                                 && ay < project.atlas_rgba.height()
+                                                                && ax < stroke.base_atlas.width()
+                                                                && ay < stroke.base_atlas.height()
                                                             {
                                                                 project.atlas_rgba.put_pixel(
                                                                     ax,
@@ -1359,6 +1437,16 @@ impl CanvasRenderer {
                                             project.metadata.pivot.origin_y = ly;
                                             project.has_unsaved_changes = true;
                                         }
+                                    }
+                                    ToolKind::Eyedropper => {
+                                        Self::sample_eyedropper(
+                                            project,
+                                            tools,
+                                            stroke.frame_index,
+                                            lx,
+                                            ly,
+                                            stroke.button,
+                                        );
                                     }
                                     _ => {}
                                 }

@@ -77,22 +77,24 @@ pub fn parse_palette_text(content: &str) -> Vec<[u8; 4]> {
 
         // Otherwise try parsing hex string (#RRGGBB or RRGGBB or RRGGBBAA)
         let hex = line.trim_start_matches('#');
-        if hex.len() == 6 {
-            if let (Ok(r), Ok(g), Ok(b)) = (
-                u8::from_str_radix(&hex[0..2], 16),
-                u8::from_str_radix(&hex[2..4], 16),
-                u8::from_str_radix(&hex[4..6], 16),
-            ) {
-                colors.push([r, g, b, 255]);
-            }
-        } else if hex.len() == 8 {
-            if let (Ok(r), Ok(g), Ok(b), Ok(a)) = (
-                u8::from_str_radix(&hex[0..2], 16),
-                u8::from_str_radix(&hex[2..4], 16),
-                u8::from_str_radix(&hex[4..6], 16),
-                u8::from_str_radix(&hex[6..8], 16),
-            ) {
-                colors.push([r, g, b, a]);
+        if hex.is_ascii() {
+            if hex.len() == 6 {
+                if let (Ok(r), Ok(g), Ok(b)) = (
+                    u8::from_str_radix(&hex[0..2], 16),
+                    u8::from_str_radix(&hex[2..4], 16),
+                    u8::from_str_radix(&hex[4..6], 16),
+                ) {
+                    colors.push([r, g, b, 255]);
+                }
+            } else if hex.len() == 8 {
+                if let (Ok(r), Ok(g), Ok(b), Ok(a)) = (
+                    u8::from_str_radix(&hex[0..2], 16),
+                    u8::from_str_radix(&hex[2..4], 16),
+                    u8::from_str_radix(&hex[4..6], 16),
+                    u8::from_str_radix(&hex[6..8], 16),
+                ) {
+                    colors.push([r, g, b, a]);
+                }
             }
         }
     }
@@ -1772,5 +1774,11 @@ mod tests {
         for pixel in img.pixels() {
             assert!(large_palette.contains(&pixel.0));
         }
+    }
+
+    #[test]
+    fn test_parse_palette_text_ignores_non_ascii_without_panic() {
+        let parsed = parse_palette_text("#код\n#aééa\n#ff0000\n");
+        assert_eq!(parsed, vec![[255, 0, 0, 255]]);
     }
 }

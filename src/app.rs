@@ -48,10 +48,12 @@ pub struct PixelClipboard {
     pub pixels: Vec<((i32, i32), [u8; 4])>,
 }
 
+#[allow(clippy::enum_variant_names)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PendingAfterSave {
     CloseDoc(usize),
     CloseApp,
+    CloseDocThenApp(usize),
 }
 
 pub struct OniAnvilApp {
@@ -120,7 +122,7 @@ pub struct OniAnvilApp {
     pub app_theme: AppTheme,
     pub status_key: &'static str,
     pub logo_texture: Option<egui::TextureHandle>,
-    pub modal_preview_backup: Option<(usize, image::RgbaImage)>,
+    pub modal_preview_backup: Option<(usize, usize, image::RgbaImage)>,
     pub modal_selection_preview_backup: Option<(usize, crate::tools::selection::SelectionMask)>,
     pub last_window_title: String,
 }
@@ -224,10 +226,12 @@ impl OniAnvilApp {
         if let Some(existing_idx) = self.documents.iter().position(|d| d.project.file_path.as_ref() == Some(&path)) {
             self.active_doc_idx = existing_idx;
             self.status_key = "app.status.project_loaded";
-            return;
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
+            if self.documents.get(self.active_doc_idx).and_then(|d| d.project.file_path.as_ref()) == Some(&path) {
+                return;
+            }
             match IoManager::load_from_native_path(&path) {
                 Ok(loaded) => {
                     self.open_project_doc(loaded);
@@ -255,6 +259,47 @@ impl OniAnvilApp {
 
     pub fn close_doc_now(&mut self, idx: usize) {
         if idx < self.documents.len() {
+            if let Some((b_idx, _, _)) = &mut self.modal_preview_backup {
+                if *b_idx == idx {
+                    self.modal_preview_backup = None;
+                    self.reset_modal_preview_cache();
+                } else if *b_idx > idx {
+                    *b_idx -= 1;
+                }
+            }
+            if let Some((b_idx, _)) = &mut self.modal_selection_preview_backup {
+                if *b_idx == idx {
+                    self.modal_selection_preview_backup = None;
+                    self.last_modify_selection_preview = None;
+                } else if *b_idx > idx {
+                    *b_idx -= 1;
+                }
+            }
+            if let Some(p) = &mut self.pending_close_doc_idx {
+                if *p == idx {
+                    self.pending_close_doc_idx = None;
+                } else if *p > idx {
+                    *p -= 1;
+                }
+            }
+            match &mut self.pending_after_save {
+                Some(PendingAfterSave::CloseDoc(p)) => {
+                    if *p == idx {
+                        self.pending_after_save = None;
+                    } else if *p > idx {
+                        *p -= 1;
+                    }
+                }
+                Some(PendingAfterSave::CloseDocThenApp(p)) => {
+                    if *p == idx {
+                        self.pending_after_save = Some(PendingAfterSave::CloseApp);
+                    } else if *p > idx {
+                        *p -= 1;
+                    }
+                }
+                _ => {}
+            }
+
             self.documents.remove(idx);
             if self.documents.is_empty() {
                 self.active_doc_idx = 0;
@@ -755,6 +800,35 @@ impl OniAnvilApp {
         self.last_rotate_preview_action = None;
         self.last_rotate_preview_frame = None;
         self.last_rotate_preview_enabled = false;
+    }
+
+    pub fn restore_modal_preview_backup(&mut self, ctx: Option<&Context>) {
+        self.reset_modal_preview_cache();
+        if let Some((b_idx, b_layer, orig_rgba)) = self.modal_preview_backup.take() {
+            if let Some(doc) = self.documents.get_mut(b_idx) {
+                doc.project.ensure_layers_initialized();
+                if b_layer == doc.project.metadata.active_layer {
+                    doc.project.atlas_rgba = orig_rgba;
+                    doc.project.sync_active_layer();
+                } else if let Some(layer) = doc.project.metadata.layers.get_mut(b_layer) {
+                    layer.layer_rgba = Some(orig_rgba);
+                }
+                doc.project.canvas_dirty = true;
+                doc.project.layers_dirty = true;
+                if let Some(c) = ctx {
+                    let _ = doc.renderer.ensure_texture(c, &mut doc.project);
+                }
+            }
+        }
+    }
+
+    pub fn restore_modal_selection_preview_backup(&mut self) {
+        self.last_modify_selection_preview = None;
+        if let Some((b_idx, orig_sel)) = self.modal_selection_preview_backup.take() {
+            if let Some(doc) = self.documents.get_mut(b_idx) {
+                doc.renderer.selection = orig_sel;
+            }
+        }
     }
 
     pub fn paste_clipboard(&mut self, ctx: Option<&Context>) {
@@ -1358,10 +1432,10 @@ impl OniAnvilApp {
                     self.status_key = "app.status.project_loaded";
                 }
                 IoEvent::ProjectSaved(maybe_path) => {
-                    let target_doc_idx = if let Some(PendingAfterSave::CloseDoc(idx)) = self.pending_after_save {
-                        idx
-                    } else {
-                        self.active_doc_idx
+                    let target_doc_idx = match self.pending_after_save {
+                        Some(PendingAfterSave::CloseDoc(idx))
+                        | Some(PendingAfterSave::CloseDocThenApp(idx)) => idx,
+                        _ => self.active_doc_idx,
                     };
                     if let Some(doc) = self.documents.get_mut(target_doc_idx) {
                         if let Some(p) = maybe_path.clone() {
@@ -1380,6 +1454,21 @@ impl OniAnvilApp {
                         match pending {
                             PendingAfterSave::CloseDoc(idx) => {
                                 self.close_doc_now(idx);
+                            }
+                            PendingAfterSave::CloseDocThenApp(idx) => {
+                                self.close_doc_now(idx);
+                                if let Some(next_dirty) = self
+                                    .documents
+                                    .iter()
+                                    .position(|d| d.project.has_unsaved_changes)
+                                {
+                                    self.active_doc_idx = next_dirty;
+                                    self.pending_close_doc_idx = Some(next_dirty);
+                                    self.pending_after_save = Some(PendingAfterSave::CloseApp);
+                                } else {
+                                    self.confirmed_exit = true;
+                                    ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                                }
                             }
                             PendingAfterSave::CloseApp => {
                                 if let Some(next_dirty) = self
@@ -1462,13 +1551,22 @@ impl OniAnvilApp {
                 IoEvent::ExportedGifSaved => {
                     self.status_key = "app.status.exported_gif";
                 }
+                IoEvent::ExportedSpriteSheetJsonSaved => {
+                    self.status_key = "app.status.exported_png";
+                }
                 IoEvent::ExportedAsepriteSaved => {
                     self.status_key = "app.status.exported_aseprite";
                 }
                 IoEvent::ExportedGodotTresSaved => {
                     self.status_key = "app.status.exported_godot_tres";
                 }
+                IoEvent::SaveCancelled => {
+                    self.pending_after_save = None;
+                    self.confirmed_exit = false;
+                }
                 IoEvent::Error(_err) => {
+                    self.pending_after_save = None;
+                    self.confirmed_exit = false;
                     self.status_key = "app.status.load_error";
                 }
             }
@@ -2349,8 +2447,10 @@ impl eframe::App for OniAnvilApp {
                             let (ox, oy) = doc.project.metadata.frame_origin(doc.project.active_frame);
                             let ax = ox + lx as u32;
                             let ay = oy + ly as u32;
-                            let src_rgba = if let Some((b_idx, ref orig_rgba)) = self.modal_preview_backup {
-                                if b_idx == self.active_doc_idx {
+                            let src_rgba = if let Some((b_idx, b_layer, ref orig_rgba)) = self.modal_preview_backup {
+                                if b_idx == self.active_doc_idx
+                                    && b_layer == doc.project.metadata.active_layer
+                                {
                                     orig_rgba
                                 } else {
                                     &doc.project.atlas_rgba
@@ -2520,25 +2620,37 @@ impl eframe::App for OniAnvilApp {
             || self.rotate_modal.open
             || self.bake_sketch_modal.open;
         if any_fx_modal_open_before {
-            if let Some(doc) = self.documents.get(self.active_doc_idx) {
-                let needs_backup = match &self.modal_preview_backup {
-                    Some((b_idx, _)) => *b_idx != self.active_doc_idx,
-                    None => true,
+            let target_key = self
+                .documents
+                .get(self.active_doc_idx)
+                .map(|doc| (self.active_doc_idx, doc.project.metadata.active_layer));
+            if let Some((doc_idx, layer_idx)) = target_key {
+                let needs_restore_and_backup = match &self.modal_preview_backup {
+                    Some((b_idx, b_layer, _)) => *b_idx != doc_idx || *b_layer != layer_idx,
+                    None => false,
                 };
-                if needs_backup {
-                    self.modal_preview_backup =
-                        Some((self.active_doc_idx, doc.project.atlas_rgba.clone()));
+                if needs_restore_and_backup {
+                    self.restore_modal_preview_backup(Some(ctx));
+                }
+                if self.modal_preview_backup.is_none() {
+                    if let Some(doc) = self.documents.get(doc_idx) {
+                        self.modal_preview_backup =
+                            Some((doc_idx, layer_idx, doc.project.atlas_rgba.clone()));
+                    }
                 }
             }
         }
 
         if self.rotate_modal.open || self.modify_selection_modal.open {
-            if let Some(doc) = self.documents.get(self.active_doc_idx) {
-                let needs_sel_backup = match &self.modal_selection_preview_backup {
-                    Some((b_idx, _)) => *b_idx != self.active_doc_idx,
-                    None => true,
-                };
-                if needs_sel_backup {
+            let needs_restore = match &self.modal_selection_preview_backup {
+                Some((b_idx, _)) => *b_idx != self.active_doc_idx,
+                None => false,
+            };
+            if needs_restore {
+                self.restore_modal_selection_preview_backup();
+            }
+            if self.modal_selection_preview_backup.is_none() {
+                if let Some(doc) = self.documents.get(self.active_doc_idx) {
                     self.last_modify_selection_preview = None;
                     self.modal_selection_preview_backup =
                         Some((self.active_doc_idx, doc.renderer.selection.clone()));
@@ -2559,12 +2671,7 @@ impl eframe::App for OniAnvilApp {
             Some(&mut self.settings),
             pal_slice,
         ) {
-            if let Some((b_idx, orig_rgba)) = self.modal_preview_backup.take() {
-                if let Some(doc) = self.documents.get_mut(b_idx) {
-                    doc.project.atlas_rgba = orig_rgba;
-                    doc.project.sync_active_layer();
-                }
-            }
+            self.restore_modal_preview_backup(None);
             if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
                 let snap = doc.current_snapshot();
                 let fw = doc.project.metadata.frame_width;
@@ -2627,12 +2734,7 @@ impl eframe::App for OniAnvilApp {
         }
 
         if let Some(action) = self.color_adjust_modal.show(ctx, &self.i18n) {
-            if let Some((b_idx, orig_rgba)) = self.modal_preview_backup.take() {
-                if let Some(doc) = self.documents.get_mut(b_idx) {
-                    doc.project.atlas_rgba = orig_rgba;
-                    doc.project.sync_active_layer();
-                }
-            }
+            self.restore_modal_preview_backup(None);
             if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
                 let snap = doc.current_snapshot();
                 let fw = doc.project.metadata.frame_width;
@@ -2753,35 +2855,17 @@ impl eframe::App for OniAnvilApp {
             self.tools.bg_color,
             Some(&mut self.settings),
         ) {
-            if let Some((b_idx, orig_rgba)) = self.modal_preview_backup.take() {
-                if let Some(doc) = self.documents.get_mut(b_idx) {
-                    doc.project.atlas_rgba = orig_rgba;
-                    doc.project.sync_active_layer();
-                }
-            }
+            self.restore_modal_preview_backup(None);
             self.apply_outline_fx(action);
         }
 
         if let Some(action) = self.convolution_modal.show(ctx, &self.i18n) {
-            if let Some((b_idx, orig_rgba)) = self.modal_preview_backup.take() {
-                if let Some(doc) = self.documents.get_mut(b_idx) {
-                    doc.project.atlas_rgba = orig_rgba;
-                    doc.project.sync_active_layer();
-                }
-            }
+            self.restore_modal_preview_backup(None);
             self.apply_convolution(action);
         }
 
         if let Some(action) = self.remap_palette_modal.show(ctx, &self.i18n) {
-            self.last_remap_palette_preview_action = None;
-            self.last_remap_palette_preview_frame = None;
-            self.last_remap_palette_preview_enabled = false;
-            if let Some((b_idx, orig_rgba)) = self.modal_preview_backup.take() {
-                if let Some(doc) = self.documents.get_mut(b_idx) {
-                    doc.project.atlas_rgba = orig_rgba;
-                    doc.project.sync_active_layer();
-                }
-            }
+            self.restore_modal_preview_backup(None);
             self.apply_palette_remap(action);
         }
 
@@ -2817,29 +2901,13 @@ impl eframe::App for OniAnvilApp {
         }
 
         if let Some(action) = self.rotate_modal.show(ctx, &self.i18n) {
-            if let Some((b_idx, orig_rgba)) = self.modal_preview_backup.take() {
-                if let Some(doc) = self.documents.get_mut(b_idx) {
-                    doc.project.atlas_rgba = orig_rgba;
-                    doc.project.sync_active_layer();
-                }
-            }
-            if let Some((b_idx, orig_sel)) = self.modal_selection_preview_backup.take() {
-                if let Some(doc) = self.documents.get_mut(b_idx) {
-                    doc.renderer.selection = orig_sel;
-                }
-            }
+            self.restore_modal_preview_backup(None);
+            self.restore_modal_selection_preview_backup();
             self.apply_rotate_arbitrary(action);
         }
 
         if let Some(action) = self.bake_sketch_modal.show(ctx, &self.i18n) {
-            self.last_bake_sketch_preview_settings = None;
-            self.last_bake_sketch_preview_frame = None;
-            if let Some((b_idx, orig_rgba)) = self.modal_preview_backup.take() {
-                if let Some(doc) = self.documents.get_mut(b_idx) {
-                    doc.project.atlas_rgba = orig_rgba;
-                    doc.project.sync_active_layer();
-                }
-            }
+            self.restore_modal_preview_backup(None);
             self.apply_bake_sketch(action);
         }
 
@@ -2853,7 +2921,7 @@ impl eframe::App for OniAnvilApp {
             || self.bake_sketch_modal.open;
 
         if any_fx_modal_open_after {
-            if let Some((b_idx, ref orig_rgba)) = self.modal_preview_backup {
+            if let Some((b_idx, _b_layer, ref orig_rgba)) = self.modal_preview_backup {
                 if let Some(doc) = self.documents.get_mut(b_idx) {
                     let fw = doc.project.metadata.frame_width;
                     let fh = doc.project.metadata.frame_height;
@@ -3258,20 +3326,10 @@ impl eframe::App for OniAnvilApp {
                     }
                 }
             }
-        } else if let Some((b_idx, orig_rgba)) = self.modal_preview_backup.take() {
-            self.reset_modal_preview_cache();
-            if let Some(doc) = self.documents.get_mut(b_idx) {
-                doc.project.atlas_rgba = orig_rgba;
-                doc.project.sync_active_layer();
-                doc.project.canvas_dirty = true;
-                let _ = doc.renderer.ensure_texture(ctx, &mut doc.project);
-            }
+        } else if self.modal_preview_backup.is_some() {
+            self.restore_modal_preview_backup(Some(ctx));
             if !self.modify_selection_modal.open {
-                if let Some((b_idx, orig_sel)) = self.modal_selection_preview_backup.take() {
-                    if let Some(doc) = self.documents.get_mut(b_idx) {
-                        doc.renderer.selection = orig_sel;
-                    }
-                }
+                self.restore_modal_selection_preview_backup();
             }
         }
 
@@ -3441,9 +3499,17 @@ impl eframe::App for OniAnvilApp {
                 match action {
                     ConfirmCloseDocAction::SaveAndClose => {
                         if let Some(doc) = self.documents.get(idx) {
+                            let was_closing_app = matches!(
+                                self.pending_after_save,
+                                Some(PendingAfterSave::CloseApp | PendingAfterSave::CloseDocThenApp(_))
+                            );
+                            self.pending_after_save = Some(if was_closing_app {
+                                PendingAfterSave::CloseDocThenApp(idx)
+                            } else {
+                                PendingAfterSave::CloseDoc(idx)
+                            });
                             let should_force_dialog = doc.project.file_path.is_none();
                             self.io.trigger_save(&doc.project, should_force_dialog, ctx.clone());
-                            self.pending_after_save = Some(PendingAfterSave::CloseDoc(idx));
                         }
                     }
                     ConfirmCloseDocAction::DiscardAndClose => {

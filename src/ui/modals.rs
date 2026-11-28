@@ -26,6 +26,9 @@ pub enum WizardProjectType {
     AnimationAtlas,
 }
 
+#[cfg(target_arch = "wasm32")]
+type PendingImportedPalette = std::sync::Arc<std::sync::Mutex<Option<(String, Vec<[u8; 4]>)>>>;
+
 pub struct NewProjectWizardState {
     pub open: bool,
     pub project_name: String,
@@ -39,7 +42,7 @@ pub struct NewProjectWizardState {
     pub imported_palette: Option<(String, Vec<[u8; 4]>)>,
     pub use_imported_palette: bool,
     #[cfg(target_arch = "wasm32")]
-    pub pending_imported_palette: std::sync::Arc<std::sync::Mutex<Option<(String, Vec<[u8; 4]>)>>>,
+    pub pending_imported_palette: PendingImportedPalette,
 }
 
 impl Default for NewProjectWizardState {

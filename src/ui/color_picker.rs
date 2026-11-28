@@ -10,6 +10,9 @@ use crate::theme::{FA_CHECK, FA_COPY, FA_PLUS};
 /// Parses a hex color string in `#RGB`, `RGB`, `#RGBA`, `RGBA`, `#RRGGBB`, `RRGGBB`, `#RRGGBBAA`, `RRGGBBAA`.
 pub fn parse_hex(s: &str) -> Option<[u8; 4]> {
     let s = s.trim().trim_start_matches('#');
+    if !s.is_ascii() {
+        return None;
+    }
     match s.len() {
         3 => {
             let r = u8::from_str_radix(&s[0..1], 16).ok()?;
@@ -50,6 +53,14 @@ pub fn format_hex(col: [u8; 4]) -> String {
     }
 }
 
+/// Converts HSVA `[0..=1]` to straight (unmultiplied) `[r, g, b, a]` bytes.
+#[inline]
+pub fn hsva_to_straight_rgba(h: f32, s: f32, v: f32, a: f32) -> [u8; 4] {
+    let opaque = Color32::from(Hsva { h, s, v, a: 1.0 });
+    let alpha = (a.clamp(0.0, 1.0) * 255.0).round() as u8;
+    [opaque.r(), opaque.g(), opaque.b(), alpha]
+}
+
 /// Internal state stored per color picker instance across frames.
 #[derive(Clone, Debug)]
 pub struct ColorPickerInternalState {
@@ -66,14 +77,12 @@ pub struct ColorPickerInternalState {
 
 impl ColorPickerInternalState {
     pub fn new(current: [u8; 4]) -> Self {
-        let hsva = Hsva::from(Color32::from_rgba_unmultiplied(
-            current[0], current[1], current[2], current[3],
-        ));
+        let hsva = Hsva::from(Color32::from_rgb(current[0], current[1], current[2]));
         Self {
             h: hsva.h,
             s: hsva.s,
             v: hsva.v,
-            a: hsva.a,
+            a: current[3] as f32 / 255.0,
             initial_color: current,
             hex_buffer: format_hex(current),
             hex_invalid: false,
@@ -83,16 +92,14 @@ impl ColorPickerInternalState {
     }
 
     pub fn sync_from_color(&mut self, current: [u8; 4]) {
-        let hsva = Hsva::from(Color32::from_rgba_unmultiplied(
-            current[0], current[1], current[2], current[3],
-        ));
+        let hsva = Hsva::from(Color32::from_rgb(current[0], current[1], current[2]));
         // Keep current hue if saturation or value is zero to prevent slider jump
         if hsva.s > 0.001 && hsva.v > 0.001 {
             self.h = hsva.h;
         }
         self.s = hsva.s;
         self.v = hsva.v;
-        self.a = hsva.a;
+        self.a = current[3] as f32 / 255.0;
         self.hex_buffer = format_hex(current);
         self.hex_invalid = false;
     }
@@ -344,13 +351,7 @@ pub fn show_color_picker_content(
             let v = egui::remap_clamp(pos.y, sv_rect.bottom()..=sv_rect.top(), 0.0..=1.0);
             state.s = s;
             state.v = v;
-            let c = Color32::from(Hsva {
-                h: state.h,
-                s: state.s,
-                v: state.v,
-                a: state.a,
-            });
-            *color = [c.r(), c.g(), c.b(), c.a()];
+            *color = hsva_to_straight_rgba(state.h, state.s, state.v, state.a);
             state.hex_buffer = format_hex(*color);
             state.hex_invalid = false;
             changed = true;
@@ -392,13 +393,7 @@ pub fn show_color_picker_content(
     if h_resp.dragged() || h_resp.clicked() {
         if let Some(pos) = h_resp.interact_pointer_pos() {
             state.h = egui::remap_clamp(pos.x, h_rect.left()..=h_rect.right(), 0.0..=1.0);
-            let c = Color32::from(Hsva {
-                h: state.h,
-                s: state.s,
-                v: state.v,
-                a: state.a,
-            });
-            *color = [c.r(), c.g(), c.b(), c.a()];
+            *color = hsva_to_straight_rgba(state.h, state.s, state.v, state.a);
             state.hex_buffer = format_hex(*color);
             state.hex_invalid = false;
             changed = true;
@@ -437,13 +432,7 @@ pub fn show_color_picker_content(
     if a_resp.dragged() || a_resp.clicked() {
         if let Some(pos) = a_resp.interact_pointer_pos() {
             state.a = egui::remap_clamp(pos.x, a_rect.left()..=a_rect.right(), 0.0..=1.0);
-            let c = Color32::from(Hsva {
-                h: state.h,
-                s: state.s,
-                v: state.v,
-                a: state.a,
-            });
-            *color = [c.r(), c.g(), c.b(), c.a()];
+            *color = hsva_to_straight_rgba(state.h, state.s, state.v, state.a);
             state.hex_buffer = format_hex(*color);
             state.hex_invalid = false;
             changed = true;
@@ -774,6 +763,25 @@ mod tests {
         assert_eq!(parse_hex("#12"), None);
         assert_eq!(parse_hex(""), None);
         assert_eq!(parse_hex("#12345"), None);
+
+        // Non-ASCII strings of byte lengths 3, 4, 6, 8 must not panic
+        assert_eq!(parse_hex("红"), None);
+        assert_eq!(parse_hex("фы"), None);
+        assert_eq!(parse_hex("абв"), None);
+        assert_eq!(parse_hex("абвг"), None);
+        assert_eq!(parse_hex("😀"), None);
+    }
+
+    #[test]
+    fn test_hsva_to_straight_rgba_preserves_unmultiplied_rgb() {
+        let half = hsva_to_straight_rgba(0.0, 1.0, 1.0, 0.5);
+        assert_eq!(half[0], 255);
+        assert_eq!(half[1], 0);
+        assert_eq!(half[2], 0);
+        assert!((half[3] as i32 - 128).abs() <= 1);
+
+        let zero_a = hsva_to_straight_rgba(0.0, 1.0, 1.0, 0.0);
+        assert_eq!(zero_a, [255, 0, 0, 0]);
     }
 
     #[test]

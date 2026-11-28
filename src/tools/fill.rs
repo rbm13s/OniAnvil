@@ -148,14 +148,18 @@ pub fn generate_outline_in_region(
         return false;
     }
 
-    let is_foreground = |lx: i32, ly: i32| -> bool {
+    let in_selection = |lx: i32, ly: i32| -> bool {
+        if let Some(sel) = selection {
+            if !sel.is_empty() {
+                return sel.contains(&(lx, ly));
+            }
+        }
+        true
+    };
+
+    let is_opaque = |lx: i32, ly: i32| -> bool {
         if lx < 0 || ly < 0 || (lx as u32) >= region_w || (ly as u32) >= region_h {
             return false;
-        }
-        if let Some(sel) = selection {
-            if !sel.is_empty() && !sel.contains(&(lx, ly)) {
-                return false;
-            }
         }
         let ax = origin_x + lx as u32;
         let ay = origin_y + ly as u32;
@@ -169,16 +173,20 @@ pub fn generate_outline_in_region(
 
     for ly in 0..(region_h as i32) {
         for lx in 0..(region_w as i32) {
-            let fg = is_foreground(lx, ly);
+            if !in_selection(lx, ly) {
+                continue;
+            }
+            let opaque = is_opaque(lx, ly);
             match placement {
                 OutlinePlacement::Outside => {
-                    if !fg {
+                    if !opaque {
                         let mut touches_fg = false;
                         for dy in -thickness..=thickness {
                             for dx in -thickness..=thickness {
                                 if (dx != 0 || dy != 0)
                                     && corner_style.contains_offset(dx, dy, thickness)
-                                    && is_foreground(lx + dx, ly + dy)
+                                    && in_selection(lx + dx, ly + dy)
+                                    && is_opaque(lx + dx, ly + dy)
                                 {
                                     touches_fg = true;
                                     break;
@@ -194,13 +202,14 @@ pub fn generate_outline_in_region(
                     }
                 }
                 OutlinePlacement::Inside => {
-                    if fg {
+                    if opaque {
                         let mut touches_bg = false;
                         for dy in -thickness..=thickness {
                             for dx in -thickness..=thickness {
                                 if (dx != 0 || dy != 0)
                                     && corner_style.contains_offset(dx, dy, thickness)
-                                    && !is_foreground(lx + dx, ly + dy)
+                                    && !(in_selection(lx + dx, ly + dy)
+                                        && is_opaque(lx + dx, ly + dy))
                                 {
                                     touches_bg = true;
                                     break;
@@ -345,14 +354,13 @@ pub fn adjust_hsv_in_region(
                     continue;
                 }
 
-                let col32 = egui::Color32::from_rgba_unmultiplied(
-                    pixel[0], pixel[1], pixel[2], pixel[3],
-                );
+                let col32 = egui::Color32::from_rgb(pixel[0], pixel[1], pixel[2]);
                 let mut hsva = egui::ecolor::Hsva::from(col32);
 
                 hsva.h = (hsva.h + hue_shift / 360.0).rem_euclid(1.0);
                 hsva.s = (hsva.s + sat_shift / 100.0).clamp(0.0, 1.0);
                 hsva.v = (hsva.v + val_shift / 100.0).clamp(0.0, 1.0);
+                hsva.a = 1.0;
 
                 let adjusted_col = egui::Color32::from(hsva);
                 let (mut r, mut g, mut b) = (
@@ -692,5 +700,44 @@ mod tests {
         ));
         // (3, 3) was foreground and touches background, so becomes yellow
         assert_eq!(*in_img.get_pixel(3, 3), Rgba([255, 255, 0, 255]));
+    }
+
+    #[test]
+    fn test_adjust_hsv_preserves_semi_transparent_brightness() {
+        let mut img = RgbaImage::from_pixel(2, 2, Rgba([200, 100, 50, 128]));
+        assert!(adjust_hsv_in_region(&mut img, 0, 0, 2, 2, 0.0, 0.0, 0.0, 5.0, None));
+        let p = *img.get_pixel(0, 0);
+        assert_eq!(p[3], 128);
+        assert!(p[0] > 180, "RGB darkened due to premultiplication: {:?}", p);
+    }
+
+    #[test]
+    fn test_generate_outline_outside_respects_selection_and_unselected_art() {
+        let mut img = RgbaImage::from_pixel(5, 5, Rgba([0, 0, 0, 0]));
+        // Selected opaque pixel at (2, 2); unselected opaque pixel at (2, 1)
+        img.put_pixel(2, 2, Rgba([255, 0, 0, 255]));
+        img.put_pixel(2, 1, Rgba([0, 0, 255, 255]));
+        let mut sel = HashSet::new();
+        sel.insert((2, 2));
+        sel.insert((2, 3)); // transparent & inside selection -> should get outline
+
+        assert!(generate_outline_in_region(
+            &mut img,
+            0,
+            0,
+            5,
+            5,
+            [0, 255, 0, 255],
+            1,
+            OutlineCornerStyle::Diamond,
+            OutlinePlacement::Outside,
+            Some(&sel),
+        ));
+
+        // Unselected opaque neighbor (2, 1) and unselected transparent (1, 2) must remain untouched
+        assert_eq!(*img.get_pixel(2, 1), Rgba([0, 0, 255, 255]));
+        assert_eq!(*img.get_pixel(1, 2), Rgba([0, 0, 0, 0]));
+        // Selected transparent neighbor (2, 3) gets the outline
+        assert_eq!(*img.get_pixel(2, 3), Rgba([0, 255, 0, 255]));
     }
 }

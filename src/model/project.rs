@@ -528,9 +528,9 @@ impl Project {
                         let num_r = (sp[0] as u32) * sa + ((dp[0] as u32) * da * inv_sa + 127) / 255;
                         let num_g = (sp[1] as u32) * sa + ((dp[1] as u32) * da * inv_sa + 127) / 255;
                         let num_b = (sp[2] as u32) * sa + ((dp[2] as u32) * da * inv_sa + 127) / 255;
-                        dp[0] = ((num_r * 255 + out_a / 2) / out_a).min(255) as u8;
-                        dp[1] = ((num_g * 255 + out_a / 2) / out_a).min(255) as u8;
-                        dp[2] = ((num_b * 255 + out_a / 2) / out_a).min(255) as u8;
+                        dp[0] = ((num_r + out_a / 2) / out_a).min(255) as u8;
+                        dp[1] = ((num_g + out_a / 2) / out_a).min(255) as u8;
+                        dp[2] = ((num_b + out_a / 2) / out_a).min(255) as u8;
                         dp[3] = out_a.min(255) as u8;
                     }
                 }
@@ -564,9 +564,9 @@ impl Project {
                             let num_r = (sp[0] as u32) * sa + ((dp[0] as u32) * da * inv_sa + 127) / 255;
                             let num_g = (sp[1] as u32) * sa + ((dp[1] as u32) * da * inv_sa + 127) / 255;
                             let num_b = (sp[2] as u32) * sa + ((dp[2] as u32) * da * inv_sa + 127) / 255;
-                            let r = ((num_r * 255 + out_a / 2) / out_a).min(255) as u8;
-                            let g = ((num_g * 255 + out_a / 2) / out_a).min(255) as u8;
-                            let b = ((num_b * 255 + out_a / 2) / out_a).min(255) as u8;
+                            let r = ((num_r + out_a / 2) / out_a).min(255) as u8;
+                            let g = ((num_g + out_a / 2) / out_a).min(255) as u8;
+                            let b = ((num_b + out_a / 2) / out_a).min(255) as u8;
                             let a = out_a.min(255) as u8;
                             *dp = Rgba([r, g, b, a]);
                         }
@@ -3063,5 +3063,37 @@ mod tests {
         assert_eq!(proj.metadata.frame_height, 6);
         // (3 + 2, 3 + 2) = (5, 5)
         assert_eq!(*proj.atlas_rgba.get_pixel(5, 5), Rgba([100, 200, 50, 255]));
+    }
+
+    #[test]
+    fn test_composited_atlas_rgba_semi_transparent_and_layer_opacity() {
+        let meta = ProjectMetadata::new_config("CompTest".to_string(), 4, 4, 1, 1, None);
+        let mut proj = Project::new(meta);
+        // Layer 0 (bottom after adding Layer 1 on top? add_layer inserts at 0 or appends? Let's test single/multi via explicit layers)
+        proj.atlas_rgba.put_pixel(0, 0, Rgba([100, 50, 20, 255]));
+        proj.metadata.layers[0].opacity = 0.5;
+        proj.ensure_layers_initialized();
+
+        let comp = proj.composited_atlas_rgba();
+        let p0 = *comp.get_pixel(0, 0);
+        assert!(p0[0].abs_diff(100) <= 1, "r={}", p0[0]);
+        assert!(p0[1].abs_diff(50) <= 1, "g={}", p0[1]);
+        assert!(p0[2].abs_diff(20) <= 1, "b={}", p0[2]);
+        assert!(p0[3].abs_diff(128) <= 1, "a={}", p0[3]);
+
+        // Two layers: semi-transparent red [128, 0, 0, 128] over opaque green [0, 128, 0, 255]
+        proj.metadata.layers[0].opacity = 1.0;
+        proj.atlas_rgba.put_pixel(1, 1, Rgba([0, 128, 0, 255]));
+        proj.sync_active_layer();
+        proj.add_layer("Top".to_string());
+        proj.atlas_rgba.put_pixel(1, 1, Rgba([128, 0, 0, 128]));
+        proj.sync_active_layer();
+
+        let comp2 = proj.composited_atlas_rgba();
+        let p1 = *comp2.get_pixel(1, 1);
+        assert!(p1[0].abs_diff(64) <= 2, "r={}", p1[0]);
+        assert!(p1[1].abs_diff(64) <= 2, "g={}", p1[1]);
+        assert_eq!(p1[2], 0);
+        assert_eq!(p1[3], 255);
     }
 }

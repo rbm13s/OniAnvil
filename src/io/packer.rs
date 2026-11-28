@@ -79,7 +79,8 @@ pub fn pack_project_atlas(
     let fh = project.metadata.frame_height.max(1);
     let pad = settings.padding;
 
-    // 1. Extract and optionally trim frames
+    // 1. Extract and optionally trim frames from composited atlas (includes all visible layers)
+    let composited = project.composited_atlas_rgba();
     let mut items: Vec<ItemToPack> = Vec::with_capacity(frame_count);
 
     for idx in 0..frame_count {
@@ -94,8 +95,8 @@ pub fn pack_project_atlas(
             for x in 0..fw {
                 let ax = ox + x;
                 let ay = oy + y;
-                if ax < project.atlas_rgba.width() && ay < project.atlas_rgba.height() {
-                    let p = project.atlas_rgba.get_pixel(ax, ay);
+                if ax < composited.width() && ay < composited.height() {
+                    let p = composited.get_pixel(ax, ay);
                     if p[3] > 0 {
                         has_pixel = true;
                         min_x = min_x.min(x);
@@ -122,8 +123,8 @@ pub fn pack_project_atlas(
             for x in 0..trim_w {
                 let ax = ox + trim_x + x;
                 let ay = oy + trim_y + y;
-                if ax < project.atlas_rgba.width() && ay < project.atlas_rgba.height() {
-                    sub_img.put_pixel(x, y, *project.atlas_rgba.get_pixel(ax, ay));
+                if ax < composited.width() && ay < composited.height() {
+                    sub_img.put_pixel(x, y, *composited.get_pixel(ax, ay));
                 }
             }
         }
@@ -441,5 +442,23 @@ mod tests {
         assert!(json.contains("hero_0.png"));
         assert!(json.contains("hero_1.png"));
         assert!(json.contains("\"image\": \"hero_sheet.png\""));
+    }
+
+    #[test]
+    fn test_pack_project_atlas_includes_inactive_layers() {
+        let meta = ProjectMetadata::new_config("multi".to_string(), 16, 16, 1, 1, None);
+        let mut proj = Project::new(meta);
+        for y in 2..8 {
+            for x in 2..8 {
+                proj.atlas_rgba.put_pixel(x, y, Rgba([255, 0, 0, 255]));
+            }
+        }
+        proj.sync_active_layer();
+        // Active layer becomes blank; bottom layer holds the 6x6 box
+        proj.add_layer("Top".to_string());
+
+        let result = pack_project_atlas(&proj, &PackerSettings::default()).expect("Packing failed");
+        assert_eq!(result.rects[0].width, 6);
+        assert_eq!(result.rects[0].height, 6);
     }
 }
