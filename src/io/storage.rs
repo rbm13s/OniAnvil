@@ -238,6 +238,40 @@ impl IoManager {
             ProjectMetadata::new_config(default_name, width, height, 1, 1, None)
         };
 
+        if metadata.frame_width == 0
+            || metadata.frame_width > 8192
+            || metadata.frame_height == 0
+            || metadata.frame_height > 8192
+        {
+            return Err("Invalid frame dimensions in metadata".to_string());
+        }
+        if metadata.frame_count == 0 || metadata.frame_count > 4096 {
+            return Err("Invalid frame_count in metadata".to_string());
+        }
+        metadata.columns = metadata.columns.max(1);
+        let min_rows = metadata.frame_count.div_ceil(metadata.columns).max(1);
+        if metadata.rows < min_rows {
+            metadata.rows = min_rows;
+        }
+        let atlas_w = (metadata.columns as u64).saturating_mul(metadata.frame_width as u64);
+        let atlas_h = (metadata.rows as u64).saturating_mul(metadata.frame_height as u64);
+        if atlas_w > 8192 || atlas_h > 8192 {
+            return Err("Atlas dimensions in metadata exceed 8192x8192 limit".to_string());
+        }
+        metadata.fps = metadata.fps.clamp(1, 120);
+        while metadata.frames.len() < metadata.frame_count as usize {
+            metadata.frames.push(crate::model::frame::FrameMeta::default());
+        }
+        metadata.frames.truncate(metadata.frame_count as usize);
+        for f in &mut metadata.frames {
+            f.hold_multiplier = f.hold_multiplier.clamp(1, 1000);
+        }
+        let max_f = (metadata.frame_count as usize).saturating_sub(1);
+        for tag in &mut metadata.tags {
+            tag.start_frame = tag.start_frame.min(max_f);
+            tag.end_frame = tag.end_frame.min(max_f).max(tag.start_frame);
+        }
+
         let mut active_rgba = rgba;
         if metadata.layers.len() > 1 {
             for layer in &mut metadata.layers {
@@ -644,7 +678,17 @@ impl IoManager {
         };
 
         let png_bytes = std::fs::read(&png_path).map_err(|e| e.to_string())?;
-        let json_bytes = std::fs::read(&json_path).ok();
+        let json_bytes = match std::fs::read(&json_path) {
+            Ok(bytes) => Some(bytes),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
+            Err(e) => {
+                return Err(format!(
+                    "Failed to read companion metadata '{}': {}",
+                    json_path.display(),
+                    e
+                ));
+            }
+        };
 
         Self::build_project_from_bytes(&png_bytes, json_bytes.as_deref(), Some(png_path))
     }
@@ -718,11 +762,18 @@ impl IoManager {
         let tmp_png = png_path.with_extension("png.tmp");
         let tmp_json = json_path.with_extension("json.tmp");
 
-        if let Err(e) = std::fs::write(&tmp_png, png_bytes) {
+        let write_and_sync = |p: &Path, bytes: &[u8]| -> Result<(), std::io::Error> {
+            use std::io::Write;
+            let mut file = std::fs::File::create(p)?;
+            file.write_all(bytes)?;
+            file.sync_all()
+        };
+
+        if let Err(e) = write_and_sync(&tmp_png, &png_bytes) {
             let _ = std::fs::remove_file(&tmp_png);
             return Err(format!("Failed to write temporary PNG: {}", e));
         }
-        if let Err(e) = std::fs::write(&tmp_json, json_string) {
+        if let Err(e) = write_and_sync(&tmp_json, json_string.as_bytes()) {
             let _ = std::fs::remove_file(&tmp_png);
             let _ = std::fs::remove_file(&tmp_json);
             return Err(format!("Failed to write temporary metadata JSON: {}", e));
@@ -733,10 +784,10 @@ impl IoManager {
         let png_existed = png_path.exists();
         let json_existed = json_path.exists();
 
-        // 1. Move existing files to .bak
+        // 1. Create rollback backups without deleting canonical files first
         if png_existed {
             let _ = std::fs::remove_file(&bak_png);
-            if let Err(e) = std::fs::rename(png_path, &bak_png) {
+            if let Err(e) = std::fs::copy(png_path, &bak_png) {
                 let _ = std::fs::remove_file(&tmp_png);
                 let _ = std::fs::remove_file(&tmp_json);
                 return Err(format!("Failed to backup original PNG: {}", e));
@@ -744,9 +795,9 @@ impl IoManager {
         }
         if json_existed {
             let _ = std::fs::remove_file(&bak_json);
-            if let Err(e) = std::fs::rename(&json_path, &bak_json) {
+            if let Err(e) = std::fs::copy(&json_path, &bak_json) {
                 if png_existed {
-                    let _ = std::fs::rename(&bak_png, png_path);
+                    let _ = std::fs::remove_file(&bak_png);
                 }
                 let _ = std::fs::remove_file(&tmp_png);
                 let _ = std::fs::remove_file(&tmp_json);
@@ -754,13 +805,13 @@ impl IoManager {
             }
         }
 
-        // 2. Rename tmp files to final targets
+        // 2. Replace canonical targets in-place with flushed temp files
         if let Err(e) = std::fs::rename(&tmp_png, png_path) {
             if png_existed {
-                let _ = std::fs::rename(&bak_png, png_path);
+                let _ = std::fs::remove_file(&bak_png);
             }
             if json_existed {
-                let _ = std::fs::rename(&bak_json, &json_path);
+                let _ = std::fs::remove_file(&bak_json);
             }
             let _ = std::fs::remove_file(&tmp_png);
             let _ = std::fs::remove_file(&tmp_json);
@@ -768,12 +819,13 @@ impl IoManager {
         }
 
         if let Err(e) = std::fs::rename(&tmp_json, &json_path) {
-            let _ = std::fs::remove_file(png_path);
             if png_existed {
                 let _ = std::fs::rename(&bak_png, png_path);
+            } else {
+                let _ = std::fs::remove_file(png_path);
             }
             if json_existed {
-                let _ = std::fs::rename(&bak_json, &json_path);
+                let _ = std::fs::remove_file(&bak_json);
             }
             let _ = std::fs::remove_file(&tmp_json);
             return Err(format!("Failed to finalize JSON save: {}", e));
@@ -1396,14 +1448,19 @@ impl IoManager {
                     .unwrap_or(&project.metadata.project_name);
                 let tex_res = format!("res://{stem}.png");
                 let tres_text = encode_godot_sprite_frames_tres(project, &tex_res);
-                if std::fs::write(&path, tres_text).is_ok() {
-                    if let Some(png_bytes) = png_bytes_opt {
-                        let png_path = path.with_extension("png");
-                        if !png_path.exists() {
-                            let _ = std::fs::write(png_path, png_bytes);
+                match std::fs::write(&path, tres_text) {
+                    Ok(()) => {
+                        if let Some(png_bytes) = png_bytes_opt {
+                            let png_path = path.with_extension("png");
+                            if let Err(e) = std::fs::write(png_path, png_bytes) {
+                                self.push_event(IoEvent::Error(e.to_string()));
+                                ctx.request_repaint();
+                                return;
+                            }
                         }
+                        self.push_event(IoEvent::ExportedGodotTresSaved);
                     }
-                    self.push_event(IoEvent::ExportedGodotTresSaved);
+                    Err(e) => self.push_event(IoEvent::Error(e.to_string())),
                 }
                 ctx.request_repaint();
             }
@@ -1670,5 +1727,44 @@ mod tests {
         assert_eq!(loaded.metadata.project_name, "saved_character");
 
         let _ = std::fs::remove_dir_all(&temp_dir);
+    }
+
+    #[test]
+    fn test_build_project_from_bytes_rejects_oversized_metadata_and_clamps_holds() {
+        let meta_base = ProjectMetadata::new_config("val".to_string(), 8, 8, 1, 1, None);
+        let proj = Project::new(meta_base);
+        let png_bytes = IoManager::encode_png_bytes(&proj.atlas_rgba).expect("encode png");
+
+        // 1. Oversized atlas (> 8192) must be rejected
+        let oversized = serde_json::json!({
+            "project_name": "huge",
+            "frame_width": 2048,
+            "frame_height": 2048,
+            "frame_count": 25,
+            "columns": 5,
+            "rows": 5,
+            "fps": 12
+        })
+        .to_string();
+        assert!(IoManager::build_project_from_bytes(&png_bytes, Some(oversized.as_bytes()), None).is_err());
+
+        // 2. Undersized rows and extreme hold_multiplier are sanitized safely
+        let fixable = serde_json::json!({
+            "project_name": "fix",
+            "frame_width": 8,
+            "frame_height": 8,
+            "frame_count": 3,
+            "columns": 2,
+            "rows": 1,
+            "fps": 0,
+            "frames": [{"hold_multiplier": 5_000_000, "action_points": [], "is_generated": false}]
+        })
+        .to_string();
+        let loaded = IoManager::build_project_from_bytes(&png_bytes, Some(fixable.as_bytes()), None)
+            .expect("fixable metadata should load");
+        assert_eq!(loaded.metadata.rows, 2);
+        assert_eq!(loaded.metadata.frames.len(), 3);
+        assert_eq!(loaded.metadata.frames[0].hold_multiplier, 1000);
+        assert_eq!(loaded.metadata.fps, 1);
     }
 }

@@ -96,7 +96,9 @@ pub fn encode_animated_gif_bytes(
         for idx in s_idx..=e_idx {
             let src = &frames[idx];
             let mut scaled = RgbaImage::new(sfw as u32, sfh as u32);
-            if scale == 1 {
+            let sfw_sz = sfw as usize;
+            let sfh_sz = sfh as usize;
+            if scale == 1 && fw as usize <= sfw_sz && fh as usize <= sfh_sz {
                 scaled = src.clone();
             } else {
                 let src_raw = src.as_raw();
@@ -104,27 +106,32 @@ pub fn encode_animated_gif_bytes(
                 let scale_sz = scale as usize;
                 let fw_sz = fw as usize;
                 let fh_sz = fh as usize;
-                let sfw_sz = sfw as usize;
                 let src_stride = fw_sz * 4;
                 let dst_stride = sfw_sz * 4;
 
                 for y in 0..fh_sz {
+                    let base_dst_y = y * scale_sz;
+                    if base_dst_y >= sfh_sz {
+                        break;
+                    }
                     let src_row = &src_raw[y * src_stride..(y + 1) * src_stride];
-                    let dst_row_start = (y * scale_sz) * dst_stride;
+                    let dst_row_start = base_dst_y * dst_stride;
                     for x in 0..fw_sz {
+                        let base_dst_x = x * scale_sz;
+                        if base_dst_x >= sfw_sz {
+                            break;
+                        }
                         let px = &src_row[x * 4..(x + 1) * 4];
-                        for s in 0..scale_sz {
-                            let dst_idx = dst_row_start + (x * scale_sz + s) * 4;
-                            if dst_idx + 4 <= dst_raw.len() {
-                                dst_raw[dst_idx..dst_idx + 4].copy_from_slice(px);
-                            }
+                        let s_max = scale_sz.min(sfw_sz - base_dst_x);
+                        for s in 0..s_max {
+                            let dst_idx = dst_row_start + (base_dst_x + s) * 4;
+                            dst_raw[dst_idx..dst_idx + 4].copy_from_slice(px);
                         }
                     }
-                    for s in 1..scale_sz {
-                        let next_row_start = (y * scale_sz + s) * dst_stride;
-                        if next_row_start + dst_stride <= dst_raw.len() {
-                            dst_raw.copy_within(dst_row_start..dst_row_start + dst_stride, next_row_start);
-                        }
+                    let copy_rows = scale_sz.min(sfh_sz - base_dst_y);
+                    for s in 1..copy_rows {
+                        let next_row_start = (base_dst_y + s) * dst_stride;
+                        dst_raw.copy_within(dst_row_start..dst_row_start + dst_stride, next_row_start);
                     }
                 }
             }
@@ -309,14 +316,30 @@ pub fn encode_sprite_sheet_json(project: &Project, image_filename: &str) -> Stri
     serde_json::to_string_pretty(&out).unwrap_or_default()
 }
 
+fn escape_godot_string(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for ch in s.chars() {
+        match ch {
+            '\\' => out.push_str("\\\\"),
+            '"' => out.push_str("\\\""),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
 /// Encodes a native Godot 4 `SpriteFrames` resource (`.tres`) referencing `texture_res_path`.
 /// Includes all animation tags (including Ping-Pong / Reverse expansion) or a fallback `"default"` animation,
 /// per-frame hold durations, and per-frame action points metadata.
 pub fn encode_godot_sprite_frames_tres(project: &Project, texture_res_path: &str) -> String {
     let fw = project.metadata.frame_width.max(1);
     let fh = project.metadata.frame_height.max(1);
-    let fps = project.metadata.fps.max(1);
+    let fps = project.metadata.fps.max(1) as f32;
     let total_frames = project.metadata.frame_count.max(1) as usize;
+    let escaped_tex_path = escape_godot_string(texture_res_path);
 
     let mut out = String::new();
     let load_steps = total_frames + 2;
@@ -324,7 +347,7 @@ pub fn encode_godot_sprite_frames_tres(project: &Project, texture_res_path: &str
         "[gd_resource type=\"SpriteFrames\" load_steps={load_steps} format=3]\n\n"
     ));
     out.push_str(&format!(
-        "[ext_resource type=\"Texture2D\" path=\"{texture_res_path}\" id=\"1_atlas\"]\n\n"
+        "[ext_resource type=\"Texture2D\" path=\"{escaped_tex_path}\" id=\"1_atlas\"]\n\n"
     ));
 
     for f_idx in 0..total_frames {
@@ -340,7 +363,7 @@ pub fn encode_godot_sprite_frames_tres(project: &Project, texture_res_path: &str
                 let (ax, ay) = project
                     .get_frame_action_point(f_idx, ap_idx)
                     .unwrap_or((ap.x, ap.y));
-                let escaped_name = ap.name.replace('"', "\\\"");
+                let escaped_name = escape_godot_string(&ap.name);
                 ap_entries.push(format!("\"{escaped_name}\": Vector2i({ax}, {ay})"));
             }
             out.push_str(&format!(
@@ -366,12 +389,12 @@ pub fn encode_godot_sprite_frames_tres(project: &Project, texture_res_path: &str
                 .frames
                 .get(clamped)
                 .map(|f| f.hold_multiplier.max(1))
-                .unwrap_or(1);
+                .unwrap_or(1) as f32;
             frames_str.push(format!(
                 "{{\n\"duration\": {hold:.1},\n\"texture\": SubResource(\"AtlasTexture_f{clamped}\")\n}}"
             ));
         }
-        let escaped = name.replace('"', "\\\"");
+        let escaped = escape_godot_string(name);
         format!(
             "{{\n\"frames\": [{}],\n\"loop\": true,\n\"name\": &\"{escaped}\",\n\"speed\": {fps:.1}\n}}",
             frames_str.join(", ")
@@ -841,5 +864,39 @@ mod tests {
         // Verify Frame 0 header magic (0xF1FA) at offset 128
         let frame0_magic = u16::from_le_bytes([bytes[132], bytes[133]]);
         assert_eq!(frame0_magic, 0xF1FA);
+    }
+
+    #[test]
+    fn test_encode_godot_tres_escapes_strings_and_formats_floats() {
+        let mut meta = ProjectMetadata::new_config("hero".to_string(), 16, 16, 1, 1, None);
+        meta.fps = 12;
+        meta.tags = vec![crate::model::frame::FrameTag {
+            name: "Run\\Fast\n\"Tag\"".to_string(),
+            start_frame: 0,
+            end_frame: 0,
+            color: [255, 0, 0, 255],
+            direction: crate::model::frame::TagDirection::Forward,
+        }];
+        let mut proj = Project::new(meta);
+        proj.add_action_point("tip\\a\"b", 4, 5, [255, 0, 0, 255]);
+
+        let tres = encode_godot_sprite_frames_tres(&proj, "res://dir\\hero\"1.png");
+        assert!(tres.contains("path=\"res://dir\\\\hero\\\"1.png\""));
+        assert!(tres.contains("\"tip\\\\a\\\"b\": Vector2i(4, 5)"));
+        assert!(tres.contains("\"name\": &\"Run\\\\Fast\\n\\\"Tag\\\"\""));
+        assert!(tres.contains("\"duration\": 1.0,"));
+        assert!(tres.contains("\"speed\": 12.0"));
+    }
+
+    #[test]
+    fn test_encode_animated_gif_clamps_scaled_width_without_panic() {
+        let meta = ProjectMetadata::new_config("wide".to_string(), 512, 4, 1, 1, None);
+        let mut proj = Project::new(meta);
+        proj.atlas_rgba.put_pixel(0, 0, Rgba([255, 0, 0, 255]));
+        proj.atlas_rgba.put_pixel(511, 3, Rgba([0, 255, 0, 255]));
+
+        // 512 * 10 = 5120 > 4096 max GIF dimension: must clamp cleanly without scanline wrap
+        let gif_bytes = encode_animated_gif_bytes(&proj, 10, 0, 0).expect("clamped gif encode");
+        assert!(gif_bytes.starts_with(b"GIF"));
     }
 }

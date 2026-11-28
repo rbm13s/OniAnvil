@@ -239,6 +239,9 @@ impl AppSettings {
     }
 
     pub fn save(&self) -> Result<PathBuf, String> {
+        if cfg!(test) {
+            return Ok(PathBuf::new());
+        }
         let path = Self::settings_file_path();
         #[cfg(not(target_arch = "wasm32"))]
         {

@@ -1,4 +1,5 @@
 use crate::i18n::Language;
+#[cfg(target_arch = "wasm32")]
 use std::sync::atomic::{AtomicU8, Ordering};
 use std::sync::{LazyLock, Mutex};
 
@@ -11,10 +12,14 @@ pub static PENDING_FONT_LOADS: LazyLock<Mutex<PendingFontList>> =
 static INSTALLED_FONTS: LazyLock<Mutex<InstalledFontMap>> =
     LazyLock::new(|| Mutex::new(std::collections::BTreeMap::new()));
 
-// Fetch states: 0 = not started, 1 = in progress, 2 = done
+// Fetch states: 0 = not started, 1 = in progress, 2 = done, 3 = failed (terminal)
+#[cfg(target_arch = "wasm32")]
 static CJK_FETCH_STATE: AtomicU8 = AtomicU8::new(0);
+#[cfg(target_arch = "wasm32")]
 static GEORGIAN_FETCH_STATE: AtomicU8 = AtomicU8::new(0);
+#[cfg(target_arch = "wasm32")]
 static ARMENIAN_FETCH_STATE: AtomicU8 = AtomicU8::new(0);
+#[cfg(target_arch = "wasm32")]
 static EXTENDED_FETCH_STATE: AtomicU8 = AtomicU8::new(0);
 
 /// Returns true if running in a web browser on macOS.
@@ -38,36 +43,97 @@ pub fn is_macos_web() -> bool {
     false
 }
 
+/// Given an atomic fetch state (`0=idle, 1=in_progress, 2=done, 3=failed`),
+/// returns `(should_start, is_busy)`.
+#[inline]
+#[allow(dead_code)]
+fn next_fetch_action(state: u8) -> (bool, bool) {
+    match state {
+        0 => (true, true),
+        1 => (false, true),
+        _ => (false, false),
+    }
+}
+
+#[cfg(target_arch = "wasm32")]
 pub fn is_cjk_font_fetching_web() -> bool {
     CJK_FETCH_STATE.load(Ordering::SeqCst) == 1
 }
 
+#[cfg(target_arch = "wasm32")]
 pub fn is_cjk_font_loaded_web() -> bool {
     CJK_FETCH_STATE.load(Ordering::SeqCst) == 2
 }
 
+#[cfg(target_arch = "wasm32")]
 pub fn is_georgian_font_fetching_web() -> bool {
     GEORGIAN_FETCH_STATE.load(Ordering::SeqCst) == 1
 }
 
+#[cfg(target_arch = "wasm32")]
 pub fn is_georgian_font_loaded_web() -> bool {
     GEORGIAN_FETCH_STATE.load(Ordering::SeqCst) == 2
 }
 
+#[cfg(target_arch = "wasm32")]
 pub fn is_armenian_font_fetching_web() -> bool {
     ARMENIAN_FETCH_STATE.load(Ordering::SeqCst) == 1
 }
 
+#[cfg(target_arch = "wasm32")]
 pub fn is_armenian_font_loaded_web() -> bool {
     ARMENIAN_FETCH_STATE.load(Ordering::SeqCst) == 2
 }
 
+#[cfg(target_arch = "wasm32")]
 pub fn is_extended_font_fetching_web() -> bool {
     EXTENDED_FETCH_STATE.load(Ordering::SeqCst) == 1
 }
 
+#[cfg(target_arch = "wasm32")]
 pub fn is_extended_font_loaded_web() -> bool {
     EXTENDED_FETCH_STATE.load(Ordering::SeqCst) == 2
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[allow(dead_code)]
+pub fn is_cjk_font_fetching_web() -> bool {
+    false
+}
+#[cfg(not(target_arch = "wasm32"))]
+#[allow(dead_code)]
+pub fn is_cjk_font_loaded_web() -> bool {
+    false
+}
+#[cfg(not(target_arch = "wasm32"))]
+#[allow(dead_code)]
+pub fn is_georgian_font_fetching_web() -> bool {
+    false
+}
+#[cfg(not(target_arch = "wasm32"))]
+#[allow(dead_code)]
+pub fn is_georgian_font_loaded_web() -> bool {
+    false
+}
+#[cfg(not(target_arch = "wasm32"))]
+#[allow(dead_code)]
+pub fn is_armenian_font_fetching_web() -> bool {
+    false
+}
+#[cfg(not(target_arch = "wasm32"))]
+#[allow(dead_code)]
+pub fn is_armenian_font_loaded_web() -> bool {
+    false
+}
+#[cfg(not(target_arch = "wasm32"))]
+#[allow(dead_code)]
+pub fn is_extended_font_fetching_web() -> bool {
+    false
+}
+#[cfg(not(target_arch = "wasm32"))]
+#[allow(dead_code)]
+pub fn is_extended_font_loaded_web() -> bool {
+    false
 }
 
 pub fn queue_pending_font(name: String, bytes: Vec<u8>) {
@@ -104,6 +170,7 @@ pub fn get_all_installed_fonts() -> Vec<(String, Vec<u8>)> {
         .unwrap_or_default()
 }
 
+#[cfg(target_arch = "wasm32")]
 fn fetch_font_from_urls(
     font_name: &'static str,
     state: &'static AtomicU8,
@@ -118,6 +185,7 @@ fn fetch_font_from_urls(
     try_fetch_next_url(font_name, state, urls, 0);
 }
 
+#[cfg(target_arch = "wasm32")]
 fn try_fetch_next_url(
     font_name: &'static str,
     state: &'static AtomicU8,
@@ -125,7 +193,8 @@ fn try_fetch_next_url(
     idx: usize,
 ) {
     if idx >= urls.len() {
-        state.store(0, Ordering::SeqCst);
+        // Terminal failed state prevents infinite HTTP/repaint retries when offline
+        state.store(3, Ordering::SeqCst);
         return;
     }
     let url = urls[idx];
@@ -141,7 +210,8 @@ fn try_fetch_next_url(
     });
 }
 
-/// Asynchronously fetches Noto Sans CJK font bytes from CDN when CJK language is selected.
+/// Asynchronously fetches Noto Sans CJK font bytes from CDN when CJK language is selected on WASM.
+#[cfg(target_arch = "wasm32")]
 pub fn fetch_cjk_font_web() {
     static URLS: &[&str] = &[
         "https://cdn.jsdelivr.net/gh/googlefonts/noto-cjk@main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
@@ -150,7 +220,8 @@ pub fn fetch_cjk_font_web() {
     fetch_font_from_urls("cjk_noto_web", &CJK_FETCH_STATE, URLS);
 }
 
-/// Asynchronously fetches Noto Sans Georgian font bytes when Georgian (ka) language is selected.
+/// Asynchronously fetches Noto Sans Georgian font bytes when Georgian (ka) language is selected on WASM.
+#[cfg(target_arch = "wasm32")]
 pub fn fetch_georgian_font_web() {
     static URLS: &[&str] = &[
         "fonts/NotoSansGeorgian-Regular.ttf",
@@ -160,7 +231,8 @@ pub fn fetch_georgian_font_web() {
     fetch_font_from_urls("noto_sans_georgian", &GEORGIAN_FETCH_STATE, URLS);
 }
 
-/// Asynchronously fetches Noto Sans Armenian font bytes when Armenian (hy) language is selected.
+/// Asynchronously fetches Noto Sans Armenian font bytes when Armenian (hy) language is selected on WASM.
+#[cfg(target_arch = "wasm32")]
 pub fn fetch_armenian_font_web() {
     static URLS: &[&str] = &[
         "fonts/NotoSansArmenian-Regular.ttf",
@@ -169,7 +241,8 @@ pub fn fetch_armenian_font_web() {
     fetch_font_from_urls("noto_sans_armenian", &ARMENIAN_FETCH_STATE, URLS);
 }
 
-/// Asynchronously fetches Noto Sans font bytes when Azerbaijani (az) or Uzbek (uz) language is selected.
+/// Asynchronously fetches Noto Sans font bytes when Azerbaijani (az) or Uzbek (uz) language is selected on WASM.
+#[cfg(target_arch = "wasm32")]
 pub fn fetch_extended_font_web() {
     static URLS: &[&str] = &[
         "fonts/NotoSans-Regular.ttf",
@@ -180,6 +253,8 @@ pub fn fetch_extended_font_web() {
 }
 
 /// Preloads all web fonts (Asian/CJK, Georgian, Armenian, and Azerbaijani/Uzbek) for WebAssembly.
+#[cfg(target_arch = "wasm32")]
+#[allow(dead_code)]
 pub fn preload_web_fonts() {
     fetch_cjk_font_web();
     fetch_georgian_font_web();
@@ -188,40 +263,31 @@ pub fn preload_web_fonts() {
 }
 
 /// Checks if the current language requires a dynamic font on WebAssembly,
-/// and starts fetching it if not yet loaded.
+/// and starts fetching it if not yet attempted.
 /// Returns true if any font is currently being fetched (useful for requesting repaint).
 pub fn check_and_fetch_web_fonts(lang: Language) -> bool {
-    let mut fetching = false;
-    if matches!(lang, Language::Ja | Language::ZhCn | Language::ZhTw | Language::Ko) {
-        if is_cjk_font_fetching_web() {
-            fetching = true;
-        } else if !is_cjk_font_loaded_web() {
-            fetch_cjk_font_web();
-            fetching = true;
-        }
-    } else if lang == Language::Ka {
-        if is_georgian_font_fetching_web() {
-            fetching = true;
-        } else if !is_georgian_font_loaded_web() {
-            fetch_georgian_font_web();
-            fetching = true;
-        }
-    } else if lang == Language::Hy {
-        if is_armenian_font_fetching_web() {
-            fetching = true;
-        } else if !is_armenian_font_loaded_web() {
-            fetch_armenian_font_web();
-            fetching = true;
-        }
-    } else if matches!(lang, Language::Az | Language::Uz) {
-        if is_extended_font_fetching_web() {
-            fetching = true;
-        } else if !is_extended_font_loaded_web() {
-            fetch_extended_font_web();
-            fetching = true;
-        }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = lang;
+        false
     }
-    fetching
+    #[cfg(target_arch = "wasm32")]
+    {
+        let (state, starter): (&AtomicU8, fn()) = match lang {
+            Language::Ja | Language::ZhCn | Language::ZhTw | Language::Ko => {
+                (&CJK_FETCH_STATE, fetch_cjk_font_web)
+            }
+            Language::Ka => (&GEORGIAN_FETCH_STATE, fetch_georgian_font_web),
+            Language::Hy => (&ARMENIAN_FETCH_STATE, fetch_armenian_font_web),
+            Language::Az | Language::Uz => (&EXTENDED_FETCH_STATE, fetch_extended_font_web),
+            _ => return false,
+        };
+        let (should_start, is_busy) = next_fetch_action(state.load(Ordering::SeqCst));
+        if should_start {
+            starter();
+        }
+        is_busy
+    }
 }
 
 #[cfg(test)]
@@ -262,11 +328,19 @@ mod tests {
 
     #[test]
     fn test_check_and_fetch_web_fonts_languages() {
-        // Calling check_and_fetch_web_fonts for different languages returns bool
-        let _ = check_and_fetch_web_fonts(Language::Ka);
-        let _ = check_and_fetch_web_fonts(Language::Hy);
-        let _ = check_and_fetch_web_fonts(Language::Az);
-        let _ = check_and_fetch_web_fonts(Language::Ja);
-        let _ = check_and_fetch_web_fonts(Language::En);
+        // Desktop targets never issue HTTP font fetches; failed state (3) never retries
+        assert_eq!(next_fetch_action(0), (true, true));
+        assert_eq!(next_fetch_action(1), (false, true));
+        assert_eq!(next_fetch_action(2), (false, false));
+        assert_eq!(next_fetch_action(3), (false, false));
+
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            assert!(!check_and_fetch_web_fonts(Language::Ka));
+            assert!(!check_and_fetch_web_fonts(Language::Hy));
+            assert!(!check_and_fetch_web_fonts(Language::Az));
+            assert!(!check_and_fetch_web_fonts(Language::Ja));
+            assert!(!check_and_fetch_web_fonts(Language::En));
+        }
     }
 }

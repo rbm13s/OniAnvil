@@ -327,11 +327,11 @@ impl Project {
         }
         self.sync_active_layer();
         // Since layers in self.metadata.layers are ordered top-to-bottom (V1 at 0 is on top),
-        // merging "down" means merging `index` into the layer below it in the timeline, which is `index + 1`.
+        // merging "down" combines `index` into `index + 1` (or `index - 1` above into `index` when at bottom).
         let (top_idx, base_idx) = if index + 1 < self.metadata.layers.len() {
             (index, index + 1)
         } else {
-            (index, index - 1)
+            (index - 1, index)
         };
         let w = self.atlas_rgba.width().max(1);
         let h = self.atlas_rgba.height().max(1);
@@ -343,42 +343,51 @@ impl Project {
             .layer_rgba
             .clone()
             .unwrap_or_else(|| RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0])));
+        let base_opacity = if self.metadata.layers[base_idx].visible {
+            self.metadata.layers[base_idx].opacity.clamp(0.0, 1.0)
+        } else {
+            0.0
+        };
         let top_opacity = if self.metadata.layers[top_idx].visible {
             self.metadata.layers[top_idx].opacity.clamp(0.0, 1.0)
         } else {
             0.0
         };
 
-        let mut merged = base_img;
-        if top_opacity > 0.0 {
-            for y in 0..h.min(top_img.height()) {
-                for x in 0..w.min(top_img.width()) {
-                    let sp = top_img.get_pixel(x, y);
-                    let sa = (sp[3] as f32 / 255.0) * top_opacity;
-                    if sa <= 0.0 {
-                        continue;
-                    }
-                    let dp = merged.get_pixel(x, y);
-                    let da = dp[3] as f32 / 255.0;
-                    let out_a = sa + da * (1.0 - sa);
-                    if out_a > 0.0 {
-                        let r = ((sp[0] as f32 * sa + dp[0] as f32 * da * (1.0 - sa)) / out_a)
-                            .round()
-                            .clamp(0.0, 255.0) as u8;
-                        let g = ((sp[1] as f32 * sa + dp[1] as f32 * da * (1.0 - sa)) / out_a)
-                            .round()
-                            .clamp(0.0, 255.0) as u8;
-                        let b = ((sp[2] as f32 * sa + dp[2] as f32 * da * (1.0 - sa)) / out_a)
-                            .round()
-                            .clamp(0.0, 255.0) as u8;
-                        let a = (out_a * 255.0).round().clamp(0.0, 255.0) as u8;
-                        merged.put_pixel(x, y, Rgba([r, g, b, a]));
-                    }
+        let mut merged = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
+        for y in 0..h.min(base_img.height()).min(top_img.height()) {
+            for x in 0..w.min(base_img.width()).min(top_img.width()) {
+                let bp = base_img.get_pixel(x, y);
+                let sp = top_img.get_pixel(x, y);
+                let da = (bp[3] as f32 / 255.0) * base_opacity;
+                let sa = (sp[3] as f32 / 255.0) * top_opacity;
+                let out_a = sa + da * (1.0 - sa);
+                if out_a <= 0.0 {
+                    continue;
                 }
+                let (r, g, b) = if sa <= 0.0 {
+                    (bp[0], bp[1], bp[2])
+                } else {
+                    (
+                        ((sp[0] as f32 * sa + bp[0] as f32 * da * (1.0 - sa)) / out_a)
+                            .round()
+                            .clamp(0.0, 255.0) as u8,
+                        ((sp[1] as f32 * sa + bp[1] as f32 * da * (1.0 - sa)) / out_a)
+                            .round()
+                            .clamp(0.0, 255.0) as u8,
+                        ((sp[2] as f32 * sa + bp[2] as f32 * da * (1.0 - sa)) / out_a)
+                            .round()
+                            .clamp(0.0, 255.0) as u8,
+                    )
+                };
+                let a = (out_a * 255.0).round().clamp(0.0, 255.0) as u8;
+                merged.put_pixel(x, y, Rgba([r, g, b, a]));
             }
         }
 
         self.metadata.layers[base_idx].layer_rgba = Some(merged.clone());
+        self.metadata.layers[base_idx].opacity = 1.0;
+        self.metadata.layers[base_idx].visible = true;
         self.metadata.layers.remove(top_idx);
         let new_active = if top_idx < base_idx {
             base_idx - 1
@@ -1192,7 +1201,11 @@ impl Project {
             let copy_h = fh.min(frame_buf.height());
             for y in 0..copy_h {
                 for x in 0..copy_w {
-                    new_atlas.put_pixel(ox + x, oy + y, *frame_buf.get_pixel(x, y));
+                    let ax = ox + x;
+                    let ay = oy + y;
+                    if ax < new_atlas.width() && ay < new_atlas.height() {
+                        new_atlas.put_pixel(ax, ay, *frame_buf.get_pixel(x, y));
+                    }
                 }
             }
         }
@@ -1346,12 +1359,10 @@ impl Project {
             self.metadata.frames.insert(insert_pos, cloned_meta);
         }
 
-        for (i, meta) in self.metadata.frames.iter_mut().enumerate() {
-            if i != insert_pos {
-                if let Some(target) = meta.linked_from {
-                    if target >= insert_pos {
-                        meta.linked_from = Some(target + 1);
-                    }
+        for meta in &mut self.metadata.frames {
+            if let Some(target) = meta.linked_from {
+                if target >= insert_pos {
+                    meta.linked_from = Some(target + 1);
                 }
             }
         }
@@ -1664,12 +1675,10 @@ impl Project {
             self.metadata.frames.insert(insert_pos, new_meta);
         }
 
-        for (i, meta) in self.metadata.frames.iter_mut().enumerate() {
-            if i != insert_pos {
-                if let Some(target) = meta.linked_from {
-                    if target >= insert_pos {
-                        meta.linked_from = Some(target + 1);
-                    }
+        for meta in &mut self.metadata.frames {
+            if let Some(target) = meta.linked_from {
+                if target >= insert_pos {
+                    meta.linked_from = Some(target + 1);
                 }
             }
         }
@@ -1845,10 +1854,16 @@ impl Project {
             self.metadata.frames.remove(index);
         }
 
-        for meta in &mut self.metadata.frames {
+        let mut promoted_root: Option<usize> = None;
+        for (i, meta) in self.metadata.frames.iter_mut().enumerate() {
             if let Some(target) = meta.linked_from {
                 if target == index {
-                    meta.linked_from = None;
+                    if let Some(new_root) = promoted_root {
+                        meta.linked_from = Some(new_root);
+                    } else {
+                        meta.linked_from = None;
+                        promoted_root = Some(i);
+                    }
                 } else if target > index {
                     meta.linked_from = Some(target - 1);
                 }
@@ -1881,6 +1896,15 @@ impl Project {
         }
         if idx_a < self.metadata.frames.len() && idx_b < self.metadata.frames.len() {
             self.metadata.frames.swap(idx_a, idx_b);
+            for meta in &mut self.metadata.frames {
+                if let Some(target) = meta.linked_from {
+                    if target == idx_a {
+                        meta.linked_from = Some(idx_b);
+                    } else if target == idx_b {
+                        meta.linked_from = Some(idx_a);
+                    }
+                }
+            }
         }
         self.active_frame = idx_b;
         self.transform_all_layers_frames(|frames_img| {
@@ -3095,5 +3119,62 @@ mod tests {
         assert!(p1[1].abs_diff(64) <= 2, "g={}", p1[1]);
         assert_eq!(p1[2], 0);
         assert_eq!(p1[3], 255);
+    }
+
+    #[test]
+    fn test_merge_layer_down_z_order_and_base_opacity() {
+        let meta = ProjectMetadata::new_config("MergeTest".to_string(), 4, 4, 1, 1, None);
+        let mut proj = Project::new(meta);
+        // Layer 0 (top): semi-transparent red at (0, 0), opaque blue at (1, 0)
+        proj.atlas_rgba.put_pixel(0, 0, Rgba([255, 0, 0, 128]));
+        proj.atlas_rgba.put_pixel(1, 0, Rgba([0, 0, 255, 255]));
+        proj.sync_active_layer();
+
+        // Layer 1 (bottom): opaque green at (0, 0) and (2, 0), opacity = 0.5
+        proj.add_layer("Bottom".to_string());
+        proj.atlas_rgba.put_pixel(0, 0, Rgba([0, 255, 0, 255]));
+        proj.atlas_rgba.put_pixel(2, 0, Rgba([0, 200, 0, 255]));
+        proj.metadata.layers[1].opacity = 0.5;
+        proj.sync_active_layer();
+
+        // Merging bottom layer (1) must still composite Layer 0 (top) OVER Layer 1 (bottom)
+        assert!(proj.merge_layer_down(1));
+        assert_eq!(proj.metadata.layers.len(), 1);
+        assert_eq!(proj.metadata.active_layer, 0);
+        assert!((proj.metadata.layers[0].opacity - 1.0).abs() < 1e-6);
+        assert!(proj.metadata.layers[0].visible);
+        // Layer 0 opaque blue stays pure blue (was not covered by Layer 1)
+        assert_eq!(*proj.atlas_rgba.get_pixel(1, 0), Rgba([0, 0, 255, 255]));
+        // Layer 1 green at (2, 0) had 0.5 opacity baked into alpha (~128)
+        let p2 = *proj.atlas_rgba.get_pixel(2, 0);
+        assert!(p2[1] >= 198 && p2[3].abs_diff(128) <= 1, "p2={:?}", p2);
+    }
+
+    #[test]
+    fn test_linked_frames_integrity_on_swap_delete_duplicate_create() {
+        let meta = ProjectMetadata::new_config("LinkInt".to_string(), 4, 4, 3, 3, None);
+        let mut proj = Project::new(meta);
+        // Link frame 1 and frame 2 to root 0
+        proj.link_frame_to(1, 0);
+        proj.link_frame_to(2, 0);
+
+        // Swap root (0) with child (1): root becomes 1, children 0 and 2 point to 1 (no self-links!)
+        assert!(proj.swap_frames(0, 1));
+        assert_eq!(proj.metadata.frames[1].linked_from, None);
+        assert_eq!(proj.metadata.frames[0].linked_from, Some(1));
+        assert_eq!(proj.metadata.frames[2].linked_from, Some(1));
+
+        // Duplicate frame 0 (which links to frame 1 >= insert_pos 1): new frame 1 must point to shifted root 2
+        proj.duplicate_frame_at(0);
+        assert_eq!(proj.metadata.frames[2].linked_from, None);
+        assert_eq!(proj.metadata.frames[0].linked_from, Some(2));
+        assert_eq!(proj.metadata.frames[1].linked_from, Some(2));
+        assert_eq!(proj.metadata.frames[3].linked_from, Some(2));
+
+        // Delete root (frame 2): remaining linked frames stay grouped with frame 0 promoted to root
+        assert!(proj.delete_frame_at(2));
+        assert_eq!(proj.metadata.frames[0].linked_from, None);
+        assert_eq!(proj.metadata.frames[1].linked_from, Some(0));
+        assert_eq!(proj.metadata.frames[2].linked_from, Some(0));
     }
 }

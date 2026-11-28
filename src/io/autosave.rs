@@ -4,6 +4,9 @@ use base64::Engine as _;
 
 pub const AUTOSAVE_INTERVAL_SEC: f32 = 45.0;
 
+#[cfg(not(target_arch = "wasm32"))]
+static AUTOSAVE_GENERATION: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
 #[cfg(target_arch = "wasm32")]
 const WEB_KEY_PNG_B64: &str = "onianvil_autosave_png_b64";
 #[cfg(target_arch = "wasm32")]
@@ -142,15 +145,42 @@ impl AutosaveService {
         #[cfg(not(target_arch = "wasm32"))]
         {
             let _ = storage;
+            let generation = AUTOSAVE_GENERATION.load(std::sync::atomic::Ordering::SeqCst);
             if let Some((png_path, json_path)) = Self::native_recovery_paths() {
                 let _ = std::thread::Builder::new()
                     .name("onianvil_autosave".into())
                     .spawn(move || {
-                        if let Ok(png_bytes) = IoManager::encode_png_bytes(&composited) {
-                            let _ = std::fs::write(&png_path, png_bytes);
+                        use std::sync::atomic::Ordering;
+                        if AUTOSAVE_GENERATION.load(Ordering::SeqCst) != generation {
+                            return;
                         }
-                        if let Ok(json_str) = serde_json::to_string(&meta_copy) {
-                            let _ = std::fs::write(&json_path, json_str);
+                        let tmp_png = png_path.with_extension("png.tmp");
+                        let tmp_json = json_path.with_extension("json.tmp");
+                        let wrote_png = IoManager::encode_png_bytes(&composited)
+                            .is_ok_and(|bytes| std::fs::write(&tmp_png, bytes).is_ok());
+                        let wrote_json = serde_json::to_string(&meta_copy)
+                            .is_ok_and(|s| std::fs::write(&tmp_json, s).is_ok());
+
+                        if AUTOSAVE_GENERATION.load(Ordering::SeqCst) != generation
+                            || !wrote_png
+                            || !wrote_json
+                        {
+                            let _ = std::fs::remove_file(&tmp_png);
+                            let _ = std::fs::remove_file(&tmp_json);
+                            return;
+                        }
+
+                        if std::fs::rename(&tmp_png, &png_path).is_err()
+                            || std::fs::rename(&tmp_json, &json_path).is_err()
+                        {
+                            let _ = std::fs::remove_file(&tmp_png);
+                            let _ = std::fs::remove_file(&tmp_json);
+                            return;
+                        }
+
+                        if AUTOSAVE_GENERATION.load(Ordering::SeqCst) != generation {
+                            let _ = std::fs::remove_file(&png_path);
+                            let _ = std::fs::remove_file(&json_path);
                         }
                     });
                 return true;
@@ -182,7 +212,10 @@ impl AutosaveService {
         #[cfg(not(target_arch = "wasm32"))]
         {
             let _ = storage;
+            AUTOSAVE_GENERATION.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
             if let Some((png_path, json_path)) = Self::native_recovery_paths() {
+                let _ = std::fs::remove_file(png_path.with_extension("png.tmp"));
+                let _ = std::fs::remove_file(json_path.with_extension("json.tmp"));
                 let _ = std::fs::remove_file(png_path);
                 let _ = std::fs::remove_file(json_path);
             }

@@ -1654,11 +1654,14 @@ impl eframe::App for OniAnvilApp {
         self.handle_shortcuts(ctx);
 
         let dt = ctx.input(|i| i.stable_dt);
-        let doc_to_autosave = self
-            .documents
-            .get(self.active_doc_idx)
-            .filter(|d| d.project.has_unsaved_changes)
-            .or_else(|| self.documents.iter().find(|d| d.project.has_unsaved_changes));
+        let doc_to_autosave = if self.modal_preview_backup.is_none() {
+            self.documents
+                .get(self.active_doc_idx)
+                .filter(|d| d.project.has_unsaved_changes)
+                .or_else(|| self.documents.iter().find(|d| d.project.has_unsaved_changes))
+        } else {
+            None
+        };
 
         if let Some(doc) = doc_to_autosave {
             if self.autosave.tick(dt, &doc.project, frame.storage_mut()) {

@@ -936,6 +936,11 @@ impl CanvasRenderer {
                                         vec![f_idx]
                                     };
                                     let mut any_changed = false;
+                                    let sel_ref = if self.selection.is_empty() {
+                                        None
+                                    } else {
+                                        Some(&self.selection.pixels)
+                                    };
                                     for target_f in frames {
                                         let (ox, oy) = project.metadata.frame_origin(target_f);
                                         if flood_fill_region(
@@ -949,6 +954,7 @@ impl CanvasRenderer {
                                             fill_col,
                                             tools.lock_alpha,
                                             tools.tolerance,
+                                            sel_ref,
                                         ) {
                                             any_changed = true;
                                         }

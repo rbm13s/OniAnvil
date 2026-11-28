@@ -5,16 +5,21 @@ use std::collections::{HashSet, VecDeque};
 /// Returns whether two RGBA colors are within `tolerance` (0..=255) Euclidean distance.
 #[inline]
 pub fn color_matches(c1: [u8; 4], c2: [u8; 4], tolerance: u8) -> bool {
+    if c1[3] == 0 && c2[3] == 0 {
+        return true;
+    }
     if tolerance == 0 {
         c1 == c2
     } else {
-        let dr = c1[0] as i32 - c2[0] as i32;
-        let dg = c1[1] as i32 - c2[1] as i32;
-        let db = c1[2] as i32 - c2[2] as i32;
-        let da = c1[3] as i32 - c2[3] as i32;
+        let a = if c1[3] == 0 { [0, 0, 0, 0] } else { c1 };
+        let b = if c2[3] == 0 { [0, 0, 0, 0] } else { c2 };
+        let dr = a[0] as i32 - b[0] as i32;
+        let dg = a[1] as i32 - b[1] as i32;
+        let db = a[2] as i32 - b[2] as i32;
+        let da = a[3] as i32 - b[3] as i32;
         let dist_sq = (dr * dr + dg * dg + db * db + da * da) as u32;
         let max_dist = tolerance as u32;
-        dist_sq <= max_dist * max_dist * 4
+        dist_sq <= max_dist * max_dist
     }
 }
 
@@ -32,6 +37,7 @@ pub fn flood_fill_region(
     fill_color: [u8; 4],
     lock_alpha: bool,
     tolerance: u8,
+    selection: Option<&HashSet<(i32, i32)>>,
 ) -> bool {
     if start_x < 0
         || start_y < 0
@@ -39,6 +45,12 @@ pub fn flood_fill_region(
         || (start_y as u32) >= region_h
     {
         return false;
+    }
+
+    if let Some(sel) = selection {
+        if !sel.is_empty() && !sel.contains(&(start_x, start_y)) {
+            return false;
+        }
     }
 
     let ax0 = origin_x + start_x as u32;
@@ -53,7 +65,7 @@ pub fn flood_fill_region(
     }
 
     let replacement = Rgba(fill_color);
-    if color_matches(target_rgba.0, fill_color, tolerance) && fill_color == target_rgba.0 {
+    if tolerance == 0 && fill_color == target_rgba.0 {
         return false;
     }
 
@@ -71,23 +83,30 @@ pub fn flood_fill_region(
     while let Some((cx, cy)) = queue.pop_front() {
         let px = origin_x + cx as u32;
         let py = origin_y + cy as u32;
-        if px < atlas_rgba.width() && py < atlas_rgba.height() {
+        if px < atlas_rgba.width() && py < atlas_rgba.height() && *atlas_rgba.get_pixel(px, py) != replacement {
             atlas_rgba.put_pixel(px, py, replacement);
             changed = true;
         }
 
         for (nx, ny) in [(cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)] {
             if nx >= 0 && ny >= 0 && (nx as u32) < region_w && (ny as u32) < region_h {
+                if let Some(sel) = selection {
+                    if !sel.is_empty() && !sel.contains(&(nx, ny)) {
+                        continue;
+                    }
+                }
                 let idx = (ny as usize) * w + (nx as usize);
                 if !visited[idx] {
                     let npx = origin_x + nx as u32;
                     let npy = origin_y + ny as u32;
-                    if npx < atlas_rgba.width()
-                        && npy < atlas_rgba.height()
-                        && color_matches(atlas_rgba.get_pixel(npx, npy).0, target_rgba.0, tolerance)
-                    {
-                        visited[idx] = true;
-                        queue.push_back((nx, ny));
+                    if npx < atlas_rgba.width() && npy < atlas_rgba.height() {
+                        let neighbor = atlas_rgba.get_pixel(npx, npy).0;
+                        if (!lock_alpha || neighbor[3] > 0)
+                            && color_matches(neighbor, target_rgba.0, tolerance)
+                        {
+                            visited[idx] = true;
+                            queue.push_back((nx, ny));
+                        }
                     }
                 }
             }
@@ -739,5 +758,51 @@ mod tests {
         assert_eq!(*img.get_pixel(1, 2), Rgba([0, 0, 0, 0]));
         // Selected transparent neighbor (2, 3) gets the outline
         assert_eq!(*img.get_pixel(2, 3), Rgba([0, 255, 0, 255]));
+    }
+
+    #[test]
+    fn test_flood_fill_respects_lock_alpha_and_selection_with_tolerance() {
+        assert!(!color_matches([0, 0, 0, 255], [0, 0, 0, 0], 128));
+        assert!(color_matches([10, 20, 30, 0], [200, 100, 50, 0], 0));
+
+        let mut img = RgbaImage::from_pixel(4, 4, Rgba([0, 0, 0, 0]));
+        img.put_pixel(1, 1, Rgba([10, 10, 10, 255]));
+        img.put_pixel(2, 1, Rgba([20, 20, 20, 255]));
+
+        // lock_alpha = true with high tolerance must not spill into transparent background
+        assert!(flood_fill_region(
+            &mut img,
+            0,
+            0,
+            4,
+            4,
+            1,
+            1,
+            [255, 0, 0, 255],
+            true,
+            200,
+            None,
+        ));
+        assert_eq!(*img.get_pixel(0, 1), Rgba([0, 0, 0, 0]));
+        assert_eq!(*img.get_pixel(2, 1), Rgba([255, 0, 0, 255]));
+
+        // Selection confines flood fill
+        let mut sel = HashSet::new();
+        sel.insert((1, 1));
+        assert!(flood_fill_region(
+            &mut img,
+            0,
+            0,
+            4,
+            4,
+            1,
+            1,
+            [0, 255, 0, 255],
+            false,
+            0,
+            Some(&sel),
+        ));
+        assert_eq!(*img.get_pixel(1, 1), Rgba([0, 255, 0, 255]));
+        assert_eq!(*img.get_pixel(2, 1), Rgba([255, 0, 0, 255]));
     }
 }

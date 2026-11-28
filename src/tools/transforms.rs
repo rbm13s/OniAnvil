@@ -615,14 +615,16 @@ pub fn rotate_selection_arbitrary(
     let min_y = selected_pixels.iter().map(|p| p.1).min().unwrap_or(0);
     let max_y = selected_pixels.iter().map(|p| p.1).max().unwrap_or(0);
 
-    let cx = (min_x + max_x) as f32 * 0.5;
-    let cy = (min_y + max_y) as f32 * 0.5;
-    let half_w = (max_x - min_x) as f32 * 0.5 + 0.5;
-    let half_h = (max_y - min_y) as f32 * 0.5 + 0.5;
-    let r = (half_w * half_w + half_h * half_h).sqrt().ceil() as i32 + 1;
-    let patch_dim = (2 * r + 1) as u32;
+    let sel_w = (max_x - min_x + 1) as u32;
+    let sel_h = (max_y - min_y + 1) as u32;
+    let diag = (sel_w as f32).hypot(sel_h as f32).ceil() as u32 + 2;
+    // Match patch parity to selection parity so even-sized selections do not drift (+1, +1)
+    let patch_w = diag + ((diag ^ sel_w) & 1);
+    let patch_h = diag + ((diag ^ sel_h) & 1);
+    let base_x = min_x - ((patch_w - sel_w) / 2) as i32;
+    let base_y = min_y - ((patch_h - sel_h) / 2) as i32;
 
-    let mut patch = RgbaImage::from_pixel(patch_dim, patch_dim, Rgba([0, 0, 0, 0]));
+    let mut patch = RgbaImage::from_pixel(patch_w, patch_h, Rgba([0, 0, 0, 0]));
 
     // 1. Copy selected pixels to patch
     for &(lx, ly) in selected_pixels {
@@ -631,9 +633,9 @@ pub fn rotate_selection_arbitrary(
             let ay = origin_y + ly as u32;
             if ax < atlas_rgba.width() && ay < atlas_rgba.height() {
                 let p = *atlas_rgba.get_pixel(ax, ay);
-                let px = lx - cx.round() as i32 + r;
-                let py = ly - cy.round() as i32 + r;
-                if px >= 0 && px < patch_dim as i32 && py >= 0 && py < patch_dim as i32 {
+                let px = lx - base_x;
+                let py = ly - base_y;
+                if px >= 0 && px < patch_w as i32 && py >= 0 && py < patch_h as i32 {
                     patch.put_pixel(px as u32, py as u32, p);
                 }
             }
@@ -656,11 +658,9 @@ pub fn rotate_selection_arbitrary(
 
     // 4. Write back rotated pixels and collect new selection coordinates
     let mut new_pixels = HashSet::with_capacity(selected_pixels.len());
-    let base_x = cx.round() as i32 - r;
-    let base_y = cy.round() as i32 - r;
 
-    for py in 0..patch_dim {
-        for px in 0..patch_dim {
+    for py in 0..patch_h {
+        for px in 0..patch_w {
             let p = *rotated.get_pixel(px, py);
             if p[3] > 0 {
                 let nx = base_x + px as i32;
@@ -754,5 +754,21 @@ mod tests {
 
         let res = rotate_selection_arbitrary(&mut img, 0, 0, 8, 8, 90.0, RotationAlgorithm::NearestNeighbor, &sel);
         assert!(!res.is_empty());
+    }
+
+    #[test]
+    fn test_rotate_selection_arbitrary_even_size_no_drift() {
+        for alg in [RotationAlgorithm::NearestNeighbor, RotationAlgorithm::RotSprite] {
+            let mut img = RgbaImage::from_pixel(8, 8, Rgba([0, 0, 0, 0]));
+            let mut sel = HashSet::new();
+            for y in 2..=3 {
+                for x in 2..=3 {
+                    img.put_pixel(x as u32, y as u32, Rgba([255, 100, 0, 255]));
+                    sel.insert((x, y));
+                }
+            }
+            let res = rotate_selection_arbitrary(&mut img, 0, 0, 8, 8, 180.0, alg, &sel);
+            assert_eq!(res, sel, "Even 2x2 selection drifted with {:?}", alg);
+        }
     }
 }

@@ -102,6 +102,7 @@ pub fn apply_convolution_matrix(
         }
     }
 
+    let all_non_negative = kernel.iter().flatten().all(|&w| w >= 0.0);
     let mut changed = false;
 
     for ly in 0..(region_h as i32) {
@@ -122,6 +123,7 @@ pub fn apply_convolution_matrix(
             let mut sum_g = 0.0f32;
             let mut sum_b = 0.0f32;
             let mut sum_a = 0.0f32;
+            let mut sum_wa = 0.0f32;
 
             for ky in -1..=1 {
                 let sy = (ly + ky).clamp(0, region_h as i32 - 1);
@@ -131,23 +133,58 @@ pub fn apply_convolution_matrix(
                     let p = src[s_idx];
                     let weight = kernel[(ky + 1) as usize][(kx + 1) as usize];
 
-                    sum_r += p[0] as f32 * weight;
-                    sum_g += p[1] as f32 * weight;
-                    sum_b += p[2] as f32 * weight;
                     sum_a += p[3] as f32 * weight;
+                    if all_non_negative && bias.abs() < 0.001 {
+                        let wa = weight * (p[3] as f32 / 255.0);
+                        sum_r += p[0] as f32 * wa;
+                        sum_g += p[1] as f32 * wa;
+                        sum_b += p[2] as f32 * wa;
+                        sum_wa += wa;
+                    } else {
+                        let rgb = if p[3] == 0 {
+                            if preserve_alpha {
+                                [orig[0] as f32, orig[1] as f32, orig[2] as f32]
+                            } else {
+                                [0.0, 0.0, 0.0]
+                            }
+                        } else {
+                            [p[0] as f32, p[1] as f32, p[2] as f32]
+                        };
+                        sum_r += rgb[0] * weight;
+                        sum_g += rgb[1] * weight;
+                        sum_b += rgb[2] * weight;
+                    }
                 }
             }
 
-            let r = ((sum_r / div) + bias).clamp(0.0, 255.0).round() as u8;
-            let g = ((sum_g / div) + bias).clamp(0.0, 255.0).round() as u8;
-            let b = ((sum_b / div) + bias).clamp(0.0, 255.0).round() as u8;
             let a = if preserve_alpha {
                 orig[3]
             } else {
-                ((sum_a / div) + bias).clamp(0.0, 255.0).round() as u8
+                (sum_a / div).clamp(0.0, 255.0).round() as u8
             };
 
-            let new_pixel = [r, g, b, a];
+            let new_pixel = if a == 0 {
+                [0, 0, 0, 0]
+            } else if all_non_negative && bias.abs() < 0.001 {
+                if sum_wa > 0.0001 {
+                    [
+                        (sum_r / sum_wa).clamp(0.0, 255.0).round() as u8,
+                        (sum_g / sum_wa).clamp(0.0, 255.0).round() as u8,
+                        (sum_b / sum_wa).clamp(0.0, 255.0).round() as u8,
+                        a,
+                    ]
+                } else {
+                    [orig[0], orig[1], orig[2], a]
+                }
+            } else {
+                [
+                    ((sum_r / div) + bias).clamp(0.0, 255.0).round() as u8,
+                    ((sum_g / div) + bias).clamp(0.0, 255.0).round() as u8,
+                    ((sum_b / div) + bias).clamp(0.0, 255.0).round() as u8,
+                    a,
+                ]
+            };
+
             if new_pixel != orig {
                 let ax = origin_x + lx as u32;
                 let ay = origin_y + ly as u32;
@@ -209,5 +246,27 @@ mod tests {
             None,
         );
         assert_eq!(*solid.get_pixel(1, 1), Rgba([0, 0, 0, 255]));
+    }
+
+    #[test]
+    fn test_convolution_emboss_keeps_transparent_background() {
+        let mut img = RgbaImage::from_pixel(5, 5, Rgba([0, 0, 0, 0]));
+        img.put_pixel(2, 2, Rgba([200, 100, 50, 255]));
+        let (k, div, bias) = ConvolutionPreset::Emboss.kernel();
+        let _ = apply_convolution_matrix(&mut img, 0, 0, 5, 5, &k, div, bias, false, None);
+        assert_eq!(*img.get_pixel(0, 0), Rgba([0, 0, 0, 0]));
+    }
+
+    #[test]
+    fn test_convolution_blur_no_black_halo_on_transparent_edge() {
+        let mut img = RgbaImage::from_pixel(5, 5, Rgba([0, 0, 0, 0]));
+        img.put_pixel(2, 2, Rgba([255, 0, 0, 255]));
+        let (k, div, bias) = ConvolutionPreset::Blur.kernel();
+        assert!(apply_convolution_matrix(&mut img, 0, 0, 5, 5, &k, div, bias, false, None));
+        let edge = *img.get_pixel(2, 1);
+        assert!(edge[3] > 0);
+        assert_eq!(edge[0], 255);
+        assert_eq!(edge[1], 0);
+        assert_eq!(edge[2], 0);
     }
 }
