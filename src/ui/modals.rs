@@ -148,8 +148,8 @@ impl NewProjectWizardState {
 
                     let colors = if is_img || bytes.starts_with(b"\x89PNG") {
                         parse_palette_png(&bytes).unwrap_or_else(|_| {
-                            if let Ok(dyn_img) = image::load_from_memory(&bytes) {
-                                let occ = extract_color_occurrences(&dyn_img.to_rgba8(), true);
+                            if let Ok(rgba_img) = crate::io::storage::IoManager::decode_image_bytes(&bytes) {
+                                let occ = extract_color_occurrences(&rgba_img, true);
                                 extract_palette_from_occurrences(
                                     &occ,
                                     256,
@@ -197,8 +197,8 @@ impl NewProjectWizardState {
 
                     let colors = if is_img {
                         parse_palette_png(&bytes).unwrap_or_else(|_| {
-                            if let Ok(dyn_img) = image::load_from_memory(&bytes) {
-                                let occ = extract_color_occurrences(&dyn_img.to_rgba8(), true);
+                            if let Ok(rgba_img) = crate::io::storage::IoManager::decode_image_bytes(&bytes) {
+                                let occ = extract_color_occurrences(&rgba_img, true);
                                 extract_palette_from_occurrences(
                                     &occ,
                                     256,

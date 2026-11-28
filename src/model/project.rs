@@ -1140,7 +1140,9 @@ impl Project {
         }
 
         if changed {
+            self.sync_linked_frames(frame_index);
             self.canvas_dirty = true;
+            self.layers_dirty = true;
         }
         changed
     }
@@ -1624,9 +1626,18 @@ impl Project {
         let inserted_count = total_new_frames.saturating_sub(total);
 
         // Update tag ranges
+        let max_new = total_new_frames.saturating_sub(1);
         for tag in &mut self.metadata.tags {
-            tag.start_frame *= n + 1;
-            tag.end_frame = (tag.end_frame * (n + 1) + n).min(total_new_frames.saturating_sub(1));
+            let old_end = tag.end_frame;
+            tag.start_frame = (tag.start_frame * (n + 1)).min(max_new);
+            tag.end_frame = if loop_anim && old_end + 1 >= total {
+                (old_end * (n + 1) + n).min(max_new)
+            } else {
+                (old_end * (n + 1)).min(max_new)
+            };
+            if tag.end_frame < tag.start_frame {
+                tag.end_frame = tag.start_frame;
+            }
         }
 
         if let Some(active_frames) = all_layer_frames.get(active_layer_idx) {
@@ -1643,6 +1654,7 @@ impl Project {
         self.metadata.frame_count = total_new_frames as u32;
         self.active_frame = 0;
         self.canvas_dirty = true;
+        self.layers_dirty = true;
         inserted_count
     }
 
@@ -2053,13 +2065,20 @@ impl Project {
     /// Automatically trims transparent borders around all frames, adjusting frame dimensions
     /// and shifting origin / action points accordingly. Returns `true` if any cropping took place.
     pub fn auto_crop_canvas(&mut self) -> bool {
-        let old_frames = self.extract_all_frames();
-        if old_frames.is_empty() {
+        let frame_count = self.metadata.frame_count as usize;
+        if frame_count == 0 {
             return false;
         }
 
+        self.ensure_layers_initialized();
+        self.sync_active_layer();
+
         let ow = self.metadata.frame_width.max(1);
         let oh = self.metadata.frame_height.max(1);
+        let active_idx = self
+            .metadata
+            .active_layer
+            .min(self.metadata.layers.len().saturating_sub(1));
 
         let mut min_x = u32::MAX;
         let mut min_y = u32::MAX;
@@ -2067,15 +2086,27 @@ impl Project {
         let mut max_y = 0u32;
         let mut has_any_pixels = false;
 
-        for frame in &old_frames {
-            for y in 0..oh {
-                for x in 0..ow {
-                    if frame.get_pixel(x, y)[3] > 0 {
-                        has_any_pixels = true;
-                        min_x = min_x.min(x);
-                        min_y = min_y.min(y);
-                        max_x = max_x.max(x);
-                        max_y = max_y.max(y);
+        for (l_idx, layer) in self.metadata.layers.iter().enumerate() {
+            let buf = if l_idx == active_idx {
+                &self.atlas_rgba
+            } else if let Some(ref l_rgba) = layer.layer_rgba {
+                l_rgba
+            } else {
+                continue;
+            };
+            for f_idx in 0..frame_count {
+                let (ox, oy) = self.metadata.frame_origin(f_idx);
+                for y in 0..oh {
+                    for x in 0..ow {
+                        let ax = ox + x;
+                        let ay = oy + y;
+                        if ax < buf.width() && ay < buf.height() && buf.get_pixel(ax, ay)[3] > 0 {
+                            has_any_pixels = true;
+                            min_x = min_x.min(x);
+                            min_y = min_y.min(y);
+                            max_x = max_x.max(x);
+                            max_y = max_y.max(y);
+                        }
                     }
                 }
             }
@@ -2092,8 +2123,6 @@ impl Project {
             return false;
         }
 
-        self.ensure_layers_initialized();
-        self.sync_active_layer();
         let all_layer_frames: Vec<Vec<RgbaImage>> = self
             .metadata
             .layers
@@ -2160,6 +2189,7 @@ impl Project {
             self.atlas_rgba = active_img;
         }
         self.canvas_dirty = true;
+        self.layers_dirty = true;
         self.has_unsaved_changes = true;
         true
     }
@@ -2323,7 +2353,9 @@ impl Project {
                 }
             }
         }
+        self.sync_linked_frames(frame_index);
         self.canvas_dirty = true;
+        self.layers_dirty = true;
         true
     }
 
@@ -3176,5 +3208,52 @@ mod tests {
         assert_eq!(proj.metadata.frames[0].linked_from, None);
         assert_eq!(proj.metadata.frames[1].linked_from, Some(0));
         assert_eq!(proj.metadata.frames[2].linked_from, Some(0));
+    }
+
+    #[test]
+    fn test_auto_crop_preserves_hidden_layer_bounds_and_inbetween_non_loop_tags() {
+        let meta = ProjectMetadata::new_config("HiddenCrop".to_string(), 8, 8, 1, 1, None);
+        let mut proj = Project::new(meta);
+        // Active Layer 0: pixel at (2, 2)
+        proj.atlas_rgba.put_pixel(2, 2, Rgba([255, 0, 0, 255]));
+        proj.sync_active_layer();
+        // Bottom hidden Layer 1: pixel at (6, 6)
+        proj.add_layer("HiddenRef".to_string());
+        proj.atlas_rgba.put_pixel(6, 6, Rgba([0, 255, 0, 255]));
+        proj.metadata.layers[1].visible = false;
+        proj.sync_active_layer();
+        proj.set_active_layer(0);
+
+        assert!(proj.auto_crop_canvas());
+        assert_eq!(proj.metadata.frame_width, 5);
+        assert_eq!(proj.metadata.frame_height, 5);
+
+        // Non-looping tag insert_inbetweens must not swallow transition into next tag
+        let mut tmeta = ProjectMetadata::new_config("TagSplit".to_string(), 4, 4, 3, 3, None);
+        tmeta.tags.push(crate::model::frame::FrameTag {
+            name: "A".to_string(),
+            start_frame: 0,
+            end_frame: 1,
+            color: [255, 0, 0, 255],
+            direction: crate::model::frame::TagDirection::Forward,
+        });
+        tmeta.tags.push(crate::model::frame::FrameTag {
+            name: "B".to_string(),
+            start_frame: 2,
+            end_frame: 2,
+            color: [0, 255, 0, 255],
+            direction: crate::model::frame::TagDirection::Forward,
+        });
+        let mut tproj = Project::new(tmeta);
+        let cfg = crate::model::inbetween::InbetweenConfig {
+            frame_count: 1,
+            loop_to_first: false,
+            ..Default::default()
+        };
+        tproj.insert_inbetweens_all_frames(&cfg);
+        assert_eq!(tproj.metadata.tags[0].start_frame, 0);
+        assert_eq!(tproj.metadata.tags[0].end_frame, 2);
+        assert_eq!(tproj.metadata.tags[1].start_frame, 4);
+        assert_eq!(tproj.metadata.tags[1].end_frame, 4);
     }
 }

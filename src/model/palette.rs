@@ -452,9 +452,8 @@ pub fn extract_palette_from_image(
 /// Extracts unique non-transparent colors from a `.png` palette image in order of appearance.
 #[allow(dead_code)]
 pub fn parse_palette_png(png_bytes: &[u8]) -> Result<Vec<[u8; 4]>, String> {
-    let img = image::load_from_memory(png_bytes)
-        .map_err(|e| format!("Failed to decode palette PNG: {}", e))?
-        .to_rgba8();
+    let img = crate::io::storage::IoManager::decode_image_bytes(png_bytes)
+        .map_err(|e| format!("Failed to decode palette PNG: {}", e))?;
     let mut colors = Vec::new();
     for p in img.pixels() {
         if p[3] > 0 {

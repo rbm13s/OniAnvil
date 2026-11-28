@@ -443,7 +443,7 @@ pub fn scale8x(src: &RgbaImage) -> RgbaImage {
 pub fn rotate_image_nearest(src: &RgbaImage, angle_deg: f32) -> RgbaImage {
     let w = src.width();
     let h = src.height();
-    if w == 0 || h == 0 {
+    if w == 0 || h == 0 || !angle_deg.is_finite() {
         return src.clone();
     }
     let mut dst = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
@@ -472,7 +472,7 @@ pub fn rotate_image_nearest(src: &RgbaImage, angle_deg: f32) -> RgbaImage {
 pub fn rotate_image_rotsprite(src: &RgbaImage, angle_deg: f32) -> RgbaImage {
     let w = src.width();
     let h = src.height();
-    if w == 0 || h == 0 {
+    if w == 0 || h == 0 || !angle_deg.is_finite() {
         return src.clone();
     }
     let upscaled = scale8x(src);
@@ -770,5 +770,13 @@ mod tests {
             let res = rotate_selection_arbitrary(&mut img, 0, 0, 8, 8, 180.0, alg, &sel);
             assert_eq!(res, sel, "Even 2x2 selection drifted with {:?}", alg);
         }
+    }
+
+    #[test]
+    fn test_rotate_image_non_finite_angle_returns_clone() {
+        let mut img = RgbaImage::from_pixel(4, 4, Rgba([0, 0, 0, 0]));
+        img.put_pixel(1, 2, Rgba([10, 20, 30, 255]));
+        assert_eq!(rotate_image(&img, f32::NAN, RotationAlgorithm::NearestNeighbor), img);
+        assert_eq!(rotate_image(&img, f32::INFINITY, RotationAlgorithm::RotSprite), img);
     }
 }

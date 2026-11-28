@@ -758,10 +758,11 @@ pub fn show_top_bars(
                     ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
 
                     let screen_h = ui.ctx().viewport_rect().height();
-                    let max_h = (screen_h - 30.0).clamp(480.0, 780.0);
-                    let menu_width = 245.0;
+                    let max_h = (screen_h - 64.0).clamp(480.0, 960.0);
+                    let menu_width = 278.0;
 
                     egui::ScrollArea::vertical()
+                        .min_scrolled_height(max_h)
                         .max_height(max_h)
                         .auto_shrink([true, false])
                         .show(ui, |ui| {

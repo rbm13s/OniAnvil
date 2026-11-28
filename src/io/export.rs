@@ -161,7 +161,7 @@ pub fn build_aseprite_meta_layers_and_slices(
     let frame_count = project.metadata.frame_count.max(1) as usize;
 
     let mut layers_arr = Vec::new();
-    for layer in &project.metadata.layers {
+    for layer in project.metadata.layers.iter().rev() {
         let opacity_u8 = (layer.opacity.clamp(0.0, 1.0) * 255.0).round() as u8;
         layers_arr.push(serde_json::json!({
             "name": layer.name,
@@ -513,11 +513,29 @@ pub fn encode_aseprite_bytes(project: &Project) -> Vec<u8> {
             project.extract_frames_from_atlas(&project.atlas_rgba),
         ));
     } else {
+        let needs_blank = project
+            .metadata
+            .layers
+            .iter()
+            .enumerate()
+            .any(|(i, l)| i != active_layer_idx && l.layer_rgba.is_none());
+        let blank_atlas = if needs_blank {
+            Some(RgbaImage::from_pixel(
+                project.atlas_rgba.width(),
+                project.atlas_rgba.height(),
+                Rgba([0, 0, 0, 0]),
+            ))
+        } else {
+            None
+        };
         for (idx, layer) in project.metadata.layers.iter().enumerate().rev() {
             let src_atlas = if idx == active_layer_idx {
                 &project.atlas_rgba
             } else {
-                layer.layer_rgba.as_ref().unwrap_or(&project.atlas_rgba)
+                layer
+                    .layer_rgba
+                    .as_ref()
+                    .unwrap_or_else(|| blank_atlas.as_ref().expect("blank atlas initialized"))
             };
             let frames = project.extract_frames_from_atlas(src_atlas);
             let opacity_u8 = (layer.opacity.clamp(0.0, 1.0) * 255.0).round() as u8;
@@ -607,10 +625,9 @@ pub fn encode_aseprite_bytes(project: &Project) -> Vec<u8> {
                 tags_chunk.extend_from_slice(&num_tags.to_le_bytes());
                 tags_chunk.extend_from_slice(&[0u8; 8]); // Reserved
                 for tag in project.metadata.tags.iter().take(num_tags as usize) {
-                    let from = (tag.start_frame as u16).min(frame_count.saturating_sub(1));
-                    let to = (tag.end_frame as u16)
-                        .min(frame_count.saturating_sub(1))
-                        .max(from);
+                    let max_f = (frame_count as usize).saturating_sub(1).min(u16::MAX as usize);
+                    let from = tag.start_frame.min(max_f) as u16;
+                    let to = tag.end_frame.min(max_f).max(from as usize) as u16;
                     let dir_byte: u8 = match tag.direction {
                         crate::model::frame::TagDirection::Forward => 0,
                         crate::model::frame::TagDirection::Reverse => 1,
@@ -698,7 +715,7 @@ pub fn encode_aseprite_bytes(project: &Project) -> Vec<u8> {
         let frame_bytes_len = (16 + chunks_buf.len()) as u32;
         all_frames_bytes.extend_from_slice(&frame_bytes_len.to_le_bytes());
         all_frames_bytes.extend_from_slice(&0xF1FAu16.to_le_bytes()); // Magic number
-        let old_chunks = chunk_count.min(0xFFFE) as u16;
+        let old_chunks = chunk_count.min(0xFFFF) as u16;
         all_frames_bytes.extend_from_slice(&old_chunks.to_le_bytes());
         all_frames_bytes.extend_from_slice(&duration_ms.to_le_bytes());
         all_frames_bytes.extend_from_slice(&[0u8; 2]); // Reserved

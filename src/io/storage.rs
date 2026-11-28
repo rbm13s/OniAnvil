@@ -274,13 +274,24 @@ impl IoManager {
 
         let mut active_rgba = rgba;
         if metadata.layers.len() > 1 {
+            let expected_dims = active_rgba.dimensions();
             for layer in &mut metadata.layers {
-                if let Some(b64) = &layer.embedded_base64 {
+                if let Some(b64) = layer.embedded_base64.take() {
                     let decoded_bytes = base64::engine::general_purpose::STANDARD
                         .decode(b64.trim())
                         .map_err(|e| format!("Corrupted base64 in layer '{}': {}", layer.name, e))?;
                     let layer_img = Self::decode_png_bytes(&decoded_bytes)
                         .map_err(|e| format!("Corrupted PNG in layer '{}': {}", layer.name, e))?;
+                    if layer_img.dimensions() != expected_dims {
+                        return Err(format!(
+                            "Layer '{}' dimensions ({}x{}) do not match atlas ({}x{})",
+                            layer.name,
+                            layer_img.width(),
+                            layer_img.height(),
+                            expected_dims.0,
+                            expected_dims.1
+                        ));
+                    }
                     layer.layer_rgba = Some(layer_img);
                 }
             }
@@ -295,6 +306,10 @@ impl IoManager {
                     "Active layer '{}' missing embedded pixel buffer",
                     metadata.layers[active_idx].name
                 ));
+            }
+        } else {
+            for layer in &mut metadata.layers {
+                layer.embedded_base64 = None;
             }
         }
 
@@ -1149,26 +1164,38 @@ impl IoManager {
                     })
                     .unwrap_or(false);
 
-                if let Ok(bytes) = std::fs::read(&path) {
-                    let file_name = path
-                        .file_name()
-                        .and_then(|s| s.to_str())
-                        .unwrap_or("palette.png")
-                        .to_string();
+                match std::fs::read(&path) {
+                    Ok(bytes) => {
+                        let file_name = path
+                            .file_name()
+                            .and_then(|s| s.to_str())
+                            .unwrap_or("palette.png")
+                            .to_string();
 
-                    if is_img_ext || bytes.starts_with(b"\x89PNG") {
-                        if let Ok(dynamic_img) = image::load_from_memory(&bytes) {
-                            let rgba = dynamic_img.to_rgba8();
-                            self.push_event(IoEvent::ImportPaletteImageLoaded {
-                                name: file_name,
-                                rgba,
-                            });
+                        if is_img_ext || bytes.starts_with(b"\x89PNG") {
+                            match Self::decode_image_bytes(&bytes) {
+                                Ok(rgba) => {
+                                    self.push_event(IoEvent::ImportPaletteImageLoaded {
+                                        name: file_name,
+                                        rgba,
+                                    });
+                                }
+                                Err(e) => {
+                                    self.push_event(IoEvent::Error(format!(
+                                        "Failed to decode palette image: {}",
+                                        e
+                                    )));
+                                }
+                            }
+                        } else if let Ok(text) = String::from_utf8(bytes) {
+                            let cols = parse_palette_text(&text);
+                            if !cols.is_empty() {
+                                self.push_event(IoEvent::PaletteLoaded(cols));
+                            }
                         }
-                    } else if let Ok(text) = String::from_utf8(bytes) {
-                        let cols = parse_palette_text(&text);
-                        if !cols.is_empty() {
-                            self.push_event(IoEvent::PaletteLoaded(cols));
-                        }
+                    }
+                    Err(e) => {
+                        self.push_event(IoEvent::Error(e.to_string()));
                     }
                 }
                 ctx.request_repaint();
@@ -1196,12 +1223,19 @@ impl IoManager {
                         || name_lower.ends_with(".webp")
                         || bytes.starts_with(b"\x89PNG");
                     if is_img {
-                        if let Ok(dynamic_img) = image::load_from_memory(&bytes) {
-                            let rgba = dynamic_img.to_rgba8();
-                            io_clone.push_event(IoEvent::ImportPaletteImageLoaded {
-                                name,
-                                rgba,
-                            });
+                        match Self::decode_image_bytes(&bytes) {
+                            Ok(rgba) => {
+                                io_clone.push_event(IoEvent::ImportPaletteImageLoaded {
+                                    name,
+                                    rgba,
+                                });
+                            }
+                            Err(e) => {
+                                io_clone.push_event(IoEvent::Error(format!(
+                                    "Failed to decode palette image: {}",
+                                    e
+                                )));
+                            }
                         }
                     } else if let Ok(text) = String::from_utf8(bytes) {
                         let cols = parse_palette_text(&text);
@@ -1218,7 +1252,7 @@ impl IoManager {
     pub fn trigger_export_palette_dialog(&self, colors: &[[u8; 4]], ctx: egui::Context) {
         use crate::model::palette::{encode_palette_png, format_palette_hex};
         let hex_text = format_palette_hex(colors);
-        let png_bytes_opt = encode_palette_png(colors).ok();
+        let png_res = encode_palette_png(colors);
 
         #[cfg(not(target_arch = "wasm32"))]
         {
@@ -1234,18 +1268,17 @@ impl IoManager {
                     .map(|s| s.eq_ignore_ascii_case("png"))
                     .unwrap_or(false);
 
-                let res = if is_png {
-                    if let Some(png_bytes) = png_bytes_opt {
-                        std::fs::write(path, png_bytes)
-                    } else {
-                        std::fs::write(path, hex_text)
-                    }
+                let res: Result<(), String> = if is_png {
+                    png_res.and_then(|png_bytes| {
+                        std::fs::write(path, png_bytes).map_err(|e| e.to_string())
+                    })
                 } else {
-                    std::fs::write(path, hex_text)
+                    std::fs::write(path, hex_text).map_err(|e| e.to_string())
                 };
 
-                if res.is_ok() {
-                    self.push_event(IoEvent::PaletteSaved);
+                match res {
+                    Ok(()) => self.push_event(IoEvent::PaletteSaved),
+                    Err(e) => self.push_event(IoEvent::Error(e)),
                 }
                 ctx.request_repaint();
             }
@@ -1261,17 +1294,17 @@ impl IoManager {
                     .await
                 {
                     let is_png = handle.file_name().to_lowercase().ends_with(".png");
-                    let res = if is_png {
-                        if let Some(png_bytes) = png_bytes_opt {
-                            handle.write(&png_bytes).await
-                        } else {
-                            handle.write(hex_text.as_bytes()).await
+                    let res: Result<(), String> = if is_png {
+                        match png_res {
+                            Ok(png_bytes) => handle.write(&png_bytes).await.map_err(|e| e.to_string()),
+                            Err(e) => Err(e),
                         }
                     } else {
-                        handle.write(hex_text.as_bytes()).await
+                        handle.write(hex_text.as_bytes()).await.map_err(|e| e.to_string())
                     };
-                    if res.is_ok() {
-                        io_clone.push_event(IoEvent::PaletteSaved);
+                    match res {
+                        Ok(()) => io_clone.push_event(IoEvent::PaletteSaved),
+                        Err(e) => io_clone.push_event(IoEvent::Error(e)),
                     }
                     ctx.request_repaint();
                 }
@@ -1290,8 +1323,9 @@ impl IoManager {
                 .add_filter("Hex Palette (.hex)", &["hex"])
                 .save_file()
             {
-                if std::fs::write(path, hex_text).is_ok() {
-                    self.push_event(IoEvent::PaletteSaved);
+                match std::fs::write(path, hex_text) {
+                    Ok(()) => self.push_event(IoEvent::PaletteSaved),
+                    Err(e) => self.push_event(IoEvent::Error(e.to_string())),
                 }
                 ctx.request_repaint();
             }
@@ -1306,8 +1340,9 @@ impl IoManager {
                     .save_file()
                     .await
                 {
-                    if handle.write(hex_text.as_bytes()).await.is_ok() {
-                        io_clone.push_event(IoEvent::PaletteSaved);
+                    match handle.write(hex_text.as_bytes()).await {
+                        Ok(()) => io_clone.push_event(IoEvent::PaletteSaved),
+                        Err(e) => io_clone.push_event(IoEvent::Error(e.to_string())),
                     }
                     ctx.request_repaint();
                 }
@@ -1326,8 +1361,9 @@ impl IoManager {
                 .add_filter("GIMP Palette (.gpl)", &["gpl"])
                 .save_file()
             {
-                if std::fs::write(path, gpl_text).is_ok() {
-                    self.push_event(IoEvent::PaletteSaved);
+                match std::fs::write(path, gpl_text) {
+                    Ok(()) => self.push_event(IoEvent::PaletteSaved),
+                    Err(e) => self.push_event(IoEvent::Error(e.to_string())),
                 }
                 ctx.request_repaint();
             }
@@ -1343,8 +1379,9 @@ impl IoManager {
                     .save_file()
                     .await
                 {
-                    if handle.write(gpl_text.as_bytes()).await.is_ok() {
-                        io_clone.push_event(IoEvent::PaletteSaved);
+                    match handle.write(gpl_text.as_bytes()).await {
+                        Ok(()) => io_clone.push_event(IoEvent::PaletteSaved),
+                        Err(e) => io_clone.push_event(IoEvent::Error(e.to_string())),
                     }
                     ctx.request_repaint();
                 }

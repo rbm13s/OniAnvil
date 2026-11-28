@@ -112,22 +112,33 @@ pub fn expand_stamp_points(
     let axis_y2 = (sym_norm_y * frame_h as f32 * 2.0).round() as i32 - 1;
 
     let mut out = Vec::with_capacity(base_stamp.len() * 4);
+    if symmetry == SymmetryMode::None {
+        out.extend(base_stamp);
+        return out;
+    }
+
+    let mut seen = std::collections::HashSet::with_capacity(base_stamp.len() * 4);
     for (px, py) in base_stamp {
-        out.push((px, py));
+        let mut push_unique = |pt: (i32, i32)| {
+            if seen.insert(pt) {
+                out.push(pt);
+            }
+        };
+        push_unique((px, py));
         match symmetry {
             SymmetryMode::None => {}
             SymmetryMode::Horizontal => {
-                out.push((axis_x2 - px, py));
+                push_unique((axis_x2 - px, py));
             }
             SymmetryMode::Vertical => {
-                out.push((px, axis_y2 - py));
+                push_unique((px, axis_y2 - py));
             }
             SymmetryMode::Quad => {
                 let mx = axis_x2 - px;
                 let my = axis_y2 - py;
-                out.push((mx, py));
-                out.push((px, my));
-                out.push((mx, my));
+                push_unique((mx, py));
+                push_unique((px, my));
+                push_unique((mx, my));
             }
         }
     }
@@ -176,5 +187,10 @@ mod tests {
         // Centers are included
         assert!(stamp4.contains(&(5, 5)));
         assert!(stamp4.contains(&(6, 5)));
+
+        // Symmetry axes must deduplicate identical coordinates
+        let sym_axis = expand_stamp_points((4, 4), 2, SymmetryMode::Quad, 0.5, 0.5, 8, 8);
+        let unique: std::collections::HashSet<_> = sym_axis.iter().copied().collect();
+        assert_eq!(sym_axis.len(), unique.len());
     }
 }

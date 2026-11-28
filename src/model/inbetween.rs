@@ -98,10 +98,10 @@ pub fn color_dist_sq(c1: [u8; 4], c2: [u8; 4]) -> u32 {
     let db = c1[2] as i32 - c2[2] as i32;
     let da = c1[3] as i32 - c2[3] as i32;
 
-    let r_weight = 2 + (r_mean >> 8);
-    let b_weight = 2 + ((255 - r_mean) >> 8);
+    let r_weight = 512 + r_mean;
+    let b_weight = 767 - r_mean;
 
-    (r_weight * dr * dr + 4 * dg * dg + b_weight * db * db + 4 * da * da).max(0) as u32
+    ((r_weight * dr * dr + 1024 * dg * dg + b_weight * db * db + 1024 * da * da) >> 8).max(0) as u32
 }
 
 /// Generates a sequence of intermediate frames between `source` and `target`.
@@ -143,6 +143,9 @@ pub fn interpolate_frame(
     search_radius: u32,
     palette: Option<&[[u8; 4]]>,
 ) -> RgbaImage {
+    if !t.is_finite() {
+        return source.clone();
+    }
     let t = t.clamp(0.0, 1.0);
     if t <= 0.0 {
         return source.clone();
@@ -1636,7 +1639,7 @@ fn interpolate_dither_morph(
                 continue;
             }
 
-            let threshold = bayer_row[(x as usize) % 8];
+            let threshold = bayer_row[(x as usize) % 8] + (0.5 / 64.0);
 
             if ca[3] > 0 && cb[3] > 0 {
                 // Both frames have solid pixels: crisp Bayer threshold cut (0 color mush, 0 black dots)
@@ -1684,22 +1687,43 @@ fn interpolate_cross_dissolve(
 
             if sa == 0 {
                 // Fading in from transparent: preserve target's color, only ramp alpha
-                let alpha = ((ta as f32) * t).round() as u8;
-                if alpha >= 96 {
-                    result.put_pixel(x, y, Rgba([tp[0], tp[1], tp[2], alpha]));
+                let alpha = ((ta as f32) * t).round().clamp(0.0, 255.0) as u8;
+                if alpha > 0 {
+                    let px = [tp[0], tp[1], tp[2], alpha];
+                    let final_color = if let Some(ref mut m) = matcher {
+                        m.match_color(px)
+                    } else {
+                        px
+                    };
+                    result.put_pixel(x, y, Rgba(final_color));
                 }
             } else if ta == 0 {
                 // Fading out to transparent: preserve source's color, only ramp alpha
-                let alpha = ((sa as f32) * (1.0 - t)).round() as u8;
-                if alpha >= 96 {
-                    result.put_pixel(x, y, Rgba([sp[0], sp[1], sp[2], alpha]));
+                let alpha = ((sa as f32) * (1.0 - t)).round().clamp(0.0, 255.0) as u8;
+                if alpha > 0 {
+                    let px = [sp[0], sp[1], sp[2], alpha];
+                    let final_color = if let Some(ref mut m) = matcher {
+                        m.match_color(px)
+                    } else {
+                        px
+                    };
+                    result.put_pixel(x, y, Rgba(final_color));
                 }
             } else {
-                // Both opaque: blend RGB and snap to palette
-                let r = ((1.0 - t) * (sp[0] as f32) + t * (tp[0] as f32)).round().clamp(0.0, 255.0) as u8;
-                let g = ((1.0 - t) * (sp[1] as f32) + t * (tp[1] as f32)).round().clamp(0.0, 255.0) as u8;
-                let b = ((1.0 - t) * (sp[2] as f32) + t * (tp[2] as f32)).round().clamp(0.0, 255.0) as u8;
-                let a = ((1.0 - t) * (sp[3] as f32) + t * (tp[3] as f32)).round().clamp(0.0, 255.0) as u8;
+                // Alpha-weighted RGB blending avoids darkening from semi-transparent endpoints
+                let ws = (1.0 - t) * (sa as f32);
+                let wt = t * (ta as f32);
+                let wsum = ws + wt;
+                if wsum <= 0.0 {
+                    continue;
+                }
+                let r = ((sp[0] as f32 * ws + tp[0] as f32 * wt) / wsum).round().clamp(0.0, 255.0) as u8;
+                let g = ((sp[1] as f32 * ws + tp[1] as f32 * wt) / wsum).round().clamp(0.0, 255.0) as u8;
+                let b = ((sp[2] as f32 * ws + tp[2] as f32 * wt) / wsum).round().clamp(0.0, 255.0) as u8;
+                let a = wsum.round().clamp(0.0, 255.0) as u8;
+                if a == 0 {
+                    continue;
+                }
 
                 let blended = [r, g, b, a];
                 let final_color = if let Some(ref mut m) = matcher {
@@ -2244,5 +2268,31 @@ mod tests {
                 alg
             );
         }
+    }
+
+    #[test]
+    fn test_color_dist_sq_redmean_and_nan_t_guard() {
+        // Warm vs cool shift with equal delta must depend on redmean channel luminance
+        let d_warm = color_dist_sq([240, 0, 0, 255], [220, 0, 0, 255]);
+        let d_cool = color_dist_sq([0, 0, 240, 255], [0, 0, 220, 255]);
+        assert!(d_warm > 200 * 2 && d_cool > 200 * 2);
+        assert_ne!(
+            color_dist_sq([240, 0, 0, 255], [220, 0, 20, 255]),
+            color_dist_sq([20, 0, 0, 255], [0, 0, 20, 255])
+        );
+
+        let mut src = RgbaImage::from_pixel(4, 4, Rgba([0, 0, 0, 0]));
+        src.put_pixel(1, 1, Rgba([255, 0, 0, 255]));
+        let tgt = RgbaImage::from_pixel(4, 4, Rgba([0, 255, 0, 255]));
+        let out = interpolate_frame(
+            &src,
+            &tgt,
+            f32::NAN,
+            InbetweenAlgorithm::CrossDissolve,
+            FlowDirection::Bidirectional,
+            8,
+            None,
+        );
+        assert_eq!(out, src);
     }
 }

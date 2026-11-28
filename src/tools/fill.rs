@@ -484,23 +484,27 @@ pub fn apply_gradient_in_region(
                     }
                 };
 
-                let dither_offset = match dither {
-                    GradientDither::None => 0.0,
-                    GradientDither::Bayer4x4 => {
-                        let bx = (lx.rem_euclid(4)) as usize;
-                        let by = (ly.rem_euclid(4)) as usize;
-                        (BAYER_4X4[by][bx] - 0.5) * 0.25
-                    }
-                    GradientDither::Bayer8x8 => {
-                        let bx = (lx.rem_euclid(8)) as usize;
-                        let by = (ly.rem_euclid(8)) as usize;
-                        (BAYER_8X8[by][bx] - 0.5) * 0.25
-                    }
-                    GradientDither::Dither50 => {
-                        if (lx + ly).rem_euclid(2) == 1 {
-                            0.12
-                        } else {
-                            -0.12
+                let dither_offset = if t <= 0.0 || t >= 1.0 {
+                    0.0
+                } else {
+                    match dither {
+                        GradientDither::None => 0.0,
+                        GradientDither::Bayer4x4 => {
+                            let bx = (lx.rem_euclid(4)) as usize;
+                            let by = (ly.rem_euclid(4)) as usize;
+                            (BAYER_4X4[by][bx] - 0.5) * 0.25
+                        }
+                        GradientDither::Bayer8x8 => {
+                            let bx = (lx.rem_euclid(8)) as usize;
+                            let by = (ly.rem_euclid(8)) as usize;
+                            (BAYER_8X8[by][bx] - 0.5) * 0.25
+                        }
+                        GradientDither::Dither50 => {
+                            if (lx + ly).rem_euclid(2) == 1 {
+                                0.12
+                            } else {
+                                -0.12
+                            }
                         }
                     }
                 };
@@ -508,10 +512,26 @@ pub fn apply_gradient_in_region(
                 let t_eff = (t + dither_offset).clamp(0.0, 1.0);
                 let inv_t = 1.0 - t_eff;
 
-                let r = (c0[0] as f32 * inv_t + c1[0] as f32 * t_eff).round() as u8;
-                let g = (c0[1] as f32 * inv_t + c1[1] as f32 * t_eff).round() as u8;
-                let b = (c0[2] as f32 * inv_t + c1[2] as f32 * t_eff).round() as u8;
-                let a = (c0[3] as f32 * inv_t + c1[3] as f32 * t_eff).round() as u8;
+                let a0 = c0[3] as f32 / 255.0;
+                let a1 = c1[3] as f32 / 255.0;
+                let a_out = (a0 * inv_t + a1 * t_eff).clamp(0.0, 1.0);
+                let (r, g, b) = if a_out > 0.0 {
+                    let pr = (c0[0] as f32 * a0) * inv_t + (c1[0] as f32 * a1) * t_eff;
+                    let pg = (c0[1] as f32 * a0) * inv_t + (c1[1] as f32 * a1) * t_eff;
+                    let pb = (c0[2] as f32 * a0) * inv_t + (c1[2] as f32 * a1) * t_eff;
+                    (
+                        (pr / a_out).round().clamp(0.0, 255.0) as u8,
+                        (pg / a_out).round().clamp(0.0, 255.0) as u8,
+                        (pb / a_out).round().clamp(0.0, 255.0) as u8,
+                    )
+                } else {
+                    (0, 0, 0)
+                };
+                let a = if lock_alpha {
+                    existing[3]
+                } else {
+                    (a_out * 255.0).round().clamp(0.0, 255.0) as u8
+                };
 
                 let new_pixel = Rgba([r, g, b, a]);
                 if new_pixel != existing {

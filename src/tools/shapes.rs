@@ -148,12 +148,8 @@ pub fn rasterize_quadratic_bezier(
         return vec![p0];
     }
     if p0 == p2 {
-        let seg1 = bresenham_line(p0, p1);
-        let mut seg2 = bresenham_line(p1, p0);
-        let mut result = seg1;
-        result.append(&mut seg2);
-        result.dedup();
-        return result;
+        let mid = ((p0.0 + p1.0) / 2, (p0.1 + p1.1) / 2);
+        return bresenham_line(p0, mid);
     }
 
     let d01 = ((p1.0 - p0.0).abs() + (p1.1 - p0.1).abs()) as f32;

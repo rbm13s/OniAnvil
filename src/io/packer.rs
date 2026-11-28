@@ -41,6 +41,7 @@ pub struct PackedAtlasResult {
     pub height: u32,
     pub rects: Vec<PackedRect>,
     pub efficiency: f32,
+    pub scale: u32,
 }
 
 struct ItemToPack {
@@ -147,31 +148,58 @@ pub fn pack_project_atlas(
     items.sort_by(|a, b| b.pack_h.cmp(&a.pack_h).then_with(|| b.pack_w.cmp(&a.pack_w)));
 
     // 2. Candidate bin dimensions search
-    let total_area: u32 = items.iter().map(|i| i.pack_w * i.pack_h).sum();
-    let min_dim = (total_area as f64).sqrt().ceil() as u32;
+    let total_area: u64 = items
+        .iter()
+        .map(|i| (i.pack_w as u64).saturating_mul(i.pack_h as u64))
+        .fold(0u64, u64::saturating_add);
+    let min_dim = (total_area as f64).sqrt().ceil().min(8192.0) as u32;
+    let max_item_w = items.iter().map(|i| i.pack_w).max().unwrap_or(1);
+    let max_item_h = items.iter().map(|i| i.pack_h).max().unwrap_or(1);
 
     let candidate_sizes: Vec<(u32, u32)> = if settings.power_of_two {
         vec![
             (32, 32), (64, 64), (128, 64), (128, 128),
             (256, 128), (256, 256), (512, 256), (512, 512),
             (1024, 512), (1024, 1024), (2048, 1024), (2048, 2048),
-            (4096, 4096),
+            (4096, 2048), (4096, 4096), (8192, 4096), (8192, 8192),
         ]
     } else {
-        let base_w = min_dim.next_power_of_two().max(32);
-        vec![
-            (base_w, base_w),
-            (base_w * 2, base_w),
-            (base_w * 2, base_w * 2),
-            (base_w * 4, base_w * 2),
-            (base_w * 4, base_w * 4),
-        ]
+        let base = min_dim.max(max_item_w).max(max_item_h).clamp(32, 8192);
+        let w_steps = [
+            max_item_w.max(32),
+            min_dim.max(max_item_w).max(32),
+            base,
+            base.saturating_mul(2).min(8192),
+            base.saturating_mul(4).min(8192),
+            4096,
+            8192,
+        ];
+        let mut cands = Vec::new();
+        for &cw in &w_steps {
+            let cw = cw.clamp(max_item_w, 8192);
+            for &ch in &[
+                max_item_h.max(32),
+                min_dim.max(max_item_h).max(32),
+                cw,
+                cw.saturating_mul(2).min(8192),
+                4096,
+                8192,
+            ] {
+                let ch = ch.clamp(max_item_h, 8192);
+                if cw <= 8192 && ch <= 8192 {
+                    cands.push((cw, ch));
+                }
+            }
+        }
+        cands.sort_by_key(|&(w, h)| (w as u64) * (h as u64));
+        cands.dedup();
+        cands
     };
 
     let mut placement: Option<BinPlacement> = None;
 
     for &(cand_w, cand_h) in &candidate_sizes {
-        if cand_w * cand_h < total_area {
+        if (cand_w as u64) * (cand_h as u64) < total_area {
             continue;
         }
 
@@ -244,6 +272,28 @@ pub fn pack_project_atlas(
     };
 
     let scale = settings.scale.clamp(1, 8);
+    let raw_sw = (final_w as u64).saturating_mul(scale as u64);
+    let raw_sh = (final_h as u64).saturating_mul(scale as u64);
+    let (out_w, out_h) = if settings.power_of_two {
+        let pot_w = (raw_sw.min(u32::MAX as u64) as u32)
+            .checked_next_power_of_two()
+            .unwrap_or(u32::MAX) as u64;
+        let pot_h = (raw_sh.min(u32::MAX as u64) as u32)
+            .checked_next_power_of_two()
+            .unwrap_or(u32::MAX) as u64;
+        (pot_w, pot_h)
+    } else {
+        (raw_sw, raw_sh)
+    };
+    if out_w > 8192 || out_h > 8192 {
+        return Err(format!(
+            "Scaled atlas dimensions ({}x{}) exceed 8192x8192 limit",
+            out_w, out_h
+        ));
+    }
+    let out_w = out_w as u32;
+    let out_h = out_h as u32;
+
     let mut packed_img = RgbaImage::from_pixel(final_w, final_h, Rgba([0, 0, 0, 0]));
     let mut rects = Vec::with_capacity(items.len());
     let mut used_pixel_area = 0u64;
@@ -282,13 +332,15 @@ pub fn pack_project_atlas(
     // Sort rects back to frame_index order for predictable output
     rects.sort_by_key(|r| r.frame_index);
 
-    let efficiency = ((used_pixel_area as f64) / ((final_w as f64) * (final_h as f64)) * 100.0) as f32;
+    let efficiency = ((used_pixel_area as f64) * ((scale as f64) * (scale as f64))
+        / ((out_w as f64) * (out_h as f64))
+        * 100.0) as f32;
 
-    // Apply scale if requested
-    let output_img = if scale > 1 {
+    // Apply scale (and POT sheet rounding if requested)
+    let output_img = if scale > 1 || out_w != final_w || out_h != final_h {
         let sw = final_w * scale;
         let sh = final_h * scale;
-        let mut scaled_img = RgbaImage::new(sw, sh);
+        let mut scaled_img = RgbaImage::from_pixel(out_w, out_h, Rgba([0, 0, 0, 0]));
         for y in 0..sh {
             let sy = y / scale;
             for x in 0..sw {
@@ -303,10 +355,11 @@ pub fn pack_project_atlas(
 
     Ok(PackedAtlasResult {
         atlas_image: output_img,
-        width: final_w * scale,
-        height: final_h * scale,
+        width: out_w,
+        height: out_h,
         rects,
         efficiency,
+        scale,
     })
 }
 
@@ -318,6 +371,8 @@ pub fn encode_packed_atlas_json(
 ) -> String {
     let fps = project.metadata.fps.max(1);
     let base_duration_ms = (1000.0 / fps as f64).round() as u64;
+    let scale = result.scale.max(1);
+    let s_i32 = scale as i32;
 
     let mut frames_arr = Vec::new();
     for r in &result.rects {
@@ -337,8 +392,8 @@ pub fn encode_packed_atlas_json(
             action_points_obj.insert(
                 ap.name.clone(),
                 serde_json::json!({
-                    "x": ax,
-                    "y": ay
+                    "x": ax * s_i32,
+                    "y": ay * s_i32
                 }),
             );
         }
@@ -360,8 +415,8 @@ pub fn encode_packed_atlas_json(
                 "y": norm_pivot_y
             },
             "origin": {
-                "x": project.metadata.pivot.origin_x,
-                "y": project.metadata.pivot.origin_y
+                "x": project.metadata.pivot.origin_x * s_i32,
+                "y": project.metadata.pivot.origin_y * s_i32
             },
             "actionPoints": action_points_obj,
             "duration": duration_ms
@@ -378,7 +433,7 @@ pub fn encode_packed_atlas_json(
         }));
     }
 
-    let (layers, slices) = crate::io::export::build_aseprite_meta_layers_and_slices(project, 1);
+    let (layers, slices) = crate::io::export::build_aseprite_meta_layers_and_slices(project, scale);
 
     let out = serde_json::json!({
         "frames": frames_arr,
@@ -388,7 +443,7 @@ pub fn encode_packed_atlas_json(
             "image": image_filename,
             "format": "RGBA8888",
             "size": { "w": result.width, "h": result.height },
-            "scale": "1",
+            "scale": scale.to_string(),
             "frameTags": frame_tags,
             "layers": layers,
             "slices": slices
@@ -460,5 +515,36 @@ mod tests {
         let result = pack_project_atlas(&proj, &PackerSettings::default()).expect("Packing failed");
         assert_eq!(result.rects[0].width, 6);
         assert_eq!(result.rects[0].height, 6);
+    }
+
+    #[test]
+    fn test_pack_project_atlas_non_pot_elongated_and_scaled_json() {
+        let mut meta = ProjectMetadata::new_config("wide".to_string(), 512, 8, 1, 1, None);
+        meta.pivot.origin_x = 256;
+        meta.pivot.origin_y = 8;
+        let mut proj = Project::new(meta);
+        proj.atlas_rgba.put_pixel(0, 0, Rgba([255, 0, 0, 255]));
+        proj.atlas_rgba.put_pixel(511, 7, Rgba([0, 255, 0, 255]));
+        let ap_idx = proj.add_action_point("tip", 10, 4, [255, 255, 0, 255]);
+        proj.set_frame_action_point(0, ap_idx, 10, 4);
+
+        let settings = PackerSettings {
+            padding: 0,
+            trim: true,
+            power_of_two: false,
+            scale: 2,
+        };
+        let result = pack_project_atlas(&proj, &settings).expect("Elongated sprite must pack");
+        assert_eq!(result.scale, 2);
+        assert_eq!(result.width, 1024);
+        assert_eq!(result.height, 16);
+
+        let json_str = encode_packed_atlas_json(&result, &proj, "wide_2x.png");
+        let parsed: serde_json::Value = serde_json::from_str(&json_str).expect("valid json");
+        assert_eq!(parsed["meta"]["scale"], "2");
+        assert_eq!(parsed["frames"][0]["origin"]["x"], 512);
+        assert_eq!(parsed["frames"][0]["origin"]["y"], 16);
+        assert_eq!(parsed["frames"][0]["actionPoints"]["tip"]["x"], 20);
+        assert_eq!(parsed["frames"][0]["actionPoints"]["tip"]["y"], 8);
     }
 }
