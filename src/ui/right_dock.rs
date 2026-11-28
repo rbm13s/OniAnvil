@@ -650,30 +650,13 @@ pub fn show_right_dock(
                             Some(lim) => lim.to_string(),
                             None => i18n.tr("panel.palette.unlimited").to_string(),
                         };
-                        ui.horizontal(|ui| {
-                            ui.small(format!(
-                                "{} {}  •  {} {}",
-                                i18n.tr("panel.palette.colors_count"),
-                                count,
-                                i18n.tr("panel.palette.limit"),
-                                limit_str
-                            ));
-                            if count > 32 || preview.palette_expanded {
-                                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                    let toggle_label = if preview.palette_expanded {
-                                        format!("{FA_ARROW_UP} {}", i18n.tr("panel.palette.collapse"))
-                                    } else {
-                                        format!("{FA_ARROW_DOWN} {}", i18n.tr("panel.palette.expand"))
-                                    };
-                                    if ui
-                                        .add(egui::Button::new(toggle_label).small().truncate())
-                                        .clicked()
-                                    {
-                                        preview.palette_expanded = !preview.palette_expanded;
-                                    }
-                                });
-                            }
-                        });
+                        ui.small(format!(
+                            "{} {}  •  {} {}",
+                            i18n.tr("panel.palette.colors_count"),
+                            count,
+                            i18n.tr("panel.palette.limit"),
+                            limit_str
+                        ));
 
 
                         ui.add_space(2.0);
@@ -946,16 +929,38 @@ pub fn show_right_dock(
                                 } else if !ui.input(|i| i.pointer.any_down()) {
                                     preview.color_edit_in_progress = None;
                                 }
+                                let show_expand_btn = count > 32 || preview.palette_expanded;
+                                let del_w = if show_expand_btn {
+                                    (ui.available_width() * 0.5 - 2.0).max(40.0)
+                                } else {
+                                    ui.available_width().min(110.0)
+                                };
                                 if project.metadata.palette.colors.len() > 1
                                     && ui
                                         .add_sized(
-                                            [ui.available_width().min(110.0), 20.0],
+                                            [del_w, 20.0],
                                             egui::Button::new(format!("{FA_TRASH} {}", i18n.tr("panel.palette.del_slot"))).small().truncate(),
                                         )
                                         .on_hover_text(i18n.tr("tooltip.palette_del_slot"))
                                         .clicked()
                                 {
                                     actions.request_delete_palette_slot = Some((slot_idx, old_col));
+                                }
+                                if show_expand_btn {
+                                    let toggle_label = if preview.palette_expanded {
+                                        format!("{FA_ARROW_UP} {}", i18n.tr("panel.palette.collapse"))
+                                    } else {
+                                        format!("{FA_ARROW_DOWN} {}", i18n.tr("panel.palette.expand"))
+                                    };
+                                    if ui
+                                        .add_sized(
+                                            [ui.available_width().max(40.0), 20.0],
+                                            egui::Button::new(toggle_label).small().truncate(),
+                                        )
+                                        .clicked()
+                                    {
+                                        preview.palette_expanded = !preview.palette_expanded;
+                                    }
                                 }
 
                             });
