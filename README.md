@@ -295,7 +295,7 @@ OniAnvil includes 15 precision drawing, shape, selection, and metadata tools. Ic
 | **Dither Brush** | 🏁 | <kbd>D</kbd> | 1..32 px | No | Paints alternating checkerboard dither patterns between Foreground and Background colors without introducing extra palette entries. |
 | **Shading Brush** | 🌓 | <kbd>S</kbd> | 1..32 px | No | Incremental Dodge (lighten) and Burn (darken) shading based on active palette swatch ordering. |
 | **Rect Select** | ⬚ | <kbd>M</kbd> | N/A | No | Rectangular marquee selection with animated marching ants boundary. Supports Add (<kbd>Shift</kbd>), Subtract (<kbd>Alt</kbd>+<kbd>Shift</kbd> / RMB), and Intersect (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>). |
-| **Lasso Select** | ➰ | <kbd>Q</kbd> | N/A | No | Freehand polygon lasso using frame-clipped scanline even-odd polygon fill, guaranteeing solid selections across arbitrary and self-intersecting loops. Supports Add (<kbd>Shift</kbd>), Subtract (<kbd>Alt</kbd>+<kbd>Shift</kbd> / RMB), and Intersect (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>). |
+| **Lasso Select** | ➰ | <kbd>Q</kbd> | N/A | No | Freehand polygon lasso using frame-clipped scanline non-zero winding polygon fill, guaranteeing solid selections across arbitrary and self-intersecting loops. Supports Add (<kbd>Shift</kbd>), Subtract (<kbd>Alt</kbd>+<kbd>Shift</kbd> / RMB), and Intersect (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>). |
 | **Magic Wand** | 🪄 | <kbd>W</kbd> | N/A | No | Selects contiguous (or global) regions of matching color with adjustable tolerance threshold. Supports Add (<kbd>Shift</kbd>), Subtract (<kbd>Alt</kbd>+<kbd>Shift</kbd> / RMB), and Intersect (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>). |
 | **Pivot & Action** | 🎯 | <kbd>P</kbd> | N/A | No | Interactive canvas placement of Sprite Origin (`0..=fw`, `0..=fh`) and custom gameplay Action Points (`weapon`, `head`, `feet`, `hitbox`) exported to JSON metadata. |
 
@@ -354,7 +354,7 @@ Accelerate your workflow by tracing hand-drawn sketches or reference photographs
 ### 6. Precision Selection Suite & Marching Ants
 
 - **Animated Marching Ants**: Active selections display animated high-visibility dual-tone dashed perimeters.
-- **Scanline Polygon Lasso Selection**: Unlike naive exterior flood-fill rasterizers that stall or zero out on far out-of-bounds strokes, OniAnvil's lasso uses frame-clipped scanline even-odd polygon fill strictly inside the active frame bounds, guaranteeing solid selections across arbitrary and self-intersecting loops.
+- **Scanline Polygon Lasso Selection**: Unlike naive exterior flood-fill rasterizers that stall or zero out on far out-of-bounds strokes, OniAnvil's lasso uses frame-clipped scanline non-zero winding polygon fill strictly inside the active frame bounds, guaranteeing solid selections across arbitrary and self-intersecting loops.
 - **Selection Operations**: Expand, Contract, Border (with Circle, Square, and Diamond kernel shapes), Translate, Invert, Delete, Free Rotate, and System Clipboard Copy/Cut/Paste.
 - **Cross-Frame Copy & Paste**: Select regions on one frame, press <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd>, switch frames, and press <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>V</kbd> to paste at identical relative coordinates across any keyboard layout.
 

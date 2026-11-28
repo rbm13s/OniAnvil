@@ -264,8 +264,9 @@ impl SelectionMask {
             }
         }
 
-        // Scanline even-odd fill strictly over frame rows 0..ih (never allocates outside frame bounds).
-        let mut intersections = Vec::with_capacity(n);
+        // Scanline non-zero winding fill strictly over frame rows 0..ih (never allocates outside frame bounds).
+        // Non-zero winding keeps self-intersecting / overlapping loops solid without punching holes.
+        let mut intersections: Vec<(f64, i32)> = Vec::with_capacity(n);
         for y in 0..ih {
             let sy = y as f64 + 0.5;
             intersections.clear();
@@ -276,15 +277,20 @@ impl SelectionMask {
                 let y1f = y1 as f64;
                 if (y0f > sy) != (y1f > sy) {
                     let ix = x0 as f64 + (sy - y0f) * (x1 as f64 - x0 as f64) / (y1f - y0f);
-                    intersections.push(ix);
+                    let dir = if y1 > y0 { 1 } else { -1 };
+                    intersections.push((ix, dir));
                 }
             }
-            intersections.sort_by(|a, b| a.total_cmp(b));
-            for [xl, xr] in intersections.as_chunks::<2>().0 {
-                let start_x = ((xl - 0.5).ceil() as i32).max(0);
-                let end_x = ((xr - 0.5).floor() as i32).min(iw - 1);
-                for x in start_x..=end_x {
-                    pixels.insert((x, y));
+            intersections.sort_by(|a, b| a.0.total_cmp(&b.0));
+            let mut winding = 0i32;
+            for pair in intersections.windows(2) {
+                winding += pair[0].1;
+                if winding != 0 {
+                    let start_x = ((pair[0].0 - 0.5).ceil() as i32).max(0);
+                    let end_x = ((pair[1].0 - 0.5).floor() as i32).min(iw - 1);
+                    for x in start_x..=end_x {
+                        pixels.insert((x, y));
+                    }
                 }
             }
         }
