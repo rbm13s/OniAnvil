@@ -2276,9 +2276,12 @@ mod tests {
         let d_warm = color_dist_sq([240, 0, 0, 255], [220, 0, 0, 255]);
         let d_cool = color_dist_sq([0, 0, 240, 255], [0, 0, 220, 255]);
         assert!(d_warm > 200 * 2 && d_cool > 200 * 2);
-        assert_ne!(
-            color_dist_sq([240, 0, 0, 255], [220, 0, 20, 255]),
-            color_dist_sq([20, 0, 0, 255], [0, 0, 20, 255])
+        let d_low_r = color_dist_sq([20, 0, 0, 255], [0, 0, 0, 255]);
+        assert!(
+            d_warm > d_low_r,
+            "redmean weight must increase with r_mean ({} vs {})",
+            d_warm,
+            d_low_r
         );
 
         let mut src = RgbaImage::from_pixel(4, 4, Rgba([0, 0, 0, 0]));

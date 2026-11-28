@@ -3230,20 +3230,22 @@ mod tests {
 
         // Non-looping tag insert_inbetweens must not swallow transition into next tag
         let mut tmeta = ProjectMetadata::new_config("TagSplit".to_string(), 4, 4, 3, 3, None);
-        tmeta.tags.push(crate::model::frame::FrameTag {
-            name: "A".to_string(),
-            start_frame: 0,
-            end_frame: 1,
-            color: [255, 0, 0, 255],
-            direction: crate::model::frame::TagDirection::Forward,
-        });
-        tmeta.tags.push(crate::model::frame::FrameTag {
-            name: "B".to_string(),
-            start_frame: 2,
-            end_frame: 2,
-            color: [0, 255, 0, 255],
-            direction: crate::model::frame::TagDirection::Forward,
-        });
+        tmeta.tags = vec![
+            crate::model::frame::FrameTag {
+                name: "A".to_string(),
+                start_frame: 0,
+                end_frame: 1,
+                color: [255, 0, 0, 255],
+                direction: crate::model::frame::TagDirection::Forward,
+            },
+            crate::model::frame::FrameTag {
+                name: "B".to_string(),
+                start_frame: 2,
+                end_frame: 2,
+                color: [0, 255, 0, 255],
+                direction: crate::model::frame::TagDirection::Forward,
+            },
+        ];
         let mut tproj = Project::new(tmeta);
         let cfg = crate::model::inbetween::InbetweenConfig {
             frame_count: 1,
