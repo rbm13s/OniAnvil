@@ -45,6 +45,7 @@ pub enum CommandId {
     VisualHistory,
     ProceduralAnimations,
     SlashArc,
+    FireGenerator,
     NineSlicePreview,
     ExportAseprite,
     ExportGodotTres,
@@ -79,6 +80,7 @@ impl CommandId {
         (CommandId::VisualHistory, "menu.edit.visual_history", "Ctrl+Alt+H"),
         (CommandId::ProceduralAnimations, "menu.project.proc_anim", ""),
         (CommandId::SlashArc, "menu.project.slash_arc", ""),
+        (CommandId::FireGenerator, "menu.project.fire_gen", ""),
         (CommandId::NineSlicePreview, "menu.project.nine_slice", ""),
         (CommandId::ExportAseprite, "menu.file.export_aseprite", ""),
         (CommandId::ExportGodotTres, "menu.file.export_godot_tres", ""),
@@ -511,7 +513,7 @@ pub struct ProcAnimApplyAction {
     pub append_after_current: bool,
 }
 
-fn palette_fingerprint(palette: &[[u8; 4]]) -> u64 {
+pub(crate) fn palette_fingerprint(palette: &[[u8; 4]]) -> u64 {
     let mut hash = palette.len() as u64;
     for &c in palette {
         let v = u32::from_le_bytes(c) as u64;
@@ -1349,7 +1351,7 @@ pub fn extract_frame_from_project(project: &Project, frame_idx: usize) -> RgbaIm
     frame
 }
 
-fn extract_all_frames(project: &Project) -> Vec<RgbaImage> {
+pub(crate) fn extract_all_frames(project: &Project) -> Vec<RgbaImage> {
     let count = project.metadata.frame_count.max(1) as usize;
     let comp = project.composited_atlas_rgba();
     let fw = project.metadata.frame_width.max(1);
@@ -1372,7 +1374,7 @@ fn extract_all_frames(project: &Project) -> Vec<RgbaImage> {
     out
 }
 
-fn update_nearest_texture(
+pub(crate) fn update_nearest_texture(
     ctx: &Context,
     handle: &mut Option<TextureHandle>,
     name: &str,
@@ -1386,7 +1388,7 @@ fn update_nearest_texture(
     }
 }
 
-fn draw_fitted_texture(painter: &egui::Painter, bounds: Rect, tex: &TextureHandle) -> Rect {
+pub(crate) fn draw_fitted_texture(painter: &egui::Painter, bounds: Rect, tex: &TextureHandle) -> Rect {
     let sz = tex.size_vec2();
     let scale = (bounds.width() / sz.x.max(1.0))
         .min(bounds.height() / sz.y.max(1.0))

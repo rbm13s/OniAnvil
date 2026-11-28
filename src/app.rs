@@ -39,6 +39,7 @@ use crate::ui::modals::{
 };
 use crate::model::sketch::BakePaletteSource;
 use crate::tools::selection::SelectionModifyShape;
+use crate::ui::fire_modal::FireGenModalState;
 use crate::ui::phase1_modals::{
     CommandId, CommandPaletteState, FullscreenPreviewModalState, NineSliceModalState,
     OffsetWrapModalState, ProcAnimModalState, SlashArcModalState, VisualHistoryModalState,
@@ -121,6 +122,7 @@ pub struct OniAnvilApp {
     pub fullscreen_preview_modal: FullscreenPreviewModalState,
     pub proc_anim_modal: ProcAnimModalState,
     pub slash_arc_modal: SlashArcModalState,
+    pub fire_gen_modal: FireGenModalState,
     pub nine_slice_modal: NineSliceModalState,
     pub pending_after_save: Option<PendingAfterSave>,
     pub pending_delete_doc_id: Option<u64>,
@@ -219,6 +221,7 @@ impl OniAnvilApp {
             fullscreen_preview_modal: FullscreenPreviewModalState::default(),
             proc_anim_modal: ProcAnimModalState::default(),
             slash_arc_modal: SlashArcModalState::default(),
+            fire_gen_modal: FireGenModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -731,6 +734,90 @@ impl OniAnvilApp {
         }
     }
 
+    fn apply_generated_frames_to_new_layer(
+        &mut self,
+        layer_name: &str,
+        generated: Vec<image::RgbaImage>,
+    ) {
+        if generated.is_empty() {
+            return;
+        }
+        if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            let snap = doc.current_snapshot();
+            let prev_count = doc.project.metadata.frame_count.max(1) as usize;
+            let fw = doc.project.metadata.frame_width.max(1);
+            let fh = doc.project.metadata.frame_height.max(1);
+            let target_count = generated.len();
+
+            doc.project.ensure_layers_initialized();
+            doc.project.sync_active_layer();
+
+            if target_count != prev_count {
+                let mut resized_layers = Vec::with_capacity(doc.project.metadata.layers.len());
+                for layer in &doc.project.metadata.layers {
+                    if let Some(src_atlas) = &layer.layer_rgba {
+                        let mut frames = Vec::with_capacity(target_count);
+                        for f_idx in 0..target_count {
+                            let mut f_img = image::RgbaImage::new(fw, fh);
+                            if f_idx < prev_count {
+                                let (ox, oy) = doc.project.metadata.frame_origin(f_idx);
+                                for y in 0..fh {
+                                    for x in 0..fw {
+                                        let ax = ox + x;
+                                        let ay = oy + y;
+                                        if ax < src_atlas.width() && ay < src_atlas.height() {
+                                            f_img.put_pixel(x, y, *src_atlas.get_pixel(ax, ay));
+                                        }
+                                    }
+                                }
+                            }
+                            frames.push(f_img);
+                        }
+                        resized_layers.push(frames);
+                    } else {
+                        resized_layers.push(Vec::new());
+                    }
+                }
+                doc.project.metadata.frame_count = target_count as u32;
+                let cols = doc.project.metadata.columns.max(1);
+                doc.project.metadata.rows = (target_count as u32).div_ceil(cols).max(1);
+                let packed_layers: Vec<Option<image::RgbaImage>> = resized_layers
+                    .iter()
+                    .map(|l_frames| {
+                        if l_frames.is_empty() {
+                            None
+                        } else {
+                            Some(doc.project.pack_frames_into_atlas(l_frames))
+                        }
+                    })
+                    .collect();
+                for (layer, packed) in doc.project.metadata.layers.iter_mut().zip(packed_layers) {
+                    if let Some(atlas) = packed {
+                        layer.layer_rgba = Some(atlas);
+                    }
+                }
+            }
+
+            doc.project.add_layer(layer_name.to_string());
+            doc.project.rebuild_atlas_from_frames(&generated);
+            doc.history.push(snap);
+            doc.project.has_unsaved_changes = true;
+            doc.project.canvas_dirty = true;
+            doc.project.layers_dirty = true;
+            self.status_key = "app.status.filter_applied";
+        }
+    }
+
+    fn open_fire_gen_for_active_doc(&mut self) {
+        if let Some(doc) = self.documents.get(self.active_doc_idx) {
+            self.fire_gen_modal.open_fresh(
+                doc.project.metadata.frame_count.max(1) as usize,
+                doc.project.metadata.frame_width,
+                doc.project.metadata.frame_height,
+            );
+        }
+    }
+
     fn apply_layout_preset(&mut self, preset: WorkspaceLayoutPreset) {
         match preset {
             WorkspaceLayoutPreset::Default => {
@@ -815,6 +902,7 @@ impl OniAnvilApp {
                     .unwrap_or(1);
                 self.slash_arc_modal.open_fresh(fc);
             }
+            CommandId::FireGenerator => self.open_fire_gen_for_active_doc(),
             CommandId::NineSlicePreview => {
                 if let Some(doc) = self.documents.get(self.active_doc_idx) {
                     self.nine_slice_modal
@@ -1457,6 +1545,7 @@ impl OniAnvilApp {
             || self.fullscreen_preview_modal.open
             || self.proc_anim_modal.open
             || self.slash_arc_modal.open
+            || self.fire_gen_modal.open
             || self.nine_slice_modal.open
             || self.show_about_modal
             || self.show_hotkeys_modal
@@ -2832,6 +2921,9 @@ impl eframe::App for OniAnvilApp {
                 .unwrap_or(1);
             self.slash_arc_modal.open_fresh(fc);
         }
+        if top_actions.open_fire_gen_modal {
+            self.open_fire_gen_for_active_doc();
+        }
         if top_actions.open_nine_slice_modal {
             if let Some(doc) = self.documents.get(self.active_doc_idx) {
                 self.nine_slice_modal
@@ -3740,6 +3832,19 @@ impl eframe::App for OniAnvilApp {
             self.apply_generated_frames_to_doc(frames, append);
         }
 
+        let fire_action = if let Some(doc) = self.documents.get(self.active_doc_idx) {
+            self.fire_gen_modal.show(ctx, &self.i18n, &doc.project, Some(&mut self.settings))
+        } else {
+            None
+        };
+        if let Some(action) = fire_action {
+            if action.bake_to_new_layer {
+                self.apply_generated_frames_to_new_layer("Fire VFX", action.frames);
+            } else {
+                self.apply_generated_frames_to_doc(action.frames, action.append_after_current);
+            }
+        }
+
         // Handle live preview or cancel restoration for FX modals
         let any_fx_modal_open_after = self.replace_color_modal.open
             || self.color_adjust_modal.open
@@ -4554,6 +4659,7 @@ mod tests {
             fullscreen_preview_modal: FullscreenPreviewModalState::default(),
             proc_anim_modal: ProcAnimModalState::default(),
             slash_arc_modal: SlashArcModalState::default(),
+            fire_gen_modal: FireGenModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -4667,6 +4773,7 @@ mod tests {
             fullscreen_preview_modal: FullscreenPreviewModalState::default(),
             proc_anim_modal: ProcAnimModalState::default(),
             slash_arc_modal: SlashArcModalState::default(),
+            fire_gen_modal: FireGenModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -4787,6 +4894,7 @@ mod tests {
             fullscreen_preview_modal: FullscreenPreviewModalState::default(),
             proc_anim_modal: ProcAnimModalState::default(),
             slash_arc_modal: SlashArcModalState::default(),
+            fire_gen_modal: FireGenModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -4897,6 +5005,7 @@ mod tests {
             fullscreen_preview_modal: FullscreenPreviewModalState::default(),
             proc_anim_modal: ProcAnimModalState::default(),
             slash_arc_modal: SlashArcModalState::default(),
+            fire_gen_modal: FireGenModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -5014,6 +5123,7 @@ mod tests {
             fullscreen_preview_modal: FullscreenPreviewModalState::default(),
             proc_anim_modal: ProcAnimModalState::default(),
             slash_arc_modal: SlashArcModalState::default(),
+            fire_gen_modal: FireGenModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,

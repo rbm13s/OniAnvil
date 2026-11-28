@@ -58,6 +58,7 @@ pub const FA_EXPORT: &str = "\u{f56e}";
 pub const FA_PALETTE: &str = "\u{f53f}";
 pub const FA_SLIDERS: &str = "\u{f1de}";
 pub const FA_BAKE: &str = "\u{f06d}";
+pub const FA_FIRE: &str = FA_BAKE;
 pub const FA_RESET: &str = "\u{f2ea}";
 pub const FA_FOLDER: &str = "\u{f07c}";
 pub const FA_SAVE: &str = "\u{f0c7}";

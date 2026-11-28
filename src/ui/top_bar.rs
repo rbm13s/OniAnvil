@@ -78,6 +78,7 @@ pub struct TopBarActions {
     pub open_fullscreen_preview: bool,
     pub open_proc_anim_modal: bool,
     pub open_slash_arc_modal: bool,
+    pub open_fire_gen_modal: bool,
     pub open_nine_slice_modal: bool,
     pub apply_layout_preset: Option<WorkspaceLayoutPreset>,
     pub language_changed: Option<Language>,
@@ -864,6 +865,16 @@ pub fn show_top_bars(
                     .clicked()
                 {
                     actions.open_slash_arc_modal = true;
+                    ui.close();
+                }
+                if ui
+                    .add_enabled(
+                        has_doc,
+                        egui::Button::new(format!("{FA_FIRE} {}", i18n.tr("menu.project.fire_gen"))),
+                    )
+                    .clicked()
+                {
+                    actions.open_fire_gen_modal = true;
                     ui.close();
                 }
                 if ui

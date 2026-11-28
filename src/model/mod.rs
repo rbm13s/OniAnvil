@@ -7,3 +7,4 @@ pub mod sketch;
 
 pub mod inbetween;
 pub mod proc_anim;
+pub mod fire_gen;

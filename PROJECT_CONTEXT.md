@@ -680,7 +680,9 @@ Overhaul of the theme selector in `src/theme.rs` and `src/ui/top_bar.rs`:
 - [x] **Interactive 9-Slice Live Stretch Preview:**
   - Visual margin guides with live stretched UI preview (`target_w × target_h`) and 1-click JSON metadata copy.
 - [x] **Slash Arc Tool (Headline Feature):**
-  - Interactive 3-point Bézier weapon/magic swing arc (`p0`, `p1`, `p2`) with configurable width, trail length, gradient presets, Bayer dither alpha, optional outline, animated preview, and 1-click frame baking.
+  - Interactive 3-point Bézier weapon/magic swing arc (`p0`, `p1`, `p2`) with configurable width, trail length, gradient presets (with visual gradient swatches), Bayer dither alpha, optional outline, optional sync across existing frames, active-palette quantization, animated preview, and 1-click frame baking.
+- [x] **Fire / VFX Loop Generator (`src/model/fire_gen.rs`, `src/ui/fire_modal.rs`):**
+  - Seamless periodic tileable-noise pixel-art fire, embers, and smoke generator with interactive preview handles (origin + burn direction/length), emitter shapes (`Point`, `Line`, `Circle`), 8 visual presets, configurable width/length/taper/wind/turbulence/flicker/speed/seed, Bayer 4×4 / Checker dithering, 1px outline, active-palette quantization, per-frame Action Point tracking, existing-frame sync, and 1-click bake to current or dedicated new layer (`Fire VFX`).
 
 ### 18.2. Phase 2 — v1.5.0+ Artist Pro Tools, Formats & Advanced Procedural FX
 - [ ] **Configurable Hotkeys (`Configure Hotkeys`):**
