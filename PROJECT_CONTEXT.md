@@ -651,3 +651,59 @@ Overhaul of the theme selector in `src/theme.rs` and `src/ui/top_bar.rs`:
   - Fixed multi-layer Eyedropper compositing, `Alt+Shift` Lasso Subtract, pointer capture outside canvas bounds, clipboard cut/paste/non-pixel text safety, Cyrillic `physical_key` hotkeys, `Recovery` `Esc` safety, `ColorPicker` external sync, WASM `localStorage` Base64 quota guard, and added `app.status.copied`/`app.status.pasted` across all 37 locales.
 - **Stage 4 Performance, Minor Fixes & CI (`63c466c`):**
   - Added Marching Ants viewport culling (`overlays.rs`), `128 MB` `HistoryStack` memory cap (`command.rs`), `O(1)` `HashMap` palette swaps, async desktop autosave layer encoding, cached desktop system fonts (`OnceLock`), genuine void-and-cluster `BLUE_NOISE_8X8`, one-shot startup min-window sizing, stable `CollapsingHeader` `.id_salt`s, checked `.ttc` parser math, synced `cat_walk.onianvil.json`, and `wasm32` Clippy gating in `.github/workflows/build.yml`.
+
+---
+
+## 18. Planned Roadmap — v1.4.0+ Procedural Animation & Game-Dev FX Suite
+
+*Status: Planned (implementation scheduled to start next week).*
+
+### 18.1. Phase 1 — v1.4.0 Core Workflow, UX & 1-Click Animation Generators
+- [ ] **Seamless Tiling Preview (`3×3`, Horizontal, Vertical), Wrap-Around Drawing & `Offset with Wrap`:**
+  - Viewport-level wrapped tile rendering in `src/canvas/renderer.rs`, wrap-around brush/tool painting across frame edges, and cyclic `Offset with Wrap` shifting so artists can paint seamless tilesets and backgrounds live.
+- [ ] **8-Way Diagonal Symmetry (`╲`/`╱`) & Flip View Horizontally (`Alt+F`):**
+  - Extend `SymmetryAxis` with combinable diagonal axes for radial symmetry (runes, shields, ornaments) and add a non-destructive viewport-only `Flip View Horizontally` (`Alt+F`) proportion check.
+- [ ] **Command Palette (`Ctrl+K`), Visual History Panel (`Ctrl+Alt+H`) & Precision Helpers:**
+  - Quick-search command palette in `egui` to invoke any editor action, filter, or modal by name.
+  - Visual History stack browser (`Ctrl+Alt+H`) allowing 1-click jumps to any undo/redo step.
+  - Quick selection & layout helpers: `Select layer content`, `Select primary color`, and toggleable `Rulers` / `Guides` with grid/guide snapping.
+- [ ] **Batch Outline & Stray-Pixel Cleanup:**
+  - Extend the existing Outline FX (`src/tools/fill.rs`, `src/ui/modals.rs`) with interactive click-to-outline and batch application across all animation frames or a selected tag.
+  - Add 1-click stray-pixel cleanup (isolated 1px outlier removal) per frame or across the timeline.
+- [ ] **1-Click Procedural Sprite Animation Generators (baked directly into atlas frames with full Undo):**
+  - *Palette Colour Cycling:* Cyclically shift selected palette index ranges across generated loop frames (lava, water, glowing runes).
+  - *Auto-Idle (Breathing):* Subtle vertical torso/head breathing cycle preserving grounded feet.
+  - *Hit Effect (Flash + Shake):* Configurable hit-flash color/alpha and directional pixel shake sequence.
+  - *Afterimage Trail:* Motion ghosting / dithered trail frames for dashes and attacks.
+  - *Ground Shadow:* Automatic contact shadow ellipse beneath sprite silhouettes across all frames.
+- [ ] **Interactive 9-Slice Live Stretch Preview:**
+  - Draggable slice guides with live arbitrary-dimension UI stretch preview and slice metadata export.
+- [ ] **Slash Arc Tool (Headline Feature):**
+  - Interactive 3-point Bézier weapon/magic swing arc (start, bend, tip) with configurable width, trail length, gradient/palette color ramp, dithered transparency, optional outline, and 1-click baking into atlas frames.
+
+### 18.2. Phase 2 — v1.5.0+ Artist Pro Tools, Formats & Advanced Procedural FX
+- [ ] **16 Layer Blend Modes, Clipping Masks (`Clip to layer below`) & Layer Groups:**
+  - Full compositor support for 16 blend modes (`Multiply`, `Screen`, `Overlay`, `Darken`, `Lighten`, `Dodge`, `Burn`, `Hard Light`, `Soft Light`, `Difference`, `Exclusion`, `Hue`, `Saturation`, `Color`, `Luminosity`), clipping masks, and hierarchical layer groups, wired into `.aseprite` and JSON exports.
+- [ ] **Binary `.aseprite` File Import:**
+  - Decode standalone `.ase` / `.aseprite` projects (layers, frames, tags, palettes, slices, cels) alongside existing binary export for seamless migration.
+- [ ] **Smart Atlas Packing & Extended Export Formats:**
+  - Packing options for `Store identical frames once` (frame deduplication) and `Skip empty frames`.
+  - Per-tag / per-layer / per-slice batch export plus `APNG`, `.ico` / `.cur`, and numbered PNG sequence `.zip` exports.
+- [ ] **Additional Brushes & Color Adjustments:**
+  - New brush/FX tools (`Spray`, `Smudge`, `Scatter`), pointer stroke stabilizer, and named tool-setting presets.
+  - Non-destructive / previewed color and pixel filters: `Curves`, `Posterize`, `Desaturate`, and `Despeckle`.
+- [ ] **Cloth Physics FX (`Cloth → Loop Frames`):**
+  - Presets (`Cape`, `Flag`, `Banner`, `Hair`, `Skirt`), interactive pin placement, wind/wave/gust parameters, fold shading, and seamless loop baking (`4/6/8/12/16` frames).
+- [ ] **2.5D Light & Texture Engine:**
+  - Paintable depth/relief/tilt map (`Raised`, `Flat`, `Deep`, `Glow`, `Tilt`), up to 4 colored lights quantized strictly to the active palette, procedural relief textures, and animated light-loop baking to spritesheet.
+- [ ] **Sprite-Colliding Physics Particle Generator:**
+  - Multi-emitter presets (fire, smoke, sparks, rain with splashes, snow sticking to sprite silhouettes, magic, loot) with sprite/floor collision, dither transparency, palette snapping, and seamless loop baking.
+- [ ] **Styled Pixel Text:**
+  - Reorderable effect stack (`Gradient → Light/Relief → Outline → Glow`) with game-UI material presets (`Gold`, `Steel`, `Stone`, `Blood`, `Ice`) for logos and HUD titles.
+
+### 18.3. Phase 3 — Strategic Ecosystem & Architecture (v1.6.0+ / v2.0.0)
+- [ ] **Built-in Desktop MCP Server:**
+  - Embedded Model Context Protocol server in desktop builds enabling AI coding/art agents to inspect and automate open projects, layers, frames, palettes, and pixels safely.
+- [ ] **Full Tilemap / Tileset Layer Workflow:**
+  - Convert pixel layers to tilemaps and back, toggle `Pixels / Tiles` editing modes, flip/rotate tile brushes (`H`/`V`/`90°`), and optimize tilesets via `Merge duplicate tiles` and `Remove unused tiles`.
+
