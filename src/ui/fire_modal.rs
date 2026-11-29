@@ -12,7 +12,7 @@ use crate::theme::{FA_CLOSE, FA_FIRE, FA_PAUSE, FA_PLAY};
 use crate::ui::color_picker::modern_color_picker_button;
 use crate::ui::phase1_modals::{
     draw_fitted_texture, draw_gradient_preset_item, extract_all_frames,
-    extract_frame_from_project, palette_fingerprint, update_nearest_texture,
+    extract_frame_from_project, fit_texture_rect, palette_fingerprint, update_nearest_texture,
 };
 use egui::{Color32, Context, Pos2, RichText, Sense, Stroke, TextureHandle, Vec2, Window};
 use image::RgbaImage;
@@ -47,6 +47,7 @@ struct FireGenSig {
     frame_count: usize,
     seed: u32,
     preview_over_sprite: bool,
+    allow_transparency: bool,
     sync_with_frames: bool,
     project_frame_count: usize,
     active_frame: usize,
@@ -57,6 +58,7 @@ struct FireGenSig {
 
 pub struct FireGenModalState {
     pub open: bool,
+    pub selected_preset: Option<FirePreset>,
     pub config: FireGenConfig,
     pub outline_enabled: bool,
     pub outline_color: [u8; 4],
@@ -80,6 +82,7 @@ impl Default for FireGenModalState {
     fn default() -> Self {
         Self {
             open: false,
+            selected_preset: None,
             config: FireGenConfig::default(),
             outline_enabled: false,
             outline_color: [20, 18, 29, 255],
@@ -174,6 +177,7 @@ impl FireGenModalState {
             frame_count: self.config.frame_count,
             seed: self.config.seed,
             preview_over_sprite,
+            allow_transparency: self.config.allow_transparency,
             sync_with_frames: effective_sync,
             project_frame_count,
             active_frame: project.active_frame,
@@ -293,12 +297,13 @@ impl FireGenModalState {
                     cols[0].vertical(|ui| {
                         let canvas_sz = Vec2::splat(236.0);
                         let (rect, resp) = ui.allocate_exact_size(canvas_sz, Sense::click_and_drag());
-                        draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
-                        let draw_rect = rect.shrink(8.0);
                         let img_rect = if let Some(tex) = &self.texture {
-                            draw_fitted_texture(ui.painter(), draw_rect, tex)
+                            let r = fit_texture_rect(rect, tex);
+                            draw_preview_background(ui.painter(), r, bg.0, bg.1, 10.0);
+                            draw_fitted_texture(ui.painter(), r, tex)
                         } else {
-                            draw_rect
+                            draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
+                            rect
                         };
 
                         let manual_orig = self.follow_action_point.is_none();
@@ -315,14 +320,15 @@ impl FireGenModalState {
                                 orig_pos.y + rad.sin() * self.config.flame_length * scale_y,
                             );
 
-                            ui.painter().line_segment(
+                            let ov = ui.painter().with_clip_rect(img_rect);
+                            ov.line_segment(
                                 [orig_pos, tip_pos],
                                 Stroke::new(1.5, Color32::from_rgba_unmultiplied(120, 220, 255, 160)),
                             );
-                            ui.painter().circle_filled(orig_pos, 5.5, Color32::from_rgb(255, 185, 65));
-                            ui.painter().circle_stroke(orig_pos, 5.5, Stroke::new(1.5, Color32::BLACK));
-                            ui.painter().circle_filled(tip_pos, 5.0, Color32::from_rgb(85, 220, 255));
-                            ui.painter().circle_stroke(tip_pos, 5.0, Stroke::new(1.5, Color32::BLACK));
+                            ov.circle_filled(orig_pos, 5.5, Color32::from_rgb(255, 185, 65));
+                            ov.circle_stroke(orig_pos, 5.5, Stroke::new(1.5, Color32::BLACK));
+                            ov.circle_filled(tip_pos, 5.0, Color32::from_rgb(85, 220, 255));
+                            ov.circle_stroke(tip_pos, 5.0, Stroke::new(1.5, Color32::BLACK));
 
                             if !ui.input(|i| i.pointer.button_down(egui::PointerButton::Primary)) {
                                 self.dragging_handle = None;
@@ -377,8 +383,12 @@ impl FireGenModalState {
                             .show(ui, |ui| {
                                 ui.horizontal(|ui| {
                                     ui.label(i18n.tr("panel.palette.preset"));
+                                    let preset_text = self
+                                        .selected_preset
+                                        .map(|p| i18n.tr(p.label_key()))
+                                        .unwrap_or_else(|| i18n.tr("modal.fire_gen.choose_preset"));
                                     egui::ComboBox::from_id_salt("fire_gen_preset")
-                                        .selected_text(i18n.tr("modal.fire_gen.choose_preset"))
+                                        .selected_text(preset_text)
                                         .width(175.0)
                                         .show_ui(ui, |ui| {
                                             for &preset in FirePreset::ALL {
@@ -388,8 +398,10 @@ impl FireGenModalState {
                                                     i18n.tr(preset.label_key()),
                                                     c0,
                                                     c1,
+                                                    self.selected_preset == Some(preset),
                                                 ) {
                                                     preset.apply_to(&mut self.config);
+                                                    self.selected_preset = Some(preset);
                                                 }
                                             }
                                         });
@@ -482,6 +494,7 @@ impl FireGenModalState {
                                     });
                                 }
 
+                                ui.checkbox(&mut self.config.allow_transparency, i18n.tr("modal.fire_gen.transparency"));
                                 ui.checkbox(&mut self.bake_to_new_layer, i18n.tr("modal.fire_gen.new_layer"));
                                 ui.add_enabled(
                                     !self.bake_to_new_layer,

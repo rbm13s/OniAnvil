@@ -394,6 +394,7 @@
   "modal.fire_gen.speed": "Rychlost cyklů",
   "modal.fire_gen.taper": "Zúžení",
   "modal.fire_gen.title": "Generátor ohně / VFX",
+  "modal.fire_gen.transparency": "Průhlednost",
   "modal.fire_gen.turbulence": "Turbulence",
   "modal.fire_gen.width": "Šířka (px)",
   "modal.fire_gen.wind": "Vítr",

@@ -228,6 +228,7 @@ pub struct FireGenConfig {
     pub frame_count: usize,
     pub seed: u32,
     pub composite_over_sprite: bool,
+    pub allow_transparency: bool,
 }
 
 impl Default for FireGenConfig {
@@ -254,6 +255,7 @@ impl Default for FireGenConfig {
             frame_count: 8,
             seed: 42,
             composite_over_sprite: true,
+            allow_transparency: true,
         }
     }
 }
@@ -454,8 +456,11 @@ pub fn render_fire_step(
                 None
             };
 
-            if let Some(col) = pixel_col {
+            if let Some(mut col) = pixel_col {
                 if col[3] > 0 {
+                    if !cfg.allow_transparency {
+                        col[3] = 255;
+                    }
                     fx_buf.put_pixel(px, py, Rgba(col));
                     fx_mask.insert((px as i32, py as i32));
                 }
@@ -482,32 +487,42 @@ pub fn render_fire_step(
         let ex = (ox + dir[0] * e_along + perp[0] * e_across).round() as i32;
         let ey = (oy + dir[1] * e_along + perp[1] * e_across).round() as i32;
         if ex >= 0 && ey >= 0 && ex < w as i32 && ey < h as i32 && !fx_mask.contains(&(ex, ey)) {
-            let col = if prog < 0.42 {
+            let mut col = if prog < 0.42 {
                 cfg.core_color
             } else if prog < 0.72 {
                 cfg.mid_color
             } else {
                 cfg.outer_color
             };
-            fx_buf.put_pixel(ex as u32, ey as u32, Rgba(col));
-            fx_mask.insert((ex, ey));
+            if col[3] > 0 {
+                if !cfg.allow_transparency {
+                    col[3] = 255;
+                }
+                fx_buf.put_pixel(ex as u32, ey as u32, Rgba(col));
+                fx_mask.insert((ex, ey));
+            }
         }
     }
 
     // Optional 1px crisp pixel outline
-    if let Some(ol_col) = cfg.outline_color {
-        let ol_rgba = Rgba(ol_col);
-        for &(px, py) in &fx_mask {
-            for (ox_i, oy_i) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
-                let nx = px + ox_i;
-                let ny = py + oy_i;
-                if nx >= 0
-                    && ny >= 0
-                    && nx < w as i32
-                    && ny < h as i32
-                    && !fx_mask.contains(&(nx, ny))
-                {
-                    fx_buf.put_pixel(nx as u32, ny as u32, ol_rgba);
+    if let Some(mut ol_col) = cfg.outline_color {
+        if ol_col[3] > 0 {
+            if !cfg.allow_transparency {
+                ol_col[3] = 255;
+            }
+            let ol_rgba = Rgba(ol_col);
+            for &(px, py) in &fx_mask {
+                for (ox_i, oy_i) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
+                    let nx = px + ox_i;
+                    let ny = py + oy_i;
+                    if nx >= 0
+                        && ny >= 0
+                        && nx < w as i32
+                        && ny < h as i32
+                        && !fx_mask.contains(&(nx, ny))
+                    {
+                        fx_buf.put_pixel(nx as u32, ny as u32, ol_rgba);
+                    }
                 }
             }
         }
@@ -705,5 +720,26 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn test_fire_gen_opaque_mode_has_no_semitransparent_pixels() {
+        let src = RgbaImage::from_pixel(32, 32, Rgba([0, 0, 0, 0]));
+        let mut cfg = FireGenConfig::default();
+        FirePreset::SmokePlume.apply_to(&mut cfg);
+        cfg.composite_over_sprite = false;
+        cfg.allow_transparency = false;
+        let frames = generate_fire_frames(&src, &cfg);
+        assert!(!frames.is_empty());
+        let mut opaque_count = 0usize;
+        for frame in &frames {
+            for px in frame.pixels() {
+                if px[3] > 0 {
+                    assert_eq!(px[3], 255);
+                    opaque_count += 1;
+                }
+            }
+        }
+        assert!(opaque_count > 0);
     }
 }

@@ -289,12 +289,24 @@ impl VisualHistoryModalState {
     }
 }
 
-#[derive(Default)]
 pub struct OffsetWrapModalState {
     pub open: bool,
     pub dx: i32,
     pub dy: i32,
     pub all_frames: bool,
+    pub preview: bool,
+}
+
+impl Default for OffsetWrapModalState {
+    fn default() -> Self {
+        Self {
+            open: false,
+            dx: 0,
+            dy: 0,
+            all_frames: false,
+            preview: true,
+        }
+    }
 }
 
 impl OffsetWrapModalState {
@@ -354,6 +366,7 @@ impl OffsetWrapModalState {
 
                 ui.add_space(4.0);
                 ui.checkbox(&mut self.all_frames, i18n.tr("modal.replace_color.all_frames"));
+                ui.checkbox(&mut self.preview, i18n.tr("modal.preview"));
                 ui.add_space(8.0);
                 ui.horizontal(|ui| {
                     if ui
@@ -544,43 +557,73 @@ struct SlashArcSig {
     palette_hash: u64,
 }
 
-/// Renders a gradient color bar swatch alongside a clickable preset label for dropdown menus.
+/// Renders a full-width gradient color bar swatch alongside a preset label for dropdown menus.
 pub fn draw_gradient_preset_item(
     ui: &mut egui::Ui,
     name: &str,
     c0: [u8; 4],
     c1: [u8; 4],
+    selected: bool,
 ) -> bool {
-    let mut clicked = false;
-    ui.horizontal(|ui| {
-        let swatch_size = Vec2::new(36.0, 12.0);
-        let (rect, swatch_resp) = ui.allocate_exact_size(swatch_size, Sense::click());
-        let strips = 8usize;
-        let step_w = rect.width() / strips as f32;
-        for s in 0..strips {
-            let t = (s as f32 + 0.5) / strips as f32;
-            let inv = 1.0 - t;
-            let r = (c0[0] as f32 * inv + c1[0] as f32 * t).round() as u8;
-            let g = (c0[1] as f32 * inv + c1[1] as f32 * t).round() as u8;
-            let b = (c0[2] as f32 * inv + c1[2] as f32 * t).round() as u8;
-            let a = (c0[3] as f32 * inv + c1[3] as f32 * t).round() as u8;
-            let cell = Rect::from_min_max(
-                Pos2::new(rect.min.x + s as f32 * step_w, rect.min.y),
-                Pos2::new(rect.min.x + (s + 1) as f32 * step_w, rect.max.y),
-            );
-            ui.painter()
-                .rect_filled(cell, 0.0, Color32::from_rgba_unmultiplied(r, g, b, a));
-        }
-        ui.painter().rect_stroke(
-            rect,
-            1.0,
-            Stroke::new(1.0, Color32::from_rgba_unmultiplied(255, 255, 255, 70)),
-            egui::StrokeKind::Inside,
+    let row_w = ui.available_width().max(132.0);
+    let (row_rect, resp) = ui.allocate_exact_size(Vec2::new(row_w, 20.0), Sense::click());
+
+    if selected {
+        ui.painter()
+            .rect_filled(row_rect, 2.0, ui.visuals().selection.bg_fill);
+    } else if resp.hovered() {
+        ui.painter()
+            .rect_filled(row_rect, 2.0, ui.visuals().widgets.hovered.weak_bg_fill);
+    }
+
+    let swatch_rect = Rect::from_center_size(
+        Pos2::new(row_rect.min.x + 22.0, row_rect.center().y),
+        Vec2::new(36.0, 12.0),
+    );
+    let strips = 8usize;
+    let step_w = swatch_rect.width() / strips as f32;
+    for s in 0..strips {
+        let t = (s as f32 + 0.5) / strips as f32;
+        let inv = 1.0 - t;
+        let r = (c0[0] as f32 * inv + c1[0] as f32 * t).round() as u8;
+        let g = (c0[1] as f32 * inv + c1[1] as f32 * t).round() as u8;
+        let b = (c0[2] as f32 * inv + c1[2] as f32 * t).round() as u8;
+        let a = (c0[3] as f32 * inv + c1[3] as f32 * t).round() as u8;
+        let cell = Rect::from_min_max(
+            Pos2::new(swatch_rect.min.x + s as f32 * step_w, swatch_rect.min.y),
+            Pos2::new(swatch_rect.min.x + (s + 1) as f32 * step_w, swatch_rect.max.y),
         );
-        let btn_resp = ui.button(name);
-        clicked = swatch_resp.clicked() || btn_resp.clicked();
-    });
-    clicked
+        ui.painter()
+            .rect_filled(cell, 0.0, Color32::from_rgba_unmultiplied(r, g, b, a));
+    }
+    ui.painter().rect_stroke(
+        swatch_rect,
+        1.0,
+        Stroke::new(1.0, Color32::from_rgba_unmultiplied(255, 255, 255, 70)),
+        egui::StrokeKind::Inside,
+    );
+
+    let text_col = if selected {
+        ui.visuals().selection.stroke.color
+    } else if resp.hovered() {
+        ui.visuals().widgets.hovered.text_color()
+    } else {
+        ui.visuals().text_color()
+    };
+    ui.painter().text(
+        Pos2::new(swatch_rect.max.x + 8.0, row_rect.center().y),
+        egui::Align2::LEFT_CENTER,
+        name,
+        egui::FontId::proportional(13.0),
+        text_col,
+    );
+
+    if resp.clicked() {
+        ui.close();
+        true
+    } else {
+        false
+    }
 }
 
 pub struct ProcAnimModalState {
@@ -807,9 +850,12 @@ impl ProcAnimModalState {
                     cols[1].vertical(|ui| {
                         let box_size = Vec2::splat(200.0);
                         let (rect, _) = ui.allocate_exact_size(box_size, Sense::hover());
-                        draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
                         if let Some(tex) = &self.texture {
-                            draw_fitted_texture(ui.painter(), rect.shrink(8.0), tex);
+                            let img_rect = fit_texture_rect(rect, tex);
+                            draw_preview_background(ui.painter(), img_rect, bg.0, bg.1, 10.0);
+                            draw_fitted_texture(ui.painter(), img_rect, tex);
+                        } else {
+                            draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
                         }
                         ui.horizontal(|ui| {
                             if ui.button(if self.is_playing { FA_PAUSE } else { FA_PLAY }).clicked() {
@@ -1051,11 +1097,14 @@ impl SlashArcModalState {
                     cols[0].vertical(|ui| {
                         let canvas_sz = Vec2::splat(220.0);
                         let (rect, resp) = ui.allocate_exact_size(canvas_sz, Sense::click_and_drag());
-                        draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
-                        let draw_rect = rect.shrink(8.0);
-                        if let Some(tex) = &self.texture {
-                            draw_fitted_texture(ui.painter(), draw_rect, tex);
-                        }
+                        let draw_rect = if let Some(tex) = &self.texture {
+                            let img_rect = fit_texture_rect(rect, tex);
+                            draw_preview_background(ui.painter(), img_rect, bg.0, bg.1, 10.0);
+                            draw_fitted_texture(ui.painter(), img_rect, tex)
+                        } else {
+                            draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
+                            rect
+                        };
 
                         // Interactive Bezier handles
                         let to_screen = |p: [f32; 2]| {
@@ -1117,12 +1166,22 @@ impl SlashArcModalState {
 
                         ui.horizontal(|ui| {
                             ui.label("Preset:");
+                            let active_preset = GRADIENT_PRESETS
+                                .iter()
+                                .find(|&&(_, c0, c1)| c0 == self.config.c0 && c1 == self.config.c1)
+                                .map(|&(name, _, _)| name);
                             egui::ComboBox::from_id_salt("slash_grad_preset")
-                                .selected_text("...")
+                                .selected_text(active_preset.unwrap_or("..."))
                                 .width(155.0)
                                 .show_ui(ui, |ui| {
                                     for &(name, c0, c1) in GRADIENT_PRESETS {
-                                        if draw_gradient_preset_item(ui, name, c0, c1) {
+                                        if draw_gradient_preset_item(
+                                            ui,
+                                            name,
+                                            c0,
+                                            c1,
+                                            active_preset == Some(name),
+                                        ) {
                                             self.config.c0 = c0;
                                             self.config.c1 = c1;
                                         }
@@ -1258,10 +1317,10 @@ impl NineSliceModalState {
                     cols[0].vertical(|ui| {
                         let box_sz = Vec2::splat(200.0);
                         let (rect, _) = ui.allocate_exact_size(box_sz, Sense::hover());
-                        draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
-                        let inner = rect.shrink(8.0);
                         if let Some(tex) = &self.src_tex {
-                            let img_rect = draw_fitted_texture(ui.painter(), inner, tex);
+                            let img_rect = fit_texture_rect(rect, tex);
+                            draw_preview_background(ui.painter(), img_rect, bg.0, bg.1, 10.0);
+                            draw_fitted_texture(ui.painter(), img_rect, tex);
                             let line_col = Stroke::new(1.5, Color32::from_rgb(80, 235, 130));
                             let lx = img_rect.min.x + (self.config.left as f32 / fw as f32) * img_rect.width();
                             let rx = img_rect.max.x - (self.config.right as f32 / fw as f32) * img_rect.width();
@@ -1271,6 +1330,8 @@ impl NineSliceModalState {
                             ui.painter().line_segment([Pos2::new(rx, img_rect.min.y), Pos2::new(rx, img_rect.max.y)], line_col);
                             ui.painter().line_segment([Pos2::new(img_rect.min.x, ty), Pos2::new(img_rect.max.x, ty)], line_col);
                             ui.painter().line_segment([Pos2::new(img_rect.min.x, by), Pos2::new(img_rect.max.x, by)], line_col);
+                        } else {
+                            draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
                         }
                         ui.add_space(4.0);
                         egui::Grid::new("nine_slice_margins")
@@ -1293,9 +1354,12 @@ impl NineSliceModalState {
                     cols[1].vertical(|ui| {
                         let box_sz = Vec2::splat(200.0);
                         let (rect, _) = ui.allocate_exact_size(box_sz, Sense::hover());
-                        draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
                         if let Some(tex) = &self.dst_tex {
-                            draw_fitted_texture(ui.painter(), rect.shrink(8.0), tex);
+                            let img_rect = fit_texture_rect(rect, tex);
+                            draw_preview_background(ui.painter(), img_rect, bg.0, bg.1, 10.0);
+                            draw_fitted_texture(ui.painter(), img_rect, tex);
+                        } else {
+                            draw_preview_background(ui.painter(), rect, bg.0, bg.1, 10.0);
                         }
                         ui.add_space(4.0);
                         ui.horizontal(|ui| {
@@ -1395,12 +1459,16 @@ pub(crate) fn update_nearest_texture(
     }
 }
 
-pub(crate) fn draw_fitted_texture(painter: &egui::Painter, bounds: Rect, tex: &TextureHandle) -> Rect {
+pub(crate) fn fit_texture_rect(bounds: Rect, tex: &TextureHandle) -> Rect {
     let sz = tex.size_vec2();
     let scale = (bounds.width() / sz.x.max(1.0))
         .min(bounds.height() / sz.y.max(1.0))
         .max(0.1);
-    let dst = Rect::from_center_size(bounds.center(), sz * scale);
+    Rect::from_center_size(bounds.center(), sz * scale)
+}
+
+pub(crate) fn draw_fitted_texture(painter: &egui::Painter, bounds: Rect, tex: &TextureHandle) -> Rect {
+    let dst = fit_texture_rect(bounds, tex);
     let uv = Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0));
     painter.image(tex.id(), dst, uv, Color32::WHITE);
     dst

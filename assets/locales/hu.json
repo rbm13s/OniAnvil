@@ -394,6 +394,7 @@
   "modal.fire_gen.speed": "Ciklusszám",
   "modal.fire_gen.taper": "Elkeskenyedés",
   "modal.fire_gen.title": "Tűz / VFX generátor",
+  "modal.fire_gen.transparency": "Átlátszóság",
   "modal.fire_gen.turbulence": "Turbulencia",
   "modal.fire_gen.width": "Szélesség (px)",
   "modal.fire_gen.wind": "Szél",

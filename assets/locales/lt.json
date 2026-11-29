@@ -394,6 +394,7 @@
   "modal.fire_gen.speed": "Ciklų greitis",
   "modal.fire_gen.taper": "Siaurėjimas",
   "modal.fire_gen.title": "Ugnies / VFX generatorius",
+  "modal.fire_gen.transparency": "Skaidrumas",
   "modal.fire_gen.turbulence": "Turbulencija",
   "modal.fire_gen.width": "Plotis (px)",
   "modal.fire_gen.wind": "Vėjas",

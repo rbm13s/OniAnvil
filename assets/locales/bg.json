@@ -394,6 +394,7 @@
   "modal.fire_gen.speed": "Скорост (цикли)",
   "modal.fire_gen.taper": "Стесняване",
   "modal.fire_gen.title": "Генератор на огън / VFX",
+  "modal.fire_gen.transparency": "Прозрачност",
   "modal.fire_gen.turbulence": "Турбулентност",
   "modal.fire_gen.width": "Ширина (px)",
   "modal.fire_gen.wind": "Вятър",

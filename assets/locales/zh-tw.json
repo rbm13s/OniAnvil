@@ -394,6 +394,7 @@
   "modal.fire_gen.speed": "循環倍速",
   "modal.fire_gen.taper": "錐度",
   "modal.fire_gen.title": "火焰 / 特效生成器",
+  "modal.fire_gen.transparency": "啟用透明像素",
   "modal.fire_gen.turbulence": "紊流",
   "modal.fire_gen.width": "寬度 (px)",
   "modal.fire_gen.wind": "風力",

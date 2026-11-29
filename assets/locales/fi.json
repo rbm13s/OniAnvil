@@ -394,6 +394,7 @@
   "modal.fire_gen.speed": "Nopeussyklit",
   "modal.fire_gen.taper": "Kapeneminen",
   "modal.fire_gen.title": "Tuli / VFX -generaattori",
+  "modal.fire_gen.transparency": "Läpinäkyvyys",
   "modal.fire_gen.turbulence": "Turbulenssi",
   "modal.fire_gen.width": "Leveys (px)",
   "modal.fire_gen.wind": "Tuuli",

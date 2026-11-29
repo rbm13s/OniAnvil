@@ -113,6 +113,9 @@ pub struct OniAnvilApp {
     pub last_rotate_preview_action: Option<RotateAction>,
     pub last_rotate_preview_frame: Option<usize>,
     pub last_rotate_preview_enabled: bool,
+    pub last_offset_wrap_preview: Option<(i32, i32, bool)>,
+    pub last_offset_wrap_preview_frame: Option<usize>,
+    pub last_offset_wrap_preview_enabled: bool,
     pub fx_preview_debounce_until: Option<f64>,
     pub last_modify_selection_preview: Option<(ModifySelectionMode, SelectionModifyShape, i32, bool)>,
     pub rotate_modal: RotateModalState,
@@ -212,6 +215,9 @@ impl OniAnvilApp {
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
+            last_offset_wrap_preview: None,
+            last_offset_wrap_preview_frame: None,
+            last_offset_wrap_preview_enabled: false,
             fx_preview_debounce_until: None,
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
@@ -1225,6 +1231,9 @@ impl OniAnvilApp {
         self.last_rotate_preview_action = None;
         self.last_rotate_preview_frame = None;
         self.last_rotate_preview_enabled = false;
+        self.last_offset_wrap_preview = None;
+        self.last_offset_wrap_preview_frame = None;
+        self.last_offset_wrap_preview_enabled = false;
         self.fx_preview_debounce_until = None;
     }
 
@@ -3455,7 +3464,8 @@ impl eframe::App for OniAnvilApp {
             || self.convolution_modal.open
             || self.remap_palette_modal.open
             || self.rotate_modal.open
-            || self.bake_sketch_modal.open;
+            || self.bake_sketch_modal.open
+            || self.offset_wrap_modal.open;
         if any_fx_modal_open_before {
             let target_key = self
                 .documents
@@ -3793,6 +3803,7 @@ impl eframe::App for OniAnvilApp {
             .map(|d| (d.project.metadata.frame_width, d.project.metadata.frame_height))
             .unwrap_or((32, 32));
         if let Some((dx, dy, all_frames)) = self.offset_wrap_modal.show(ctx, &self.i18n, fw_wrap, fh_wrap) {
+            self.restore_modal_preview_backup(None);
             if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
                 if !doc.project.active_layer_locked() {
                     let snap = doc.current_snapshot();
@@ -3860,7 +3871,8 @@ impl eframe::App for OniAnvilApp {
             || self.convolution_modal.open
             || self.remap_palette_modal.open
             || self.rotate_modal.open
-            || self.bake_sketch_modal.open;
+            || self.bake_sketch_modal.open
+            || self.offset_wrap_modal.open;
 
         if any_fx_modal_open_after {
             if let Some((b_idx, _b_layer, ref orig_rgba)) = self.modal_preview_backup {
@@ -4327,6 +4339,64 @@ impl eframe::App for OniAnvilApp {
                                 let _ = doc.renderer.ensure_texture(ctx, &mut doc.project);
                             }
                         }
+                    } else if self.offset_wrap_modal.open {
+                        let current_action = (
+                            self.offset_wrap_modal.dx,
+                            self.offset_wrap_modal.dy,
+                            self.offset_wrap_modal.all_frames,
+                        );
+                        let preview_active = self.offset_wrap_modal.preview
+                            && (self.offset_wrap_modal.dx != 0 || self.offset_wrap_modal.dy != 0);
+                        if !preview_active {
+                            if self.last_offset_wrap_preview_enabled {
+                                doc.project.atlas_rgba = orig_rgba.clone();
+                                self.last_offset_wrap_preview = None;
+                                self.last_offset_wrap_preview_frame = None;
+                                self.last_offset_wrap_preview_enabled = false;
+                                doc.project.canvas_dirty = true;
+                                let _ = doc.renderer.ensure_texture(ctx, &mut doc.project);
+                            }
+                        } else {
+                            let action_changed = self.last_offset_wrap_preview != Some(current_action);
+                            let frame_changed = self.last_offset_wrap_preview_frame != Some(doc.project.active_frame);
+                            let preview_toggled = !self.last_offset_wrap_preview_enabled;
+
+                            if preview_toggled
+                                || frame_changed
+                                || (action_changed
+                                    && Self::should_run_fx_preview(
+                                        ctx,
+                                        &mut self.fx_preview_debounce_until,
+                                        current_action.2,
+                                        doc.project.metadata.frame_count,
+                                    ))
+                            {
+                                doc.project.atlas_rgba = orig_rgba.clone();
+                                let frames: Vec<usize> = if current_action.2 {
+                                    (0..doc.project.metadata.frame_count as usize).collect()
+                                } else {
+                                    vec![doc.project.active_frame]
+                                };
+                                for f_idx in frames {
+                                    let (ox, oy) = doc.project.metadata.frame_origin(f_idx);
+                                    nudge_region(
+                                        &mut doc.project.atlas_rgba,
+                                        ox,
+                                        oy,
+                                        fw,
+                                        fh,
+                                        current_action.0,
+                                        current_action.1,
+                                        true,
+                                    );
+                                }
+                                self.last_offset_wrap_preview = Some(current_action);
+                                self.last_offset_wrap_preview_frame = Some(doc.project.active_frame);
+                                self.last_offset_wrap_preview_enabled = true;
+                                doc.project.canvas_dirty = true;
+                                let _ = doc.renderer.ensure_texture(ctx, &mut doc.project);
+                            }
+                        }
                     }
                     }
                 }
@@ -4662,6 +4732,9 @@ mod tests {
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
+            last_offset_wrap_preview: None,
+            last_offset_wrap_preview_frame: None,
+            last_offset_wrap_preview_enabled: false,
             fx_preview_debounce_until: None,
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
@@ -4776,6 +4849,9 @@ mod tests {
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
+            last_offset_wrap_preview: None,
+            last_offset_wrap_preview_frame: None,
+            last_offset_wrap_preview_enabled: false,
             fx_preview_debounce_until: None,
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
@@ -4897,6 +4973,9 @@ mod tests {
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
+            last_offset_wrap_preview: None,
+            last_offset_wrap_preview_frame: None,
+            last_offset_wrap_preview_enabled: false,
             fx_preview_debounce_until: None,
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
@@ -5008,6 +5087,9 @@ mod tests {
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
+            last_offset_wrap_preview: None,
+            last_offset_wrap_preview_frame: None,
+            last_offset_wrap_preview_enabled: false,
             fx_preview_debounce_until: None,
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
@@ -5126,6 +5208,9 @@ mod tests {
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
+            last_offset_wrap_preview: None,
+            last_offset_wrap_preview_frame: None,
+            last_offset_wrap_preview_enabled: false,
             fx_preview_debounce_until: None,
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),

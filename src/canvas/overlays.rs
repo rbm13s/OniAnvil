@@ -84,16 +84,16 @@ pub fn draw_preview_background(
     match mode {
         BackgroundMode::SolidColor => {
             let [r, g, b, a] = custom_bg;
-            painter.rect_filled(rect, 3.0, Color32::from_rgba_unmultiplied(r, g, b, a));
+            painter.rect_filled(rect, 0.0, Color32::from_rgba_unmultiplied(r, g, b, a));
         }
         BackgroundMode::SolidMagenta => {
-            painter.rect_filled(rect, 3.0, Color32::from_rgb(255, 0, 255));
+            painter.rect_filled(rect, 0.0, Color32::from_rgb(255, 0, 255));
         }
         BackgroundMode::SolidGreen => {
-            painter.rect_filled(rect, 3.0, Color32::from_rgb(0, 255, 0));
+            painter.rect_filled(rect, 0.0, Color32::from_rgb(0, 255, 0));
         }
         BackgroundMode::SolidBlue => {
-            painter.rect_filled(rect, 3.0, Color32::from_rgb(0, 0, 255));
+            painter.rect_filled(rect, 0.0, Color32::from_rgb(0, 0, 255));
         }
         BackgroundMode::DarkCheckerboard | BackgroundMode::LightCheckerboard => {
             let (c1, c2) = match mode {
@@ -106,7 +106,7 @@ pub fn draw_preview_background(
                     Color32::from_rgb(220, 220, 220),
                 ),
             };
-            painter.rect_filled(rect, 3.0, c1);
+            painter.rect_filled(rect, 0.0, c1);
             let step = tile_size.max(4.0);
             let cols = (rect.width() / step).ceil() as i32;
             let rows = (rect.height() / step).ceil() as i32;

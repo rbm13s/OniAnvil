@@ -394,6 +394,7 @@
   "modal.fire_gen.speed": "Zyklen",
   "modal.fire_gen.taper": "Verjüngung",
   "modal.fire_gen.title": "Feuer- / VFX-Generator",
+  "modal.fire_gen.transparency": "Transparenz",
   "modal.fire_gen.turbulence": "Turbulenz",
   "modal.fire_gen.width": "Breite (px)",
   "modal.fire_gen.wind": "Wind",

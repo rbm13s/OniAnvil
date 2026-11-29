@@ -394,6 +394,7 @@
   "modal.fire_gen.speed": "Cykler",
   "modal.fire_gen.taper": "Avsmalning",
   "modal.fire_gen.title": "Eld- / VFX-generator",
+  "modal.fire_gen.transparency": "Genomskinlighet",
   "modal.fire_gen.turbulence": "Turbulens",
   "modal.fire_gen.width": "Bredd (px)",
   "modal.fire_gen.wind": "Vind",

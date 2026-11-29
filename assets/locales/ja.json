@@ -394,6 +394,7 @@
   "modal.fire_gen.speed": "周期速度",
   "modal.fire_gen.taper": "先細り",
   "modal.fire_gen.title": "炎・VFXジェネレーター",
+  "modal.fire_gen.transparency": "透過を有効化",
   "modal.fire_gen.turbulence": "ゆらぎ",
   "modal.fire_gen.width": "幅 (px)",
   "modal.fire_gen.wind": "風",

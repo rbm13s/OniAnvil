@@ -394,6 +394,7 @@
   "modal.fire_gen.speed": "순환 배속",
   "modal.fire_gen.taper": "끝 가늘어짐",
   "modal.fire_gen.title": "불꽃 / VFX 생성기",
+  "modal.fire_gen.transparency": "투명도 허용",
   "modal.fire_gen.turbulence": "난류",
   "modal.fire_gen.width": "너비 (px)",
   "modal.fire_gen.wind": "바람",

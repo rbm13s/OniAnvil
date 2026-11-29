@@ -394,6 +394,7 @@
   "modal.fire_gen.speed": "Hastighed",
   "modal.fire_gen.taper": "Tilspidsning",
   "modal.fire_gen.title": "Ild / VFX-generator",
+  "modal.fire_gen.transparency": "Gennemsigtighed",
   "modal.fire_gen.turbulence": "Turbulens",
   "modal.fire_gen.width": "Bredde (px)",
   "modal.fire_gen.wind": "Vind",
