@@ -1,6 +1,7 @@
 use crate::canvas::overlays::draw_preview_background;
 use crate::canvas::viewport::BackgroundMode;
 use crate::i18n::I18n;
+use crate::io::export::BatchExportConfig;
 use crate::io::packer::{pack_project_atlas, PackerSettings};
 use crate::io::settings::AppSettings;
 use crate::io::updater::GITHUB_REPO_URL;
@@ -1890,6 +1891,8 @@ pub struct ExportPackedAtlasModalState {
     pub settings: PackerSettings,
     pub estimated_dims: (u32, u32),
     pub estimated_efficiency: f32,
+    pub estimated_dedup: usize,
+    pub estimated_skipped: usize,
 }
 
 impl Default for ExportPackedAtlasModalState {
@@ -1899,6 +1902,8 @@ impl Default for ExportPackedAtlasModalState {
             settings: PackerSettings::default(),
             estimated_dims: (0, 0),
             estimated_efficiency: 0.0,
+            estimated_dedup: 0,
+            estimated_skipped: 0,
         }
     }
 }
@@ -1909,6 +1914,8 @@ impl ExportPackedAtlasModalState {
         if let Ok(res) = pack_project_atlas(project, &self.settings) {
             self.estimated_dims = (res.width, res.height);
             self.estimated_efficiency = res.efficiency;
+            self.estimated_dedup = res.deduplicated_count;
+            self.estimated_skipped = res.skipped_empty_count;
         }
     }
 
@@ -1954,6 +1961,14 @@ impl ExportPackedAtlasModalState {
                     settings_changed = true;
                 }
 
+                if ui.checkbox(&mut self.settings.deduplicate_frames, i18n.tr("modal.pack_atlas.deduplicate")).changed() {
+                    settings_changed = true;
+                }
+
+                if ui.checkbox(&mut self.settings.skip_empty_frames, i18n.tr("modal.pack_atlas.skip_empty")).changed() {
+                    settings_changed = true;
+                }
+
                 ui.horizontal(|ui| {
                     ui.label(i18n.tr("modal.pack_atlas.scale"));
                     for &s in &[1, 2, 4] {
@@ -1968,6 +1983,8 @@ impl ExportPackedAtlasModalState {
                         if let Ok(res) = pack_project_atlas(p, &self.settings) {
                             self.estimated_dims = (res.width, res.height);
                             self.estimated_efficiency = res.efficiency;
+                            self.estimated_dedup = res.deduplicated_count;
+                            self.estimated_skipped = res.skipped_empty_count;
                         }
                     }
                 }
@@ -1979,12 +1996,14 @@ impl ExportPackedAtlasModalState {
                     .inner_margin(egui::Margin::same(6))
                     .show(ui, |ui| {
                         ui.small(format!(
-                            "{} {}×{} px  •  {} {:.1}%",
+                            "{} {}×{} px  •  {} {:.1}%  (-{} dup / -{} empty)",
                             i18n.tr("modal.pack_atlas.sheet_size"),
                             self.estimated_dims.0,
                             self.estimated_dims.1,
                             i18n.tr("modal.pack_atlas.efficiency"),
-                            self.estimated_efficiency
+                            self.estimated_efficiency,
+                            self.estimated_dedup,
+                            self.estimated_skipped
                         ));
                     });
 
@@ -2011,6 +2030,105 @@ impl ExportPackedAtlasModalState {
                             [btn_w, 28.0],
                             egui::Button::new(
                                 RichText::new(format!("{FA_CLOSE} {}", i18n.tr("modal.modify_sel.cancel"))).strong(),
+                            ),
+                        )
+                        .clicked()
+                    {
+                        close_requested = true;
+                    }
+                });
+            });
+
+        self.open = window_open && !close_requested;
+        triggered
+    }
+}
+
+#[derive(Default)]
+pub struct BatchExportModalState {
+    pub open: bool,
+    pub config: BatchExportConfig,
+}
+
+impl BatchExportModalState {
+    pub fn show(&mut self, ctx: &Context, i18n: &I18n) -> Option<BatchExportConfig> {
+        if !self.open {
+            return None;
+        }
+        let mut triggered = None;
+        let mut window_open = self.open;
+        let mut close_requested = false;
+        if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
+            self.open = false;
+            return None;
+        }
+
+        Window::new(i18n.tr("modal.batch_export.title"))
+            .open(&mut window_open)
+            .collapsible(false)
+            .resizable(false)
+            .pivot(egui::Align2::CENTER_CENTER)
+            .default_pos(ctx.viewport_rect().center())
+            .constrain(true)
+            .show(ctx, |ui| {
+                ui.set_min_width(330.0);
+                ui.checkbox(
+                    &mut self.config.export_per_tag,
+                    i18n.tr("modal.batch_export.per_tag"),
+                );
+                ui.checkbox(
+                    &mut self.config.export_per_layer,
+                    i18n.tr("modal.batch_export.per_layer"),
+                );
+                ui.add_enabled(
+                    self.config.export_per_layer,
+                    egui::Checkbox::new(
+                        &mut self.config.include_hidden_layers,
+                        i18n.tr("modal.batch_export.include_hidden"),
+                    ),
+                );
+                ui.checkbox(
+                    &mut self.config.export_per_slice,
+                    i18n.tr("modal.batch_export.per_slice"),
+                );
+                ui.add_space(4.0);
+                ui.horizontal(|ui| {
+                    ui.label(i18n.tr("modal.pack_atlas.scale"));
+                    for &s in &[1u32, 2, 4] {
+                        ui.selectable_value(&mut self.config.scale, s, format!("{s}x"));
+                    }
+                });
+                ui.add_space(10.0);
+                let btn_w = (ui.available_width() - 8.0) * 0.5;
+                let any_enabled = self.config.export_per_tag
+                    || self.config.export_per_layer
+                    || self.config.export_per_slice;
+                ui.horizontal(|ui| {
+                    if ui
+                        .add_enabled_ui(any_enabled, |ui| {
+                            ui.add_sized(
+                                [btn_w, 28.0],
+                                egui::Button::new(
+                                    RichText::new(format!(
+                                        "{FA_EXPORT} {}",
+                                        i18n.tr("modal.batch_export.export_btn")
+                                    ))
+                                    .strong(),
+                                ),
+                            )
+                        })
+                        .inner
+                        .clicked()
+                    {
+                        triggered = Some(self.config.clone());
+                        close_requested = true;
+                    }
+                    if ui
+                        .add_sized(
+                            [btn_w, 28.0],
+                            egui::Button::new(
+                                RichText::new(format!("{FA_CLOSE} {}", i18n.tr("modal.modify_sel.cancel")))
+                                    .strong(),
                             ),
                         )
                         .clicked()

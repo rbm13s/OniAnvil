@@ -1,6 +1,7 @@
 use crate::model::project::Project;
 use image::{Rgba, RgbaImage};
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PackerSettings {
@@ -8,6 +9,10 @@ pub struct PackerSettings {
     pub trim: bool,
     pub power_of_two: bool,
     pub scale: u32,
+    #[serde(default)]
+    pub deduplicate_frames: bool,
+    #[serde(default)]
+    pub skip_empty_frames: bool,
 }
 
 impl Default for PackerSettings {
@@ -17,6 +22,8 @@ impl Default for PackerSettings {
             trim: true,
             power_of_two: true,
             scale: 1,
+            deduplicate_frames: false,
+            skip_empty_frames: false,
         }
     }
 }
@@ -42,9 +49,14 @@ pub struct PackedAtlasResult {
     pub rects: Vec<PackedRect>,
     pub efficiency: f32,
     pub scale: u32,
+    #[allow(dead_code)]
+    pub unique_packed_count: usize,
+    pub skipped_empty_count: usize,
+    pub deduplicated_count: usize,
 }
 
 struct ItemToPack {
+    item_id: usize,
     frame_index: usize,
     image: RgbaImage,
     source_w: u32,
@@ -55,6 +67,15 @@ struct ItemToPack {
     trimmed_h: u32,
     pack_w: u32,
     pack_h: u32,
+}
+
+struct DedupAlias {
+    frame_index: usize,
+    canonical_item_id: usize,
+    source_w: u32,
+    source_h: u32,
+    trim_x: u32,
+    trim_y: u32,
 }
 
 struct BinPlacement {
@@ -80,9 +101,13 @@ pub fn pack_project_atlas(
     let fh = project.metadata.frame_height.max(1);
     let pad = settings.padding.min(64);
 
-    // 1. Extract and optionally trim frames from composited atlas (includes all visible layers)
+    // 1. Extract and optionally trim, skip empty, and deduplicate frames from composited atlas
     let composited = project.composited_atlas_rgba();
     let mut items: Vec<ItemToPack> = Vec::with_capacity(frame_count);
+    let mut dedup_aliases: Vec<DedupAlias> = Vec::new();
+    let mut seen_tiles: HashMap<(u32, u32, Vec<u8>), usize> = HashMap::new();
+    let mut skipped_empty_count = 0usize;
+    let mut deduplicated_count = 0usize;
 
     for idx in 0..frame_count {
         let (ox, oy) = project.metadata.frame_origin(idx);
@@ -109,6 +134,11 @@ pub fn pack_project_atlas(
             }
         }
 
+        if !has_pixel && settings.skip_empty_frames {
+            skipped_empty_count += 1;
+            continue;
+        }
+
         let (trim_x, trim_y, trim_w, trim_h) = if settings.trim && has_pixel {
             let tw = max_x - min_x + 1;
             let th = max_y - min_y + 1;
@@ -130,19 +160,69 @@ pub fn pack_project_atlas(
             }
         }
 
+        if settings.deduplicate_frames {
+            let key = (trim_w, trim_h, sub_img.as_raw().clone());
+            if let Some(&canonical_id) = seen_tiles.get(&key) {
+                dedup_aliases.push(DedupAlias {
+                    frame_index: idx,
+                    canonical_item_id: canonical_id,
+                    source_w: fw,
+                    source_h: fh,
+                    trim_x,
+                    trim_y,
+                });
+                deduplicated_count += 1;
+                continue;
+            }
+            let item_id = items.len();
+            seen_tiles.insert(key, item_id);
+            items.push(ItemToPack {
+                item_id,
+                frame_index: idx,
+                image: sub_img,
+                source_w: fw,
+                source_h: fh,
+                trim_x,
+                trim_y,
+                trimmed_w: trim_w,
+                trimmed_h: trim_h,
+                pack_w: trim_w.saturating_add(pad.saturating_mul(2)),
+                pack_h: trim_h.saturating_add(pad.saturating_mul(2)),
+            });
+        } else {
+            let item_id = items.len();
+            items.push(ItemToPack {
+                item_id,
+                frame_index: idx,
+                image: sub_img,
+                source_w: fw,
+                source_h: fh,
+                trim_x,
+                trim_y,
+                trimmed_w: trim_w,
+                trimmed_h: trim_h,
+                pack_w: trim_w.saturating_add(pad.saturating_mul(2)),
+                pack_h: trim_h.saturating_add(pad.saturating_mul(2)),
+            });
+        }
+    }
+
+    if items.is_empty() {
         items.push(ItemToPack {
-            frame_index: idx,
-            image: sub_img,
+            item_id: 0,
+            frame_index: 0,
+            image: RgbaImage::from_pixel(1, 1, Rgba([0, 0, 0, 0])),
             source_w: fw,
             source_h: fh,
-            trim_x,
-            trim_y,
-            trimmed_w: trim_w,
-            trimmed_h: trim_h,
-            pack_w: trim_w.saturating_add(pad.saturating_mul(2)),
-            pack_h: trim_h.saturating_add(pad.saturating_mul(2)),
+            trim_x: 0,
+            trim_y: 0,
+            trimmed_w: 1,
+            trimmed_h: 1,
+            pack_w: 1u32.saturating_add(pad.saturating_mul(2)),
+            pack_h: 1u32.saturating_add(pad.saturating_mul(2)),
         });
     }
+    let unique_packed_count = items.len();
 
     // Sort items by packed height descending (shelf packing heuristic)
     items.sort_by(|a, b| b.pack_h.cmp(&a.pack_h).then_with(|| b.pack_w.cmp(&a.pack_w)));
@@ -301,7 +381,8 @@ pub fn pack_project_atlas(
     let out_h = out_h as u32;
 
     let mut packed_img = RgbaImage::from_pixel(final_w, final_h, Rgba([0, 0, 0, 0]));
-    let mut rects = Vec::with_capacity(items.len());
+    let mut rects = Vec::with_capacity(items.len() + dedup_aliases.len());
+    let mut placed_by_id: HashMap<usize, (u32, u32, u32, u32)> = HashMap::with_capacity(items.len());
     let mut used_pixel_area = 0u64;
 
     for (item, &(px, py)) in items.iter().zip(&placed.positions) {
@@ -322,17 +403,38 @@ pub fn pack_project_atlas(
         }
 
         used_pixel_area += (item.trimmed_w as u64) * (item.trimmed_h as u64);
+        let sx = dest_x * scale;
+        let sy = dest_y * scale;
+        let sw = item.trimmed_w * scale;
+        let sh = item.trimmed_h * scale;
+        placed_by_id.insert(item.item_id, (sx, sy, sw, sh));
         rects.push(PackedRect {
             frame_index: item.frame_index,
-            x: dest_x * scale,
-            y: dest_y * scale,
-            width: item.trimmed_w * scale,
-            height: item.trimmed_h * scale,
+            x: sx,
+            y: sy,
+            width: sw,
+            height: sh,
             source_w: item.source_w * scale,
             source_h: item.source_h * scale,
             trim_offset_x: item.trim_x * scale,
             trim_offset_y: item.trim_y * scale,
         });
+    }
+
+    for alias in dedup_aliases {
+        if let Some(&(sx, sy, sw, sh)) = placed_by_id.get(&alias.canonical_item_id) {
+            rects.push(PackedRect {
+                frame_index: alias.frame_index,
+                x: sx,
+                y: sy,
+                width: sw,
+                height: sh,
+                source_w: alias.source_w * scale,
+                source_h: alias.source_h * scale,
+                trim_offset_x: alias.trim_x * scale,
+                trim_offset_y: alias.trim_y * scale,
+            });
+        }
     }
 
     // Sort rects back to frame_index order for predictable output
@@ -366,6 +468,9 @@ pub fn pack_project_atlas(
         rects,
         efficiency,
         scale,
+        unique_packed_count,
+        skipped_empty_count,
+        deduplicated_count,
     })
 }
 
@@ -490,6 +595,7 @@ mod tests {
             trim: true,
             power_of_two: true,
             scale: 1,
+            ..Default::default()
         };
 
         let result = pack_project_atlas(&proj, &settings).expect("Packing failed");
@@ -539,6 +645,7 @@ mod tests {
             trim: true,
             power_of_two: false,
             scale: 2,
+            ..Default::default()
         };
         let result = pack_project_atlas(&proj, &settings).expect("Elongated sprite must pack");
         assert_eq!(result.scale, 2);
@@ -566,8 +673,50 @@ mod tests {
             trim: true,
             power_of_two: false,
             scale: 1,
+            ..Default::default()
         };
         let res = pack_project_atlas(&proj, &settings);
         assert!(res.is_err());
+    }
+
+    #[test]
+    fn test_pack_project_atlas_deduplicate_and_skip_empty() {
+        let meta = ProjectMetadata::new_config("dedup".to_string(), 8, 8, 4, 2, None);
+        let mut proj = Project::new(meta);
+        for f in [0usize, 1usize] {
+            let (ox, oy) = proj.metadata.frame_origin(f);
+            for y in 1..3 {
+                for x in 1..3 {
+                    proj.atlas_rgba.put_pixel(ox + x, oy + y, Rgba([255, 0, 0, 255]));
+                }
+            }
+        }
+        let (ox3, oy3) = proj.metadata.frame_origin(3);
+        for y in 0..3 {
+            for x in 0..3 {
+                proj.atlas_rgba.put_pixel(ox3 + x, oy3 + y, Rgba([0, 0, 255, 255]));
+            }
+        }
+
+        let settings = PackerSettings {
+            padding: 1,
+            trim: true,
+            power_of_two: false,
+            scale: 1,
+            deduplicate_frames: true,
+            skip_empty_frames: true,
+        };
+        let res = pack_project_atlas(&proj, &settings).expect("dedup pack");
+        assert_eq!(res.unique_packed_count, 2);
+        assert_eq!(res.deduplicated_count, 1);
+        assert_eq!(res.skipped_empty_count, 1);
+        assert_eq!(res.rects.len(), 3);
+        assert_eq!(res.rects[0].frame_index, 0);
+        assert_eq!(res.rects[1].frame_index, 1);
+        assert_eq!(res.rects[2].frame_index, 3);
+        assert_eq!(
+            (res.rects[0].x, res.rects[0].y, res.rects[0].width, res.rects[0].height),
+            (res.rects[1].x, res.rects[1].y, res.rects[1].width, res.rects[1].height)
+        );
     }
 }

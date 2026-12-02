@@ -26,6 +26,8 @@ eframe = { version = "0.37", default-features = false, features = [
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 image = { version = "0.25", default-features = false, features = ["png", "gif", "jpeg", "webp", "ico"] }
+png = "0.18"
+crc32fast = "1.5"
 flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
 base64 = "0.22"
 rfd = "0.15"

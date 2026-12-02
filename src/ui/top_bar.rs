@@ -35,6 +35,11 @@ pub struct TopBarActions {
     pub trigger_export_aseprite: bool,
     pub trigger_export_godot_tres: bool,
     pub open_export_packed_atlas_modal: bool,
+    pub trigger_export_apng: bool,
+    pub trigger_export_png_zip: bool,
+    pub trigger_export_ico: bool,
+    pub trigger_export_cur: bool,
+    pub open_batch_export_modal: bool,
     pub trigger_undo: bool,
     pub trigger_redo: bool,
     pub trigger_copy: bool,
@@ -267,6 +272,57 @@ pub fn show_top_bars(
                     .clicked()
                 {
                     actions.open_export_packed_atlas_modal = true;
+                    ui.close();
+                }
+                ui.separator();
+                if ui
+                    .add_enabled(
+                        has_doc,
+                        egui::Button::new(format!("{FA_PLAY} {}", i18n.tr("menu.file.export_apng"))),
+                    )
+                    .clicked()
+                {
+                    actions.trigger_export_apng = true;
+                    ui.close();
+                }
+                if ui
+                    .add_enabled(
+                        has_doc,
+                        egui::Button::new(format!("{FA_EXPORT} {}", i18n.tr("menu.file.export_png_zip"))),
+                    )
+                    .clicked()
+                {
+                    actions.trigger_export_png_zip = true;
+                    ui.close();
+                }
+                if ui
+                    .add_enabled(
+                        has_doc,
+                        egui::Button::new(format!("{FA_EXPORT} {}", i18n.tr("menu.file.export_ico"))),
+                    )
+                    .clicked()
+                {
+                    actions.trigger_export_ico = true;
+                    ui.close();
+                }
+                if ui
+                    .add_enabled(
+                        has_doc,
+                        egui::Button::new(format!("{FA_EXPORT} {}", i18n.tr("menu.file.export_cur"))),
+                    )
+                    .clicked()
+                {
+                    actions.trigger_export_cur = true;
+                    ui.close();
+                }
+                if ui
+                    .add_enabled(
+                        has_doc,
+                        egui::Button::new(format!("{FA_EXPORT} {}", i18n.tr("menu.file.batch_export"))),
+                    )
+                    .clicked()
+                {
+                    actions.open_batch_export_modal = true;
                     ui.close();
                 }
             });

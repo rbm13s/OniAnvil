@@ -842,6 +842,460 @@ pub fn encode_aseprite_bytes(project: &Project) -> Vec<u8> {
     file_bytes
 }
 
+fn sanitize_filename(name: &str) -> String {
+    let cleaned: String = name
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || c == '-' || c == '_' {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    let trimmed = cleaned.trim_matches('_');
+    if trimmed.is_empty() {
+        "sprite".to_string()
+    } else {
+        trimmed.to_string()
+    }
+}
+
+fn scale_nearest_rgba(src: &RgbaImage, scale: u32, max_dim: u32) -> RgbaImage {
+    let fw = src.width().max(1);
+    let fh = src.height().max(1);
+    let mut s = scale.clamp(1, 8);
+    while s > 1 && (fw * s > max_dim || fh * s > max_dim) {
+        s -= 1;
+    }
+    if s <= 1 && fw <= max_dim && fh <= max_dim {
+        return src.clone();
+    }
+    let out_w = (fw * s).min(max_dim);
+    let out_h = (fh * s).min(max_dim);
+    let mut dst = RgbaImage::new(out_w, out_h);
+    for y in 0..out_h {
+        let sy = (y / s).min(fh - 1);
+        for x in 0..out_w {
+            let sx = (x / s).min(fw - 1);
+            dst.put_pixel(x, y, *src.get_pixel(sx, sy));
+        }
+    }
+    dst
+}
+
+/// Encodes composited animation frames `[start_frame..=end_frame]` into an Animated PNG (`APNG`).
+pub fn encode_apng_bytes(
+    project: &Project,
+    scale: u32,
+    start_frame: usize,
+    end_frame: usize,
+) -> Result<Vec<u8>, String> {
+    let frames = project.extract_all_frames();
+    if frames.is_empty() {
+        return Err("No frames to export".to_string());
+    }
+    let max_idx = frames.len() - 1;
+    let s_idx = start_frame.min(max_idx);
+    let e_idx = end_frame.min(max_idx).max(s_idx);
+    let count = (e_idx - s_idx + 1) as u32;
+    let fps = project.metadata.fps.max(1);
+
+    let first = scale_nearest_rgba(&frames[s_idx], scale, 4096);
+    let (w, h) = first.dimensions();
+    let mut out = Vec::new();
+    {
+        let mut encoder = png::Encoder::new(&mut out, w, h);
+        encoder.set_color(png::ColorType::Rgba);
+        encoder.set_depth(png::BitDepth::Eight);
+        if count > 1 {
+            encoder.set_animated(count, 0).map_err(|e| e.to_string())?;
+            encoder
+                .set_dispose_op(png::DisposeOp::Background)
+                .map_err(|e| e.to_string())?;
+            encoder
+                .set_blend_op(png::BlendOp::Source)
+                .map_err(|e| e.to_string())?;
+        }
+        let mut writer = encoder.write_header().map_err(|e| e.to_string())?;
+        for (idx, frame) in frames.iter().enumerate().take(e_idx + 1).skip(s_idx) {
+            let scaled = if idx == s_idx {
+                first.clone()
+            } else {
+                let mut img = scale_nearest_rgba(frame, scale, 4096);
+                if img.dimensions() != (w, h) {
+                    img = image::imageops::resize(
+                        &img,
+                        w,
+                        h,
+                        image::imageops::FilterType::Nearest,
+                    );
+                }
+                img
+            };
+            if count > 1 {
+                let hold = project
+                    .metadata
+                    .frames
+                    .get(idx)
+                    .map(|f| f.hold_multiplier.max(1))
+                    .unwrap_or(1);
+                let delay_ms = ((hold * 1000) / fps).clamp(10, 65535) as u16;
+                writer
+                    .set_frame_delay(delay_ms, 1000)
+                    .map_err(|e| e.to_string())?;
+            }
+            writer
+                .write_image_data(scaled.as_raw())
+                .map_err(|e| e.to_string())?;
+        }
+        writer.finish().map_err(|e| e.to_string())?;
+    }
+    Ok(out)
+}
+
+/// Encodes `img` into a PNG-compressed Windows Icon (`.ico`) or Cursor (`.cur`) container (up to 256×256).
+pub fn encode_ico_or_cur_bytes(
+    img: &RgbaImage,
+    is_cursor: bool,
+    hotspot_x: u16,
+    hotspot_y: u16,
+) -> Result<Vec<u8>, String> {
+    let (sw, sh) = img.dimensions();
+    if sw == 0 || sh == 0 {
+        return Err("Cannot encode empty image as ICO/CUR".to_string());
+    }
+    let (fit_img, hx, hy) = if sw > 256 || sh > 256 {
+        let ratio = (256.0 / sw as f32).min(256.0 / sh as f32);
+        let nw = ((sw as f32 * ratio).round() as u32).clamp(1, 256);
+        let nh = ((sh as f32 * ratio).round() as u32).clamp(1, 256);
+        let resized = image::imageops::resize(img, nw, nh, image::imageops::FilterType::Nearest);
+        let nx = ((hotspot_x as f32 * ratio).round() as u32).min(nw - 1) as u16;
+        let ny = ((hotspot_y as f32 * ratio).round() as u32).min(nh - 1) as u16;
+        (resized, nx, ny)
+    } else {
+        (
+            img.clone(),
+            hotspot_x.min((sw - 1) as u16),
+            hotspot_y.min((sh - 1) as u16),
+        )
+    };
+
+    let (fw, fh) = fit_img.dimensions();
+    let png_bytes = IoManager::encode_png_bytes(&fit_img)?;
+    let w_byte = if fw >= 256 { 0u8 } else { fw as u8 };
+    let h_byte = if fh >= 256 { 0u8 } else { fh as u8 };
+    let res_type: u16 = if is_cursor { 2 } else { 1 };
+    let field_a: u16 = if is_cursor { hx } else { 1 };
+    let field_b: u16 = if is_cursor { hy } else { 32 };
+    let image_size = png_bytes.len() as u32;
+    let image_offset: u32 = 22;
+
+    let mut out = Vec::with_capacity(22 + png_bytes.len());
+    // ICONDIR (6 bytes)
+    out.extend_from_slice(&0u16.to_le_bytes());
+    out.extend_from_slice(&res_type.to_le_bytes());
+    out.extend_from_slice(&1u16.to_le_bytes());
+    // ICONDIRENTRY (16 bytes)
+    out.push(w_byte);
+    out.push(h_byte);
+    out.push(0); // color count
+    out.push(0); // reserved
+    out.extend_from_slice(&field_a.to_le_bytes());
+    out.extend_from_slice(&field_b.to_le_bytes());
+    out.extend_from_slice(&image_size.to_le_bytes());
+    out.extend_from_slice(&image_offset.to_le_bytes());
+    out.extend_from_slice(&png_bytes);
+    Ok(out)
+}
+
+/// Packages `(relative_path, data)` pairs into a standard PKZIP archive.
+pub fn encode_zip_archive(entries: &[(String, Vec<u8>)]) -> Result<Vec<u8>, String> {
+    use flate2::{write::DeflateEncoder, Compression};
+    use std::io::Write;
+
+    let mut out = Vec::new();
+    struct CentralDirEntry {
+        name_bytes: Vec<u8>,
+        method: u16,
+        crc: u32,
+        comp_size: u32,
+        uncomp_size: u32,
+        local_offset: u32,
+    }
+    let mut cd_entries = Vec::with_capacity(entries.len());
+
+    for (name, data) in entries {
+        let norm_name = name.replace('\\', "/");
+        let name_bytes = norm_name.into_bytes();
+        let crc = crc32fast::hash(data);
+        let uncomp_size = data.len() as u32;
+
+        let lower = name.to_ascii_lowercase();
+        let already_compressed = lower.ends_with(".png")
+            || lower.ends_with(".apng")
+            || lower.ends_with(".gif")
+            || lower.ends_with(".ico")
+            || lower.ends_with(".cur")
+            || lower.ends_with(".zip");
+
+        let (method, payload): (u16, Vec<u8>) = if already_compressed || data.is_empty() {
+            (0, data.clone())
+        } else {
+            let mut enc = DeflateEncoder::new(Vec::new(), Compression::fast());
+            if enc.write_all(data).is_ok() {
+                if let Ok(compressed) = enc.finish() {
+                    if compressed.len() < data.len() {
+                        (8, compressed)
+                    } else {
+                        (0, data.clone())
+                    }
+                } else {
+                    (0, data.clone())
+                }
+            } else {
+                (0, data.clone())
+            }
+        };
+
+        let comp_size = payload.len() as u32;
+        let local_offset = out.len() as u32;
+
+        // Local File Header (30 bytes + name)
+        out.extend_from_slice(&0x0403_4b50u32.to_le_bytes());
+        out.extend_from_slice(&20u16.to_le_bytes()); // version needed
+        out.extend_from_slice(&0x0800u16.to_le_bytes()); // UTF-8 filename flag
+        out.extend_from_slice(&method.to_le_bytes());
+        out.extend_from_slice(&0u16.to_le_bytes()); // mod time
+        out.extend_from_slice(&0x5421u16.to_le_bytes()); // mod date
+        out.extend_from_slice(&crc.to_le_bytes());
+        out.extend_from_slice(&comp_size.to_le_bytes());
+        out.extend_from_slice(&uncomp_size.to_le_bytes());
+        out.extend_from_slice(&(name_bytes.len() as u16).to_le_bytes());
+        out.extend_from_slice(&0u16.to_le_bytes()); // extra len
+        out.extend_from_slice(&name_bytes);
+        out.extend_from_slice(&payload);
+
+        cd_entries.push(CentralDirEntry {
+            name_bytes,
+            method,
+            crc,
+            comp_size,
+            uncomp_size,
+            local_offset,
+        });
+    }
+
+    let cd_offset = out.len() as u32;
+    for cd in &cd_entries {
+        out.extend_from_slice(&0x0201_4b50u32.to_le_bytes());
+        out.extend_from_slice(&20u16.to_le_bytes()); // version made by
+        out.extend_from_slice(&20u16.to_le_bytes()); // version needed
+        out.extend_from_slice(&0x0800u16.to_le_bytes()); // UTF-8
+        out.extend_from_slice(&cd.method.to_le_bytes());
+        out.extend_from_slice(&0u16.to_le_bytes());
+        out.extend_from_slice(&0x5421u16.to_le_bytes());
+        out.extend_from_slice(&cd.crc.to_le_bytes());
+        out.extend_from_slice(&cd.comp_size.to_le_bytes());
+        out.extend_from_slice(&cd.uncomp_size.to_le_bytes());
+        out.extend_from_slice(&(cd.name_bytes.len() as u16).to_le_bytes());
+        out.extend_from_slice(&0u16.to_le_bytes()); // extra
+        out.extend_from_slice(&0u16.to_le_bytes()); // comment
+        out.extend_from_slice(&0u16.to_le_bytes()); // disk start
+        out.extend_from_slice(&0u16.to_le_bytes()); // internal attrs
+        out.extend_from_slice(&0u32.to_le_bytes()); // external attrs
+        out.extend_from_slice(&cd.local_offset.to_le_bytes());
+        out.extend_from_slice(&cd.name_bytes);
+    }
+    let cd_size = (out.len() as u32).saturating_sub(cd_offset);
+    let count = cd_entries.len().min(u16::MAX as usize) as u16;
+
+    // End of Central Directory (22 bytes)
+    out.extend_from_slice(&0x0605_4b50u32.to_le_bytes());
+    out.extend_from_slice(&0u16.to_le_bytes());
+    out.extend_from_slice(&0u16.to_le_bytes());
+    out.extend_from_slice(&count.to_le_bytes());
+    out.extend_from_slice(&count.to_le_bytes());
+    out.extend_from_slice(&cd_size.to_le_bytes());
+    out.extend_from_slice(&cd_offset.to_le_bytes());
+    out.extend_from_slice(&0u16.to_le_bytes()); // comment len
+
+    Ok(out)
+}
+
+/// Encodes all composited frames as numbered PNG files inside a `.zip` archive (`{name}_001.png`, ...).
+pub fn encode_png_sequence_zip_bytes(project: &Project, scale: u32) -> Result<Vec<u8>, String> {
+    let base = sanitize_filename(&project.metadata.project_name);
+    let frames = project.extract_all_frames();
+    let mut entries = Vec::with_capacity(frames.len());
+    for (idx, f_img) in frames.iter().enumerate() {
+        let scaled = scale_nearest_rgba(f_img, scale, MAX_EXPORT_ATLAS_DIM);
+        let png = IoManager::encode_png_bytes(&scaled)?;
+        entries.push((format!("{base}_{:03}.png", idx + 1), png));
+    }
+    encode_zip_archive(&entries)
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BatchExportConfig {
+    pub export_per_tag: bool,
+    pub export_per_layer: bool,
+    pub export_per_slice: bool,
+    pub include_hidden_layers: bool,
+    pub scale: u32,
+}
+
+impl Default for BatchExportConfig {
+    fn default() -> Self {
+        Self {
+            export_per_tag: true,
+            export_per_layer: true,
+            export_per_slice: true,
+            include_hidden_layers: false,
+            scale: 1,
+        }
+    }
+}
+
+/// Encodes per-tag strips/frames, per-layer sprite sheets, and slice metadata/9-slice parts into a `.zip`.
+pub fn encode_batch_export_zip_bytes(
+    project: &Project,
+    config: &BatchExportConfig,
+    nine_slice: Option<(u32, u32, u32, u32)>,
+) -> Result<Vec<u8>, String> {
+    let scale = config.scale.clamp(1, 8);
+    let total_frames = project.metadata.frame_count.max(1) as usize;
+    let composited_frames = project.extract_all_frames();
+    let mut entries: Vec<(String, Vec<u8>)> = Vec::new();
+
+    if config.export_per_tag {
+        let tag_ranges: Vec<(String, usize, usize)> = if project.metadata.tags.is_empty() {
+            vec![("all".to_string(), 0, total_frames - 1)]
+        } else {
+            project
+                .metadata
+                .tags
+                .iter()
+                .map(|t| {
+                    let s = t.start_frame.min(total_frames - 1);
+                    let e = t.end_frame.min(total_frames - 1).max(s);
+                    (sanitize_filename(&t.name), s, e)
+                })
+                .collect()
+        };
+
+        for (tag_name, s_idx, e_idx) in tag_ranges {
+            let count = (e_idx - s_idx + 1) as u32;
+            let first = scale_nearest_rgba(&composited_frames[s_idx], scale, MAX_EXPORT_ATLAS_DIM);
+            let (cw, ch) = first.dimensions();
+            let strip_w = cw.saturating_mul(count).min(MAX_EXPORT_ATLAS_DIM);
+            let mut strip = RgbaImage::from_pixel(strip_w.max(1), ch.max(1), Rgba([0, 0, 0, 0]));
+            for (offset, idx) in (s_idx..=e_idx).enumerate() {
+                let scaled = scale_nearest_rgba(&composited_frames[idx], scale, MAX_EXPORT_ATLAS_DIM);
+                let ox = (offset as u32).saturating_mul(cw);
+                if ox + scaled.width() <= strip.width() {
+                    for y in 0..scaled.height().min(strip.height()) {
+                        for x in 0..scaled.width() {
+                            strip.put_pixel(ox + x, y, *scaled.get_pixel(x, y));
+                        }
+                    }
+                }
+                let frame_png = IoManager::encode_png_bytes(&scaled)?;
+                entries.push((format!("tags/{tag_name}/{tag_name}_{:03}.png", offset + 1), frame_png));
+            }
+            let strip_png = IoManager::encode_png_bytes(&strip)?;
+            entries.push((format!("tags/{tag_name}.png"), strip_png));
+        }
+    }
+
+    if config.export_per_layer {
+        let active_idx = project
+            .metadata
+            .active_layer
+            .min(project.metadata.layers.len().saturating_sub(1));
+        for (idx, layer) in project.metadata.layers.iter().enumerate() {
+            if layer.is_group {
+                continue;
+            }
+            if !config.include_hidden_layers && !project.effective_layer_visible(idx) {
+                continue;
+            }
+            let src = if idx == active_idx {
+                &project.atlas_rgba
+            } else if let Some(ref img) = layer.layer_rgba {
+                img
+            } else {
+                continue;
+            };
+            let scaled = scale_nearest_rgba(src, scale, MAX_EXPORT_ATLAS_DIM);
+            let png = IoManager::encode_png_bytes(&scaled)?;
+            let lname = sanitize_filename(&layer.name);
+            entries.push((format!("layers/{:02}_{lname}.png", idx + 1), png));
+        }
+    }
+
+    if config.export_per_slice {
+        let (layers_json, slices_json) = build_aseprite_meta_layers_and_slices(project, scale);
+        let slice_doc = serde_json::json!({
+            "app": "OniAnvil",
+            "version": env!("CARGO_PKG_VERSION"),
+            "layers": layers_json,
+            "slices": slices_json
+        });
+        let slice_bytes = serde_json::to_string_pretty(&slice_doc)
+            .unwrap_or_default()
+            .into_bytes();
+        entries.push(("slices/slices.json".to_string(), slice_bytes));
+
+        if let Some((left, right, top, bottom)) = nine_slice {
+            let fw = project.metadata.frame_width.max(1);
+            let fh = project.metadata.frame_height.max(1);
+            if (left > 0 || right > 0 || top > 0 || bottom > 0) && left + right < fw && top + bottom < fh {
+                let active_img = composited_frames
+                    .get(project.active_frame.min(composited_frames.len() - 1))
+                    .unwrap_or(&composited_frames[0]);
+                let xs = [0, left, fw - right, fw];
+                let ys = [0, top, fh - bottom, fh];
+                let names = [
+                    ["tl", "t", "tr"],
+                    ["l", "c", "r"],
+                    ["bl", "b", "br"],
+                ];
+                for ry in 0..3 {
+                    let y0 = ys[ry];
+                    let y1 = ys[ry + 1];
+                    if y1 <= y0 {
+                        continue;
+                    }
+                    for rx in 0..3 {
+                        let x0 = xs[rx];
+                        let x1 = xs[rx + 1];
+                        if x1 <= x0 {
+                            continue;
+                        }
+                        let pw = x1 - x0;
+                        let ph = y1 - y0;
+                        let mut part = RgbaImage::new(pw, ph);
+                        for py in 0..ph {
+                            for px in 0..pw {
+                                part.put_pixel(px, py, *active_img.get_pixel(x0 + px, y0 + py));
+                            }
+                        }
+                        let scaled_part = scale_nearest_rgba(&part, scale, MAX_EXPORT_ATLAS_DIM);
+                        let png = IoManager::encode_png_bytes(&scaled_part)?;
+                        entries.push((format!("slices/9slice_{}.png", names[ry][rx]), png));
+                    }
+                }
+            }
+        }
+    }
+
+    if entries.is_empty() {
+        return Err("Nothing selected for batch export".to_string());
+    }
+    encode_zip_archive(&entries)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1003,5 +1457,62 @@ mod tests {
         // 512 * 10 = 5120 > 4096 max GIF dimension: must clamp cleanly without scanline wrap
         let gif_bytes = encode_animated_gif_bytes(&proj, 10, 0, 0).expect("clamped gif encode");
         assert!(gif_bytes.starts_with(b"GIF"));
+    }
+
+    #[test]
+    fn test_encode_apng_valid_chunks_and_delays() {
+        let meta = ProjectMetadata::new_config("apng".to_string(), 4, 4, 2, 2, None);
+        let mut proj = Project::new(meta);
+        proj.atlas_rgba.put_pixel(0, 0, Rgba([255, 0, 0, 255]));
+        proj.atlas_rgba.put_pixel(4, 0, Rgba([0, 255, 0, 255]));
+        let bytes = encode_apng_bytes(&proj, 2, 0, 1).expect("apng encode");
+        assert!(bytes.starts_with(b"\x89PNG\r\n\x1a\n"));
+        assert!(bytes.windows(4).any(|w| w == b"acTL"));
+        assert!(bytes.windows(4).any(|w| w == b"fcTL"));
+        assert!(bytes.windows(4).any(|w| w == b"fdAT"));
+    }
+
+    #[test]
+    fn test_encode_ico_and_cur_headers_and_hotspot() {
+        let img = RgbaImage::from_pixel(16, 16, Rgba([10, 200, 100, 255]));
+        let ico = encode_ico_or_cur_bytes(&img, false, 0, 0).expect("ico");
+        assert_eq!(u16::from_le_bytes([ico[2], ico[3]]), 1);
+        assert_eq!(ico[6], 16);
+        assert_eq!(ico[7], 16);
+
+        let cur = encode_ico_or_cur_bytes(&img, true, 5, 9).expect("cur");
+        assert_eq!(u16::from_le_bytes([cur[2], cur[3]]), 2);
+        assert_eq!(u16::from_le_bytes([cur[10], cur[11]]), 5);
+        assert_eq!(u16::from_le_bytes([cur[12], cur[13]]), 9);
+    }
+
+    #[test]
+    fn test_encode_zip_png_sequence_and_batch_export() {
+        let mut meta = ProjectMetadata::new_config("hero".to_string(), 8, 8, 2, 2, None);
+        meta.tags = vec![crate::model::frame::FrameTag {
+            name: "idle".to_string(),
+            start_frame: 0,
+            end_frame: 1,
+            color: [255, 0, 0, 255],
+            direction: crate::model::frame::TagDirection::Forward,
+        }];
+        let mut proj = Project::new(meta);
+        proj.atlas_rgba.put_pixel(3, 3, Rgba([255, 255, 0, 255]));
+
+        let seq_zip = encode_png_sequence_zip_bytes(&proj, 1).expect("png seq zip");
+        assert!(seq_zip.starts_with(b"PK\x03\x04"));
+        assert!(seq_zip.windows(b"hero_001.png".len()).any(|w| w == b"hero_001.png"));
+        assert!(seq_zip.windows(b"hero_002.png".len()).any(|w| w == b"hero_002.png"));
+
+        let batch_zip = encode_batch_export_zip_bytes(
+            &proj,
+            &BatchExportConfig::default(),
+            Some((2, 2, 2, 2)),
+        )
+        .expect("batch zip");
+        assert!(batch_zip.starts_with(b"PK\x03\x04"));
+        assert!(batch_zip.windows(b"tags/idle.png".len()).any(|w| w == b"tags/idle.png"));
+        assert!(batch_zip.windows(b"slices/slices.json".len()).any(|w| w == b"slices/slices.json"));
+        assert!(batch_zip.windows(b"slices/9slice_c.png".len()).any(|w| w == b"slices/9slice_c.png"));
     }
 }

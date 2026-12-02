@@ -1885,6 +1885,147 @@ impl IoManager {
         }
     }
 
+    fn save_bytes_dialog(
+        &self,
+        bytes: Vec<u8>,
+        default_name: String,
+        filter_name: &str,
+        exts: &[&str],
+        event: IoEvent,
+        ctx: egui::Context,
+    ) {
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            if let Some(path) = rfd::FileDialog::new()
+                .set_file_name(&default_name)
+                .add_filter(filter_name, exts)
+                .save_file()
+            {
+                match std::fs::write(path, bytes) {
+                    Ok(()) => self.push_event(event),
+                    Err(e) => self.push_event(IoEvent::Error(e.to_string())),
+                }
+                ctx.request_repaint();
+            }
+        }
+
+        #[cfg(target_arch = "wasm32")]
+        {
+            let _ = (filter_name, exts);
+            let io_clone = self.clone();
+            wasm_bindgen_futures::spawn_local(async move {
+                if let Some(handle) = rfd::AsyncFileDialog::new()
+                    .set_file_name(&default_name)
+                    .save_file()
+                    .await
+                {
+                    match handle.write(&bytes).await {
+                        Ok(()) => io_clone.push_event(event),
+                        Err(e) => io_clone.push_event(IoEvent::Error(e.to_string())),
+                    }
+                    ctx.request_repaint();
+                }
+            });
+        }
+    }
+
+    pub fn trigger_export_apng_dialog(&self, project: &Project, scale: u32, ctx: egui::Context) {
+        let total = project.metadata.frame_count.max(1) as usize;
+        match crate::io::export::encode_apng_bytes(project, scale, 0, total - 1) {
+            Ok(bytes) => {
+                let name = format!("{}.apng.png", project.metadata.project_name);
+                self.save_bytes_dialog(
+                    bytes,
+                    name,
+                    "Animated PNG (.png, .apng)",
+                    &["png", "apng"],
+                    IoEvent::ExportedPngSaved,
+                    ctx,
+                );
+            }
+            Err(e) => self.push_event(IoEvent::Error(e)),
+        }
+    }
+
+    pub fn trigger_export_ico_dialog(
+        &self,
+        project: &Project,
+        is_cursor: bool,
+        ctx: egui::Context,
+    ) {
+        let frames = project.extract_all_frames();
+        let active_img = frames
+            .get(project.active_frame.min(frames.len().saturating_sub(1)))
+            .cloned()
+            .unwrap_or_else(|| {
+                image::RgbaImage::new(
+                    project.metadata.frame_width.max(1),
+                    project.metadata.frame_height.max(1),
+                )
+            });
+        let hx = project.metadata.pivot.origin_x.max(0) as u16;
+        let hy = project.metadata.pivot.origin_y.max(0) as u16;
+        match crate::io::export::encode_ico_or_cur_bytes(&active_img, is_cursor, hx, hy) {
+            Ok(bytes) => {
+                let (ext, filter_name) = if is_cursor {
+                    ("cur", "Windows Cursor (.cur)")
+                } else {
+                    ("ico", "Windows Icon (.ico)")
+                };
+                let name = format!("{}.{ext}", project.metadata.project_name);
+                self.save_bytes_dialog(
+                    bytes,
+                    name,
+                    filter_name,
+                    &[ext],
+                    IoEvent::ExportedPngSaved,
+                    ctx,
+                );
+            }
+            Err(e) => self.push_event(IoEvent::Error(e)),
+        }
+    }
+
+    pub fn trigger_export_png_zip_dialog(&self, project: &Project, scale: u32, ctx: egui::Context) {
+        match crate::io::export::encode_png_sequence_zip_bytes(project, scale) {
+            Ok(bytes) => {
+                let name = format!("{}_frames.zip", project.metadata.project_name);
+                self.save_bytes_dialog(
+                    bytes,
+                    name,
+                    "ZIP Archive (.zip)",
+                    &["zip"],
+                    IoEvent::FrameSequenceExported,
+                    ctx,
+                );
+            }
+            Err(e) => self.push_event(IoEvent::Error(e)),
+        }
+    }
+
+    pub fn trigger_batch_export_zip_dialog(
+        &self,
+        project: &Project,
+        config: &crate::io::export::BatchExportConfig,
+        nine_slice: Option<(u32, u32, u32, u32)>,
+        ctx: egui::Context,
+    ) {
+        match crate::io::export::encode_batch_export_zip_bytes(project, config, nine_slice) {
+            Ok(bytes) => {
+                let name = format!("{}_batch.zip", project.metadata.project_name);
+                self.save_bytes_dialog(
+                    bytes,
+                    name,
+                    "ZIP Archive (.zip)",
+                    &["zip"],
+                    IoEvent::FrameSequenceExported,
+                    ctx,
+                );
+            }
+            Err(e) => self.push_event(IoEvent::Error(e)),
+        }
+    }
+
     pub fn trigger_save_exported_png(
         &self,
         default_name: &str,

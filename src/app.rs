@@ -32,7 +32,7 @@ use crate::ui::modals::{
     show_confirm_delete_recent_modal, show_confirm_delete_skin_modal,
     show_confirm_delete_tag_modal, show_confirm_exit_app_modal, show_hotkeys_modal,
     show_recovery_modal, ColorAdjustAction, ColorAdjustModalState, ConfirmCloseDocAction, ConvolutionAction,
-    ConvolutionModalState, ExportGifModalState, ExportPackedAtlasModalState,
+    ConvolutionModalState, BatchExportModalState, ExportGifModalState, ExportPackedAtlasModalState,
     ExportScaledPngModalState, ModifySelectionMode, ModifySelectionModalState, NewProjectWizardState, WizardProjectType,
     OutlineFxAction, OutlineFxModalState,
     ReGridModalState, RecoveryAction, RemapPaletteAction, RemapPaletteModalState, ReplaceColorAction, ReplaceColorModalState, Resize9GridModalState, RotateAction, RotateModalState, SheetSlicerModalState,
@@ -120,6 +120,7 @@ pub struct OniAnvilApp {
     pub last_modify_selection_preview: Option<(ModifySelectionMode, SelectionModifyShape, i32, bool)>,
     pub rotate_modal: RotateModalState,
     pub pack_atlas_modal: ExportPackedAtlasModalState,
+    pub batch_export_modal: BatchExportModalState,
     pub command_palette: CommandPaletteState,
     pub history_modal: VisualHistoryModalState,
     pub offset_wrap_modal: OffsetWrapModalState,
@@ -222,6 +223,7 @@ impl OniAnvilApp {
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
             pack_atlas_modal: ExportPackedAtlasModalState::default(),
+            batch_export_modal: BatchExportModalState::default(),
             command_palette: CommandPaletteState::default(),
             history_modal: VisualHistoryModalState::default(),
             offset_wrap_modal: OffsetWrapModalState::default(),
@@ -1572,6 +1574,7 @@ impl OniAnvilApp {
             || self.bake_sketch_modal.open
             || self.rotate_modal.open
             || self.pack_atlas_modal.open
+            || self.batch_export_modal.open
             || self.command_palette.open
             || self.history_modal.open
             || self.offset_wrap_modal.open
@@ -2813,6 +2816,33 @@ impl eframe::App for OniAnvilApp {
                 self.pack_atlas_modal.open_for(&doc.project);
             }
         }
+        if top_actions.trigger_export_apng {
+            if let Some(doc) = self.documents.get(self.active_doc_idx) {
+                self.io
+                    .trigger_export_apng_dialog(&doc.project, 1, ctx.clone());
+            }
+        }
+        if top_actions.trigger_export_png_zip {
+            if let Some(doc) = self.documents.get(self.active_doc_idx) {
+                self.io
+                    .trigger_export_png_zip_dialog(&doc.project, 1, ctx.clone());
+            }
+        }
+        if top_actions.trigger_export_ico {
+            if let Some(doc) = self.documents.get(self.active_doc_idx) {
+                self.io
+                    .trigger_export_ico_dialog(&doc.project, false, ctx.clone());
+            }
+        }
+        if top_actions.trigger_export_cur {
+            if let Some(doc) = self.documents.get(self.active_doc_idx) {
+                self.io
+                    .trigger_export_ico_dialog(&doc.project, true, ctx.clone());
+            }
+        }
+        if top_actions.open_batch_export_modal {
+            self.batch_export_modal.open = true;
+        }
         if top_actions.trigger_flip_h {
             self.apply_flip_horizontal();
         }
@@ -3488,6 +3518,18 @@ impl eframe::App for OniAnvilApp {
                     }
                     Err(e) => self.io.push_event(IoEvent::Error(e)),
                 }
+            }
+        }
+
+        if let Some(batch_cfg) = self.batch_export_modal.show(ctx, &self.i18n) {
+            if let Some(doc) = self.documents.get(self.active_doc_idx) {
+                let ns = &self.nine_slice_modal.config;
+                self.io.trigger_batch_export_zip_dialog(
+                    &doc.project,
+                    &batch_cfg,
+                    Some((ns.left, ns.right, ns.top, ns.bottom)),
+                    ctx.clone(),
+                );
             }
         }
 
@@ -4772,6 +4814,7 @@ mod tests {
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
             pack_atlas_modal: ExportPackedAtlasModalState::default(),
+            batch_export_modal: BatchExportModalState::default(),
             command_palette: CommandPaletteState::default(),
             history_modal: VisualHistoryModalState::default(),
             offset_wrap_modal: OffsetWrapModalState::default(),
@@ -4889,6 +4932,7 @@ mod tests {
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
             pack_atlas_modal: ExportPackedAtlasModalState::default(),
+            batch_export_modal: BatchExportModalState::default(),
             command_palette: CommandPaletteState::default(),
             history_modal: VisualHistoryModalState::default(),
             offset_wrap_modal: OffsetWrapModalState::default(),
@@ -5013,6 +5057,7 @@ mod tests {
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
             pack_atlas_modal: ExportPackedAtlasModalState::default(),
+            batch_export_modal: BatchExportModalState::default(),
             command_palette: CommandPaletteState::default(),
             history_modal: VisualHistoryModalState::default(),
             offset_wrap_modal: OffsetWrapModalState::default(),
@@ -5127,6 +5172,7 @@ mod tests {
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
             pack_atlas_modal: ExportPackedAtlasModalState::default(),
+            batch_export_modal: BatchExportModalState::default(),
             command_palette: CommandPaletteState::default(),
             history_modal: VisualHistoryModalState::default(),
             offset_wrap_modal: OffsetWrapModalState::default(),
@@ -5248,6 +5294,7 @@ mod tests {
             last_modify_selection_preview: None,
             rotate_modal: RotateModalState::default(),
             pack_atlas_modal: ExportPackedAtlasModalState::default(),
+            batch_export_modal: BatchExportModalState::default(),
             command_palette: CommandPaletteState::default(),
             history_modal: VisualHistoryModalState::default(),
             offset_wrap_modal: OffsetWrapModalState::default(),
