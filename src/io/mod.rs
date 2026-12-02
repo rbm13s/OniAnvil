@@ -1,3 +1,4 @@
+pub mod aseprite_import;
 pub mod autosave;
 pub mod export;
 pub mod packer;

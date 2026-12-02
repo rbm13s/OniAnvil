@@ -1,7 +1,7 @@
 use crate::canvas::renderer::CanvasRenderer;
 use crate::history::command::HistoryStack;
 use crate::i18n::I18n;
-use crate::model::frame::{FrameTag, TagDirection};
+use crate::model::frame::{BlendMode, FrameTag, TagDirection};
 use crate::model::project::Project;
 use crate::theme::*;
 use crate::ui::color_picker::modern_color_picker_button;
@@ -373,9 +373,12 @@ pub fn show_bottom_dock(
             let mut deferred_insert: Option<usize> = None;
             let mut deferred_swap: Option<(usize, usize)> = None;
             let mut deferred_select_layer: Option<usize> = None;
+            let mut deferred_add_group: bool = false;
             let mut deferred_dup_layer: Option<usize> = None;
             let mut deferred_merge_layer: Option<usize> = None;
             let mut deferred_swap_layers: Option<(usize, usize)> = None;
+            let mut deferred_indent_layer: Option<usize> = None;
+            let mut deferred_outdent_layer: Option<usize> = None;
 
             let active_track_id = ui.make_persistent_id("timeline_active_frame_track");
             let prev_active: Option<usize> = ui.ctx().data(|d| d.get_temp(active_track_id));
@@ -384,10 +387,10 @@ pub fn show_bottom_dock(
                 ui.ctx().data_mut(|d| d.insert_temp(active_track_id, project.active_frame));
             }
 
-            const TRACK_HEADER_W: f32 = 244.0;
+            const TRACK_HEADER_W: f32 = 304.0;
             const CLIP_W: f32 = 64.0;
             const RULER_H: f32 = 24.0;
-            const TRACK_H: f32 = 58.0;
+            const TRACK_H: f32 = 62.0;
 
             ScrollArea::both()
                 .id_salt("bottom_timeline_frames_scroll")
@@ -442,6 +445,13 @@ pub fn show_bottom_dock(
                                     .clicked()
                                 {
                                     deferred_add_layer = true;
+                                }
+                                if ui
+                                    .small_button(format!("{FA_FOLDER} {}", i18n.tr("timeline.add_group_short")))
+                                    .on_hover_text(i18n.tr("tooltip.timeline_add_group"))
+                                    .clicked()
+                                {
+                                    deferred_add_group = true;
                                 }
                             },
                         );
@@ -547,19 +557,27 @@ pub fn show_bottom_dock(
 
                     // 2. Layer Track Rows (V1, V2, ... going downwards and scrolling vertically)
                     for layer_idx in 0..layer_count {
+                        if project.is_layer_hidden_by_collapsed_group(layer_idx) {
+                            continue;
+                        }
                         let is_active_layer = project.metadata.active_layer == layer_idx;
-                        let layer_visible = project
-                            .metadata
-                            .layers
-                            .get(layer_idx)
-                            .map(|l| l.visible)
-                            .unwrap_or(true);
-                        let layer_locked = project
-                            .metadata
-                            .layers
-                            .get(layer_idx)
-                            .map(|l| l.locked)
-                            .unwrap_or(false);
+                        let effective_visible = project.effective_layer_visible(layer_idx);
+                        let (layer_visible, layer_locked, is_group, child_level, clip_to_below) =
+                            project
+                                .metadata
+                                .layers
+                                .get(layer_idx)
+                                .map(|l| (l.visible, l.locked, l.is_group, l.child_level, l.clip_to_below))
+                                .unwrap_or((true, false, false, 0, false));
+                        let can_indent = project.can_indent_layer(layer_idx);
+                        let can_outdent = project.can_outdent_layer(layer_idx);
+                        let merge_enabled = !is_group
+                            && layer_count > 1
+                            && ((layer_idx + 1 < layer_count
+                                && !project.metadata.layers[layer_idx + 1].is_group)
+                                || (layer_idx + 1 >= layer_count
+                                    && layer_idx > 0
+                                    && !project.metadata.layers[layer_idx - 1].is_group));
 
                         ui.horizontal(|ui| {
                             // Left Track Header
@@ -608,8 +626,9 @@ pub fn show_bottom_dock(
                                 egui::StrokeKind::Inside,
                             );
 
+                            let indent_px = (child_level as f32 * 10.0).min(30.0);
                             let inner_hdr = egui::Rect::from_min_max(
-                                egui::pos2(track_hdr_rect.min.x + 8.0, track_hdr_rect.min.y + 3.0),
+                                egui::pos2(track_hdr_rect.min.x + 8.0 + indent_px, track_hdr_rect.min.y + 3.0),
                                 egui::pos2(track_hdr_rect.max.x - 4.0, track_hdr_rect.max.y - 3.0),
                             );
                             let mut hdr_ui = ui.new_child(
@@ -617,11 +636,11 @@ pub fn show_bottom_dock(
                                     .max_rect(inner_hdr)
                                     .layout(egui::Layout::top_down(egui::Align::Min)),
                             );
-                            hdr_ui.spacing_mut().item_spacing = Vec2::new(3.0, 2.0);
+                            hdr_ui.spacing_mut().item_spacing = Vec2::new(2.0, 2.0);
+                            hdr_ui.spacing_mut().button_padding = Vec2::new(3.0, 1.5);
 
-                            // Track header top row: V-badge, layer name, Eye, Lock
+                            // Track header top row: Collapse/Clip/Badge, layer name, Eye, Lock
                             hdr_ui.horizontal(|ui| {
-                                let v_badge = format!("V{}", layer_idx + 1);
                                 let badge_text_col = if is_active_layer {
                                     crate::theme::contrast_fg(
                                         ui.visuals().selection.bg_fill,
@@ -630,21 +649,50 @@ pub fn show_bottom_dock(
                                 } else {
                                     crate::theme::contrast_fg(colors.track_hdr_bg, colors.clip_hdr_text)
                                 };
-                                if ui
-                                    .selectable_label(
-                                        is_active_layer,
-                                        egui::RichText::new(v_badge).small().color(badge_text_col),
-                                    )
-                                    .clicked()
-                                {
-                                    deferred_select_layer = Some(layer_idx);
+                                if is_group {
+                                    if let Some(layer_meta) = project.metadata.layers.get_mut(layer_idx) {
+                                        let arrow = if layer_meta.collapsed { "▸" } else { "▾" };
+                                        if ui.small_button(arrow).clicked() {
+                                            layer_meta.collapsed = !layer_meta.collapsed;
+                                            project.has_unsaved_changes = true;
+                                        }
+                                    }
+                                    if ui
+                                        .selectable_label(
+                                            is_active_layer,
+                                            egui::RichText::new(FA_FOLDER).small().color(badge_text_col),
+                                        )
+                                        .clicked()
+                                    {
+                                        deferred_select_layer = Some(layer_idx);
+                                    }
+                                } else {
+                                    if clip_to_below {
+                                        ui.label(
+                                            egui::RichText::new("↳")
+                                                .small()
+                                                .strong()
+                                                .color(ui.visuals().selection.bg_fill),
+                                        );
+                                    }
+                                    let v_badge = format!("V{}", layer_idx + 1);
+                                    if ui
+                                        .selectable_label(
+                                            is_active_layer,
+                                            egui::RichText::new(v_badge).small().color(badge_text_col),
+                                        )
+                                        .clicked()
+                                    {
+                                        deferred_select_layer = Some(layer_idx);
+                                    }
                                 }
 
+                                let name_w = (158.0 - indent_px).max(80.0);
                                 if let Some(layer_meta) = project.metadata.layers.get_mut(layer_idx)
                                 {
                                     let name_resp = ui.add(
                                         egui::TextEdit::singleline(&mut layer_meta.name)
-                                            .desired_width(118.0)
+                                            .desired_width(name_w)
                                             .font(egui::TextStyle::Small),
                                     );
                                     if name_resp.changed() {
@@ -685,7 +733,7 @@ pub fn show_bottom_dock(
                                 }
                             });
 
-                            // Track header bottom row: Opacity % + Up/Down/Dup/Merge/Del
+                            // Track header bottom row: Opacity %, Blend Mode, Clip, Indent/Outdent, Up/Down/Dup/Merge/Del
                             hdr_ui.horizontal(|ui| {
                                 if let Some(layer_meta) = project.metadata.layers.get_mut(layer_idx)
                                 {
@@ -703,6 +751,57 @@ pub fn show_bottom_dock(
                                         project.canvas_dirty = true;
                                         project.has_unsaved_changes = true;
                                     }
+
+                                    let combo_resp = egui::ComboBox::from_id_salt(("layer_blend_mode", layer_idx))
+                                        .width(72.0)
+                                        .selected_text(egui::RichText::new(layer_meta.blend_mode.display_name()).small())
+                                        .show_ui(ui, |ui| {
+                                            for &mode in BlendMode::ALL {
+                                                if ui
+                                                    .selectable_value(
+                                                        &mut layer_meta.blend_mode,
+                                                        mode,
+                                                        mode.display_name(),
+                                                    )
+                                                    .changed()
+                                                {
+                                                    project.canvas_dirty = true;
+                                                    project.has_unsaved_changes = true;
+                                                }
+                                            }
+                                        });
+                                    combo_resp.response.on_hover_text(i18n.tr("tooltip.layer_blend_mode"));
+
+                                    if !is_group
+                                        && ui
+                                            .selectable_label(
+                                                layer_meta.clip_to_below,
+                                                egui::RichText::new("↳").small(),
+                                            )
+                                            .on_hover_text(i18n.tr("tooltip.layer_clip_mask"))
+                                            .clicked()
+                                    {
+                                        layer_meta.clip_to_below = !layer_meta.clip_to_below;
+                                        project.canvas_dirty = true;
+                                        project.has_unsaved_changes = true;
+                                    }
+                                }
+
+                                if can_outdent
+                                    && ui
+                                        .small_button("←")
+                                        .on_hover_text(i18n.tr("tooltip.layer_outdent"))
+                                        .clicked()
+                                {
+                                    deferred_outdent_layer = Some(layer_idx);
+                                }
+                                if can_indent
+                                    && ui
+                                        .small_button("→")
+                                        .on_hover_text(i18n.tr("tooltip.layer_indent"))
+                                        .clicked()
+                                {
+                                    deferred_indent_layer = Some(layer_idx);
                                 }
 
                                 if ui
@@ -736,7 +835,7 @@ pub fn show_bottom_dock(
                                 }
                                 if ui
                                     .add_enabled(
-                                        layer_count > 1,
+                                        merge_enabled,
                                         egui::Button::new(
                                             egui::RichText::new(FA_LAYER_GROUP).small(),
                                         ),
@@ -782,6 +881,12 @@ pub fn show_bottom_dock(
                                     .get(idx)
                                     .map(|f| f.hold_multiplier)
                                     .unwrap_or(1);
+                                let cel_opacity = project
+                                    .metadata
+                                    .layers
+                                    .get(layer_idx)
+                                    .map(|l| l.cel_opacity(idx))
+                                    .unwrap_or(1.0);
 
                                 let (rect, resp) = ui.allocate_exact_size(
                                     Vec2::new(CLIP_W, TRACK_H),
@@ -789,7 +894,7 @@ pub fn show_bottom_dock(
                                 );
 
                                 // Track clip body & header bar
-                                let clip_bg = if !layer_visible {
+                                let clip_bg = if !effective_visible {
                                     colors.clip_bg_hidden
                                 } else if is_active_cell {
                                     colors.clip_active_cell_bg
@@ -804,7 +909,7 @@ pub fn show_bottom_dock(
                                     rect.min,
                                     egui::pos2(rect.max.x, rect.min.y + 11.0),
                                 );
-                                let clip_hdr_col = if !layer_visible {
+                                let clip_hdr_col = if !effective_visible {
                                     colors.clip_hdr_bg
                                 } else if is_active_cell {
                                     colors.clip_hdr_active_cell_bg
@@ -817,7 +922,9 @@ pub fn show_bottom_dock(
 
                                 let is_gen = project.metadata.frames.get(idx).map(|m| m.is_generated).unwrap_or(false);
                                 let gen_tag = if is_gen { "(g)" } else { "" };
-                                let hdr_label = if is_linked {
+                                let hdr_label = if is_group {
+                                    format!("G{}:#{}", layer_idx + 1, idx + 1)
+                                } else if is_linked {
                                     format!("V{}:#{}{} 🔗", layer_idx + 1, idx + 1, gen_tag)
                                 } else if hold > 1 {
                                     format!("V{}:#{}{} {}x", layer_idx + 1, idx + 1, gen_tag, hold)
@@ -857,25 +964,47 @@ pub fn show_bottom_dock(
                                     );
                                 }
 
-                                let tex_opt = renderer
-                                    .layer_texture(layer_idx)
-                                    .or_else(|| renderer.atlas_texture());
-                                if let Some(tex) = tex_opt {
-                                    let uv = CanvasRenderer::frame_uv(project, idx);
-                                    let fw = project.metadata.frame_width.max(1) as f32;
-                                    let fh = project.metadata.frame_height.max(1) as f32;
-                                    let scale = (thumb_area.width() / fw)
-                                        .min(thumb_area.height() / fh)
-                                        .max(0.01);
-                                    let img_size = Vec2::new(fw * scale, fh * scale);
-                                    let img_rect =
-                                        egui::Rect::from_center_size(thumb_area.center(), img_size);
-                                    let tint = if layer_visible {
-                                        Color32::WHITE
-                                    } else {
-                                        Color32::from_rgba_unmultiplied(255, 255, 255, 90)
-                                    };
-                                    ui.painter().image(tex.id(), img_rect, uv, tint);
+                                if is_group {
+                                    ui.painter().text(
+                                        thumb_area.center(),
+                                        egui::Align2::CENTER_CENTER,
+                                        FA_FOLDER,
+                                        egui::FontId::proportional(14.0),
+                                        colors.clip_hdr_text,
+                                    );
+                                } else {
+                                    let tex_opt = renderer
+                                        .layer_texture(layer_idx)
+                                        .or_else(|| renderer.atlas_texture());
+                                    if let Some(tex) = tex_opt {
+                                        let uv = CanvasRenderer::frame_uv(project, idx);
+                                        let fw = project.metadata.frame_width.max(1) as f32;
+                                        let fh = project.metadata.frame_height.max(1) as f32;
+                                        let scale = (thumb_area.width() / fw)
+                                            .min(thumb_area.height() / fh)
+                                            .max(0.01);
+                                        let img_size = Vec2::new(fw * scale, fh * scale);
+                                        let img_rect =
+                                            egui::Rect::from_center_size(thumb_area.center(), img_size);
+                                        let base_a = if effective_visible { 255.0 } else { 90.0 };
+                                        let tint_a = (base_a * cel_opacity).round().clamp(16.0, 255.0) as u8;
+                                        let tint = if layer_visible && tint_a == 255 {
+                                            Color32::WHITE
+                                        } else {
+                                            Color32::from_rgba_unmultiplied(255, 255, 255, tint_a)
+                                        };
+                                        ui.painter().image(tex.id(), img_rect, uv, tint);
+                                    }
+                                    if cel_opacity < 0.999 {
+                                        let pct_text = format!("{}%", (cel_opacity * 100.0).round() as u32);
+                                        ui.painter().text(
+                                            egui::pos2(thumb_area.min.x + 2.0, thumb_area.max.y - 1.0),
+                                            egui::Align2::LEFT_BOTTOM,
+                                            pct_text,
+                                            egui::FontId::proportional(8.5),
+                                            Color32::from_rgb(245, 200, 90),
+                                        );
+                                    }
                                 }
 
                                 // Playhead vertical line across all tracks
@@ -956,6 +1085,39 @@ pub fn show_bottom_dock(
                                             .color(ui.visuals().text_color()),
                                         );
                                         ui.separator();
+                                        if !is_group {
+                                            if let Some(layer_meta) =
+                                                project.metadata.layers.get_mut(layer_idx)
+                                            {
+                                                ui.horizontal(|ui| {
+                                                    ui.label(i18n.tr("timeline.cel_opacity"));
+                                                    let cur_op = layer_meta.cel_opacity(idx);
+                                                    let mut cel_pct = (cur_op * 100.0).round() as i32;
+                                                    if ui
+                                                        .add(
+                                                            egui::DragValue::new(&mut cel_pct)
+                                                                .range(0..=100)
+                                                                .suffix("%"),
+                                                        )
+                                                        .on_hover_text(i18n.tr("tooltip.cel_opacity"))
+                                                        .changed()
+                                                    {
+                                                        layer_meta.set_cel_opacity(
+                                                            idx,
+                                                            (cel_pct as f32 / 100.0).clamp(0.0, 1.0),
+                                                        );
+                                                        project.canvas_dirty = true;
+                                                        project.has_unsaved_changes = true;
+                                                    }
+                                                    if cur_op < 0.999 && ui.small_button("100%").clicked() {
+                                                        layer_meta.set_cel_opacity(idx, 1.0);
+                                                        project.canvas_dirty = true;
+                                                        project.has_unsaved_changes = true;
+                                                    }
+                                                });
+                                                ui.separator();
+                                            }
+                                        }
                                         if ui
                                             .button(format!(
                                                 "{FA_IMPORT} {}",
@@ -1135,6 +1297,23 @@ pub fn show_bottom_dock(
                 history.push(project.current_snapshot());
                 let new_num = project.metadata.layers.len() + 1;
                 project.add_layer(format!("{} {}", i18n.tr("timeline.layer_default"), new_num));
+            }
+            if deferred_add_group {
+                history.push(project.current_snapshot());
+                let grp_num = project.metadata.layers.iter().filter(|l| l.is_group).count() + 1;
+                project.add_layer_group(format!("{} {}", i18n.tr("timeline.group_default"), grp_num));
+            }
+            if let Some(l_idx) = deferred_indent_layer {
+                let snap = project.current_snapshot();
+                if project.indent_layer(l_idx) {
+                    history.push(snap);
+                }
+            }
+            if let Some(l_idx) = deferred_outdent_layer {
+                let snap = project.current_snapshot();
+                if project.outdent_layer(l_idx) {
+                    history.push(snap);
+                }
             }
             if let Some(l_idx) = deferred_dup_layer {
                 history.push(project.current_snapshot());

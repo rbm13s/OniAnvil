@@ -38,12 +38,151 @@ impl Default for PivotConfig {
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum BlendMode {
+    #[default]
+    Normal,
+    Multiply,
+    Screen,
+    Overlay,
+    Darken,
+    Lighten,
+    Dodge,
+    Burn,
+    HardLight,
+    SoftLight,
+    Difference,
+    Exclusion,
+    Hue,
+    Saturation,
+    Color,
+    Luminosity,
+}
+
+impl BlendMode {
+    pub const ALL: &'static [BlendMode] = &[
+        Self::Normal,
+        Self::Multiply,
+        Self::Screen,
+        Self::Overlay,
+        Self::Darken,
+        Self::Lighten,
+        Self::Dodge,
+        Self::Burn,
+        Self::HardLight,
+        Self::SoftLight,
+        Self::Difference,
+        Self::Exclusion,
+        Self::Hue,
+        Self::Saturation,
+        Self::Color,
+        Self::Luminosity,
+    ];
+
+    pub fn as_aseprite_id(self) -> u16 {
+        match self {
+            Self::Normal => 0,
+            Self::Multiply => 1,
+            Self::Screen => 2,
+            Self::Overlay => 3,
+            Self::Darken => 4,
+            Self::Lighten => 5,
+            Self::Dodge => 6,
+            Self::Burn => 7,
+            Self::HardLight => 8,
+            Self::SoftLight => 9,
+            Self::Difference => 10,
+            Self::Exclusion => 11,
+            Self::Hue => 12,
+            Self::Saturation => 13,
+            Self::Color => 14,
+            Self::Luminosity => 15,
+        }
+    }
+
+    pub fn from_aseprite_id(id: u16) -> Self {
+        match id {
+            0 => Self::Normal,
+            1 => Self::Multiply,
+            2 => Self::Screen,
+            3 => Self::Overlay,
+            4 => Self::Darken,
+            5 => Self::Lighten,
+            6 => Self::Dodge,
+            7 => Self::Burn,
+            8 => Self::HardLight,
+            9 => Self::SoftLight,
+            10 => Self::Difference,
+            11 => Self::Exclusion,
+            12 => Self::Hue,
+            13 => Self::Saturation,
+            14 => Self::Color,
+            15 => Self::Luminosity,
+            _ => Self::Normal,
+        }
+    }
+
+    pub fn as_json_str(self) -> &'static str {
+        match self {
+            Self::Normal => "normal",
+            Self::Multiply => "multiply",
+            Self::Screen => "screen",
+            Self::Overlay => "overlay",
+            Self::Darken => "darken",
+            Self::Lighten => "lighten",
+            Self::Dodge => "color_dodge",
+            Self::Burn => "color_burn",
+            Self::HardLight => "hard_light",
+            Self::SoftLight => "soft_light",
+            Self::Difference => "difference",
+            Self::Exclusion => "exclusion",
+            Self::Hue => "hsl_hue",
+            Self::Saturation => "hsl_saturation",
+            Self::Color => "hsl_color",
+            Self::Luminosity => "hsl_luminosity",
+        }
+    }
+
+    pub fn display_name(self) -> &'static str {
+        match self {
+            Self::Normal => "Normal",
+            Self::Multiply => "Multiply",
+            Self::Screen => "Screen",
+            Self::Overlay => "Overlay",
+            Self::Darken => "Darken",
+            Self::Lighten => "Lighten",
+            Self::Dodge => "Dodge",
+            Self::Burn => "Burn",
+            Self::HardLight => "Hard Light",
+            Self::SoftLight => "Soft Light",
+            Self::Difference => "Difference",
+            Self::Exclusion => "Exclusion",
+            Self::Hue => "Hue",
+            Self::Saturation => "Saturation",
+            Self::Color => "Color",
+            Self::Luminosity => "Luminosity",
+        }
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct LayerMeta {
     pub name: String,
     pub visible: bool,
     pub locked: bool,
     pub opacity: f32,
+    #[serde(default)]
+    pub blend_mode: BlendMode,
+    #[serde(default)]
+    pub clip_to_below: bool,
+    #[serde(default)]
+    pub is_group: bool,
+    #[serde(default)]
+    pub child_level: u16,
+    #[serde(default)]
+    pub collapsed: bool,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cel_opacities: Vec<f32>,
     #[serde(default)]
     pub embedded_base64: Option<String>,
     #[serde(skip)]
@@ -56,6 +195,17 @@ impl PartialEq for LayerMeta {
             && self.visible == other.visible
             && self.locked == other.locked
             && (self.opacity - other.opacity).abs() < 1e-5
+            && self.blend_mode == other.blend_mode
+            && self.clip_to_below == other.clip_to_below
+            && self.is_group == other.is_group
+            && self.child_level == other.child_level
+            && self.collapsed == other.collapsed
+            && self.cel_opacities.len() == other.cel_opacities.len()
+            && self
+                .cel_opacities
+                .iter()
+                .zip(other.cel_opacities.iter())
+                .all(|(a, b)| (a - b).abs() < 1e-5)
             && self.embedded_base64 == other.embedded_base64
     }
 }
@@ -67,9 +217,45 @@ impl Default for LayerMeta {
             visible: true,
             locked: false,
             opacity: 1.0,
+            blend_mode: BlendMode::Normal,
+            clip_to_below: false,
+            is_group: false,
+            child_level: 0,
+            collapsed: false,
+            cel_opacities: Vec::new(),
             embedded_base64: None,
             layer_rgba: None,
         }
+    }
+}
+
+impl LayerMeta {
+    pub fn cel_opacity(&self, frame_idx: usize) -> f32 {
+        self.cel_opacities
+            .get(frame_idx)
+            .copied()
+            .unwrap_or(1.0)
+            .clamp(0.0, 1.0)
+    }
+
+    pub fn set_cel_opacity(&mut self, frame_idx: usize, opacity: f32) {
+        let v = opacity.clamp(0.0, 1.0);
+        if frame_idx >= self.cel_opacities.len() {
+            if (v - 1.0).abs() < 1e-4 {
+                return;
+            }
+            self.cel_opacities.resize(frame_idx + 1, 1.0);
+        }
+        self.cel_opacities[frame_idx] = v;
+        if self.cel_opacities.iter().all(|&o| (o - 1.0).abs() < 1e-4) {
+            self.cel_opacities.clear();
+        }
+    }
+
+    pub fn has_custom_cel_opacities(&self) -> bool {
+        self.cel_opacities
+            .iter()
+            .any(|&o| (o - 1.0).abs() >= 1e-4)
     }
 }
 

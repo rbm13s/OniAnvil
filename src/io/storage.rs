@@ -329,6 +329,9 @@ impl IoManager {
             metadata.active_layer = active_idx;
             if let Some(img) = metadata.layers[active_idx].layer_rgba.clone() {
                 active_rgba = img;
+            } else if metadata.layers[active_idx].is_group {
+                active_rgba =
+                    image::RgbaImage::from_pixel(expected_dims.0, expected_dims.1, image::Rgba([0, 0, 0, 0]));
             } else {
                 return Err(format!(
                     "Active layer '{}' missing embedded pixel buffer",
@@ -451,7 +454,7 @@ impl IoManager {
         #[cfg(not(target_arch = "wasm32"))]
         {
             if let Some(path) = rfd::FileDialog::new()
-                .add_filter("OniAnvil Sprite / Metadata", &["png", "json"])
+                .add_filter("OniAnvil / Aseprite", &["png", "json", "ase", "aseprite"])
                 .pick_file()
             {
                 match Self::load_from_native_path(&path) {
@@ -467,21 +470,35 @@ impl IoManager {
             let io_clone = self.clone();
             wasm_bindgen_futures::spawn_local(async move {
                 if let Some(files) = rfd::AsyncFileDialog::new()
-                    .add_filter("OniAnvil Sprite / Metadata", &["png", "json"])
+                    .add_filter("OniAnvil / Aseprite", &["png", "json", "ase", "aseprite"])
                     .pick_files()
                     .await
                 {
                     let mut png_bytes: Option<(String, Vec<u8>)> = None;
                     let mut json_bytes: Option<Vec<u8>> = None;
+                    let mut ase_bytes: Option<(String, Vec<u8>)> = None;
 
                     for f in files {
                         let name = f.file_name();
                         let data = f.read().await;
-                        if name.to_lowercase().ends_with(".png") {
+                        let lower = name.to_lowercase();
+                        if lower.ends_with(".aseprite") || lower.ends_with(".ase") {
+                            ase_bytes = Some((name, data));
+                        } else if lower.ends_with(".png") {
                             png_bytes = Some((name, data));
-                        } else if name.to_lowercase().ends_with(".json") {
+                        } else if lower.ends_with(".json") {
                             json_bytes = Some(data);
                         }
+                    }
+
+                    if let Some((name, a_bytes)) = ase_bytes {
+                        let stem = Path::new(&name).file_stem().and_then(|s| s.to_str());
+                        match crate::io::aseprite_import::decode_aseprite_bytes(&a_bytes, stem) {
+                            Ok(project) => io_clone.push_event(IoEvent::ProjectLoaded(project)),
+                            Err(err) => io_clone.push_event(IoEvent::Error(err)),
+                        }
+                        ctx.request_repaint();
+                        return;
                     }
 
                     if let Some((name, p_bytes)) = png_bytes {
@@ -510,6 +527,10 @@ impl IoManager {
                 .active_layer
                 .min(meta.layers.len().saturating_sub(1));
             for (idx, layer) in meta.layers.iter_mut().enumerate() {
+                if layer.is_group {
+                    layer.embedded_base64 = None;
+                    continue;
+                }
                 let src_opt = if idx == active_idx {
                     Some(&project.atlas_rgba)
                 } else {
@@ -699,6 +720,16 @@ impl IoManager {
                     }
                 } else if let Ok(bytes) = file.bytes() {
                     let name = file.path().file_name().and_then(|s| s.to_str()).unwrap_or("image.png");
+                    let lower = name.to_lowercase();
+                    if lower.ends_with(".aseprite") || lower.ends_with(".ase") {
+                        let stem = file.path().file_stem().and_then(|s| s.to_str());
+                        match crate::io::aseprite_import::decode_aseprite_bytes(&bytes, stem) {
+                            Ok(project) => self.push_event(IoEvent::ProjectLoaded(project)),
+                            Err(e) => self.push_event(IoEvent::Error(e)),
+                        }
+                        ctx.request_repaint();
+                        return;
+                    }
                     if let Ok(project) = Self::build_project_from_bytes(&bytes, None, Some(PathBuf::from(name))) {
                         self.push_event(IoEvent::ProjectLoaded(project));
                         ctx.request_repaint();
@@ -715,16 +746,29 @@ impl IoManager {
             wasm_bindgen_futures::spawn_local(async move {
                 let mut pngs: Vec<(String, Vec<u8>)> = Vec::new();
                 let mut jsons: Vec<(String, Vec<u8>)> = Vec::new();
+                let mut ases: Vec<(String, Vec<u8>)> = Vec::new();
                 for f in files {
                     let name = f.path().to_string_lossy().to_string();
                     if let Ok(bytes) = f.bytes_async().await {
                         let lower = name.to_lowercase();
-                        if lower.ends_with(".png") {
+                        if lower.ends_with(".aseprite") || lower.ends_with(".ase") {
+                            ases.push((name, bytes));
+                        } else if lower.ends_with(".png") {
                             pngs.push((name, bytes));
                         } else if lower.ends_with(".json") {
                             jsons.push((name, bytes));
                         }
                     }
+                }
+
+                if let Some((ase_name, ase_bytes)) = ases.into_iter().next() {
+                    let stem = Path::new(&ase_name).file_stem().and_then(|s| s.to_str());
+                    match crate::io::aseprite_import::decode_aseprite_bytes(&ase_bytes, stem) {
+                        Ok(project) => io_clone.push_event(IoEvent::ProjectLoaded(project)),
+                        Err(e) => io_clone.push_event(IoEvent::Error(e)),
+                    }
+                    ctx.request_repaint();
+                    return;
                 }
 
                 if pngs.len() > 1 {
@@ -795,6 +839,17 @@ impl IoManager {
 
     #[cfg(not(target_arch = "wasm32"))]
     pub fn load_from_native_path(path: &Path) -> Result<Project, String> {
+        let is_ase = path
+            .extension()
+            .and_then(|s| s.to_str())
+            .map(|s| s.eq_ignore_ascii_case("ase") || s.eq_ignore_ascii_case("aseprite"))
+            .unwrap_or(false);
+        if is_ase {
+            let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
+            let stem = path.file_stem().and_then(|s| s.to_str());
+            return crate::io::aseprite_import::decode_aseprite_bytes(&bytes, stem);
+        }
+
         let is_json = path
             .extension()
             .and_then(|s| s.to_str())
@@ -1983,6 +2038,7 @@ mod tests {
             locked: false,
             layer_rgba: None,
             embedded_base64: Some("not_valid_base64_!@#$%^&*()".to_string()),
+            ..Default::default()
         });
         let proj = Project::new(meta.clone());
         let png_bytes = IoManager::encode_png_bytes(&proj.atlas_rgba).expect("encode png");

@@ -1,4 +1,4 @@
-use crate::model::frame::{ActionPoint, ActionPointCoord, FrameMeta, LayerMeta};
+use crate::model::frame::{ActionPoint, ActionPointCoord, BlendMode, FrameMeta, LayerMeta};
 use crate::model::metadata::ProjectMetadata;
 use crate::model::palette::{PaletteDitherMode, PREDEFINED_PALETTES};
 use crate::model::sketch::{nearest_palette_color, BakePaletteSource, BakeSketchSettings};
@@ -97,6 +97,12 @@ impl Project {
                 visible: l.visible,
                 locked: l.locked,
                 opacity: l.opacity,
+                blend_mode: l.blend_mode,
+                clip_to_below: l.clip_to_below,
+                is_group: l.is_group,
+                child_level: l.child_level,
+                collapsed: l.collapsed,
+                cel_opacities: l.cel_opacities.clone(),
                 embedded_base64: None,
                 layer_rgba: if idx == active_idx {
                     None
@@ -187,17 +193,82 @@ impl Project {
         }
     }
 
-    /// Returns whether the currently active layer is locked or hidden.
+    /// Returns the enclosing group index for layer `index`, if any.
+    pub fn parent_group_idx(&self, index: usize) -> Option<usize> {
+        let cur_level = self.metadata.layers.get(index)?.child_level;
+        if cur_level == 0 {
+            return None;
+        }
+        let mut target_level = cur_level;
+        for i in (0..index).rev() {
+            let l = &self.metadata.layers[i];
+            if l.child_level < target_level {
+                if l.is_group {
+                    return Some(i);
+                }
+                target_level = l.child_level;
+                if target_level == 0 {
+                    break;
+                }
+            }
+        }
+        None
+    }
+
+    /// Returns whether layer `index` and all its ancestor groups are visible.
+    pub fn effective_layer_visible(&self, index: usize) -> bool {
+        let mut cur = Some(index);
+        while let Some(idx) = cur {
+            let Some(l) = self.metadata.layers.get(idx) else {
+                return false;
+            };
+            if !l.visible {
+                return false;
+            }
+            cur = self.parent_group_idx(idx);
+        }
+        true
+    }
+
+    /// Returns true if layer `index` is inside at least one collapsed ancestor group.
+    pub fn is_layer_hidden_by_collapsed_group(&self, index: usize) -> bool {
+        let mut cur = self.parent_group_idx(index);
+        while let Some(p_idx) = cur {
+            if self.metadata.layers.get(p_idx).is_some_and(|l| l.collapsed) {
+                return true;
+            }
+            cur = self.parent_group_idx(p_idx);
+        }
+        false
+    }
+
+    /// Returns whether the currently active layer is locked, hidden, a group, or inside a locked/hidden group.
     pub fn active_layer_locked(&self) -> bool {
         let active_idx = self
             .metadata
             .active_layer
             .min(self.metadata.layers.len().saturating_sub(1));
-        self.metadata
+        if self
+            .metadata
             .layers
             .get(active_idx)
-            .map(|l| l.locked || !l.visible)
-            .unwrap_or(false)
+            .is_some_and(|l| l.is_group)
+        {
+            return true;
+        }
+        let mut cur = Some(active_idx);
+        while let Some(idx) = cur {
+            if self
+                .metadata
+                .layers
+                .get(idx)
+                .is_some_and(|l| l.locked || !l.visible)
+            {
+                return true;
+            }
+            cur = self.parent_group_idx(idx);
+        }
+        false
     }
 
     /// Switches the active layer to `index`, saving the current `atlas_rgba` into the previous
@@ -222,6 +293,157 @@ impl Project {
         self.canvas_dirty = true;
     }
 
+    /// Normalizes `child_level` across `metadata.layers` so every child sits under a valid group.
+    pub fn normalize_layer_levels(&mut self) {
+        let mut max_allowed = 0u16;
+        for layer in &mut self.metadata.layers {
+            layer.child_level = layer.child_level.min(max_allowed);
+            max_allowed = if layer.is_group {
+                layer.child_level.saturating_add(1)
+            } else {
+                layer.child_level
+            };
+        }
+    }
+
+    fn layer_subtree_end(&self, index: usize) -> usize {
+        let cur_level = match self.metadata.layers.get(index) {
+            Some(l) if l.is_group => l.child_level,
+            _ => return index + 1,
+        };
+        let mut end = index + 1;
+        while let Some(l) = self.metadata.layers.get(end) {
+            if l.child_level > cur_level {
+                end += 1;
+            } else {
+                break;
+            }
+        }
+        end
+    }
+
+    /// Returns true if layer `index` can be indented into a group immediately above it.
+    pub fn can_indent_layer(&self, index: usize) -> bool {
+        if index == 0 || index >= self.metadata.layers.len() {
+            return false;
+        }
+        let cur_level = self.metadata.layers[index].child_level;
+        let prev = &self.metadata.layers[index - 1];
+        (prev.is_group && prev.child_level == cur_level)
+            || (!prev.is_group && prev.child_level > cur_level)
+    }
+
+    /// Indents layer `index` (and its subtree if a group) into the group above it.
+    pub fn indent_layer(&mut self, index: usize) -> bool {
+        if !self.can_indent_layer(index) {
+            return false;
+        }
+        self.ensure_layers_initialized();
+        self.sync_active_layer();
+        let end = self.layer_subtree_end(index);
+        for l in &mut self.metadata.layers[index..end] {
+            l.child_level = l.child_level.saturating_add(1);
+        }
+        self.normalize_layer_levels();
+        self.canvas_dirty = true;
+        self.layers_dirty = true;
+        self.has_unsaved_changes = true;
+        true
+    }
+
+    /// Returns true if layer `index` is inside a group and can be moved out.
+    pub fn can_outdent_layer(&self, index: usize) -> bool {
+        self.metadata
+            .layers
+            .get(index)
+            .is_some_and(|l| l.child_level > 0)
+    }
+
+    /// Moves layer `index` (and its subtree if a group) out of its enclosing group.
+    pub fn outdent_layer(&mut self, index: usize) -> bool {
+        if !self.can_outdent_layer(index) {
+            return false;
+        }
+        self.ensure_layers_initialized();
+        self.sync_active_layer();
+        let start = index;
+        let end = self.layer_subtree_end(start);
+        let group_end = self
+            .parent_group_idx(start)
+            .map(|p| self.layer_subtree_end(p))
+            .unwrap_or(end);
+
+        let active_orig = self.metadata.active_layer;
+        if end < group_end {
+            // Move subtree just past the remaining children of its parent group.
+            let moved: Vec<LayerMeta> = self.metadata.layers.drain(start..end).collect();
+            let count = moved.len();
+            let insert_at = group_end - count;
+            for (offset, mut l) in moved.into_iter().enumerate() {
+                l.child_level = l.child_level.saturating_sub(1);
+                self.metadata.layers.insert(insert_at + offset, l);
+            }
+            if active_orig >= start && active_orig < end {
+                self.metadata.active_layer = insert_at + (active_orig - start);
+            } else if active_orig >= end && active_orig < group_end {
+                self.metadata.active_layer = active_orig - count;
+            }
+        } else {
+            for l in &mut self.metadata.layers[start..end] {
+                l.child_level = l.child_level.saturating_sub(1);
+            }
+        }
+
+        self.normalize_layer_levels();
+        if let Some(img) = self
+            .metadata
+            .layers
+            .get(self.metadata.active_layer)
+            .and_then(|l| l.layer_rgba.clone())
+        {
+            self.atlas_rgba = img;
+        }
+        self.canvas_dirty = true;
+        self.layers_dirty = true;
+        self.has_unsaved_changes = true;
+        true
+    }
+
+    /// Adds a new layer group above the active layer and selects it.
+    pub fn add_layer_group(&mut self, name: String) -> usize {
+        self.ensure_layers_initialized();
+        self.sync_active_layer();
+        let w = self.atlas_rgba.width().max(1);
+        let h = self.atlas_rgba.height().max(1);
+        let blank = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
+        let insert_idx = self
+            .metadata
+            .active_layer
+            .min(self.metadata.layers.len());
+        let child_level = self
+            .metadata
+            .layers
+            .get(insert_idx)
+            .map(|l| l.child_level)
+            .unwrap_or(0);
+        self.metadata.layers.insert(
+            insert_idx,
+            LayerMeta {
+                name,
+                is_group: true,
+                child_level,
+                layer_rgba: Some(blank.clone()),
+                ..Default::default()
+            },
+        );
+        self.metadata.active_layer = insert_idx;
+        self.atlas_rgba = blank;
+        self.canvas_dirty = true;
+        self.layers_dirty = true;
+        self.has_unsaved_changes = true;
+        insert_idx
+    }
+
     /// Adds a new blank layer at the bottom of the layer track list and makes it active.
     pub fn add_layer(&mut self, name: String) -> usize {
         self.ensure_layers_initialized();
@@ -231,11 +453,8 @@ impl Project {
         let blank = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
         self.metadata.layers.push(LayerMeta {
             name,
-            visible: true,
-            locked: false,
-            opacity: 1.0,
-            embedded_base64: None,
             layer_rgba: Some(blank.clone()),
+            ..Default::default()
         });
         let new_idx = self.metadata.layers.len() - 1;
         self.metadata.active_layer = new_idx;
@@ -272,7 +491,19 @@ impl Project {
             return false;
         }
         self.sync_active_layer();
+        let was_group = self.metadata.layers[index].is_group;
+        let removed_level = self.metadata.layers[index].child_level;
         self.metadata.layers.remove(index);
+        if was_group {
+            for l in &mut self.metadata.layers[index..] {
+                if l.child_level > removed_level {
+                    l.child_level = l.child_level.saturating_sub(1);
+                } else {
+                    break;
+                }
+            }
+        }
+        self.normalize_layer_levels();
         if self.metadata.active_layer >= self.metadata.layers.len() {
             self.metadata.active_layer = self.metadata.layers.len() - 1;
         } else if self.metadata.active_layer > index {
@@ -301,6 +532,7 @@ impl Project {
         }
         self.sync_active_layer();
         self.metadata.layers.swap(idx_a, idx_b);
+        self.normalize_layer_levels();
         if self.metadata.active_layer == idx_a {
             self.metadata.active_layer = idx_b;
         } else if self.metadata.active_layer == idx_b {
@@ -319,7 +551,7 @@ impl Project {
     }
 
     /// Merges layer `index` onto the layer below it in composite order (`index - 1` if `index > 0`,
-    /// otherwise `index + 1` onto `index`).
+    /// otherwise `index + 1` onto `index`). Groups cannot be merged directly.
     pub fn merge_layer_down(&mut self, index: usize) -> bool {
         self.ensure_layers_initialized();
         if self.metadata.layers.len() <= 1 || index >= self.metadata.layers.len() {
@@ -333,6 +565,9 @@ impl Project {
         } else {
             (index - 1, index)
         };
+        if self.metadata.layers[top_idx].is_group || self.metadata.layers[base_idx].is_group {
+            return false;
+        }
         let w = self.atlas_rgba.width().max(1);
         let h = self.atlas_rgba.height().max(1);
         let base_img = self.metadata.layers[base_idx]
@@ -343,52 +578,55 @@ impl Project {
             .layer_rgba
             .clone()
             .unwrap_or_else(|| RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0])));
-        let base_opacity = if self.metadata.layers[base_idx].visible {
-            self.metadata.layers[base_idx].opacity.clamp(0.0, 1.0)
-        } else {
-            0.0
-        };
-        let top_opacity = if self.metadata.layers[top_idx].visible {
-            self.metadata.layers[top_idx].opacity.clamp(0.0, 1.0)
-        } else {
-            0.0
-        };
+        let base_meta = self.metadata.layers[base_idx].clone();
+        let top_meta = self.metadata.layers[top_idx].clone();
 
         let mut merged = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
-        for y in 0..h.min(base_img.height()).min(top_img.height()) {
-            for x in 0..w.min(base_img.width()).min(top_img.width()) {
-                let bp = base_img.get_pixel(x, y);
-                let sp = top_img.get_pixel(x, y);
-                let da = (bp[3] as f32 / 255.0) * base_opacity;
-                let sa = (sp[3] as f32 / 255.0) * top_opacity;
-                let out_a = sa + da * (1.0 - sa);
-                if out_a <= 0.0 {
-                    continue;
+        let frame_count = self.metadata.frame_count.max(1) as usize;
+        let fw = self.metadata.frame_width.max(1);
+        let fh = self.metadata.frame_height.max(1);
+        let mw = w.min(base_img.width()).min(top_img.width());
+        let mh = h.min(base_img.height()).min(top_img.height());
+
+        for f_idx in 0..frame_count {
+            let (ox, oy) = self.metadata.frame_origin(f_idx);
+            let base_eff = if base_meta.visible {
+                base_meta.opacity.clamp(0.0, 1.0) * base_meta.cel_opacity(f_idx)
+            } else {
+                0.0
+            };
+            let top_eff = if top_meta.visible {
+                top_meta.opacity.clamp(0.0, 1.0) * top_meta.cel_opacity(f_idx)
+            } else {
+                0.0
+            };
+
+            let y_end = (oy + fh).min(mh);
+            let x_end = (ox + fw).min(mw);
+            for y in oy..y_end {
+                for x in ox..x_end {
+                    let bp = base_img.get_pixel(x, y).0;
+                    let ba = ((bp[3] as f32) * base_eff).round().clamp(0.0, 255.0) as u8;
+                    let dst = [bp[0], bp[1], bp[2], ba];
+                    let sp = top_img.get_pixel(x, y).0;
+                    let out_px = blend_pixel_rgba(
+                        dst,
+                        sp,
+                        top_eff,
+                        top_meta.blend_mode,
+                        top_meta.clip_to_below,
+                    );
+                    merged.put_pixel(x, y, Rgba(out_px));
                 }
-                let (r, g, b) = if sa <= 0.0 {
-                    (bp[0], bp[1], bp[2])
-                } else {
-                    (
-                        ((sp[0] as f32 * sa + bp[0] as f32 * da * (1.0 - sa)) / out_a)
-                            .round()
-                            .clamp(0.0, 255.0) as u8,
-                        ((sp[1] as f32 * sa + bp[1] as f32 * da * (1.0 - sa)) / out_a)
-                            .round()
-                            .clamp(0.0, 255.0) as u8,
-                        ((sp[2] as f32 * sa + bp[2] as f32 * da * (1.0 - sa)) / out_a)
-                            .round()
-                            .clamp(0.0, 255.0) as u8,
-                    )
-                };
-                let a = (out_a * 255.0).round().clamp(0.0, 255.0) as u8;
-                merged.put_pixel(x, y, Rgba([r, g, b, a]));
             }
         }
 
         self.metadata.layers[base_idx].layer_rgba = Some(merged.clone());
         self.metadata.layers[base_idx].opacity = 1.0;
         self.metadata.layers[base_idx].visible = true;
+        self.metadata.layers[base_idx].cel_opacities.clear();
         self.metadata.layers.remove(top_idx);
+        self.normalize_layer_levels();
         let new_active = if top_idx < base_idx {
             base_idx - 1
         } else {
@@ -467,7 +705,8 @@ impl Project {
         changed
     }
 
-    /// Alpha-blends all visible layers in `0..metadata.layers.len()` order into a single composited atlas.
+    /// Alpha-blends all visible layers in `0..metadata.layers.len()` order into a single composited atlas,
+    /// respecting 16 W3C blend modes, clipping masks, hierarchical groups, and per-frame cel opacities.
     #[allow(clippy::chunks_exact_to_as_chunks, clippy::manual_checked_ops)]
     pub fn composited_atlas_rgba(&self) -> RgbaImage {
         let w = self.atlas_rgba.width().max(1);
@@ -477,10 +716,13 @@ impl Project {
         }
         if self.metadata.layers.len() == 1 {
             let layer = &self.metadata.layers[0];
-            if !layer.visible || layer.opacity <= 0.0 {
+            if !layer.visible || layer.opacity <= 0.0 || layer.is_group {
                 return RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
             }
-            if (layer.opacity - 1.0).abs() < 1e-4 {
+            if (layer.opacity - 1.0).abs() < 1e-4
+                && layer.blend_mode == BlendMode::Normal
+                && !layer.has_custom_cel_opacities()
+            {
                 return self.atlas_rgba.clone();
             }
         }
@@ -490,100 +732,206 @@ impl Project {
             .metadata
             .active_layer
             .min(self.metadata.layers.len().saturating_sub(1));
+        let tree = build_layer_tree(&self.metadata.layers);
+        self.composite_siblings(&mut out, &tree, active_idx);
+        out
+    }
 
-        for (idx, layer) in self.metadata.layers.iter().enumerate().rev() {
-            if !layer.visible || layer.opacity <= 0.0 {
+    fn layer_image_ref(&self, idx: usize, active_idx: usize) -> Option<&RgbaImage> {
+        if idx == active_idx {
+            Some(&self.atlas_rgba)
+        } else {
+            self.metadata.layers.get(idx).and_then(|l| l.layer_rgba.as_ref())
+        }
+    }
+
+    fn composite_layer_with_cel_opacity(
+        &self,
+        dst: &mut RgbaImage,
+        src: &RgbaImage,
+        layer: &LayerMeta,
+        mode: BlendMode,
+        clip_to_dst_alpha: bool,
+        ignore_opacity: bool,
+    ) {
+        let base_opacity = if ignore_opacity {
+            1.0
+        } else {
+            layer.opacity.clamp(0.0, 1.0)
+        };
+        if !layer.has_custom_cel_opacities() || ignore_opacity {
+            composite_atlas_images(dst, src, base_opacity, mode, clip_to_dst_alpha);
+            return;
+        }
+        let w = dst.width().min(src.width());
+        let h = dst.height().min(src.height());
+        let fw = self.metadata.frame_width.max(1);
+        let fh = self.metadata.frame_height.max(1);
+        let frame_count = self.metadata.frame_count.max(1) as usize;
+        for f_idx in 0..frame_count {
+            let eff = base_opacity * layer.cel_opacity(f_idx);
+            if eff <= 0.0 {
                 continue;
             }
-            let src_img: &RgbaImage = if idx == active_idx {
-                &self.atlas_rgba
-            } else if let Some(ref img) = layer.layer_rgba {
-                img
-            } else {
-                continue;
-            };
-            let opacity = layer.opacity.clamp(0.0, 1.0);
-            let opacity_u32 = (opacity * 255.0).round() as u32;
-            let is_full_opacity = opacity_u32 >= 255;
-
-            if src_img.width() == w && src_img.height() == h {
-                let src_bytes = src_img.as_raw();
-                let dst_bytes: &mut [u8] = &mut out;
-
-                for (dp, sp) in dst_bytes.chunks_exact_mut(4).zip(src_bytes.chunks_exact(4)) {
-                    let sa = if is_full_opacity {
-                        sp[3] as u32
-                    } else {
-                        ((sp[3] as u32) * opacity_u32 + 127) / 255
-                    };
-                    if sa == 0 {
+            let (ox, oy) = self.metadata.frame_origin(f_idx);
+            let x_end = (ox + fw).min(w);
+            let y_end = (oy + fh).min(h);
+            for y in oy..y_end {
+                for x in ox..x_end {
+                    let sp = src.get_pixel(x, y).0;
+                    if sp[3] == 0 {
                         continue;
                     }
-                    let da = dp[3] as u32;
-                    if da == 0 && is_full_opacity {
-                        dp.copy_from_slice(sp);
-                        continue;
-                    }
-                    if sa >= 255 {
-                        dp[0] = sp[0];
-                        dp[1] = sp[1];
-                        dp[2] = sp[2];
-                        dp[3] = 255;
-                        continue;
-                    }
-                    let inv_sa = 255 - sa;
-                    let out_a = sa + (da * inv_sa + 127) / 255;
-                    if out_a > 0 {
-                        let num_r = (sp[0] as u32) * sa + ((dp[0] as u32) * da * inv_sa + 127) / 255;
-                        let num_g = (sp[1] as u32) * sa + ((dp[1] as u32) * da * inv_sa + 127) / 255;
-                        let num_b = (sp[2] as u32) * sa + ((dp[2] as u32) * da * inv_sa + 127) / 255;
-                        dp[0] = ((num_r + out_a / 2) / out_a).min(255) as u8;
-                        dp[1] = ((num_g + out_a / 2) / out_a).min(255) as u8;
-                        dp[2] = ((num_b + out_a / 2) / out_a).min(255) as u8;
-                        dp[3] = out_a.min(255) as u8;
-                    }
-                }
-            } else {
-                let cw = w.min(src_img.width());
-                let ch = h.min(src_img.height());
-                for y in 0..ch {
-                    for x in 0..cw {
-                        let sp = src_img.get_pixel(x, y);
-                        let sa = if is_full_opacity {
-                            sp[3] as u32
-                        } else {
-                            ((sp[3] as u32) * opacity_u32 + 127) / 255
-                        };
-                        if sa == 0 {
-                            continue;
-                        }
-                        let dp = out.get_pixel_mut(x, y);
-                        let da = dp[3] as u32;
-                        if da == 0 && is_full_opacity {
-                            *dp = *sp;
-                            continue;
-                        }
-                        if sa >= 255 {
-                            *dp = Rgba([sp[0], sp[1], sp[2], 255]);
-                            continue;
-                        }
-                        let inv_sa = 255 - sa;
-                        let out_a = sa + (da * inv_sa + 127) / 255;
-                        if out_a > 0 {
-                            let num_r = (sp[0] as u32) * sa + ((dp[0] as u32) * da * inv_sa + 127) / 255;
-                            let num_g = (sp[1] as u32) * sa + ((dp[1] as u32) * da * inv_sa + 127) / 255;
-                            let num_b = (sp[2] as u32) * sa + ((dp[2] as u32) * da * inv_sa + 127) / 255;
-                            let r = ((num_r + out_a / 2) / out_a).min(255) as u8;
-                            let g = ((num_g + out_a / 2) / out_a).min(255) as u8;
-                            let b = ((num_b + out_a / 2) / out_a).min(255) as u8;
-                            let a = out_a.min(255) as u8;
-                            *dp = Rgba([r, g, b, a]);
-                        }
-                    }
+                    let dp = dst.get_pixel(x, y).0;
+                    dst.put_pixel(
+                        x,
+                        y,
+                        Rgba(blend_pixel_rgba(dp, sp, eff, mode, clip_to_dst_alpha)),
+                    );
                 }
             }
         }
-        out
+    }
+
+    fn composite_node_isolated(
+        &self,
+        dst: &mut RgbaImage,
+        node: &LayerTreeNode,
+        active_idx: usize,
+        ignore_layer_opacity: bool,
+    ) {
+        let Some(layer) = self.metadata.layers.get(node.idx) else {
+            return;
+        };
+        if !layer.visible || (!ignore_layer_opacity && layer.opacity <= 0.0) {
+            return;
+        }
+        let w = dst.width();
+        let h = dst.height();
+        if layer.is_group {
+            let mut group_buf = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
+            self.composite_siblings(&mut group_buf, &node.children, active_idx);
+            let eff = if ignore_layer_opacity {
+                1.0
+            } else {
+                layer.opacity.clamp(0.0, 1.0)
+            };
+            composite_atlas_images(dst, &group_buf, eff, BlendMode::Normal, false);
+        } else if let Some(src_img) = self.layer_image_ref(node.idx, active_idx) {
+            self.composite_layer_with_cel_opacity(
+                dst,
+                src_img,
+                layer,
+                BlendMode::Normal,
+                false,
+                ignore_layer_opacity,
+            );
+        }
+    }
+
+    fn composite_siblings(
+        &self,
+        out: &mut RgbaImage,
+        nodes: &[LayerTreeNode],
+        active_idx: usize,
+    ) {
+        if nodes.is_empty() {
+            return;
+        }
+        let w = out.width();
+        let h = out.height();
+        // Nodes are ordered top-to-bottom (0 = top). Composite from bottom (len - 1) up to 0.
+        let mut i = nodes.len();
+        while i > 0 {
+            i -= 1;
+            let node = &nodes[i];
+            let Some(layer) = self.metadata.layers.get(node.idx) else {
+                continue;
+            };
+            if !layer.visible || layer.opacity <= 0.0 {
+                continue;
+            }
+
+            // If there are contiguous layers directly above (`i - 1`, ...) with `clip_to_below == true`,
+            // group them into an isolated base buffer and clip against this base node's alpha.
+            let mut top_clip_end = i;
+            if !layer.clip_to_below {
+                while top_clip_end > 0
+                    && self
+                        .metadata
+                        .layers
+                        .get(nodes[top_clip_end - 1].idx)
+                        .is_some_and(|l| l.clip_to_below)
+                {
+                    top_clip_end -= 1;
+                }
+            }
+
+            if top_clip_end < i {
+                let mut base_buf = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
+                self.composite_node_isolated(&mut base_buf, node, active_idx, false);
+                for c_idx in (top_clip_end..i).rev() {
+                    let c_node = &nodes[c_idx];
+                    let Some(c_layer) = self.metadata.layers.get(c_node.idx) else {
+                        continue;
+                    };
+                    if !c_layer.visible || c_layer.opacity <= 0.0 {
+                        continue;
+                    }
+                    if c_layer.is_group {
+                        let mut c_buf = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
+                        self.composite_siblings(&mut c_buf, &c_node.children, active_idx);
+                        composite_atlas_images(
+                            &mut base_buf,
+                            &c_buf,
+                            c_layer.opacity.clamp(0.0, 1.0),
+                            c_layer.blend_mode,
+                            true,
+                        );
+                    } else if let Some(c_img) = self.layer_image_ref(c_node.idx, active_idx) {
+                        self.composite_layer_with_cel_opacity(
+                            &mut base_buf,
+                            c_img,
+                            c_layer,
+                            c_layer.blend_mode,
+                            true,
+                            false,
+                        );
+                    }
+                }
+                composite_atlas_images(out, &base_buf, 1.0, layer.blend_mode, false);
+                i = top_clip_end;
+                continue;
+            }
+
+            if layer.is_group {
+                let is_passthrough = (layer.opacity - 1.0).abs() < 1e-4
+                    && layer.blend_mode == BlendMode::Normal
+                    && !layer.clip_to_below;
+                if is_passthrough {
+                    self.composite_siblings(out, &node.children, active_idx);
+                } else {
+                    let mut group_buf = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
+                    self.composite_siblings(&mut group_buf, &node.children, active_idx);
+                    composite_atlas_images(
+                        out,
+                        &group_buf,
+                        layer.opacity.clamp(0.0, 1.0),
+                        layer.blend_mode,
+                        layer.clip_to_below,
+                    );
+                }
+            } else if let Some(src_img) = self.layer_image_ref(node.idx, active_idx) {
+                self.composite_layer_with_cel_opacity(
+                    out,
+                    src_img,
+                    layer,
+                    layer.blend_mode,
+                    layer.clip_to_below,
+                    false,
+                );
+            }
+        }
     }
 
     pub fn set_sketch_image(
@@ -606,8 +954,11 @@ impl Project {
         let size = [w as usize, h as usize];
         if self.metadata.layers.is_empty()
             || (self.metadata.layers.len() == 1
+                && !self.metadata.layers[0].is_group
                 && self.metadata.layers[0].visible
-                && (self.metadata.layers[0].opacity - 1.0).abs() < 1e-4)
+                && (self.metadata.layers[0].opacity - 1.0).abs() < 1e-4
+                && self.metadata.layers[0].blend_mode == BlendMode::Normal
+                && !self.metadata.layers[0].has_custom_cel_opacities())
         {
             return ColorImage::from_rgba_unmultiplied(size, self.atlas_rgba.as_raw());
         }
@@ -1246,6 +1597,11 @@ impl Project {
             self.metadata.frames.push(FrameMeta::default());
         }
         self.metadata.frames.truncate(count as usize);
+        for layer in &mut self.metadata.layers {
+            if !layer.cel_opacities.is_empty() {
+                layer.cel_opacities.truncate(count as usize);
+            }
+        }
 
         self.atlas_rgba = self.pack_frames_into_atlas(frames_img);
         self.ensure_layers_initialized();
@@ -1349,6 +1705,7 @@ impl Project {
         }
 
         self.active_frame = insert_pos;
+        sync_cel_opacities_insert(&mut self.metadata.layers, insert_pos, 1, None);
         self.transform_all_layers_frames(|frames_img| {
             let pos = insert_pos.min(frames_img.len());
             frames_img.insert(pos, RgbaImage::from_pixel(fw, fh, Rgba([0, 0, 0, 0])));
@@ -1392,6 +1749,7 @@ impl Project {
         }
 
         self.active_frame = insert_pos;
+        sync_cel_opacities_insert(&mut self.metadata.layers, insert_pos, 1, Some(safe_idx));
         self.transform_all_layers_frames(|frames_img| {
             if !frames_img.is_empty() {
                 let s = safe_idx.min(frames_img.len() - 1);
@@ -1523,6 +1881,7 @@ impl Project {
             }
         }
 
+        sync_cel_opacities_insert(&mut self.metadata.layers, insert_pos, n, Some(safe_src));
         if let Some(active_frames) = all_layer_frames.get(active_layer_idx) {
             self.rebuild_atlas_from_frames(active_frames);
         }
@@ -1653,6 +2012,21 @@ impl Project {
             }
         }
 
+        for layer in &mut self.metadata.layers {
+            if !layer.cel_opacities.is_empty() {
+                let mut new_cels = Vec::with_capacity(new_meta_frames.len());
+                for i in 0..pairs_count {
+                    let op = layer.cel_opacity(i);
+                    for _ in 0..=n {
+                        new_cels.push(op);
+                    }
+                }
+                if !loop_anim {
+                    new_cels.push(layer.cel_opacity(total - 1));
+                }
+                layer.cel_opacities = new_cels;
+            }
+        }
         if let Some(active_frames) = all_layer_frames.get(active_layer_idx) {
             self.rebuild_atlas_from_frames(active_frames);
         }
@@ -1718,6 +2092,7 @@ impl Project {
         }
 
         self.active_frame = insert_pos;
+        sync_cel_opacities_insert(&mut self.metadata.layers, insert_pos, 1, Some(safe_idx));
         self.transform_all_layers_frames(|frames_img| {
             if !frames_img.is_empty() {
                 let s = safe_idx.min(frames_img.len() - 1);
@@ -1928,6 +2303,7 @@ impl Project {
         }
 
         self.active_frame = index.min(total.saturating_sub(2));
+        sync_cel_opacities_remove(&mut self.metadata.layers, index);
         self.transform_all_layers_frames(|frames_img| {
             if index < frames_img.len() && frames_img.len() > 1 {
                 frames_img.remove(index);
@@ -1955,6 +2331,7 @@ impl Project {
             }
         }
         self.active_frame = idx_b;
+        sync_cel_opacities_swap(&mut self.metadata.layers, idx_a, idx_b);
         self.transform_all_layers_frames(|frames_img| {
             if idx_a < frames_img.len() && idx_b < frames_img.len() {
                 frames_img.swap(idx_a, idx_b);
@@ -2663,6 +3040,381 @@ impl Project {
     }
 }
 
+#[derive(Debug, Clone)]
+pub(crate) struct LayerTreeNode {
+    pub idx: usize,
+    pub children: Vec<LayerTreeNode>,
+}
+
+pub(crate) fn build_layer_tree(layers: &[LayerMeta]) -> Vec<LayerTreeNode> {
+    fn parse_slice(layers: &[LayerMeta], pos: &mut usize, min_level: u16) -> Vec<LayerTreeNode> {
+        let mut nodes = Vec::new();
+        while *pos < layers.len() {
+            let level = layers[*pos].child_level;
+            if level < min_level {
+                break;
+            }
+            let idx = *pos;
+            let is_group = layers[idx].is_group;
+            *pos += 1;
+            let children = if is_group {
+                parse_slice(layers, pos, level.saturating_add(1))
+            } else {
+                Vec::new()
+            };
+            nodes.push(LayerTreeNode { idx, children });
+        }
+        nodes
+    }
+    let mut pos = 0;
+    parse_slice(layers, &mut pos, 0)
+}
+
+fn sync_cel_opacities_insert(
+    layers: &mut [LayerMeta],
+    insert_pos: usize,
+    count: usize,
+    copy_from: Option<usize>,
+) {
+    for layer in layers {
+        if layer.cel_opacities.is_empty() {
+            continue;
+        }
+        let val = copy_from
+            .and_then(|src| layer.cel_opacities.get(src).copied())
+            .unwrap_or(1.0);
+        if insert_pos >= layer.cel_opacities.len() {
+            if (val - 1.0).abs() < 1e-4 {
+                continue;
+            }
+            layer.cel_opacities.resize(insert_pos, 1.0);
+        }
+        for k in 0..count {
+            layer.cel_opacities.insert(insert_pos + k, val);
+        }
+    }
+}
+
+fn sync_cel_opacities_remove(layers: &mut [LayerMeta], index: usize) {
+    for layer in layers {
+        if index < layer.cel_opacities.len() {
+            layer.cel_opacities.remove(index);
+            if layer.cel_opacities.iter().all(|&o| (o - 1.0).abs() < 1e-4) {
+                layer.cel_opacities.clear();
+            }
+        }
+    }
+}
+
+fn sync_cel_opacities_swap(layers: &mut [LayerMeta], idx_a: usize, idx_b: usize) {
+    for layer in layers {
+        if layer.cel_opacities.is_empty() {
+            continue;
+        }
+        let max_idx = idx_a.max(idx_b);
+        if max_idx >= layer.cel_opacities.len() {
+            layer.cel_opacities.resize(max_idx + 1, 1.0);
+        }
+        layer.cel_opacities.swap(idx_a, idx_b);
+    }
+}
+
+#[inline]
+fn lum(c: [f32; 3]) -> f32 {
+    0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
+}
+
+#[inline]
+fn sat(c: [f32; 3]) -> f32 {
+    c[0].max(c[1]).max(c[2]) - c[0].min(c[1]).min(c[2])
+}
+
+#[inline]
+fn clip_color(mut c: [f32; 3]) -> [f32; 3] {
+    let l = lum(c);
+    let n = c[0].min(c[1]).min(c[2]);
+    let x = c[0].max(c[1]).max(c[2]);
+    if n < 0.0 && (l - n) > 1e-6 {
+        let denom = l - n;
+        for ch in &mut c {
+            *ch = l + ((*ch - l) * l) / denom;
+        }
+    }
+    if x > 1.0 && (x - l) > 1e-6 {
+        let denom = x - l;
+        for ch in &mut c {
+            *ch = l + ((*ch - l) * (1.0 - l)) / denom;
+        }
+    }
+    c
+}
+
+#[inline]
+fn set_lum(c: [f32; 3], l: f32) -> [f32; 3] {
+    let d = l - lum(c);
+    clip_color([c[0] + d, c[1] + d, c[2] + d])
+}
+
+#[inline]
+fn set_sat(c: [f32; 3], s: f32) -> [f32; 3] {
+    let mut order = [0usize, 1, 2];
+    order.sort_by(|&a, &b| c[a].total_cmp(&c[b]));
+    let (i_min, i_mid, i_max) = (order[0], order[1], order[2]);
+    let mut out = [0.0f32; 3];
+    if c[i_max] > c[i_min] {
+        out[i_mid] = ((c[i_mid] - c[i_min]) * s) / (c[i_max] - c[i_min]);
+        out[i_max] = s;
+    }
+    out[i_min] = 0.0;
+    out
+}
+
+#[inline]
+fn blend_channel(b: f32, s: f32, mode: BlendMode) -> f32 {
+    match mode {
+        BlendMode::Normal => s,
+        BlendMode::Multiply => b * s,
+        BlendMode::Screen => b + s - b * s,
+        BlendMode::Overlay => blend_channel(s, b, BlendMode::HardLight),
+        BlendMode::Darken => b.min(s),
+        BlendMode::Lighten => b.max(s),
+        BlendMode::Dodge => {
+            if b <= 0.0 {
+                0.0
+            } else if s >= 1.0 {
+                1.0
+            } else {
+                1.0_f32.min(b / (1.0 - s))
+            }
+        }
+        BlendMode::Burn => {
+            if b >= 1.0 {
+                1.0
+            } else if s <= 0.0 {
+                0.0
+            } else {
+                1.0 - 1.0_f32.min((1.0 - b) / s)
+            }
+        }
+        BlendMode::HardLight => {
+            if s <= 0.5 {
+                b * (2.0 * s)
+            } else {
+                let ss = 2.0 * s - 1.0;
+                b + ss - b * ss
+            }
+        }
+        BlendMode::SoftLight => {
+            if s <= 0.5 {
+                b - (1.0 - 2.0 * s) * b * (1.0 - b)
+            } else {
+                let d = if b <= 0.25 {
+                    ((16.0 * b - 12.0) * b + 4.0) * b
+                } else {
+                    b.sqrt()
+                };
+                b + (2.0 * s - 1.0) * (d - b)
+            }
+        }
+        BlendMode::Difference => (b - s).abs(),
+        BlendMode::Exclusion => b + s - 2.0 * b * s,
+        BlendMode::Hue | BlendMode::Saturation | BlendMode::Color | BlendMode::Luminosity => s,
+    }
+}
+
+#[inline]
+fn blend_rgb(cb: [f32; 3], cs: [f32; 3], mode: BlendMode) -> [f32; 3] {
+    match mode {
+        BlendMode::Hue => set_lum(set_sat(cs, sat(cb)), lum(cb)),
+        BlendMode::Saturation => set_lum(set_sat(cb, sat(cs)), lum(cb)),
+        BlendMode::Color => set_lum(cs, lum(cb)),
+        BlendMode::Luminosity => set_lum(cb, lum(cs)),
+        _ => [
+            blend_channel(cb[0], cs[0], mode),
+            blend_channel(cb[1], cs[1], mode),
+            blend_channel(cb[2], cs[2], mode),
+        ],
+    }
+}
+
+/// Blends one straight-RGBA pixel `src` with `eff_opacity` over `dst` using W3C `mode`.
+/// When `clip_to_dst_alpha` is true, destination alpha is preserved and transparent base pixels
+/// remain unmodified (Source-Atop / clipping mask semantics).
+#[inline]
+pub fn blend_pixel_rgba(
+    dst: [u8; 4],
+    src: [u8; 4],
+    eff_opacity: f32,
+    mode: BlendMode,
+    clip_to_dst_alpha: bool,
+) -> [u8; 4] {
+    let sa = (src[3] as f32 / 255.0) * eff_opacity.clamp(0.0, 1.0);
+    if sa <= 0.0 {
+        return dst;
+    }
+    let da = dst[3] as f32 / 255.0;
+    if clip_to_dst_alpha {
+        if da <= 0.0 {
+            return dst;
+        }
+        let cb = [
+            dst[0] as f32 / 255.0,
+            dst[1] as f32 / 255.0,
+            dst[2] as f32 / 255.0,
+        ];
+        let cs = [
+            src[0] as f32 / 255.0,
+            src[1] as f32 / 255.0,
+            src[2] as f32 / 255.0,
+        ];
+        let b = blend_rgb(cb, cs, mode);
+        return [
+            ((cb[0] * (1.0 - sa) + b[0] * sa) * 255.0)
+                .round()
+                .clamp(0.0, 255.0) as u8,
+            ((cb[1] * (1.0 - sa) + b[1] * sa) * 255.0)
+                .round()
+                .clamp(0.0, 255.0) as u8,
+            ((cb[2] * (1.0 - sa) + b[2] * sa) * 255.0)
+                .round()
+                .clamp(0.0, 255.0) as u8,
+            dst[3],
+        ];
+    }
+
+    if da <= 0.0 {
+        return [
+            src[0],
+            src[1],
+            src[2],
+            (sa * 255.0).round().clamp(0.0, 255.0) as u8,
+        ];
+    }
+    let out_a = sa + da * (1.0 - sa);
+    if out_a <= 0.0 {
+        return [0, 0, 0, 0];
+    }
+    if mode == BlendMode::Normal {
+        if sa >= 1.0 {
+            return [src[0], src[1], src[2], 255];
+        }
+        let w_s = sa;
+        let w_d = da * (1.0 - sa);
+        return [
+            (((src[0] as f32 * w_s) + (dst[0] as f32 * w_d)) / out_a)
+                .round()
+                .clamp(0.0, 255.0) as u8,
+            (((src[1] as f32 * w_s) + (dst[1] as f32 * w_d)) / out_a)
+                .round()
+                .clamp(0.0, 255.0) as u8,
+            (((src[2] as f32 * w_s) + (dst[2] as f32 * w_d)) / out_a)
+                .round()
+                .clamp(0.0, 255.0) as u8,
+            (out_a * 255.0).round().clamp(0.0, 255.0) as u8,
+        ];
+    }
+    let cb = [
+        dst[0] as f32 / 255.0,
+        dst[1] as f32 / 255.0,
+        dst[2] as f32 / 255.0,
+    ];
+    let cs = [
+        src[0] as f32 / 255.0,
+        src[1] as f32 / 255.0,
+        src[2] as f32 / 255.0,
+    ];
+    let b = blend_rgb(cb, cs, mode);
+    let w_src = sa * (1.0 - da);
+    let w_both = sa * da;
+    let w_dst = da * (1.0 - sa);
+    [
+        (((w_src * cs[0] + w_both * b[0] + w_dst * cb[0]) / out_a) * 255.0)
+            .round()
+            .clamp(0.0, 255.0) as u8,
+        (((w_src * cs[1] + w_both * b[1] + w_dst * cb[1]) / out_a) * 255.0)
+            .round()
+            .clamp(0.0, 255.0) as u8,
+        (((w_src * cs[2] + w_both * b[2] + w_dst * cb[2]) / out_a) * 255.0)
+            .round()
+            .clamp(0.0, 255.0) as u8,
+        (out_a * 255.0).round().clamp(0.0, 255.0) as u8,
+    ]
+}
+
+#[allow(clippy::chunks_exact_to_as_chunks, clippy::manual_checked_ops)]
+fn composite_atlas_images(
+    dst: &mut RgbaImage,
+    src: &RgbaImage,
+    opacity: f32,
+    mode: BlendMode,
+    clip_to_dst_alpha: bool,
+) {
+    let opacity = opacity.clamp(0.0, 1.0);
+    if opacity <= 0.0 {
+        return;
+    }
+    let w = dst.width();
+    let h = dst.height();
+    let opacity_u32 = (opacity * 255.0).round() as u32;
+    let is_full_opacity = opacity_u32 >= 255;
+
+    if mode == BlendMode::Normal && !clip_to_dst_alpha && src.width() == w && src.height() == h {
+        let src_bytes = src.as_raw();
+        let dst_bytes: &mut [u8] = dst;
+        for (dp, sp) in dst_bytes.chunks_exact_mut(4).zip(src_bytes.chunks_exact(4)) {
+            let sa = if is_full_opacity {
+                sp[3] as u32
+            } else {
+                ((sp[3] as u32) * opacity_u32 + 127) / 255
+            };
+            if sa == 0 {
+                continue;
+            }
+            let da = dp[3] as u32;
+            if da == 0 && is_full_opacity {
+                dp.copy_from_slice(sp);
+                continue;
+            }
+            if sa >= 255 {
+                dp[0] = sp[0];
+                dp[1] = sp[1];
+                dp[2] = sp[2];
+                dp[3] = 255;
+                continue;
+            }
+            let inv_sa = 255 - sa;
+            let out_a = sa + (da * inv_sa + 127) / 255;
+            if out_a > 0 {
+                let num_r = (sp[0] as u32) * sa + ((dp[0] as u32) * da * inv_sa + 127) / 255;
+                let num_g = (sp[1] as u32) * sa + ((dp[1] as u32) * da * inv_sa + 127) / 255;
+                let num_b = (sp[2] as u32) * sa + ((dp[2] as u32) * da * inv_sa + 127) / 255;
+                dp[0] = ((num_r + out_a / 2) / out_a).min(255) as u8;
+                dp[1] = ((num_g + out_a / 2) / out_a).min(255) as u8;
+                dp[2] = ((num_b + out_a / 2) / out_a).min(255) as u8;
+                dp[3] = out_a.min(255) as u8;
+            }
+        }
+        return;
+    }
+
+    let cw = w.min(src.width());
+    let ch = h.min(src.height());
+    for y in 0..ch {
+        for x in 0..cw {
+            let sp = src.get_pixel(x, y).0;
+            if sp[3] == 0 {
+                continue;
+            }
+            let dp = dst.get_pixel(x, y).0;
+            dst.put_pixel(
+                x,
+                y,
+                Rgba(blend_pixel_rgba(dp, sp, opacity, mode, clip_to_dst_alpha)),
+            );
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -3313,5 +4065,99 @@ mod tests {
         assert!(!proj.is_frame_linked(1));
         assert_eq!(proj.metadata.frames[0].linked_from, None);
         assert_eq!(proj.metadata.frames[2].linked_from, Some(0));
+    }
+
+    #[test]
+    fn test_all_16_blend_modes_and_aseprite_id_roundtrip() {
+        assert_eq!(BlendMode::ALL.len(), 16);
+        for (i, &mode) in BlendMode::ALL.iter().enumerate() {
+            assert_eq!(mode.as_aseprite_id(), i as u16);
+            assert_eq!(BlendMode::from_aseprite_id(i as u16), mode);
+            let out = blend_pixel_rgba([180, 120, 60, 255], [90, 200, 150, 255], 1.0, mode, false);
+            assert_eq!(out[3], 255);
+        }
+        // Multiply darkens midtones: 0.5 * 0.5 ~ 0.25 -> ~64
+        let mul = blend_pixel_rgba([128, 128, 128, 255], [128, 128, 128, 255], 1.0, BlendMode::Multiply, false);
+        assert!((mul[0] as i32 - 64).abs() <= 2);
+        // Screen brightens: 1 - (1-0.5)*(1-0.5) = 0.75 -> ~192
+        let scr = blend_pixel_rgba([128, 128, 128, 255], [128, 128, 128, 255], 1.0, BlendMode::Screen, false);
+        assert!((scr[0] as i32 - 192).abs() <= 2);
+    }
+
+    #[test]
+    fn test_clipping_mask_restricts_to_base_alpha_and_chains() {
+        let meta = ProjectMetadata::new_config("clip".to_string(), 4, 4, 1, 1, None);
+        let mut proj = Project::new(meta);
+        // Base layer (becomes idx 1 after adding Paint layer)
+        proj.atlas_rgba.put_pixel(1, 1, Rgba([200, 50, 50, 255]));
+        proj.sync_active_layer();
+
+        // Add Layer 2 and move it above Layer 1 so idx 0 clips to idx 1 below
+        proj.add_layer("Shade".to_string());
+        proj.atlas_rgba.put_pixel(0, 0, Rgba([0, 255, 0, 255])); // outside base -> clipped out!
+        proj.atlas_rgba.put_pixel(1, 1, Rgba([255, 255, 0, 255])); // inside base -> blended!
+        proj.sync_active_layer();
+        proj.swap_layers(0, 1);
+        proj.metadata.layers[0].clip_to_below = true;
+        proj.metadata.layers[0].blend_mode = BlendMode::Multiply;
+
+        let comp = proj.composited_atlas_rgba();
+        assert_eq!(comp.get_pixel(0, 0).0, [0, 0, 0, 0]);
+        let inside = comp.get_pixel(1, 1).0;
+        assert_eq!(inside[3], 255);
+        assert_eq!(inside[0], 200);
+        assert_eq!(inside[1], 50);
+        assert_eq!(inside[2], 0);
+    }
+
+    #[test]
+    fn test_layer_group_visibility_opacity_and_blend_mode() {
+        let meta = ProjectMetadata::new_config("grp".to_string(), 4, 4, 1, 1, None);
+        let mut proj = Project::new(meta);
+        proj.atlas_rgba.put_pixel(0, 0, Rgba([200, 100, 50, 255]));
+        proj.sync_active_layer();
+
+        let grp = proj.add_layer_group("FX".to_string());
+        let child = proj.add_layer("Bright".to_string());
+        proj.atlas_rgba.put_pixel(0, 0, Rgba([100, 100, 100, 255]));
+        proj.sync_active_layer();
+        // Order right now: [FX(0), Base(1), Bright(2)] -> swap Bright to idx 1 and indent under FX
+        proj.swap_layers(1, 2);
+        assert!(proj.indent_layer(1));
+        assert_eq!(proj.metadata.layers[1].child_level, 1);
+        assert_eq!(proj.parent_group_idx(1), Some(grp));
+        let _ = child;
+
+        // Group hidden hides child contribution
+        proj.metadata.layers[0].visible = false;
+        let hidden_comp = proj.composited_atlas_rgba();
+        assert_eq!(hidden_comp.get_pixel(0, 0).0, [200, 100, 50, 255]);
+
+        // Group visible with Screen blend mode adds brightness
+        proj.metadata.layers[0].visible = true;
+        proj.metadata.layers[0].blend_mode = BlendMode::Screen;
+        let screen_comp = proj.composited_atlas_rgba();
+        assert!(screen_comp.get_pixel(0, 0).0[0] > 210);
+    }
+
+    #[test]
+    fn test_cel_opacity_compositing_and_frame_sync() {
+        let meta = ProjectMetadata::new_config("cel".to_string(), 4, 4, 2, 2, None);
+        let mut proj = Project::new(meta);
+        proj.atlas_rgba.put_pixel(0, 0, Rgba([200, 0, 0, 255])); // frame 0
+        proj.atlas_rgba.put_pixel(4, 0, Rgba([0, 200, 0, 255])); // frame 1
+        proj.sync_active_layer();
+        proj.metadata.layers[0].set_cel_opacity(1, 0.5);
+
+        let comp = proj.composited_atlas_rgba();
+        assert_eq!(comp.get_pixel(0, 0).0[3], 255);
+        assert!((comp.get_pixel(4, 0).0[3] as i32 - 128).abs() <= 2);
+
+        // Duplicating frame 1 keeps cel opacity aligned at new frame 2
+        proj.duplicate_frame_at(1);
+        assert!((proj.metadata.layers[0].cel_opacity(2) - 0.5).abs() < 0.01);
+        // Deleting frame 0 shifts frame 1 -> 0
+        assert!(proj.delete_frame_at(0));
+        assert!((proj.metadata.layers[0].cel_opacity(0) - 0.5).abs() < 0.01);
     }
 }

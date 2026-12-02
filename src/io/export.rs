@@ -210,13 +210,23 @@ pub fn build_aseprite_meta_layers_and_slices(
     let frame_count = project.metadata.frame_count.max(1) as usize;
 
     let mut layers_arr = Vec::new();
-    for layer in project.metadata.layers.iter().rev() {
+    for (idx, layer) in project.metadata.layers.iter().enumerate().rev() {
         let opacity_u8 = (layer.opacity.clamp(0.0, 1.0) * 255.0).round() as u8;
-        layers_arr.push(serde_json::json!({
+        let group_name = project
+            .parent_group_idx(idx)
+            .and_then(|p| project.metadata.layers.get(p))
+            .map(|p| p.name.clone());
+        let mut obj = serde_json::json!({
             "name": layer.name,
             "opacity": opacity_u8,
-            "blendMode": "normal"
-        }));
+            "blendMode": layer.blend_mode.as_json_str()
+        });
+        if let Some(g) = group_name {
+            if let Some(map) = obj.as_object_mut() {
+                map.insert("group".to_string(), serde_json::Value::String(g));
+            }
+        }
+        layers_arr.push(obj);
     }
 
     let mut slices_arr = Vec::new();
@@ -497,77 +507,68 @@ fn write_ase_chunk(frame_buf: &mut Vec<u8>, chunk_type: u16, payload: &[u8]) {
     frame_buf.extend_from_slice(payload);
 }
 
-/// Compresses `raw` bytes into a valid ZLIB stream (`CMF=0x78`, `FLG=0x01`, stored DEFLATE blocks, big-endian Adler-32).
-/// Requires zero external crates and is 100% compliant with RFC 1950 / RFC 1951.
-fn compress_zlib_stored(raw: &[u8]) -> Vec<u8> {
-    let mut out = Vec::with_capacity(raw.len() + (raw.len() / 65535 + 1) * 5 + 6);
-    // ZLIB header: CMF = 0x78 (Deflate, 32K window), FLG = 0x01 (no dict, fastest check bits: (0x78*256+0x01) % 31 == 0)
-    out.push(0x78);
-    out.push(0x01);
-
-    if raw.is_empty() {
-        out.push(0x01); // BFINAL = 1, BTYPE = 00
-        out.extend_from_slice(&0u16.to_le_bytes());
-        out.extend_from_slice(&(!0u16).to_le_bytes());
-    } else {
-        let chunks: Vec<&[u8]> = raw.chunks(65535).collect();
-        for (i, chunk) in chunks.iter().enumerate() {
-            let is_last = i + 1 == chunks.len();
-            out.push(if is_last { 0x01 } else { 0x00 });
-            let len = chunk.len() as u16;
-            let nlen = !len;
-            out.extend_from_slice(&len.to_le_bytes());
-            out.extend_from_slice(&nlen.to_le_bytes());
-            out.extend_from_slice(chunk);
+/// Compresses `raw` bytes using standard ZLIB (`flate2`) for binary Aseprite cels (`0x2005`).
+fn compress_zlib(raw: &[u8]) -> Vec<u8> {
+    use flate2::{write::ZlibEncoder, Compression};
+    use std::io::Write;
+    let mut encoder = ZlibEncoder::new(Vec::new(), Compression::fast());
+    if encoder.write_all(raw).is_ok() {
+        if let Ok(finished) = encoder.finish() {
+            return finished;
         }
     }
+    Vec::new()
+}
 
-    // Adler-32 checksum (big-endian)
-    let mut a: u32 = 1;
-    let mut b: u32 = 0;
-    for &byte in raw {
-        a = (a + byte as u32) % 65521;
-        b = (b + a) % 65521;
-    }
-    let adler = (b << 16) | a;
-    out.extend_from_slice(&adler.to_be_bytes());
-    out
+struct AseExportLayer {
+    name: String,
+    visible: bool,
+    locked: bool,
+    is_group: bool,
+    collapsed: bool,
+    child_level: u16,
+    blend_mode_id: u16,
+    opacity: u8,
+    cel_opacities: Vec<u8>,
+    frames: Vec<RgbaImage>,
 }
 
 /// Encodes `project` directly into a binary Aseprite (`.aseprite` / `.ase`) file.
-/// Includes all layers (ordered bottom-to-top per Aseprite spec), frames, frame hold durations,
-/// palette (chunk `0x2019`), animation tags (chunk `0x2018`), and slices with per-frame keys (chunk `0x2022`).
+/// Includes hierarchical layer groups, all 16 blend modes, per-frame cel opacity,
+/// frames, hold durations, palette (`0x2019`), tags (`0x2018`), and slices (`0x2022`).
 pub fn encode_aseprite_bytes(project: &Project) -> Vec<u8> {
     let fw = project.metadata.frame_width.clamp(1, 65535) as u16;
     let fh = project.metadata.frame_height.clamp(1, 65535) as u16;
     let frame_count = project.metadata.frame_count.clamp(1, 65535) as u16;
     let fps = project.metadata.fps.max(1);
 
-    // Extract per-layer frame images. In OniAnvil, layers[0] is the top-most layer in the UI,
-    // whereas Aseprite stores layers from bottom (index 0) to top (index N-1).
     let layer_count = project.metadata.layers.len().max(1);
     let active_layer_idx = project
         .metadata
         .active_layer
         .min(layer_count.saturating_sub(1));
 
-    let mut ase_layers: Vec<(String, bool, bool, u8, Vec<RgbaImage>)> =
-        Vec::with_capacity(layer_count);
+    let mut ase_layers: Vec<AseExportLayer> = Vec::with_capacity(layer_count);
     if project.metadata.layers.is_empty() {
-        ase_layers.push((
-            "Layer 1".to_string(),
-            true,
-            false,
-            255,
-            project.extract_frames_from_atlas(&project.atlas_rgba),
-        ));
+        ase_layers.push(AseExportLayer {
+            name: "Layer 1".to_string(),
+            visible: true,
+            locked: false,
+            is_group: false,
+            collapsed: false,
+            child_level: 0,
+            blend_mode_id: 0,
+            opacity: 255,
+            cel_opacities: Vec::new(),
+            frames: project.extract_frames_from_atlas(&project.atlas_rgba),
+        });
     } else {
         let needs_blank = project
             .metadata
             .layers
             .iter()
             .enumerate()
-            .any(|(i, l)| i != active_layer_idx && l.layer_rgba.is_none());
+            .any(|(i, l)| !l.is_group && i != active_layer_idx && l.layer_rgba.is_none());
         let blank_atlas = if needs_blank {
             Some(RgbaImage::from_pixel(
                 project.atlas_rgba.width(),
@@ -577,24 +578,54 @@ pub fn encode_aseprite_bytes(project: &Project) -> Vec<u8> {
         } else {
             None
         };
-        for (idx, layer) in project.metadata.layers.iter().enumerate().rev() {
-            let src_atlas = if idx == active_layer_idx {
-                &project.atlas_rgba
+
+        // Reorder OniAnvil top-to-bottom tree into Aseprite bottom-to-top stream (parent group emitted before children).
+        fn flatten_for_aseprite(
+            nodes: &[crate::model::project::LayerTreeNode],
+            out: &mut Vec<usize>,
+        ) {
+            for node in nodes.iter().rev() {
+                out.push(node.idx);
+                if !node.children.is_empty() {
+                    flatten_for_aseprite(&node.children, out);
+                }
+            }
+        }
+        let tree = crate::model::project::build_layer_tree(&project.metadata.layers);
+        let mut ordered_indices = Vec::with_capacity(project.metadata.layers.len());
+        flatten_for_aseprite(&tree, &mut ordered_indices);
+
+        for idx in ordered_indices {
+            let layer = &project.metadata.layers[idx];
+            let frames = if layer.is_group {
+                Vec::new()
             } else {
-                layer
-                    .layer_rgba
-                    .as_ref()
-                    .unwrap_or_else(|| blank_atlas.as_ref().expect("blank atlas initialized"))
+                let src_atlas = if idx == active_layer_idx {
+                    &project.atlas_rgba
+                } else {
+                    layer
+                        .layer_rgba
+                        .as_ref()
+                        .unwrap_or_else(|| blank_atlas.as_ref().expect("blank atlas initialized"))
+                };
+                project.extract_frames_from_atlas(src_atlas)
             };
-            let frames = project.extract_frames_from_atlas(src_atlas);
             let opacity_u8 = (layer.opacity.clamp(0.0, 1.0) * 255.0).round() as u8;
-            ase_layers.push((
-                layer.name.clone(),
-                layer.visible,
-                layer.locked,
-                opacity_u8,
+            let cel_opacities = (0..frame_count as usize)
+                .map(|f| (layer.cel_opacity(f) * 255.0).round().clamp(0.0, 255.0) as u8)
+                .collect();
+            ase_layers.push(AseExportLayer {
+                name: layer.name.clone(),
+                visible: layer.visible,
+                locked: layer.locked,
+                is_group: layer.is_group,
+                collapsed: layer.collapsed,
+                child_level: layer.child_level,
+                blend_mode_id: layer.blend_mode.as_aseprite_id(),
+                opacity: opacity_u8,
+                cel_opacities,
                 frames,
-            ));
+            });
         }
     }
 
@@ -622,7 +653,7 @@ pub fn encode_aseprite_bytes(project: &Project) -> Vec<u8> {
             write_ase_chunk(&mut chunks_buf, 0x2007, &cp);
             chunk_count += 1;
 
-            // 2. Palette Chunk (0x2019) + Old Palette Chunk (0x0004)
+            // 2. Palette Chunk (0x2019)
             let colors = &project.metadata.palette.colors;
             if !colors.is_empty() {
                 let pal_len = colors.len().min(256);
@@ -642,27 +673,31 @@ pub fn encode_aseprite_bytes(project: &Project) -> Vec<u8> {
                 chunk_count += 1;
             }
 
-            // 3. Layer Chunks (0x2004) for each layer (bottom-to-top)
-            for (name, visible, locked, opacity, _) in &ase_layers {
+            // 3. Layer Chunks (0x2004)
+            for l in &ase_layers {
                 let mut l_chunk = Vec::new();
                 let mut flags: u16 = 0;
-                if *visible {
+                if l.visible {
                     flags |= 1; // Visible
                 }
-                if !*locked {
+                if !l.locked {
                     flags |= 2; // Editable
                 } else {
                     flags |= 4; // Lock movement
                 }
+                if l.collapsed {
+                    flags |= 32; // Collapsed
+                }
+                let layer_type: u16 = if l.is_group { 1 } else { 0 };
                 l_chunk.extend_from_slice(&flags.to_le_bytes());
-                l_chunk.extend_from_slice(&0u16.to_le_bytes()); // Layer type = 0 (Normal image layer)
-                l_chunk.extend_from_slice(&0u16.to_le_bytes()); // Child level = 0
+                l_chunk.extend_from_slice(&layer_type.to_le_bytes());
+                l_chunk.extend_from_slice(&l.child_level.to_le_bytes());
                 l_chunk.extend_from_slice(&0u16.to_le_bytes()); // Default width (ignored)
                 l_chunk.extend_from_slice(&0u16.to_le_bytes()); // Default height (ignored)
-                l_chunk.extend_from_slice(&0u16.to_le_bytes()); // Blend mode = 0 (Normal)
-                l_chunk.push(*opacity);
+                l_chunk.extend_from_slice(&l.blend_mode_id.to_le_bytes());
+                l_chunk.push(l.opacity);
                 l_chunk.extend_from_slice(&[0u8; 3]); // Reserved
-                write_ase_string(&mut l_chunk, name);
+                write_ase_string(&mut l_chunk, &l.name);
                 write_ase_chunk(&mut chunks_buf, 0x2004, &l_chunk);
                 chunk_count += 1;
             }
@@ -740,20 +775,24 @@ pub fn encode_aseprite_bytes(project: &Project) -> Vec<u8> {
             }
         }
 
-        // 6. Cel Chunks (0x2005) for each layer on this frame
-        for (l_idx, (_, _, _, _, frames_vec)) in ase_layers.iter().enumerate() {
-            if let Some(frame_img) = frames_vec.get(f_idx) {
+        // 6. Cel Chunks (0x2005) for each non-group layer on this frame
+        for (l_idx, layer) in ase_layers.iter().enumerate() {
+            if layer.is_group {
+                continue;
+            }
+            if let Some(frame_img) = layer.frames.get(f_idx) {
+                let cel_opacity = layer.cel_opacities.get(f_idx).copied().unwrap_or(255);
                 let mut cel = Vec::new();
                 cel.extend_from_slice(&(l_idx as u16).to_le_bytes()); // Layer index
                 cel.extend_from_slice(&0i16.to_le_bytes()); // X position = 0
                 cel.extend_from_slice(&0i16.to_le_bytes()); // Y position = 0
-                cel.push(255); // Cel opacity = 255
+                cel.push(cel_opacity);
                 cel.extend_from_slice(&2u16.to_le_bytes()); // Cel type = 2 (Compressed Image)
                 cel.extend_from_slice(&0i16.to_le_bytes()); // Z-index = 0
                 cel.extend_from_slice(&[0u8; 5]); // Reserved
                 cel.extend_from_slice(&fw.to_le_bytes()); // Width in pixels
                 cel.extend_from_slice(&fh.to_le_bytes()); // Height in pixels
-                let z_data = compress_zlib_stored(frame_img.as_raw());
+                let z_data = compress_zlib(frame_img.as_raw());
                 cel.extend_from_slice(&z_data);
                 write_ase_chunk(&mut chunks_buf, 0x2005, &cel);
                 chunk_count += 1;

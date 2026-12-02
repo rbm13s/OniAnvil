@@ -2515,6 +2515,7 @@ dependencies = [
  "egui",
  "ehttp",
  "env_logger",
+ "flate2",
  "image",
  "log",
  "rfd",
