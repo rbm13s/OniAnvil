@@ -258,11 +258,34 @@ impl OniAnvilApp {
         }
     }
 
+    fn sync_global_background_if_changed(
+        &mut self,
+        prev_bg: Option<(BackgroundMode, [u8; 4])>,
+    ) {
+        let cur_bg = self
+            .documents
+            .get(self.active_doc_idx)
+            .map(|d| (d.viewport.background_mode, d.viewport.custom_bg_color));
+        if let (Some(prev), Some((mode, color))) = (prev_bg, cur_bg) {
+            if prev != (mode, color) {
+                self.settings.background_mode = mode;
+                self.settings.custom_bg_color = color;
+                for doc in &mut self.documents {
+                    doc.viewport.background_mode = mode;
+                    doc.viewport.custom_bg_color = color;
+                }
+                let _ = self.settings.save();
+            }
+        }
+    }
+
     pub fn open_project_doc(&mut self, proj: Project) {
         if let Some(path) = &proj.file_path {
             self.settings.add_recent(path.clone());
         }
         let mut doc = ProjectDocument::new(proj);
+        doc.viewport.background_mode = self.settings.background_mode;
+        doc.viewport.custom_bg_color = self.settings.custom_bg_color;
         doc.viewport.needs_fit_to_view = true;
         self.documents.push(doc);
         self.active_doc_idx = self.documents.len() - 1;
@@ -2405,6 +2428,10 @@ impl eframe::App for OniAnvilApp {
         let update_info = self.update_checker.available_update();
         let status_text = self.i18n.tr(self.status_key).to_string();
 
+        let bg_before_top = self
+            .documents
+            .get(self.active_doc_idx)
+            .map(|d| (d.viewport.background_mode, d.viewport.custom_bg_color));
         let active_doc_tuple = self.documents.get_mut(self.active_doc_idx).map(|doc| {
             (&mut doc.project, &mut doc.viewport, &doc.history)
         });
@@ -2420,6 +2447,7 @@ impl eframe::App for OniAnvilApp {
             &mut self.app_theme,
             &self.settings.recent_projects,
         );
+        self.sync_global_background_if_changed(bg_before_top);
 
         // Row 3: Project Tabs Bar immediately below contextual options bar (when documents are open)
         if !self.documents.is_empty() {
@@ -3258,6 +3286,10 @@ impl eframe::App for OniAnvilApp {
                 }
             }
 
+            let bg_before_center = self
+                .documents
+                .get(self.active_doc_idx)
+                .map(|d| (d.viewport.background_mode, d.viewport.custom_bg_color));
             if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
                 show_center_workspace(
                     ui,
@@ -3269,6 +3301,7 @@ impl eframe::App for OniAnvilApp {
                     &mut doc.renderer,
                 );
             }
+            self.sync_global_background_if_changed(bg_before_center);
 
             if let Some(target) = replace_color_pick_target {
                 self.tools.active_tool = saved_tool_for_picking;

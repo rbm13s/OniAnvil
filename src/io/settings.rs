@@ -1,3 +1,4 @@
+use crate::canvas::viewport::BackgroundMode;
 use crate::i18n::Language;
 use crate::theme::AppTheme;
 use serde::{Deserialize, Serialize};
@@ -5,6 +6,10 @@ use std::path::{Path, PathBuf};
 
 fn default_tools_two_columns() -> bool {
     true
+}
+
+fn default_custom_bg_color() -> [u8; 4] {
+    [56, 62, 74, 255]
 }
 
 pub fn default_recent_colors() -> Vec<[u8; 4]> {
@@ -84,6 +89,10 @@ pub struct AppSettings {
     pub recent_colors: Vec<[u8; 4]>,
     #[serde(default)]
     pub new_project: NewProjectDefaults,
+    #[serde(default)]
+    pub background_mode: BackgroundMode,
+    #[serde(default = "default_custom_bg_color")]
+    pub custom_bg_color: [u8; 4],
 }
 
 impl Default for AppSettings {
@@ -95,6 +104,8 @@ impl Default for AppSettings {
             recent_projects: Vec::new(),
             recent_colors: default_recent_colors(),
             new_project: NewProjectDefaults::default(),
+            background_mode: BackgroundMode::DarkCheckerboard,
+            custom_bg_color: default_custom_bg_color(),
         }
     }
 }
@@ -377,6 +388,8 @@ mod tests {
                 selected_palette_preset: 3,
                 color_limit_index: 1,
             },
+            background_mode: BackgroundMode::SolidGreen,
+            custom_bg_color: [20, 40, 60, 255],
         };
         let json = serde_json::to_string(&original).unwrap();
         let loaded: AppSettings = serde_json::from_str(&json).unwrap();
@@ -386,5 +399,10 @@ mod tests {
         assert_eq!(loaded.recent_projects.len(), 1);
         assert_eq!(loaded.recent_colors, vec![[10, 20, 30, 255]]);
         assert_eq!(loaded.new_project, original.new_project);
+        assert_eq!(loaded.background_mode, BackgroundMode::SolidGreen);
+        assert_eq!(loaded.custom_bg_color, [20, 40, 60, 255]);
+        let legacy_loaded: AppSettings = serde_json::from_str("{}").unwrap();
+        assert_eq!(legacy_loaded.background_mode, BackgroundMode::DarkCheckerboard);
+        assert_eq!(legacy_loaded.custom_bg_color, [56, 62, 74, 255]);
     }
 }
