@@ -3,7 +3,7 @@ use crate::canvas::viewport::BackgroundMode;
 use crate::i18n::I18n;
 use crate::io::export::BatchExportConfig;
 use crate::io::packer::{pack_project_atlas, PackerSettings};
-use crate::io::settings::AppSettings;
+use crate::io::settings::{is_modifier_key, AppSettings, HotkeyAction, KeyBinding};
 use crate::io::updater::GITHUB_REPO_URL;
 use crate::model::metadata::ProjectMetadata;
 use crate::model::palette::{
@@ -16,7 +16,9 @@ use crate::model::project::Project;
 use crate::model::inbetween::{generate_inbetween_sequence, FlowDirection, InbetweenAlgorithm, InbetweenConfig, InbetweenMode, InbetweenScope};
 use crate::theme::*;
 use crate::tools::fill::{OutlineCornerStyle, OutlinePlacement};
-use crate::tools::filters::ConvolutionPreset;
+use crate::tools::filters::{
+    build_curves_lut, ConvolutionPreset, CurvesChannel, CurvesFilterConfig, DesaturateMode,
+};
 use crate::tools::selection::SelectionModifyShape;
 use crate::tools::transforms::RotationAlgorithm;
 use egui::{vec2, Color32, Context, RichText, Sense, Stroke, StrokeKind, Ui, Vec2, Window};
@@ -3189,6 +3191,495 @@ impl ConvolutionModalState {
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PixelFiltersTab {
+    Curves,
+    Posterize,
+    Desaturate,
+    Despeckle,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PixelFiltersAction {
+    Apply,
+    Cancel,
+}
+
+pub struct PixelFiltersModalState {
+    pub open: bool,
+    pub tab: PixelFiltersTab,
+    pub curves_cfg: CurvesFilterConfig,
+    pub posterize_levels: u8,
+    pub desaturate_mode: DesaturateMode,
+    pub desaturate_strength: f32,
+    pub despeckle_threshold: u8,
+    pub despeckle_preserve_alpha: bool,
+    pub all_frames: bool,
+    pub in_selection_only: bool,
+    pub has_selection: bool,
+    pub preview: bool,
+}
+
+impl Default for PixelFiltersModalState {
+    fn default() -> Self {
+        Self {
+            open: false,
+            tab: PixelFiltersTab::Curves,
+            curves_cfg: CurvesFilterConfig::default(),
+            posterize_levels: 4,
+            desaturate_mode: DesaturateMode::Luminance,
+            desaturate_strength: 1.0,
+            despeckle_threshold: 32,
+            despeckle_preserve_alpha: true,
+            all_frames: false,
+            in_selection_only: false,
+            has_selection: false,
+            preview: true,
+        }
+    }
+}
+
+fn draw_curves_lut_preview(ui: &mut Ui, cfg: &CurvesFilterConfig) {
+    let plot_size = vec2(ui.available_width().max(220.0), 110.0);
+    let (response, painter) = ui.allocate_painter(plot_size, Sense::hover());
+    let rect = response.rect;
+
+    painter.rect_filled(rect, 4.0, Color32::from_gray(24));
+    painter.rect_stroke(rect, 4.0, Stroke::new(1.0, Color32::from_gray(70)), StrokeKind::Inside);
+
+    for step in 1..4 {
+        let t = step as f32 / 4.0;
+        let gx = rect.min.x + rect.width() * t;
+        let gy = rect.min.y + rect.height() * t;
+        painter.line_segment(
+            [egui::pos2(gx, rect.min.y), egui::pos2(gx, rect.max.y)],
+            Stroke::new(0.5, Color32::from_gray(45)),
+        );
+        painter.line_segment(
+            [egui::pos2(rect.min.x, gy), egui::pos2(rect.max.x, gy)],
+            Stroke::new(0.5, Color32::from_gray(45)),
+        );
+    }
+    painter.line_segment(
+        [egui::pos2(rect.min.x, rect.max.y), egui::pos2(rect.max.x, rect.min.y)],
+        Stroke::new(1.0, Color32::from_gray(85)),
+    );
+
+    let lut = build_curves_lut(cfg);
+    let curve_col = match cfg.channel {
+        CurvesChannel::Master => Color32::from_rgb(230, 230, 235),
+        CurvesChannel::Red => Color32::from_rgb(245, 95, 95),
+        CurvesChannel::Green => Color32::from_rgb(95, 225, 115),
+        CurvesChannel::Blue => Color32::from_rgb(100, 165, 250),
+    };
+    let mut points = Vec::with_capacity(65);
+    for idx in (0..=255).step_by(4) {
+        let x_norm = idx as f32 / 255.0;
+        let y_norm = lut[idx] as f32 / 255.0;
+        points.push(egui::pos2(
+            rect.min.x + x_norm * rect.width(),
+            rect.max.y - y_norm * rect.height(),
+        ));
+    }
+    points.push(egui::pos2(
+        rect.max.x,
+        rect.max.y - (lut[255] as f32 / 255.0) * rect.height(),
+    ));
+    painter.add(egui::Shape::line(points, Stroke::new(2.0, curve_col)));
+}
+
+impl PixelFiltersModalState {
+    pub fn open_with(&mut self, has_selection: bool) {
+        self.open = true;
+        self.has_selection = has_selection;
+        self.in_selection_only = has_selection;
+        self.preview = true;
+    }
+
+    pub fn show(&mut self, ctx: &Context, i18n: &I18n) -> Option<PixelFiltersAction> {
+        if !self.open {
+            return None;
+        }
+        let mut triggered = None;
+        let mut window_open = self.open;
+
+        Window::new(i18n.tr("modal.pixel_filters.title"))
+            .open(&mut window_open)
+            .collapsible(false)
+            .resizable(false)
+            .default_width(360.0)
+            .pivot(egui::Align2::CENTER_CENTER)
+            .default_pos(ctx.viewport_rect().center())
+            .constrain(true)
+            .show(ctx, |ui| {
+                ui.set_width(360.0);
+
+                ui.horizontal(|ui| {
+                    ui.selectable_value(
+                        &mut self.tab,
+                        PixelFiltersTab::Curves,
+                        i18n.tr("modal.pixel_filters.tab_curves"),
+                    );
+                    ui.selectable_value(
+                        &mut self.tab,
+                        PixelFiltersTab::Posterize,
+                        i18n.tr("modal.pixel_filters.tab_posterize"),
+                    );
+                    ui.selectable_value(
+                        &mut self.tab,
+                        PixelFiltersTab::Desaturate,
+                        i18n.tr("modal.pixel_filters.tab_desaturate"),
+                    );
+                    ui.selectable_value(
+                        &mut self.tab,
+                        PixelFiltersTab::Despeckle,
+                        i18n.tr("modal.pixel_filters.tab_despeckle"),
+                    );
+                });
+                ui.separator();
+
+                match self.tab {
+                    PixelFiltersTab::Curves => {
+                        ui.horizontal(|ui| {
+                            ui.label(i18n.tr("modal.pixel_filters.channel"));
+                            for ch in CurvesChannel::ALL {
+                                let ch_label = match ch {
+                                    CurvesChannel::Master => i18n.tr("modal.pixel_filters.channel_master"),
+                                    CurvesChannel::Red => i18n.tr("modal.pixel_filters.channel_red"),
+                                    CurvesChannel::Green => i18n.tr("modal.pixel_filters.channel_green"),
+                                    CurvesChannel::Blue => i18n.tr("modal.pixel_filters.channel_blue"),
+                                };
+                                ui.selectable_value(&mut self.curves_cfg.channel, ch, ch_label);
+                            }
+                        });
+                        ui.add_space(4.0);
+                        draw_curves_lut_preview(ui, &self.curves_cfg);
+                        ui.add_space(6.0);
+                        ui.horizontal(|ui| {
+                            ui.label(i18n.tr("modal.pixel_filters.shadow"));
+                            ui.add(egui::Slider::new(&mut self.curves_cfg.shadow, -1.0..=1.0).fixed_decimals(2));
+                        });
+                        ui.horizontal(|ui| {
+                            ui.label(i18n.tr("modal.pixel_filters.midtone"));
+                            ui.add(egui::Slider::new(&mut self.curves_cfg.midtone, -1.0..=1.0).fixed_decimals(2));
+                        });
+                        ui.horizontal(|ui| {
+                            ui.label(i18n.tr("modal.pixel_filters.highlight"));
+                            ui.add(egui::Slider::new(&mut self.curves_cfg.highlight, -1.0..=1.0).fixed_decimals(2));
+                        });
+                        if ui.button(i18n.tr("modal.pixel_filters.reset_curve")).clicked() {
+                            let ch = self.curves_cfg.channel;
+                            self.curves_cfg = CurvesFilterConfig {
+                                channel: ch,
+                                ..Default::default()
+                            };
+                        }
+                    }
+                    PixelFiltersTab::Posterize => {
+                        ui.horizontal(|ui| {
+                            ui.label(i18n.tr("modal.pixel_filters.levels"));
+                            ui.add(egui::Slider::new(&mut self.posterize_levels, 2..=16));
+                        });
+                    }
+                    PixelFiltersTab::Desaturate => {
+                        ui.horizontal(|ui| {
+                            ui.label(i18n.tr("modal.pixel_filters.desat_mode"));
+                            let mode_text = match self.desaturate_mode {
+                                DesaturateMode::Luminance => i18n.tr("modal.pixel_filters.desat_luminance"),
+                                DesaturateMode::Average => i18n.tr("modal.pixel_filters.desat_average"),
+                                DesaturateMode::Lightness => i18n.tr("modal.pixel_filters.desat_lightness"),
+                            };
+                            egui::ComboBox::from_id_salt("pixel_filters_desat_mode")
+                                .selected_text(mode_text)
+                                .show_ui(ui, |ui| {
+                                    for mode in DesaturateMode::ALL {
+                                        let lbl = match mode {
+                                            DesaturateMode::Luminance => i18n.tr("modal.pixel_filters.desat_luminance"),
+                                            DesaturateMode::Average => i18n.tr("modal.pixel_filters.desat_average"),
+                                            DesaturateMode::Lightness => i18n.tr("modal.pixel_filters.desat_lightness"),
+                                        };
+                                        ui.selectable_value(&mut self.desaturate_mode, mode, lbl);
+                                    }
+                                });
+                        });
+                        ui.horizontal(|ui| {
+                            ui.label(i18n.tr("modal.pixel_filters.strength"));
+                            let mut pct = self.desaturate_strength * 100.0;
+                            if ui.add(egui::Slider::new(&mut pct, 0.0..=100.0).suffix("%").fixed_decimals(0)).changed() {
+                                self.desaturate_strength = (pct / 100.0).clamp(0.0, 1.0);
+                            }
+                        });
+                    }
+                    PixelFiltersTab::Despeckle => {
+                        ui.horizontal(|ui| {
+                            ui.label(i18n.tr("modal.pixel_filters.threshold"));
+                            ui.add(egui::Slider::new(&mut self.despeckle_threshold, 1..=128));
+                        });
+                        ui.checkbox(
+                            &mut self.despeckle_preserve_alpha,
+                            i18n.tr("modal.pixel_filters.preserve_alpha"),
+                        );
+                    }
+                }
+
+                ui.separator();
+                ui.checkbox(&mut self.all_frames, i18n.tr("modal.replace_color.all_frames"));
+                ui.add_enabled(
+                    self.has_selection,
+                    egui::Checkbox::new(
+                        &mut self.in_selection_only,
+                        i18n.tr("modal.replace_color.in_selection"),
+                    ),
+                );
+                ui.checkbox(&mut self.preview, i18n.tr("modal.preview"));
+                ui.add_space(6.0);
+
+                ui.horizontal(|ui| {
+                    if ui
+                        .button(RichText::new(i18n.tr("modal.replace_color.apply")).strong())
+                        .clicked()
+                        || ui.input(|inp| inp.key_pressed(egui::Key::Enter))
+                    {
+                        triggered = Some(PixelFiltersAction::Apply);
+                    }
+                    if ui.button(i18n.tr("modal.modify_sel.cancel")).clicked()
+                        || ui.input(|inp| inp.key_pressed(egui::Key::Escape))
+                    {
+                        triggered = Some(PixelFiltersAction::Cancel);
+                    }
+                });
+            });
+
+        if !window_open && triggered.is_none() {
+            triggered = Some(PixelFiltersAction::Cancel);
+        }
+        self.open = window_open && triggered.is_none();
+        triggered
+    }
+}
+
+#[derive(Default)]
+pub struct ConfigureHotkeysModalState {
+    pub open: bool,
+    pub search: String,
+    pub listening_action: Option<HotkeyAction>,
+    pub conflict_notice: Option<String>,
+}
+
+impl ConfigureHotkeysModalState {
+    pub fn show(&mut self, ctx: &Context, i18n: &I18n, settings: &mut AppSettings) -> bool {
+        if !self.open {
+            return false;
+        }
+        let mut settings_changed = false;
+        let mut window_open = self.open;
+        let mut close_clicked = false;
+
+        if let Some(target_action) = self.listening_action {
+            let captured = ctx.input(|i| {
+                i.events.iter().find_map(|ev| match ev {
+                    egui::Event::Key {
+                        key,
+                        pressed: true,
+                        repeat: false,
+                        modifiers,
+                        ..
+                    } if !is_modifier_key(*key) => Some((*key, *modifiers)),
+                    _ => None,
+                })
+            });
+            if let Some((key, mods)) = captured {
+                if key == egui::Key::Escape && !mods.any() {
+                    self.listening_action = None;
+                } else {
+                    let binding = KeyBinding::from_egui(key, mods);
+                    let conflicts = settings.set_hotkey_unique(target_action, binding);
+                    if conflicts.is_empty() {
+                        self.conflict_notice = None;
+                    } else {
+                        let names: Vec<String> = conflicts
+                            .iter()
+                            .map(|a| i18n.tr(a.label_key()).to_string())
+                            .collect();
+                        self.conflict_notice = Some(format!(
+                            "{}: {}",
+                            i18n.tr("modal.configure_hotkeys.reassigned_from"),
+                            names.join(", ")
+                        ));
+                    }
+                    self.listening_action = None;
+                    settings_changed = true;
+                }
+            }
+        }
+
+        Window::new(i18n.tr("modal.configure_hotkeys.title"))
+            .open(&mut window_open)
+            .collapsible(false)
+            .resizable(false)
+            .default_width(540.0)
+            .pivot(egui::Align2::CENTER_CENTER)
+            .default_pos(ctx.viewport_rect().center())
+            .constrain(true)
+            .show(ctx, |ui| {
+                ui.set_width(540.0);
+                ui.horizontal(|ui| {
+                    ui.label(i18n.tr("modal.configure_hotkeys.search"));
+                    ui.add(
+                        egui::TextEdit::singleline(&mut self.search)
+                            .desired_width(260.0),
+                    );
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if ui.button(i18n.tr("modal.configure_hotkeys.reset_all")).clicked() {
+                            settings.reset_all_hotkeys();
+                            self.listening_action = None;
+                            self.conflict_notice = None;
+                            settings_changed = true;
+                        }
+                    });
+                });
+                if let Some(notice) = &self.conflict_notice {
+                    ui.label(
+                        RichText::new(notice)
+                            .small()
+                            .color(Color32::from_rgb(235, 165, 55)),
+                    );
+                }
+                ui.separator();
+
+                let row_key_w = 165.0;
+                let row_reset_w = 64.0;
+                let row_gap = 8.0;
+                let content_w = ui.available_width();
+                let header_action_w = (content_w - row_key_w - row_reset_w - row_gap * 2.0 - 16.0).max(160.0);
+                ui.horizontal(|ui| {
+                    ui.spacing_mut().item_spacing.x = row_gap;
+                    ui.add_sized([header_action_w, 18.0], egui::Label::new(RichText::new(i18n.tr("modal.configure_hotkeys.action_col")).strong()));
+                    ui.add_sized([row_key_w, 18.0], egui::Label::new(RichText::new(i18n.tr("modal.configure_hotkeys.key_col")).strong()));
+                    ui.add_sized([row_reset_w, 18.0], egui::Label::new(""));
+                });
+                ui.add_space(2.0);
+
+                let filter = self.search.trim().to_lowercase();
+                let is_light = !ui.visuals().dark_mode;
+                let custom_accent = if is_light {
+                    Color32::from_rgb(185, 95, 0)
+                } else {
+                    Color32::from_rgb(245, 195, 65)
+                };
+
+                egui::ScrollArea::vertical()
+                    .id_salt("configure_hotkeys_scroll")
+                    .auto_shrink([false, false])
+                    .max_height((ctx.viewport_rect().height() - 210.0).clamp(240.0, 440.0))
+                    .show(ui, |ui| {
+                        let inner_w = ui.available_width();
+                        let action_w = (inner_w - row_key_w - row_reset_w - row_gap * 2.0).max(160.0);
+                        for (row_idx, &action) in HotkeyAction::ALL.iter().enumerate() {
+                            let action_label = i18n.tr(action.label_key());
+                            let binding = settings.binding_for(action);
+                            let key_label = binding.display_label();
+                            if !filter.is_empty()
+                                && !action_label.to_lowercase().contains(&filter)
+                                && !key_label.to_lowercase().contains(&filter)
+                            {
+                                continue;
+                            }
+
+                            let is_listening = self.listening_action == Some(action);
+                            let is_custom = settings.is_customized(action);
+                            let frame = if row_idx % 2 == 1 {
+                                egui::Frame::NONE.fill(ui.visuals().faint_bg_color)
+                            } else {
+                                egui::Frame::NONE
+                            };
+                            frame.inner_margin(egui::Margin::symmetric(4, 2)).show(ui, |ui| {
+                                ui.set_width((inner_w - 8.0).max(200.0));
+                                ui.horizontal(|ui| {
+                                    ui.spacing_mut().item_spacing.x = row_gap;
+                                    ui.add_sized(
+                                        [(action_w - 8.0).max(140.0), 22.0],
+                                        egui::Label::new(action_label).truncate(),
+                                    );
+                                    let btn_text = if is_listening {
+                                        RichText::new(i18n.tr("modal.configure_hotkeys.press_key"))
+                                            .strong()
+                                            .color(custom_accent)
+                                    } else if binding.is_unbound() {
+                                        RichText::new("—")
+                                            .monospace()
+                                            .color(Color32::from_rgb(220, 100, 95))
+                                    } else if is_custom {
+                                        RichText::new(key_label)
+                                            .monospace()
+                                            .strong()
+                                            .color(custom_accent)
+                                    } else {
+                                        RichText::new(key_label).monospace()
+                                    };
+                                    if ui
+                                        .add_sized([row_key_w, 22.0], egui::Button::new(btn_text))
+                                        .clicked()
+                                    {
+                                        self.listening_action = if is_listening {
+                                            None
+                                        } else {
+                                            Some(action)
+                                        };
+                                    }
+                                    if ui
+                                        .add_enabled(
+                                            is_custom,
+                                            egui::Button::new(i18n.tr("modal.configure_hotkeys.reset"))
+                                                .min_size(vec2(row_reset_w, 22.0)),
+                                        )
+                                        .clicked()
+                                    {
+                                        let conflicts = settings.reset_hotkey(action);
+                                        if conflicts.is_empty() {
+                                            self.conflict_notice = None;
+                                        } else {
+                                            let names: Vec<String> = conflicts
+                                                .iter()
+                                                .map(|a| i18n.tr(a.label_key()).to_string())
+                                                .collect();
+                                            self.conflict_notice = Some(format!(
+                                                "{}: {}",
+                                                i18n.tr("modal.configure_hotkeys.reassigned_from"),
+                                                names.join(", ")
+                                            ));
+                                        }
+                                        if is_listening {
+                                            self.listening_action = None;
+                                        }
+                                        settings_changed = true;
+                                    }
+                                });
+                            });
+                        }
+                    });
+
+                ui.separator();
+                ui.horizontal(|ui| {
+                    if ui.button(i18n.tr("modal.hotkeys.close")).clicked() {
+                        close_clicked = true;
+                    }
+                    if self.listening_action.is_none()
+                        && ui.input(|inp| inp.key_pressed(egui::Key::Escape))
+                    {
+                        close_clicked = true;
+                    }
+                });
+            });
+
+        self.open = window_open && !close_clicked;
+        if !self.open {
+            self.listening_action = None;
+        }
+        settings_changed
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct RemapPaletteAction {
     pub dither: PaletteDitherMode,
@@ -5249,36 +5740,58 @@ pub fn show_confirm_exit_app_modal(
     confirmed
 }
 
-fn render_keycap_pill(ui: &mut Ui, token: &str) {
+fn render_keycap_pill(ui: &mut Ui, token: &str, is_custom: bool) {
+    let is_light = !ui.visuals().dark_mode;
+    let (fill, stroke, text_col) = if is_custom {
+        if is_light {
+            (
+                Color32::from_rgb(255, 234, 185),
+                Stroke::new(1.0, Color32::from_rgb(195, 115, 10)),
+                Color32::from_rgb(120, 60, 0),
+            )
+        } else {
+            (
+                Color32::from_rgb(90, 66, 18),
+                Stroke::new(1.0, Color32::from_rgb(245, 195, 65)),
+                Color32::from_rgb(255, 224, 125),
+            )
+        }
+    } else {
+        (
+            ui.visuals().widgets.inactive.bg_fill,
+            ui.visuals().widgets.inactive.bg_stroke,
+            ui.visuals().text_color(),
+        )
+    };
     egui::Frame::NONE
-        .fill(ui.visuals().widgets.inactive.bg_fill)
-        .stroke(ui.visuals().widgets.inactive.bg_stroke)
-        .corner_radius(4.0)
-        .inner_margin(egui::Margin::symmetric(6, 2))
+        .fill(fill)
+        .stroke(stroke)
+        .corner_radius(3.0)
+        .inner_margin(egui::Margin::symmetric(5, 1))
         .show(ui, |ui| {
             ui.label(
                 RichText::new(token)
-                    .size(11.0)
+                    .size(10.0)
                     .strong()
                     .monospace()
-                    .color(ui.visuals().text_color()),
+                    .color(text_col),
             );
         });
 }
 
-fn render_key_combo(ui: &mut Ui, combo: &str) {
+fn render_key_combo(ui: &mut Ui, combo: &str, is_custom: bool) {
     let adapted = crate::i18n::adapt_shortcuts(combo);
     ui.horizontal(|ui| {
-        ui.spacing_mut().item_spacing.x = 3.0;
+        ui.spacing_mut().item_spacing.x = 2.0;
         let plus_parts: Vec<&str> = adapted.split('+').collect();
         for (pi, ppart) in plus_parts.iter().enumerate() {
             let slash_parts: Vec<&str> = ppart.split('/').collect();
             for (si, spart) in slash_parts.iter().enumerate() {
-                render_keycap_pill(ui, spart.trim());
+                render_keycap_pill(ui, spart.trim(), is_custom);
                 if si + 1 < slash_parts.len() {
                     ui.label(
                         RichText::new("/")
-                            .size(10.5)
+                            .size(9.5)
                             .color(ui.visuals().weak_text_color()),
                     );
                 }
@@ -5286,7 +5799,7 @@ fn render_key_combo(ui: &mut Ui, combo: &str) {
             if pi + 1 < plus_parts.len() {
                 ui.label(
                     RichText::new("+")
-                        .size(10.5)
+                        .size(9.5)
                         .color(ui.visuals().weak_text_color()),
                 );
             }
@@ -5300,38 +5813,38 @@ fn render_hotkey_section(
     title: &str,
     accent_color: Color32,
     grid_id: &str,
-    items: &[(String, &str)],
+    items: &[(String, String, bool)],
 ) {
     egui::Frame::NONE
         .fill(ui.visuals().faint_bg_color)
         .stroke(ui.visuals().widgets.noninteractive.bg_stroke)
-        .corner_radius(8.0)
-        .inner_margin(egui::Margin::symmetric(12, 10))
+        .corner_radius(6.0)
+        .inner_margin(egui::Margin::symmetric(8, 6))
         .show(ui, |ui| {
             ui.horizontal(|ui| {
-                ui.spacing_mut().item_spacing.x = 6.0;
-                ui.label(RichText::new(icon).size(13.5).color(accent_color));
+                ui.spacing_mut().item_spacing.x = 5.0;
+                ui.label(RichText::new(icon).size(12.0).color(accent_color));
                 ui.label(
                     RichText::new(title)
                         .strong()
-                        .size(12.5)
+                        .size(11.5)
                         .color(ui.visuals().text_color()),
                 );
             });
-            ui.add_space(5.0);
+            ui.add_space(3.0);
             ui.separator();
-            ui.add_space(5.0);
+            ui.add_space(3.0);
 
             egui::Grid::new(grid_id)
                 .num_columns(2)
-                .spacing([12.0, 5.0])
+                .spacing([8.0, 3.0])
                 .show(ui, |ui| {
-                    for (key_combo, label) in items {
-                        render_key_combo(ui, key_combo);
+                    for (key_combo, label, is_custom) in items {
+                        render_key_combo(ui, key_combo, *is_custom);
                         ui.add(
                             egui::Label::new(
-                                RichText::new(*label)
-                                    .size(12.0)
+                                RichText::new(label.as_str())
+                                    .size(11.0)
                                     .color(ui.visuals().text_color()),
                             )
                             .wrap(),
@@ -5342,7 +5855,7 @@ fn render_hotkey_section(
         });
 }
 
-pub fn show_hotkeys_modal(ctx: &Context, open: &mut bool, i18n: &I18n) {
+pub fn show_hotkeys_modal(ctx: &Context, open: &mut bool, i18n: &I18n, settings: &AppSettings) {
     if !*open {
         return;
     }
@@ -5350,71 +5863,168 @@ pub fn show_hotkeys_modal(ctx: &Context, open: &mut bool, i18n: &I18n) {
     let mut close_clicked = false;
     let mod_key = crate::i18n::cmd_or_ctrl_name();
 
-    let tools_items: Vec<(String, &str)> = vec![
-        ("B".into(), i18n.tr("tools.pencil.title")),
-        ("E".into(), i18n.tr("tools.eraser.title")),
-        ("I".into(), i18n.tr("tools.eyedropper.title")),
-        ("G".into(), i18n.tr("modal.hotkeys.fill_or_gradient")),
-        ("L".into(), i18n.tr("tools.line.title")),
-        ("C".into(), i18n.tr("tools.curve.title")),
-        ("U".into(), i18n.tr("tools.rect.title")),
-        ("O".into(), i18n.tr("tools.ellipse.title")),
-        ("D".into(), i18n.tr("tools.dither.title")),
-        ("S".into(), i18n.tr("tools.shading.title")),
-        ("M".into(), i18n.tr("tools.select_rect.title")),
-        ("Q".into(), i18n.tr("tools.lasso.title")),
-        ("W".into(), i18n.tr("tools.magic_wand.title")),
-        ("P".into(), i18n.tr("tools.pivot.title")),
-        ("LMB ×3 / Esc".into(), i18n.tr("modal.hotkeys.curve_3click")),
-        ("X".into(), i18n.tr("modal.hotkeys.swap_colors")),
-        ("[ / ]".into(), i18n.tr("modal.hotkeys.brush_size")),
+    let hk_row = |action: HotkeyAction, label_key: &str| {
+        (
+            settings.binding_for(action).display_label(),
+            i18n.tr(label_key).to_string(),
+            settings.is_customized(action),
+        )
+    };
+    let hk_pair = |a: HotkeyAction, b: HotkeyAction, label_key: &str| {
+        (
+            format!(
+                "{} / {}",
+                settings.binding_for(a).display_label(),
+                settings.binding_for(b).display_label()
+            ),
+            i18n.tr(label_key).to_string(),
+            settings.is_customized(a) || settings.is_customized(b),
+        )
+    };
+    let lit_row = |combo: String, label_key: &str| (combo, i18n.tr(label_key).to_string(), false);
+
+    let tools_items: Vec<(String, String, bool)> = vec![
+        hk_row(HotkeyAction::ToolPencil, "tools.pencil.title"),
+        hk_row(HotkeyAction::ToolEraser, "tools.eraser.title"),
+        hk_row(HotkeyAction::ToolEyedropper, "tools.eyedropper.title"),
+        hk_row(HotkeyAction::ToolFloodFill, "modal.hotkeys.fill_or_gradient"),
+        hk_row(HotkeyAction::ToolLine, "tools.line.title"),
+        lit_row("C".into(), "tools.curve.title"),
+        hk_row(HotkeyAction::ToolRectangle, "tools.rect.title"),
+        hk_row(HotkeyAction::ToolEllipse, "tools.ellipse.title"),
+        lit_row("D".into(), "tools.dither.title"),
+        lit_row("S".into(), "tools.shading.title"),
+        hk_row(HotkeyAction::ToolSpray, "tools.spray.title"),
+        hk_row(HotkeyAction::ToolSmudge, "tools.smudge.title"),
+        hk_row(HotkeyAction::ToolScatter, "tools.scatter.title"),
+        hk_row(HotkeyAction::ToolRectSelect, "tools.select_rect.title"),
+        lit_row("Q".into(), "tools.lasso.title"),
+        lit_row("W".into(), "tools.magic_wand.title"),
+        lit_row("P".into(), "tools.pivot.title"),
+        lit_row("LMB ×3 / Esc".into(), "modal.hotkeys.curve_3click"),
+        hk_row(HotkeyAction::SwapColors, "modal.hotkeys.swap_colors"),
+        hk_pair(
+            HotkeyAction::BrushSmaller,
+            HotkeyAction::BrushLarger,
+            "modal.hotkeys.brush_size",
+        ),
     ];
 
-    let file_items: Vec<(String, &str)> = vec![
-        (format!("{mod_key} + Z"), i18n.tr("menu.edit.undo")),
-        (format!("{mod_key} + Y / Shift+Z"), i18n.tr("menu.edit.redo")),
-        (format!("{mod_key} + S"), i18n.tr("menu.file.save")),
-        (format!("{mod_key} + Shift + S"), i18n.tr("menu.file.save_as")),
-        (format!("{mod_key} + N"), i18n.tr("menu.file.new")),
-        (format!("{mod_key} + O"), i18n.tr("menu.file.open")),
-        (format!("{mod_key} + W"), i18n.tr("menu.file.close")),
-        ("F1".into(), i18n.tr("modal.hotkeys.title")),
+    let file_items: Vec<(String, String, bool)> = vec![
+        hk_row(HotkeyAction::NewProject, "menu.file.new"),
+        hk_row(HotkeyAction::OpenProject, "menu.file.open"),
+        hk_row(HotkeyAction::SaveProject, "menu.file.save"),
+        hk_row(HotkeyAction::SaveProjectAs, "menu.file.save_as"),
+        lit_row(format!("{mod_key}+W"), "menu.file.close"),
+        hk_row(HotkeyAction::Undo, "menu.edit.undo"),
+        (
+            format!("{} / {mod_key}+Shift+Z", settings.binding_for(HotkeyAction::Redo).display_label()),
+            i18n.tr("menu.edit.redo").to_string(),
+            settings.is_customized(HotkeyAction::Redo),
+        ),
+        lit_row(format!("{mod_key}+Alt+H"), "modal.hotkeys.visual_history"),
+        lit_row(format!("{mod_key}+K"), "modal.hotkeys.command_palette"),
     ];
 
-    let canvas_items: Vec<(String, &str)> = vec![
-        ("Space + Drag".into(), i18n.tr("modal.hotkeys.pan_canvas")),
-        ("Wheel".into(), i18n.tr("modal.hotkeys.zoom_canvas")),
-        (format!("{mod_key} + = / - / 0"), i18n.tr("modal.hotkeys.zoom_keys")),
-        ("F".into(), i18n.tr("modal.hotkeys.fit_canvas")),
-        ("1 / 2".into(), i18n.tr("modal.hotkeys.switch_view_mode")),
-        (format!("Esc / {mod_key}+D"), i18n.tr("modal.hotkeys.deselect")),
-        (format!("{mod_key}+A / {mod_key}+Shift+I"), i18n.tr("modal.hotkeys.select_all")),
-        (format!("{mod_key}+C / X / V"), i18n.tr("modal.hotkeys.copy_paste")),
-        ("Delete / Backspace".into(), i18n.tr("modal.hotkeys.delete_selection")),
-        ("Arrows (← ↑ → ↓)".into(), i18n.tr("modal.hotkeys.nudge")),
-        ("Alt (Hold)".into(), i18n.tr("modal.hotkeys.quick_eyedropper")),
-        ("Shift + Drag".into(), i18n.tr("modal.hotkeys.axis_lock")),
-        ("Shift + Drag (Sel)".into(), i18n.tr("modal.hotkeys.sel_add")),
-        ("Alt+Shift / RMB Drag".into(), i18n.tr("modal.hotkeys.sel_subtract")),
-        (format!("{mod_key}+Shift + Drag"), i18n.tr("modal.hotkeys.sel_intersect")),
-        ("RMB Drag (Eraser)".into(), i18n.tr("modal.hotkeys.eraser_replace")),
-        ("Shift + R".into(), i18n.tr("modal.hotkeys.replace_color")),
-        ("Shift + O".into(), i18n.tr("modal.hotkeys.outline_fx")),
-        (format!("{mod_key} + Shift + R"), i18n.tr("modal.hotkeys.rotate_arbitrary")),
-        (format!("{mod_key} + U"), i18n.tr("modal.hotkeys.color_adjust")),
-        (format!("{mod_key} + B"), i18n.tr("modal.hotkeys.custom_brush")),
-        (format!("{mod_key} + Alt + C"), i18n.tr("modal.hotkeys.canvas_size")),
+    let edit_items: Vec<(String, String, bool)> = vec![
+        (
+            format!(
+                "{} / {} / {}",
+                settings.binding_for(HotkeyAction::Copy).display_label(),
+                settings.binding_for(HotkeyAction::Cut).display_label(),
+                settings.binding_for(HotkeyAction::Paste).display_label()
+            ),
+            i18n.tr("modal.hotkeys.copy_paste").to_string(),
+            settings.is_customized(HotkeyAction::Copy)
+                || settings.is_customized(HotkeyAction::Cut)
+                || settings.is_customized(HotkeyAction::Paste),
+        ),
+        (
+            format!(
+                "{} / {mod_key}+Shift+I",
+                settings.binding_for(HotkeyAction::SelectAll).display_label()
+            ),
+            i18n.tr("modal.hotkeys.select_all").to_string(),
+            settings.is_customized(HotkeyAction::SelectAll),
+        ),
+        (
+            format!("Esc / {}", settings.binding_for(HotkeyAction::Deselect).display_label()),
+            i18n.tr("modal.hotkeys.deselect").to_string(),
+            settings.is_customized(HotkeyAction::Deselect),
+        ),
+        lit_row("Del / Backspace".into(), "modal.hotkeys.delete_selection"),
+        lit_row("← ↑ → ↓".into(), "modal.hotkeys.nudge"),
+        (
+            format!(
+                "{} / {}",
+                settings.binding_for(HotkeyAction::FlipHorizontal).display_label(),
+                settings.binding_for(HotkeyAction::FlipVertical).display_label()
+            ),
+            format!("{} / {}", i18n.tr("menu.edit.flip_h"), i18n.tr("menu.edit.flip_v")),
+            settings.is_customized(HotkeyAction::FlipHorizontal)
+                || settings.is_customized(HotkeyAction::FlipVertical),
+        ),
+        lit_row(format!("{mod_key}+B"), "modal.hotkeys.custom_brush"),
+        lit_row(format!("{mod_key}+Alt+C"), "modal.hotkeys.canvas_size"),
+        lit_row("Shift+R".into(), "modal.hotkeys.replace_color"),
+        lit_row("Shift+O".into(), "modal.hotkeys.outline_fx"),
+        lit_row(format!("{mod_key}+U"), "modal.hotkeys.color_adjust"),
+        lit_row(format!("{mod_key}+Shift+R"), "modal.hotkeys.rotate_arbitrary"),
     ];
 
-    let timeline_items: Vec<(String, &str)> = vec![
-        (format!("Enter / {mod_key}+Space"), i18n.tr("modal.hotkeys.play_pause")),
-        (format!("{mod_key} + Shift + D"), i18n.tr("timeline.dup_frame")),
-        ("Wheel / Shift+Wheel".into(), i18n.tr("modal.hotkeys.timeline_scroll")),
+    let canvas_items: Vec<(String, String, bool)> = vec![
+        lit_row("Space+Drag".into(), "modal.hotkeys.pan_canvas"),
+        lit_row("Wheel".into(), "modal.hotkeys.zoom_canvas"),
+        (
+            format!(
+                "{} / {} / {}",
+                settings.binding_for(HotkeyAction::ZoomIn).display_label(),
+                settings.binding_for(HotkeyAction::ZoomOut).display_label(),
+                settings.binding_for(HotkeyAction::ResetZoom).display_label()
+            ),
+            i18n.tr("modal.hotkeys.zoom_keys").to_string(),
+            settings.is_customized(HotkeyAction::ZoomIn)
+                || settings.is_customized(HotkeyAction::ZoomOut)
+                || settings.is_customized(HotkeyAction::ResetZoom),
+        ),
+        lit_row("F".into(), "modal.hotkeys.fit_canvas"),
+        lit_row("1 / 2".into(), "modal.hotkeys.switch_view_mode"),
+        hk_row(HotkeyAction::ToggleGrid, "modal.hotkeys.toggle_grid"),
+        lit_row(format!("{mod_key}+R"), "modal.hotkeys.rulers"),
+        lit_row("Alt+F".into(), "modal.hotkeys.flip_view_h"),
+        hk_row(HotkeyAction::FocusMode, "modal.hotkeys.toggle_docks"),
+        lit_row(format!("{mod_key}+Alt+F"), "modal.hotkeys.fullscreen_preview"),
+        lit_row("Alt (Hold)".into(), "modal.hotkeys.quick_eyedropper"),
+        lit_row("Shift+Drag".into(), "modal.hotkeys.axis_lock"),
+        lit_row("RMB Drag (Eraser)".into(), "modal.hotkeys.eraser_replace"),
+        lit_row("Shift+Drag (Sel)".into(), "modal.hotkeys.sel_add"),
+        lit_row("Alt+Shift / RMB".into(), "modal.hotkeys.sel_subtract"),
+        lit_row(format!("{mod_key}+Shift+Drag"), "modal.hotkeys.sel_intersect"),
+    ];
+
+    let timeline_items: Vec<(String, String, bool)> = vec![
+        (
+            format!(
+                "{} / {mod_key}+Space",
+                settings.binding_for(HotkeyAction::ToggleAnimation).display_label()
+            ),
+            i18n.tr("modal.hotkeys.play_pause").to_string(),
+            settings.is_customized(HotkeyAction::ToggleAnimation),
+        ),
+        hk_pair(
+            HotkeyAction::PrevFrame,
+            HotkeyAction::NextFrame,
+            "modal.hotkeys.step_frame",
+        ),
+        lit_row(format!("{mod_key}+Shift+D"), "timeline.dup_frame"),
+        lit_row("Wheel / Shift+Wheel".into(), "modal.hotkeys.timeline_scroll"),
+        lit_row("F1".into(), "modal.hotkeys.title"),
     ];
 
     let is_light = !ctx.global_style().visuals.dark_mode;
     let col_tools = if is_light { Color32::from_rgb(180, 110, 0) } else { Color32::from_rgb(240, 185, 75) };
     let col_file = if is_light { Color32::from_rgb(125, 65, 195) } else { Color32::from_rgb(205, 165, 250) };
+    let col_edit = if is_light { Color32::from_rgb(180, 55, 85) } else { Color32::from_rgb(245, 140, 165) };
     let col_canvas = if is_light { Color32::from_rgb(20, 105, 185) } else { Color32::from_rgb(105, 190, 245) };
     let col_timeline = if is_light { Color32::from_rgb(35, 130, 45) } else { Color32::from_rgb(130, 215, 125) };
 
@@ -5426,92 +6036,113 @@ pub fn show_hotkeys_modal(ctx: &Context, open: &mut bool, i18n: &I18n) {
         .default_pos(ctx.viewport_rect().center())
         .constrain(true)
         .show(ctx, |ui| {
-            let modal_w = (ctx.viewport_rect().width() - 40.0).clamp(640.0, 820.0);
-            ui.set_min_width(640.0);
-            ui.set_max_width(modal_w);
+            let modal_w = (ctx.viewport_rect().width() - 32.0).clamp(880.0, 1140.0);
+            ui.set_width(modal_w);
 
             egui::ScrollArea::vertical()
                 .id_salt("hotkeys_modal_scroll")
-                .max_height((ctx.viewport_rect().height() - 140.0).max(240.0))
+                .max_height((ctx.viewport_rect().height() - 110.0).max(240.0))
                 .auto_shrink([false, true])
                 .show(ui, |ui| {
-            ui.horizontal_top(|ui| {
-                let card_w = (ui.available_width() - 12.0) / 2.0;
+                    ui.horizontal_top(|ui| {
+                        let card_w = ((ui.available_width() - 16.0) / 3.0).max(240.0);
 
-                // Left Column: Drawing Tools (17 items) & File & History (8 items)
-                ui.allocate_ui_with_layout(
-                    egui::vec2(card_w, 0.0),
-                    egui::Layout::top_down(egui::Align::LEFT),
-                    |ui| {
-                        render_hotkey_section(
-                            ui,
-                            FA_PENCIL,
-                            i18n.tr("modal.hotkeys.sec_tools"),
-                            col_tools,
-                            "hotkeys_tools_grid",
-                            &tools_items,
+                        // Col 1: Drawing & Selection Tools
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(card_w, 0.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                render_hotkey_section(
+                                    ui,
+                                    FA_PENCIL,
+                                    i18n.tr("modal.hotkeys.sec_tools"),
+                                    col_tools,
+                                    "hotkeys_tools_grid",
+                                    &tools_items,
+                                );
+                            },
                         );
 
                         ui.add_space(8.0);
 
-                        render_hotkey_section(
-                            ui,
-                            FA_FOLDER,
-                            i18n.tr("modal.hotkeys.sec_file"),
-                            col_file,
-                            "hotkeys_file_grid",
-                            &file_items,
-                        );
-                    },
-                );
-
-                ui.add_space(12.0);
-
-                // Right Column: Canvas & Viewport (21 items) & Animation & Timeline (3 items)
-                ui.allocate_ui_with_layout(
-                    egui::vec2(card_w, 0.0),
-                    egui::Layout::top_down(egui::Align::LEFT),
-                    |ui| {
-                        render_hotkey_section(
-                            ui,
-                            FA_VIEW_FRAME,
-                            i18n.tr("modal.hotkeys.sec_canvas"),
-                            col_canvas,
-                            "hotkeys_canvas_grid",
-                            &canvas_items,
+                        // Col 2: File & History + Edit, Selection & FX
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(card_w, 0.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                render_hotkey_section(
+                                    ui,
+                                    FA_FOLDER,
+                                    i18n.tr("modal.hotkeys.sec_file"),
+                                    col_file,
+                                    "hotkeys_file_grid",
+                                    &file_items,
+                                );
+                                ui.add_space(6.0);
+                                render_hotkey_section(
+                                    ui,
+                                    FA_SLIDERS,
+                                    i18n.tr("modal.hotkeys.sec_edit"),
+                                    col_edit,
+                                    "hotkeys_edit_grid",
+                                    &edit_items,
+                                );
+                            },
                         );
 
                         ui.add_space(8.0);
 
-                        render_hotkey_section(
-                            ui,
-                            FA_PLAY,
-                            i18n.tr("modal.hotkeys.sec_timeline"),
-                            col_timeline,
-                            "hotkeys_timeline_grid",
-                            &timeline_items,
+                        // Col 3: Canvas & Viewport + Animation & Timeline
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(card_w, 0.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                render_hotkey_section(
+                                    ui,
+                                    FA_VIEW_FRAME,
+                                    i18n.tr("modal.hotkeys.sec_canvas"),
+                                    col_canvas,
+                                    "hotkeys_canvas_grid",
+                                    &canvas_items,
+                                );
+                                ui.add_space(6.0);
+                                render_hotkey_section(
+                                    ui,
+                                    FA_PLAY,
+                                    i18n.tr("modal.hotkeys.sec_timeline"),
+                                    col_timeline,
+                                    "hotkeys_timeline_grid",
+                                    &timeline_items,
+                                );
+                            },
                         );
-                    },
-                );
-            });
+                    });
                 });
 
-            ui.add_space(12.0);
-            ui.separator();
             ui.add_space(6.0);
-            ui.vertical_centered(|ui| {
-                if ui
-                    .add_sized(
-                        [140.0, 30.0],
-                        egui::Button::new(
-                            RichText::new(format!("{FA_CHECK} {}", i18n.tr("modal.hotkeys.close")))
-                                .strong(),
-                        ),
-                    )
-                    .clicked()
-                {
-                    close_clicked = true;
-                }
+            ui.separator();
+            ui.add_space(4.0);
+            ui.horizontal(|ui| {
+                render_keycap_pill(ui, "★", true);
+                ui.label(
+                    RichText::new(i18n.tr("modal.hotkeys.custom_legend"))
+                        .small()
+                        .color(ui.visuals().weak_text_color()),
+                );
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if ui
+                        .add_sized(
+                            [130.0, 26.0],
+                            egui::Button::new(
+                                RichText::new(format!("{FA_CHECK} {}", i18n.tr("modal.hotkeys.close")))
+                                    .strong(),
+                            ),
+                        )
+                        .clicked()
+                    {
+                        close_clicked = true;
+                    }
+                });
             });
         });
 
@@ -6290,8 +6921,9 @@ mod tests {
         for lang in [crate::i18n::Language::Russian, crate::i18n::Language::English] {
             let i18n = I18n::new(lang);
             let mut open = true;
+            let settings = AppSettings::default();
             run_test_pass(&ctx, |ctx| {
-                show_hotkeys_modal(ctx, &mut open, &i18n);
+                show_hotkeys_modal(ctx, &mut open, &i18n, &settings);
             });
             assert!(open);
         }
@@ -6497,6 +7129,27 @@ mod tests {
                 assert_eq!(res, None);
             });
             assert!(extract_palette.open);
+
+            // 19. Pixel filters modal
+            let mut pixel_filters = PixelFiltersModalState::default();
+            pixel_filters.open_with(true);
+            run_test_pass(&ctx, |ctx| {
+                let res = pixel_filters.show(ctx, &i18n);
+                assert_eq!(res, None);
+            });
+            assert!(pixel_filters.open);
+
+            // 20. Configure hotkeys modal
+            let mut cfg_hotkeys = ConfigureHotkeysModalState {
+                open: true,
+                ..Default::default()
+            };
+            let mut test_settings = AppSettings::default();
+            run_test_pass(&ctx, |ctx| {
+                let changed = cfg_hotkeys.show(ctx, &i18n, &mut test_settings);
+                assert!(!changed);
+            });
+            assert!(cfg_hotkeys.open);
         }
     }
 

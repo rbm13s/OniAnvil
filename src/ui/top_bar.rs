@@ -6,7 +6,7 @@ use crate::model::palette::{PaletteSortCriterion, GRADIENT_PRESETS};
 use crate::model::project::Project;
 use crate::model::sketch::QuickPeekMode;
 use crate::theme::*;
-use crate::tools::{DitherPattern, GradientDither, GradientKind, SelectionMode, SymmetryMode, ToolKind, ToolSettings};
+use crate::tools::{DitherPattern, GradientDither, GradientKind, SelectionMode, SymmetryMode, ToolKind, ToolPreset, ToolSettings};
 use crate::ui::phase1_modals::draw_gradient_preset_item;
 use egui::{Color32, Panel, Ui};
 
@@ -64,6 +64,7 @@ pub struct TopBarActions {
     pub trigger_replace_color: bool,
     pub trigger_color_adjust: bool,
     pub open_convolution_modal: bool,
+    pub open_pixel_filters_modal: bool,
     pub open_remap_palette_modal: bool,
     pub open_extract_palette_modal: bool,
     pub trigger_sort_palette: Option<PaletteSortCriterion>,
@@ -75,6 +76,7 @@ pub struct TopBarActions {
     pub open_resize9_modal: bool,
     pub open_about_modal: bool,
     pub open_hotkeys_modal: bool,
+    pub open_configure_hotkeys_modal: bool,
     pub open_demo_project: bool,
     pub trigger_toggle_focus_mode: bool,
     pub open_offset_wrap_modal: bool,
@@ -85,9 +87,236 @@ pub struct TopBarActions {
     pub open_slash_arc_modal: bool,
     pub open_fire_gen_modal: bool,
     pub open_nine_slice_modal: bool,
+    pub save_tool_preset_name: Option<String>,
+    pub delete_tool_preset_idx: Option<usize>,
     pub apply_layout_preset: Option<WorkspaceLayoutPreset>,
     pub language_changed: Option<Language>,
     pub theme_changed: Option<AppTheme>,
+}
+
+const MENU_ICON_GUTTER_W: f32 = 18.0;
+const MENU_TEXT_OFFSET_X: f32 = 22.0;
+
+fn fitted_menu_ids(ui: &Ui) -> (egui::Id, egui::Id) {
+    let base = ui.scope_id();
+    (base.with("menu_fit_w"), base.with("menu_fit_cur"))
+}
+
+fn record_fitted_item_width(ui: &Ui, min_w: f32) -> f32 {
+    let (fit_id, cur_id) = fitted_menu_ids(ui);
+    let prev_w: f32 = ui.data(|d| d.get_temp(fit_id)).unwrap_or(0.0);
+    ui.data_mut(|d| {
+        let cur: f32 = d.get_temp(cur_id).unwrap_or(0.0);
+        if min_w > cur {
+            d.insert_temp(cur_id, min_w);
+        }
+    });
+    prev_w.max(min_w)
+}
+
+fn show_fitted_menu(
+    ui: &mut Ui,
+    title: impl Into<egui::WidgetText>,
+    add_contents: impl FnOnce(&mut Ui),
+) {
+    ui.menu_button(title, |ui| {
+        ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
+        let (fit_id, cur_id) = fitted_menu_ids(ui);
+        ui.data_mut(|d| d.insert_temp(cur_id, 0.0f32));
+        add_contents(ui);
+        let cur_max: f32 = ui.data(|d| d.get_temp(cur_id)).unwrap_or(0.0);
+        let prev_w: f32 = ui.data(|d| d.get_temp(fit_id)).unwrap_or(0.0);
+        if cur_max > 0.0 && (cur_max - prev_w).abs() > 0.5 {
+            ui.data_mut(|d| d.insert_temp(fit_id, cur_max));
+            ui.ctx().request_repaint();
+        }
+    });
+}
+
+fn show_fitted_submenu(
+    ui: &mut Ui,
+    icon: &str,
+    label: &str,
+    add_contents: impl FnOnce(&mut Ui),
+) {
+    let font_id = egui::TextStyle::Button.resolve(ui.style());
+    let title_galley = ui.painter().layout_no_wrap(label.to_string(), font_id, ui.visuals().text_color());
+    let header_w = MENU_TEXT_OFFSET_X + title_galley.size().x + 28.0;
+    let _ = record_fitted_item_width(ui, header_w);
+    show_fitted_menu(ui, format!(" {icon}   {label}"), add_contents);
+}
+
+fn menu_action(
+    ui: &mut Ui,
+    enabled: bool,
+    icon: Option<&str>,
+    label: &str,
+    shortcut: Option<&str>,
+) -> bool {
+    let font_id = egui::TextStyle::Button.resolve(ui.style());
+    let text_color = if enabled {
+        ui.visuals().text_color()
+    } else {
+        ui.visuals().weak_text_color()
+    };
+    let sc_color = ui.visuals().weak_text_color();
+
+    let label_galley = ui.painter().layout_no_wrap(label.to_string(), font_id.clone(), text_color);
+    let sc_galley = shortcut.map(|s| ui.painter().layout_no_wrap(s.to_string(), font_id.clone(), sc_color));
+    let sc_w = sc_galley
+        .as_ref()
+        .map(|g| g.size().x + 14.0)
+        .unwrap_or(0.0);
+    let min_w = MENU_TEXT_OFFSET_X + label_galley.size().x + sc_w + 8.0;
+    let alloc_w = record_fitted_item_width(ui, min_w);
+    let desired = egui::vec2(alloc_w, 22.0);
+    let sense = if enabled {
+        egui::Sense::click()
+    } else {
+        egui::Sense::hover()
+    };
+    let (rect, resp) = ui.allocate_exact_size(desired, sense);
+
+    if enabled && (resp.hovered() || resp.has_focus()) {
+        ui.painter().rect_filled(
+            rect,
+            ui.visuals().widgets.hovered.corner_radius,
+            ui.visuals().widgets.hovered.bg_fill,
+        );
+    }
+
+    if let Some(ic) = icon {
+        let ic_rect = egui::Rect::from_min_size(rect.min, egui::vec2(MENU_ICON_GUTTER_W, rect.height()));
+        ui.painter().text(
+            ic_rect.center(),
+            egui::Align2::CENTER_CENTER,
+            ic,
+            font_id,
+            text_color,
+        );
+    }
+
+    let label_pos = egui::pos2(
+        rect.min.x + MENU_TEXT_OFFSET_X,
+        rect.center().y - label_galley.size().y * 0.5,
+    );
+    ui.painter().galley(label_pos, label_galley, text_color);
+
+    if let Some(scg) = sc_galley {
+        let sc_pos = egui::pos2(
+            rect.max.x - 6.0 - scg.size().x,
+            rect.center().y - scg.size().y * 0.5,
+        );
+        ui.painter().galley(sc_pos, scg, sc_color);
+    }
+
+    if enabled && resp.clicked() {
+        ui.close();
+        true
+    } else {
+        false
+    }
+}
+
+fn menu_checkbox_row(ui: &mut Ui, checked: &mut bool, label: &str) {
+    let font_id = egui::TextStyle::Button.resolve(ui.style());
+    let text_color = ui.visuals().text_color();
+    let label_galley = ui.painter().layout_no_wrap(label.to_string(), font_id, text_color);
+    let min_w = MENU_TEXT_OFFSET_X + label_galley.size().x + 8.0;
+    let alloc_w = record_fitted_item_width(ui, min_w);
+    let desired = egui::vec2(alloc_w, 22.0);
+    let (rect, resp) = ui.allocate_exact_size(desired, egui::Sense::click());
+
+    if resp.hovered() || resp.has_focus() {
+        ui.painter().rect_filled(
+            rect,
+            ui.visuals().widgets.hovered.corner_radius,
+            ui.visuals().widgets.hovered.bg_fill,
+        );
+    }
+
+    let box_center = egui::pos2(rect.min.x + MENU_ICON_GUTTER_W * 0.5, rect.center().y);
+    let box_rect = egui::Rect::from_center_size(box_center, egui::vec2(13.0, 13.0));
+    let checked_fill = ui.visuals().selection.bg_fill;
+    ui.painter().rect(
+        box_rect,
+        2.0,
+        if *checked {
+            checked_fill
+        } else {
+            ui.visuals().widgets.inactive.bg_fill
+        },
+        ui.visuals().widgets.inactive.bg_stroke,
+        egui::StrokeKind::Inside,
+    );
+    if *checked {
+        let luma = 0.299 * checked_fill.r() as f32
+            + 0.587 * checked_fill.g() as f32
+            + 0.114 * checked_fill.b() as f32;
+        let check_col = if luma > 130.0 {
+            Color32::from_rgb(16, 16, 16)
+        } else {
+            Color32::from_rgb(248, 248, 248)
+        };
+        ui.painter().text(
+            box_center,
+            egui::Align2::CENTER_CENTER,
+            FA_CHECK,
+            egui::FontId::proportional(10.5),
+            check_col,
+        );
+    }
+
+    let label_pos = egui::pos2(
+        rect.min.x + MENU_TEXT_OFFSET_X,
+        rect.center().y - label_galley.size().y * 0.5,
+    );
+    ui.painter().galley(label_pos, label_galley, text_color);
+
+    if resp.clicked() {
+        *checked = !*checked;
+    }
+}
+
+fn menu_radio_row<T: PartialEq>(ui: &mut Ui, current: &mut T, value: T, label: &str) {
+    let selected = *current == value;
+    let font_id = egui::TextStyle::Button.resolve(ui.style());
+    let text_color = ui.visuals().text_color();
+    let label_galley = ui.painter().layout_no_wrap(label.to_string(), font_id, text_color);
+    let min_w = MENU_TEXT_OFFSET_X + label_galley.size().x + 8.0;
+    let alloc_w = record_fitted_item_width(ui, min_w);
+    let desired = egui::vec2(alloc_w, 22.0);
+    let (rect, resp) = ui.allocate_exact_size(desired, egui::Sense::click());
+
+    if resp.hovered() || resp.has_focus() {
+        ui.painter().rect_filled(
+            rect,
+            ui.visuals().widgets.hovered.corner_radius,
+            ui.visuals().widgets.hovered.bg_fill,
+        );
+    }
+
+    let center = egui::pos2(rect.min.x + MENU_ICON_GUTTER_W * 0.5, rect.center().y);
+    ui.painter().circle(
+        center,
+        6.0,
+        ui.visuals().widgets.inactive.bg_fill,
+        ui.visuals().widgets.inactive.bg_stroke,
+    );
+    if selected {
+        ui.painter()
+            .circle_filled(center, 3.2, ui.visuals().selection.bg_fill);
+    }
+
+    let label_pos = egui::pos2(
+        rect.min.x + MENU_TEXT_OFFSET_X,
+        rect.center().y - label_galley.size().y * 0.5,
+    );
+    ui.painter().galley(label_pos, label_galley, text_color);
+
+    if resp.clicked() {
+        *current = value;
+    }
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -101,6 +330,7 @@ pub fn show_top_bars(
     update_info: Option<&UpdateInfo>,
     current_theme: &mut AppTheme,
     recent_projects: &[std::path::PathBuf],
+    tool_presets: &[ToolPreset],
 ) -> TopBarActions {
     let mut actions = TopBarActions::default();
     let has_doc = active_doc.is_some();
@@ -111,31 +341,16 @@ pub fn show_top_bars(
             ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
 
             // File Menu
-            ui.menu_button(i18n.tr("menu.file"), |ui| {
-                ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
-                if ui
-                    .add(
-                        egui::Button::new(format!("{FA_PLUS} {}", i18n.tr("menu.file.new")))
-                            .shortcut_text(format!("{mod_name}+N")),
-                    )
-                    .clicked()
-                {
+            show_fitted_menu(ui, i18n.tr("menu.file"), |ui| {
+                if menu_action(ui, true, Some(FA_PLUS), i18n.tr("menu.file.new"), Some(&format!("{mod_name}+N"))) {
                     actions.open_new_project_wizard = true;
-                    ui.close();
                 }
-                if ui
-                    .add(
-                        egui::Button::new(format!("{FA_FOLDER} {}", i18n.tr("menu.file.open")))
-                            .shortcut_text(format!("{mod_name}+O")),
-                    )
-                    .clicked()
-                {
+                if menu_action(ui, true, Some(FA_FOLDER), i18n.tr("menu.file.open"), Some(&format!("{mod_name}+O"))) {
                     actions.trigger_open_project = true;
-                    ui.close();
                 }
-                ui.menu_button(format!("{FA_FOLDER} {}", i18n.tr("menu.file.open_recent")), |ui| {
+                show_fitted_submenu(ui, FA_FOLDER, i18n.tr("menu.file.open_recent"), |ui| {
                     if recent_projects.is_empty() {
-                        ui.add_enabled(false, egui::Button::new(i18n.tr("menu.file.no_recent")));
+                        menu_action(ui, false, None, i18n.tr("menu.file.no_recent"), None);
                     } else {
                         for (idx, rpath) in recent_projects.iter().take(10).enumerate() {
                             let file_name = rpath
@@ -150,798 +365,427 @@ pub fn show_top_bars(
                             }
                         }
                         ui.separator();
-                        if ui.button(format!("{FA_TRASH} {}", i18n.tr("menu.file.clear_recent"))).clicked() {
+                        if menu_action(ui, true, Some(FA_TRASH), i18n.tr("menu.file.clear_recent"), None) {
                             actions.trigger_clear_recent = true;
-                            ui.close();
                         }
                     }
                 });
-                if ui.button(format!("{FA_PLAY} {}", i18n.tr("menu.file.open_demo"))).clicked() {
+                if menu_action(ui, true, Some(FA_PLAY), i18n.tr("menu.file.open_demo"), None) {
                     actions.open_demo_project = true;
-                    ui.close();
                 }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_CLOSE} {}", i18n.tr("menu.file.close")))
-                            .shortcut_text(format!("{mod_name}+W")),
-                    )
-                    .clicked()
-                {
+                if menu_action(ui, has_doc, Some(FA_CLOSE), i18n.tr("menu.file.close"), Some(&format!("{mod_name}+W"))) {
                     actions.trigger_close_project = true;
-                    ui.close();
                 }
                 ui.separator();
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_SAVE} {}", i18n.tr("menu.file.save")))
-                            .shortcut_text(format!("{mod_name}+S")),
-                    )
-                    .clicked()
-                {
+                if menu_action(ui, has_doc, Some(FA_SAVE), i18n.tr("menu.file.save"), Some(&format!("{mod_name}+S"))) {
                     actions.trigger_save_project = true;
-                    ui.close();
                 }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_SAVE} {}", i18n.tr("menu.file.save_as")))
-                            .shortcut_text(format!("{mod_name}+Shift+S")),
-                    )
-                    .clicked()
-                {
+                if menu_action(ui, has_doc, Some(FA_SAVE), i18n.tr("menu.file.save_as"), Some(&format!("{mod_name}+Shift+S"))) {
                     actions.trigger_save_project_as = true;
-                    ui.close();
                 }
                 ui.separator();
-                if ui.button(format!("{FA_VIEW_ATLAS} {}", i18n.tr("menu.file.slicer"))).clicked() {
+                if menu_action(ui, true, Some(FA_VIEW_ATLAS), i18n.tr("menu.file.slicer"), None) {
                     actions.trigger_open_slicer = true;
-                    ui.close();
                 }
-                if ui.button(format!("{FA_IMPORT} {}", i18n.tr("menu.file.import_seq"))).clicked() {
+                if menu_action(ui, true, Some(FA_IMPORT), i18n.tr("menu.file.import_seq"), None) {
                     actions.trigger_import_frame_sequence = true;
-                    ui.close();
                 }
                 ui.separator();
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_EXPORT} {}", i18n.tr("menu.file.export_scaled"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_export_png_modal = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_EXPORT} {}", i18n.tr("menu.file.export_seq"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_export_frame_sequence = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_PLAY} {}", i18n.tr("menu.file.export_gif"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_export_gif_modal = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_EXPORT} {}", i18n.tr("menu.file.export_sprite_json"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_export_sprite_json = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_EXPORT} {}", i18n.tr("menu.file.export_aseprite"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_export_aseprite = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_EXPORT} {}", i18n.tr("menu.file.export_godot_tres"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_export_godot_tres = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_VIEW_ATLAS} {}", i18n.tr("menu.file.export_packed_atlas"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_export_packed_atlas_modal = true;
-                    ui.close();
-                }
-                ui.separator();
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_PLAY} {}", i18n.tr("menu.file.export_apng"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_export_apng = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_EXPORT} {}", i18n.tr("menu.file.export_png_zip"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_export_png_zip = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_EXPORT} {}", i18n.tr("menu.file.export_ico"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_export_ico = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_EXPORT} {}", i18n.tr("menu.file.export_cur"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_export_cur = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_EXPORT} {}", i18n.tr("menu.file.batch_export"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_batch_export_modal = true;
-                    ui.close();
-                }
-            });
-
-            // Edit Menu
-            ui.menu_button(i18n.tr("menu.edit"), |ui| {
-                ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
-                let can_undo = active_doc.as_ref().map(|(_, _, h)| h.can_undo()).unwrap_or(false);
-                let can_redo = active_doc.as_ref().map(|(_, _, h)| h.can_redo()).unwrap_or(false);
-                if ui
-                    .add_enabled(
-                        can_undo,
-                        egui::Button::new(format!("{FA_UNDO} {}", i18n.tr("menu.edit.undo")))
-                            .shortcut_text(format!("{mod_name}+Z")),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_undo = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        can_redo,
-                        egui::Button::new(format!("{FA_REDO} {}", i18n.tr("menu.edit.redo")))
-                            .shortcut_text(format!("{mod_name}+Y")),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_redo = true;
-                    ui.close();
-                }
-                ui.separator();
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_COPY} {}", i18n.tr("menu.edit.copy")))
-                            .shortcut_text(format!("{mod_name}+C")),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_copy = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_SCISSORS} {}", i18n.tr("menu.edit.cut")))
-                            .shortcut_text(format!("{mod_name}+X")),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_cut = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_CLIPBOARD} {}", i18n.tr("menu.edit.paste")))
-                            .shortcut_text(format!("{mod_name}+V")),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_paste = true;
-                    ui.close();
-                }
-                ui.separator();
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(i18n.tr("menu.edit.select_all"))
-                            .shortcut_text(format!("{mod_name}+A")),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_select_all = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(i18n.tr("menu.edit.invert_selection"))
-                            .shortcut_text(format!("{mod_name}+Shift+I")),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_invert_selection = true;
-                    ui.close();
-                }
-                ui.separator();
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_FIT} {}", i18n.tr("menu.edit.canvas_size")))
-                            .shortcut_text(format!("{mod_name}+Alt+C")),
-                    )
-                    .clicked()
-                {
-                    actions.open_resize9_modal = true;
-                    ui.close();
-                }
-                ui.separator();
-                ui.checkbox(&mut tools.batch_mode, i18n.tr("menu.edit.batch_mode"));
-                ui.separator();
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_FLIP_H} {}", i18n.tr("menu.edit.flip_h"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_flip_h = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_FLIP_V} {}", i18n.tr("menu.edit.flip_v"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_flip_v = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_ROTATE_90} {}", i18n.tr("menu.edit.rotate_90"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_rotate_90 = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_ROTATE_90} {}", i18n.tr("menu.edit.rotate_arbitrary"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_rotate_modal = true;
-                    ui.close();
-                }
-                ui.separator();
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_OUTLINE} {}", i18n.tr("menu.edit.outline_fx"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_outline_fx_modal = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_OUTLINE} {}", i18n.tr("menu.edit.auto_outline"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_auto_outline = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_ERASER} {}", i18n.tr("menu.edit.cleanup_stray_pixels"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_cleanup_stray_pixels = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_FLOOD_FILL} {}", i18n.tr("menu.edit.replace_color"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_replace_color = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_SLIDERS} {}", i18n.tr("menu.edit.color_adjust"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_color_adjust = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_GRID_PIXEL} {}", i18n.tr("menu.edit.convolution"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_convolution_modal = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_PALETTE} {}", i18n.tr("menu.edit.remap_palette"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_remap_palette_modal = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_MAGIC_WAND} {}", i18n.tr("menu.edit.extract_palette"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_extract_palette_modal = true;
-                    ui.close();
-                }
-                ui.menu_button(format!("{FA_SORT} {}", i18n.tr("menu.edit.sort_palette")), |ui| {
-                    if ui.add_enabled(has_doc, egui::Button::new(i18n.tr("panel.palette.sort_hue"))).clicked() {
-                        actions.trigger_sort_palette = Some(PaletteSortCriterion::Hue);
-                        ui.close();
+                show_fitted_submenu(ui, FA_EXPORT, i18n.tr("menu.file.export"), |ui| {
+                    if menu_action(ui, has_doc, Some(FA_VIEW_FRAME), i18n.tr("menu.file.export_scaled"), None) {
+                        actions.open_export_png_modal = true;
                     }
-                    if ui.add_enabled(has_doc, egui::Button::new(i18n.tr("panel.palette.sort_luminance"))).clicked() {
-                        actions.trigger_sort_palette = Some(PaletteSortCriterion::Luminance);
-                        ui.close();
+                    if menu_action(ui, has_doc, Some(FA_EXPORT), i18n.tr("menu.file.export_seq"), None) {
+                        actions.trigger_export_frame_sequence = true;
                     }
-                    if ui.add_enabled(has_doc, egui::Button::new(i18n.tr("panel.palette.sort_saturation"))).clicked() {
-                        actions.trigger_sort_palette = Some(PaletteSortCriterion::Saturation);
-                        ui.close();
+                    if menu_action(ui, has_doc, Some(FA_EXPORT), i18n.tr("menu.file.export_png_zip"), None) {
+                        actions.trigger_export_png_zip = true;
                     }
                     ui.separator();
-                    if ui.add_enabled(has_doc, egui::Button::new(i18n.tr("panel.palette.sort_reverse"))).clicked() {
-                        actions.trigger_sort_palette = Some(PaletteSortCriterion::Reverse);
-                        ui.close();
+                    if menu_action(ui, has_doc, Some(FA_PLAY), i18n.tr("menu.file.export_gif"), None) {
+                        actions.open_export_gif_modal = true;
+                    }
+                    if menu_action(ui, has_doc, Some(FA_PLAY), i18n.tr("menu.file.export_apng"), None) {
+                        actions.trigger_export_apng = true;
+                    }
+                    ui.separator();
+                    if menu_action(ui, has_doc, Some(FA_VIEW_ATLAS), i18n.tr("menu.file.export_packed_atlas"), None) {
+                        actions.open_export_packed_atlas_modal = true;
+                    }
+                    if menu_action(ui, has_doc, Some(FA_EXPORT), i18n.tr("menu.file.export_sprite_json"), None) {
+                        actions.trigger_export_sprite_json = true;
+                    }
+                    if menu_action(ui, has_doc, Some(FA_EXPORT), i18n.tr("menu.file.export_aseprite"), None) {
+                        actions.trigger_export_aseprite = true;
+                    }
+                    if menu_action(ui, has_doc, Some(FA_EXPORT), i18n.tr("menu.file.export_godot_tres"), None) {
+                        actions.trigger_export_godot_tres = true;
+                    }
+                    ui.separator();
+                    if menu_action(ui, has_doc, Some(FA_EXPORT), i18n.tr("menu.file.export_ico"), None) {
+                        actions.trigger_export_ico = true;
+                    }
+                    if menu_action(ui, has_doc, Some(FA_EXPORT), i18n.tr("menu.file.export_cur"), None) {
+                        actions.trigger_export_cur = true;
+                    }
+                    ui.separator();
+                    if menu_action(ui, has_doc, Some(FA_EXPORT), i18n.tr("menu.file.batch_export"), None) {
+                        actions.open_batch_export_modal = true;
                     }
                 });
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_PENCIL} {}", i18n.tr("menu.edit.custom_brush"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_custom_brush = true;
-                    ui.close();
+            });
+
+            // Edit Menu (includes Canvas & Atlas geometry from Project)
+            show_fitted_menu(ui, i18n.tr("menu.edit"), |ui| {
+                let can_undo = active_doc.as_ref().map(|(_, _, h)| h.can_undo()).unwrap_or(false);
+                let can_redo = active_doc.as_ref().map(|(_, _, h)| h.can_redo()).unwrap_or(false);
+                if menu_action(ui, can_undo, Some(FA_UNDO), i18n.tr("menu.edit.undo"), Some(&format!("{mod_name}+Z"))) {
+                    actions.trigger_undo = true;
+                }
+                if menu_action(ui, can_redo, Some(FA_REDO), i18n.tr("menu.edit.redo"), Some(&format!("{mod_name}+Y"))) {
+                    actions.trigger_redo = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_RESET), i18n.tr("menu.edit.visual_history"), Some(&format!("{mod_name}+Alt+H"))) {
+                    actions.open_history_modal = true;
                 }
                 ui.separator();
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_GRID_TILED} {}", i18n.tr("menu.edit.offset_wrap"))),
-                    )
-                    .clicked()
-                {
+                if menu_action(ui, has_doc, Some(FA_COPY), i18n.tr("menu.edit.copy"), Some(&format!("{mod_name}+C"))) {
+                    actions.trigger_copy = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_SCISSORS), i18n.tr("menu.edit.cut"), Some(&format!("{mod_name}+X"))) {
+                    actions.trigger_cut = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_CLIPBOARD), i18n.tr("menu.edit.paste"), Some(&format!("{mod_name}+V"))) {
+                    actions.trigger_paste = true;
+                }
+                ui.separator();
+                if menu_action(ui, has_doc, Some(FA_FLIP_H), i18n.tr("menu.edit.flip_h"), Some("Shift+H")) {
+                    actions.trigger_flip_h = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_FLIP_V), i18n.tr("menu.edit.flip_v"), Some("Shift+V")) {
+                    actions.trigger_flip_v = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_ROTATE_90), i18n.tr("menu.edit.rotate_90"), None) {
+                    actions.trigger_rotate_90 = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_ROTATE_90), i18n.tr("menu.edit.rotate_arbitrary"), None) {
+                    actions.open_rotate_modal = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_GRID_TILED), i18n.tr("menu.edit.offset_wrap"), None) {
                     actions.open_offset_wrap_modal = true;
-                    ui.close();
                 }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_UNDO} {}", i18n.tr("menu.edit.visual_history")))
-                            .shortcut_text(format!("{mod_name}+Alt+H")),
-                    )
-                    .clicked()
-                {
-                    actions.open_history_modal = true;
-                    ui.close();
+                ui.separator();
+                if menu_action(ui, has_doc, Some(FA_FIT), i18n.tr("menu.project.resize_9grid"), Some(&format!("{mod_name}+Alt+C"))) {
+                    actions.open_resize9_modal = true;
                 }
-                if ui
-                    .add(
-                        egui::Button::new(i18n.tr("menu.edit.command_palette"))
-                            .shortcut_text(format!("{mod_name}+K")),
-                    )
-                    .clicked()
-                {
+                if menu_action(ui, has_doc, Some(FA_VIEW_ATLAS), i18n.tr("menu.project.regrid"), None) {
+                    actions.open_regrid_modal = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_OUTLINE), i18n.tr("menu.project.auto_crop"), None) {
+                    actions.trigger_auto_crop = true;
+                }
+                ui.separator();
+                menu_checkbox_row(ui, &mut tools.batch_mode, i18n.tr("menu.edit.batch_mode"));
+                ui.separator();
+                if menu_action(ui, true, Some(FA_SLIDERS), i18n.tr("menu.edit.command_palette"), Some(&format!("{mod_name}+K"))) {
                     actions.open_command_palette = true;
-                    ui.close();
                 }
             });
 
             // Select Menu
-            ui.menu_button(i18n.tr("menu.select"), |ui| {
-                ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(i18n.tr("menu.edit.select_all"))
-                            .shortcut_text(format!("{mod_name}+A")),
-                    )
-                    .clicked()
-                {
+            show_fitted_menu(ui, i18n.tr("menu.select"), |ui| {
+                if menu_action(ui, has_doc, Some(FA_RECT_SELECT), i18n.tr("menu.edit.select_all"), Some(&format!("{mod_name}+A"))) {
                     actions.trigger_select_all = true;
-                    ui.close();
                 }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(i18n.tr("menu.edit.invert_selection"))
-                            .shortcut_text(format!("{mod_name}+Shift+I")),
-                    )
-                    .clicked()
-                {
+                if menu_action(ui, has_doc, Some(FA_SWAP), i18n.tr("menu.edit.invert_selection"), Some(&format!("{mod_name}+Shift+I"))) {
                     actions.trigger_invert_selection = true;
-                    ui.close();
                 }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(i18n.tr("menu.select.layer_content")),
-                    )
-                    .clicked()
-                {
+                if menu_action(ui, has_doc, Some(FA_LAYER_GROUP), i18n.tr("menu.select.layer_content"), None) {
                     actions.trigger_select_layer_content = true;
-                    ui.close();
                 }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(i18n.tr("menu.select.primary_color")),
-                    )
-                    .clicked()
-                {
+                if menu_action(ui, has_doc, Some(FA_EYEDROPPER), i18n.tr("menu.select.primary_color"), None) {
                     actions.trigger_select_primary_color = true;
-                    ui.close();
                 }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(i18n.tr("menu.select.deselect"))
-                            .shortcut_text(format!("Esc / {mod_name}+D")),
-                    )
-                    .clicked()
-                {
+                if menu_action(ui, has_doc, Some(FA_CLOSE), i18n.tr("menu.select.deselect"), Some(&format!("Esc / {mod_name}+D"))) {
                     actions.trigger_deselect = true;
-                    ui.close();
                 }
                 ui.separator();
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_RECT_SELECT} {}", i18n.tr("menu.select.modify"))),
-                    )
-                    .clicked()
-                {
+                if menu_action(ui, has_doc, Some(FA_RECT_SELECT), i18n.tr("menu.select.modify"), None) {
                     actions.open_modify_selection_modal = true;
-                    ui.close();
                 }
-                if ui
-                    .add_enabled(has_doc, egui::Button::new(i18n.tr("menu.select.expand_1px")))
-                    .clicked()
-                {
+                if menu_action(ui, has_doc, Some(FA_PLUS), i18n.tr("menu.select.expand_1px"), None) {
                     actions.trigger_expand_selection = true;
-                    ui.close();
                 }
-                if ui
-                    .add_enabled(has_doc, egui::Button::new(i18n.tr("menu.select.contract_1px")))
-                    .clicked()
-                {
+                if menu_action(ui, has_doc, Some(FA_MINUS), i18n.tr("menu.select.contract_1px"), None) {
                     actions.trigger_contract_selection = true;
-                    ui.close();
                 }
-                if ui
-                    .add_enabled(has_doc, egui::Button::new(i18n.tr("menu.select.border_1px")))
-                    .clicked()
-                {
+                if menu_action(ui, has_doc, Some(FA_OUTLINE), i18n.tr("menu.select.border_1px"), None) {
                     actions.trigger_border_selection = true;
-                    ui.close();
+                }
+            });
+
+            // Filters & Color FX Menu
+            show_fitted_menu(ui, i18n.tr("menu.filters"), |ui| {
+                if menu_action(ui, has_doc, Some(FA_SLIDERS), i18n.tr("menu.edit.pixel_filters"), None) {
+                    actions.open_pixel_filters_modal = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_SLIDERS), i18n.tr("menu.edit.color_adjust"), None) {
+                    actions.trigger_color_adjust = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_GRID_PIXEL), i18n.tr("menu.edit.convolution"), None) {
+                    actions.open_convolution_modal = true;
+                }
+                ui.separator();
+                if menu_action(ui, has_doc, Some(FA_OUTLINE), i18n.tr("menu.edit.outline_fx"), None) {
+                    actions.open_outline_fx_modal = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_OUTLINE), i18n.tr("menu.edit.auto_outline"), None) {
+                    actions.trigger_auto_outline = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_FLOOD_FILL), i18n.tr("menu.edit.replace_color"), None) {
+                    actions.trigger_replace_color = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_ERASER), i18n.tr("menu.edit.cleanup_stray_pixels"), None) {
+                    actions.trigger_cleanup_stray_pixels = true;
+                }
+                ui.separator();
+                if menu_action(ui, has_doc, Some(FA_PALETTE), i18n.tr("menu.edit.remap_palette"), None) {
+                    actions.open_remap_palette_modal = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_MAGIC_WAND), i18n.tr("menu.edit.extract_palette"), None) {
+                    actions.open_extract_palette_modal = true;
+                }
+                show_fitted_submenu(ui, FA_SORT, i18n.tr("menu.edit.sort_palette"), |ui| {
+                    if menu_action(ui, has_doc, None, i18n.tr("panel.palette.sort_hue"), None) {
+                        actions.trigger_sort_palette = Some(PaletteSortCriterion::Hue);
+                    }
+                    if menu_action(ui, has_doc, None, i18n.tr("panel.palette.sort_luminance"), None) {
+                        actions.trigger_sort_palette = Some(PaletteSortCriterion::Luminance);
+                    }
+                    if menu_action(ui, has_doc, None, i18n.tr("panel.palette.sort_saturation"), None) {
+                        actions.trigger_sort_palette = Some(PaletteSortCriterion::Saturation);
+                    }
+                    ui.separator();
+                    if menu_action(ui, has_doc, Some(FA_SWAP), i18n.tr("panel.palette.sort_reverse"), None) {
+                        actions.trigger_sort_palette = Some(PaletteSortCriterion::Reverse);
+                    }
+                });
+            });
+
+            // Pen (Experimental) Menu (placed next to Generate)
+            show_fitted_menu(ui, i18n.tr("menu.brush"), |ui| {
+                let exp_text = i18n.tr("menu.brush.experimental");
+                let exp_font = egui::TextStyle::Small.resolve(ui.style());
+                let exp_galley = ui.painter().layout_no_wrap(
+                    exp_text.to_string(),
+                    exp_font,
+                    ui.visuals().warn_fg_color,
+                );
+                let _ = record_fitted_item_width(ui, MENU_TEXT_OFFSET_X + exp_galley.size().x + 8.0);
+                ui.horizontal(|ui| {
+                    ui.add_space(MENU_TEXT_OFFSET_X);
+                    ui.label(
+                        egui::RichText::new(exp_text)
+                            .small()
+                            .italics()
+                            .color(ui.visuals().warn_fg_color),
+                    );
+                });
+                ui.separator();
+                let stab_label = i18n.tr("options.stabilizer");
+                let stab_font = egui::TextStyle::Body.resolve(ui.style());
+                let stab_galley = ui.painter().layout_no_wrap(
+                    stab_label.to_string(),
+                    stab_font,
+                    ui.visuals().text_color(),
+                );
+                let slider_w = 110.0;
+                let _ = record_fitted_item_width(
+                    ui,
+                    MENU_TEXT_OFFSET_X + stab_galley.size().x + 8.0 + slider_w + 56.0 + 12.0,
+                );
+                ui.horizontal(|ui| {
+                    ui.add_space(MENU_TEXT_OFFSET_X);
+                    ui.label(stab_label);
+                    ui.spacing_mut().slider_width = slider_w;
+                    let mut stab_pct: u32 = (tools.stabilizer * 100.0).round().clamp(0.0, 92.0) as u32;
+                    if ui
+                        .add(
+                            egui::Slider::new(&mut stab_pct, 0..=92)
+                                .show_value(true)
+                                .suffix("%"),
+                        )
+                        .changed()
+                    {
+                        tools.stabilizer = (stab_pct as f32 / 100.0).clamp(0.0, 0.92);
+                    }
+                });
+                menu_checkbox_row(ui, &mut tools.pressure_size, i18n.tr("options.pressure_size"));
+                menu_checkbox_row(ui, &mut tools.pressure_opacity, i18n.tr("options.pressure_opacity"));
+                menu_checkbox_row(ui, &mut tools.rotate_stamp_to_stroke, i18n.tr("options.rotate_stamp"));
+                ui.separator();
+                if menu_action(ui, has_doc, Some(FA_PENCIL), i18n.tr("menu.edit.custom_brush"), None) {
+                    actions.trigger_custom_brush = true;
+                }
+                if menu_action(ui, tools.custom_brush.is_some(), Some(FA_CLOSE), i18n.tr("tooltip.reset_custom_brush"), None) {
+                    tools.custom_brush = None;
+                }
+                ui.separator();
+                show_fitted_submenu(ui, FA_SCATTER, i18n.tr("options.presets"), |ui| {
+                    let button_font = egui::TextStyle::Button.resolve(ui.style());
+                    for (idx, preset) in tool_presets.iter().enumerate() {
+                        let display = preset.display_name(i18n);
+                        if idx < 5 {
+                            if menu_action(ui, true, Some(preset.tool.icon()), display, None) {
+                                tools.apply_preset(preset);
+                            }
+                        } else {
+                            let label_galley = ui.painter().layout_no_wrap(
+                                display.to_string(),
+                                button_font.clone(),
+                                ui.visuals().text_color(),
+                            );
+                            let _ = record_fitted_item_width(
+                                ui,
+                                MENU_TEXT_OFFSET_X + label_galley.size().x + 36.0,
+                            );
+                            ui.horizontal(|ui| {
+                                ui.add_space(MENU_TEXT_OFFSET_X);
+                                if ui.selectable_label(false, display).clicked() {
+                                    tools.apply_preset(preset);
+                                    ui.close();
+                                }
+                                if ui
+                                    .small_button(FA_TRASH)
+                                    .on_hover_text(i18n.tr("options.delete_preset"))
+                                    .clicked()
+                                {
+                                    actions.delete_tool_preset_idx = Some(idx);
+                                    ui.close();
+                                }
+                            });
+                        }
+                    }
+                    ui.separator();
+                    if menu_action(ui, true, Some(FA_PLUS), i18n.tr("options.save_preset"), None) {
+                        let preset_idx = tool_presets.len().saturating_sub(4);
+                        actions.save_tool_preset_name = Some(format!(
+                            "{} #{}",
+                            i18n.tr(tools.active_tool.i18n_short_key()),
+                            preset_idx
+                        ));
+                    }
+                });
+            });
+
+            // Procedural Generators Menu
+            show_fitted_menu(ui, i18n.tr("menu.generate"), |ui| {
+                if menu_action(ui, has_doc, Some(FA_MAGIC_WAND), i18n.tr("menu.project.inbetween"), None) {
+                    actions.open_inbetween_modal = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_GLOBE), i18n.tr("menu.project.inbetween_all"), None) {
+                    actions.open_inbetween_all_modal = true;
+                }
+                ui.separator();
+                if menu_action(ui, has_doc, Some(FA_PLAY), i18n.tr("menu.project.proc_anim"), None) {
+                    actions.open_proc_anim_modal = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_CURVE), i18n.tr("menu.project.slash_arc"), None) {
+                    actions.open_slash_arc_modal = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_FIRE), i18n.tr("menu.project.fire_gen"), None) {
+                    actions.open_fire_gen_modal = true;
+                }
+                ui.separator();
+                if menu_action(ui, has_doc, Some(FA_GRID_TILED), i18n.tr("menu.project.nine_slice"), None) {
+                    actions.open_nine_slice_modal = true;
                 }
             });
 
             // View Menu
-            ui.menu_button(i18n.tr("menu.view"), |ui| {
-                ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
+            show_fitted_menu(ui, i18n.tr("menu.view"), |ui| {
                 if let Some((project, viewport, _)) = active_doc.as_mut() {
                     let center_x = (project.metadata.frame_width / 2) as i32;
                     let center_y = (project.metadata.frame_height / 2) as i32;
-                    ui.radio_value(
-                        &mut viewport.view_mode,
-                        CanvasViewMode::Frame,
-                        format!("{FA_VIEW_FRAME} {}", i18n.tr("menu.view.frame_mode")),
-                    );
-                    ui.radio_value(
-                        &mut viewport.view_mode,
-                        CanvasViewMode::Atlas,
-                        format!("{FA_VIEW_ATLAS} {}", i18n.tr("menu.view.atlas_mode")),
-                    );
+                    menu_radio_row(ui, &mut viewport.view_mode, CanvasViewMode::Frame, i18n.tr("menu.view.frame_mode"));
+                    menu_radio_row(ui, &mut viewport.view_mode, CanvasViewMode::Atlas, i18n.tr("menu.view.atlas_mode"));
                     ui.separator();
-                    ui.checkbox(&mut viewport.show_pixel_grid, format!("{FA_GRID_PIXEL} {}", i18n.tr("menu.view.pixel_grid")));
-                    ui.checkbox(&mut viewport.show_frame_grid, i18n.tr("menu.view.frame_grid"));
-                    ui.menu_button(format!("{FA_GRID_TILED} {}", i18n.tr("menu.view.tiled_preview")), |ui| {
-                        ui.radio_value(&mut viewport.tiled_preview, TiledPreviewMode::None, i18n.tr("context.sym_none"));
-                        ui.radio_value(&mut viewport.tiled_preview, TiledPreviewMode::Grid3x3, i18n.tr("menu.view.tiled_3x3"));
-                        ui.radio_value(&mut viewport.tiled_preview, TiledPreviewMode::Horizontal, i18n.tr("menu.view.tiled_h"));
-                        ui.radio_value(&mut viewport.tiled_preview, TiledPreviewMode::Vertical, i18n.tr("menu.view.tiled_v"));
+                    menu_checkbox_row(ui, &mut viewport.show_pixel_grid, i18n.tr("menu.view.pixel_grid"));
+                    menu_checkbox_row(ui, &mut viewport.show_frame_grid, i18n.tr("menu.view.frame_grid"));
+                    menu_checkbox_row(ui, &mut viewport.flip_view_h, &format!("{} (Alt+F)", i18n.tr("menu.view.flip_view_h")));
+                    menu_checkbox_row(ui, &mut viewport.show_rulers, &format!("{} ({}+R)", i18n.tr("menu.view.rulers"), mod_name));
+                    show_fitted_submenu(ui, FA_GRID_TILED, i18n.tr("menu.view.tiled_preview"), |ui| {
+                        menu_radio_row(ui, &mut viewport.tiled_preview, TiledPreviewMode::None, i18n.tr("context.sym_none"));
+                        menu_radio_row(ui, &mut viewport.tiled_preview, TiledPreviewMode::Grid3x3, i18n.tr("menu.view.tiled_3x3"));
+                        menu_radio_row(ui, &mut viewport.tiled_preview, TiledPreviewMode::Horizontal, i18n.tr("menu.view.tiled_h"));
+                        menu_radio_row(ui, &mut viewport.tiled_preview, TiledPreviewMode::Vertical, i18n.tr("menu.view.tiled_v"));
                     });
-                    ui.checkbox(
-                        &mut viewport.flip_view_h,
-                        format!("{FA_FLIP_H} {} (Alt+F)", i18n.tr("menu.view.flip_view_h")),
-                    );
-                    ui.checkbox(
-                        &mut viewport.show_rulers,
-                        format!("{} ({}+R)", i18n.tr("menu.view.rulers"), mod_name),
-                    );
-                    ui.menu_button(i18n.tr("menu.view.guides"), |ui| {
-                        ui.checkbox(&mut viewport.show_guides, i18n.tr("menu.view.guides_show"));
-                        ui.checkbox(&mut viewport.snap_to_guides, i18n.tr("menu.view.guides_snap"));
+                    show_fitted_submenu(ui, FA_GRID_PIXEL, i18n.tr("menu.view.guides"), |ui| {
+                        menu_checkbox_row(ui, &mut viewport.show_guides, i18n.tr("menu.view.guides_show"));
+                        menu_checkbox_row(ui, &mut viewport.snap_to_guides, i18n.tr("menu.view.guides_snap"));
                         ui.separator();
-                        if ui.button(i18n.tr("menu.view.guides_add_cx")).clicked() {
+                        if menu_action(ui, true, Some(FA_PLUS), i18n.tr("menu.view.guides_add_cx"), None) {
                             if !viewport.guides_x.contains(&center_x) {
                                 viewport.guides_x.push(center_x);
                             }
                             viewport.show_guides = true;
-                            ui.close();
                         }
-                        if ui.button(i18n.tr("menu.view.guides_add_cy")).clicked() {
+                        if menu_action(ui, true, Some(FA_PLUS), i18n.tr("menu.view.guides_add_cy"), None) {
                             if !viewport.guides_y.contains(&center_y) {
                                 viewport.guides_y.push(center_y);
                             }
                             viewport.show_guides = true;
-                            ui.close();
                         }
-                        if ui.button(i18n.tr("menu.view.guides_clear")).clicked() {
+                        if menu_action(ui, true, Some(FA_TRASH), i18n.tr("menu.view.guides_clear"), None) {
                             viewport.guides_x.clear();
                             viewport.guides_y.clear();
-                            ui.close();
                         }
                     });
-                    ui.separator();
-                    ui.checkbox(show_right_dock, i18n.tr("menu.view.right_dock"));
-                    ui.checkbox(show_bottom_dock, i18n.tr("menu.view.bottom_dock"));
-                    ui.menu_button(i18n.tr("menu.view.layouts"), |ui| {
-                        if ui.button(i18n.tr("menu.view.layout_default")).clicked() {
-                            actions.apply_layout_preset = Some(WorkspaceLayoutPreset::Default);
-                            ui.close();
-                        }
-                        if ui.button(i18n.tr("menu.view.layout_animation")).clicked() {
-                            actions.apply_layout_preset = Some(WorkspaceLayoutPreset::Animation);
-                            ui.close();
-                        }
-                        if ui.button(i18n.tr("menu.view.layout_focus")).clicked() {
-                            actions.apply_layout_preset = Some(WorkspaceLayoutPreset::Focus);
-                            ui.close();
-                        }
+                    show_fitted_submenu(ui, FA_PALETTE, i18n.tr("menu.view.background"), |ui| {
+                        menu_radio_row(ui, &mut viewport.background_mode, BackgroundMode::DarkCheckerboard, i18n.tr("menu.view.bg_dark"));
+                        menu_radio_row(ui, &mut viewport.background_mode, BackgroundMode::LightCheckerboard, i18n.tr("menu.view.bg_light"));
+                        menu_radio_row(ui, &mut viewport.background_mode, BackgroundMode::SolidColor, i18n.tr("menu.view.bg_solid"));
+                        menu_radio_row(ui, &mut viewport.background_mode, BackgroundMode::SolidMagenta, i18n.tr("menu.view.bg_magenta"));
+                        menu_radio_row(ui, &mut viewport.background_mode, BackgroundMode::SolidGreen, i18n.tr("menu.view.bg_green"));
+                        menu_radio_row(ui, &mut viewport.background_mode, BackgroundMode::SolidBlue, i18n.tr("menu.view.bg_blue"));
                     });
-                    if ui
-                        .add(
-                            egui::Button::new(i18n.tr("menu.view.focus_mode"))
-                                .shortcut_text("Tab"),
-                        )
-                        .clicked()
-                    {
-                        actions.trigger_toggle_focus_mode = true;
-                        ui.close();
-                    }
-                    if ui
-                        .add(
-                            egui::Button::new(format!("{FA_FIT} {}", i18n.tr("menu.view.fullscreen_preview")))
-                                .shortcut_text(format!("{mod_name}+Alt+F")),
-                        )
-                        .clicked()
-                    {
-                        actions.open_fullscreen_preview = true;
-                        ui.close();
-                    }
                     ui.separator();
-                    ui.radio_value(
-                        &mut viewport.background_mode,
-                        BackgroundMode::DarkCheckerboard,
-                        i18n.tr("menu.view.bg_dark"),
-                    );
-                    ui.radio_value(
-                        &mut viewport.background_mode,
-                        BackgroundMode::LightCheckerboard,
-                        i18n.tr("menu.view.bg_light"),
-                    );
-                    ui.radio_value(
-                        &mut viewport.background_mode,
-                        BackgroundMode::SolidColor,
-                        i18n.tr("menu.view.bg_solid"),
-                    );
-                    ui.radio_value(
-                        &mut viewport.background_mode,
-                        BackgroundMode::SolidMagenta,
-                        i18n.tr("menu.view.bg_magenta"),
-                    );
-                    ui.radio_value(
-                        &mut viewport.background_mode,
-                        BackgroundMode::SolidGreen,
-                        i18n.tr("menu.view.bg_green"),
-                    );
-                    ui.radio_value(
-                        &mut viewport.background_mode,
-                        BackgroundMode::SolidBlue,
-                        i18n.tr("menu.view.bg_blue"),
-                    );
-                    ui.separator();
-                    if ui.button(format!("{FA_ZOOM_IN} {}", i18n.tr("menu.view.zoom_in"))).clicked() {
+                    if menu_action(ui, true, Some(FA_ZOOM_IN), i18n.tr("menu.view.zoom_in"), Some(&format!("{mod_name}+="))) {
                         viewport.zoom_in();
-                        ui.close();
                     }
-                    if ui.button(format!("{FA_ZOOM_OUT} {}", i18n.tr("menu.view.zoom_out"))).clicked() {
+                    if menu_action(ui, true, Some(FA_ZOOM_OUT), i18n.tr("menu.view.zoom_out"), Some(&format!("{mod_name}+-"))) {
                         viewport.zoom_out();
-                        ui.close();
                     }
-                    if ui.button(i18n.tr("menu.view.zoom_100")).clicked() {
+                    if menu_action(ui, true, None, i18n.tr("menu.view.zoom_100"), Some(&format!("{mod_name}+0"))) {
                         viewport.set_zoom(1.0);
-                        ui.close();
                     }
-                    if ui.button(format!("{FA_FIT} {}", i18n.tr("menu.view.zoom_fit"))).clicked() {
+                    if menu_action(ui, true, Some(FA_FIT), i18n.tr("menu.view.zoom_fit"), Some("F")) {
                         viewport.needs_fit_to_view = true;
-                        ui.close();
                     }
+                    ui.separator();
+                    show_fitted_submenu(ui, FA_VIEW_ATLAS, i18n.tr("menu.view.layouts"), |ui| {
+                        if menu_action(ui, true, None, i18n.tr("menu.view.layout_default"), None) {
+                            actions.apply_layout_preset = Some(WorkspaceLayoutPreset::Default);
+                        }
+                        if menu_action(ui, true, None, i18n.tr("menu.view.layout_animation"), None) {
+                            actions.apply_layout_preset = Some(WorkspaceLayoutPreset::Animation);
+                        }
+                        if menu_action(ui, true, None, i18n.tr("menu.view.layout_focus"), None) {
+                            actions.apply_layout_preset = Some(WorkspaceLayoutPreset::Focus);
+                        }
+                    });
+                    if menu_action(ui, true, None, i18n.tr("menu.view.focus_mode"), Some("Tab")) {
+                        actions.trigger_toggle_focus_mode = true;
+                    }
+                    if menu_action(ui, true, Some(FA_FIT), i18n.tr("menu.view.fullscreen_preview"), Some(&format!("{mod_name}+Alt+F"))) {
+                        actions.open_fullscreen_preview = true;
+                    }
+                    ui.separator();
+                    menu_checkbox_row(ui, show_right_dock, i18n.tr("menu.view.right_dock"));
+                    menu_checkbox_row(ui, show_bottom_dock, i18n.tr("menu.view.bottom_dock"));
                 } else {
-                    ui.checkbox(show_right_dock, i18n.tr("menu.view.right_dock"));
-                    ui.checkbox(show_bottom_dock, i18n.tr("menu.view.bottom_dock"));
-                }
-            });
-
-            // Project Menu
-            ui.menu_button(i18n.tr("menu.project"), |ui| {
-                ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_VIEW_ATLAS} {}", i18n.tr("menu.project.regrid"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_regrid_modal = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_FIT} {}", i18n.tr("menu.project.resize_9grid")))
-                            .shortcut_text(format!("{mod_name}+Alt+C")),
-                    )
-                    .clicked()
-                {
-                    actions.open_resize9_modal = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_MAGIC_WAND} {}", i18n.tr("menu.project.inbetween"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_inbetween_modal = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_GLOBE} {}", i18n.tr("menu.project.inbetween_all"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_inbetween_all_modal = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_OUTLINE} {}", i18n.tr("menu.project.auto_crop"))),
-                    )
-                    .clicked()
-                {
-                    actions.trigger_auto_crop = true;
-                    ui.close();
-                }
-                ui.separator();
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_MAGIC_WAND} {}", i18n.tr("menu.project.proc_anim"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_proc_anim_modal = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_CURVE} {}", i18n.tr("menu.project.slash_arc"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_slash_arc_modal = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_FIRE} {}", i18n.tr("menu.project.fire_gen"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_fire_gen_modal = true;
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        has_doc,
-                        egui::Button::new(format!("{FA_GRID_TILED} {}", i18n.tr("menu.project.nine_slice"))),
-                    )
-                    .clicked()
-                {
-                    actions.open_nine_slice_modal = true;
-                    ui.close();
+                    menu_checkbox_row(ui, show_right_dock, i18n.tr("menu.view.right_dock"));
+                    menu_checkbox_row(ui, show_bottom_dock, i18n.tr("menu.view.bottom_dock"));
                 }
             });
 
@@ -984,20 +828,19 @@ pub fn show_top_bars(
             }
 
             // Help Menu
-            ui.menu_button(i18n.tr("menu.help"), |ui| {
-                ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
-                if ui.button(format!("{FA_QUESTION} {}", i18n.tr("menu.help.hotkeys"))).clicked() {
+            show_fitted_menu(ui, i18n.tr("menu.help"), |ui| {
+                if menu_action(ui, true, Some(FA_QUESTION), i18n.tr("menu.help.hotkeys"), Some("F1")) {
                     actions.open_hotkeys_modal = true;
-                    ui.close();
                 }
-                if ui.button(format!("{FA_PLAY} {}", i18n.tr("menu.file.open_demo"))).clicked() {
+                if menu_action(ui, true, Some(FA_SLIDERS), i18n.tr("menu.help.configure_hotkeys"), None) {
+                    actions.open_configure_hotkeys_modal = true;
+                }
+                if menu_action(ui, true, Some(FA_PLAY), i18n.tr("menu.file.open_demo"), None) {
                     actions.open_demo_project = true;
-                    ui.close();
                 }
                 ui.separator();
-                if ui.button(format!("{FA_QUESTION} {}", i18n.tr("menu.help.about"))).clicked() {
+                if menu_action(ui, true, Some(FA_QUESTION), i18n.tr("menu.help.about"), None) {
                     actions.open_about_modal = true;
-                    ui.close();
                 }
             });
 
@@ -1179,8 +1022,16 @@ pub fn show_top_bars(
             ui.separator();
 
             match tools.active_tool {
-                ToolKind::Pencil | ToolKind::Eraser | ToolKind::DitherBrush | ToolKind::Shading => {
-                    if tools.active_tool == ToolKind::Pencil && tools.custom_brush.is_some() {
+                ToolKind::Pencil
+                | ToolKind::Eraser
+                | ToolKind::DitherBrush
+                | ToolKind::Shading
+                | ToolKind::Spray
+                | ToolKind::Smudge
+                | ToolKind::Scatter => {
+                    if matches!(tools.active_tool, ToolKind::Pencil | ToolKind::Scatter)
+                        && tools.custom_brush.is_some()
+                    {
                         let (w, h) = if let Some(cb) = &tools.custom_brush {
                             (cb.width, cb.height)
                         } else {
@@ -1219,6 +1070,37 @@ pub fn show_top_bars(
                     } else if tools.active_tool == ToolKind::Eraser {
                         ui.checkbox(&mut tools.eraser_pixel_perfect, i18n.tr("context.pixel_perfect"))
                             .on_hover_text(i18n.tr("tooltip.pixel_perfect"));
+                    }
+
+                    if tools.active_tool == ToolKind::Spray {
+                        ui.label(i18n.tr("options.spray_density"));
+                        let mut pct = (tools.spray_density * 100.0).round();
+                        if ui
+                            .add(egui::DragValue::new(&mut pct).range(5.0..=100.0).suffix("%"))
+                            .changed()
+                        {
+                            tools.spray_density = (pct / 100.0).clamp(0.05, 1.0);
+                        }
+                        ui.separator();
+                    } else if tools.active_tool == ToolKind::Smudge {
+                        ui.label(i18n.tr("options.smudge_strength"));
+                        let mut pct = (tools.smudge_strength * 100.0).round();
+                        if ui
+                            .add(egui::DragValue::new(&mut pct).range(5.0..=95.0).suffix("%"))
+                            .changed()
+                        {
+                            tools.smudge_strength = (pct / 100.0).clamp(0.05, 0.95);
+                        }
+                        ui.separator();
+                    }
+                    if matches!(tools.active_tool, ToolKind::Scatter | ToolKind::Spray) {
+                        ui.label(i18n.tr("options.scatter_radius"));
+                        ui.add(
+                            egui::DragValue::new(&mut tools.scatter_radius)
+                                .range(1..=32)
+                                .suffix("px"),
+                        );
+                        ui.separator();
                     }
 
                     if tools.active_tool == ToolKind::DitherBrush {

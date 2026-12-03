@@ -9,7 +9,7 @@
 
 - **Project Name:** OniAnvil (`onianvil`)
 - **Repository:** `https://github.com/rbm13s/OniAnvil`
-- **Current Version:** `v1.3.1` (Production Maintenance Release)
+- **Current Version:** `v1.3.1` (Released; `main` actively developing toward `v1.4.0` — Phase 1 & Phase 2 Waves 1, 2A, 2B complete)
 - **License:** MIT License
 - **Author/Maintainer:** rbm13s & OniAnvil Contributors
 
@@ -34,6 +34,8 @@ Most existing pixel art tools (such as Aseprite) store projects in opaque, propr
 | **Desktop Graphics** | `wgpu` | Via `eframe` desktop feature | DirectX 12, Vulkan, and Metal hardware-accelerated pipeline. |
 | **Web Graphics** | `glow` (WebGL2) | Via `eframe` wasm32 feature | Hardware-accelerated OpenGL ES 3.0 / WebGL2 canvas in modern browsers. |
 | **Image Processing** | `image` | `0.25` | Lossless PNG encoding/decoding, GIF animation, WebP, JPEG, ICO. |
+| **PNG / APNG Codec** | `png`, `crc32fast` | `0.18`, `1.5` | Raw PNG/APNG animation chunk encoding/decoding and ZIP/APNG CRC-32 checksums. |
+| **Compression** | `flate2` | `1.1` (`rust_backend`) | RFC 1950 ZLIB compression/decompression for `.aseprite` cels and `.zip` archives. |
 | **Serialization** | `serde`, `serde_json` | `1.0` | Companion JSON metadata, persistent app settings, and locales. |
 | **Native Dialogs** | `rfd` | `0.15` | Native desktop OS file dialogs (Win32, GTK3/X11, AppKit). |
 | **HTTP Client** | `ehttp` | `0.5` | Asynchronous, non-blocking GitHub release update checker. |
@@ -87,39 +89,45 @@ OniAnvil/
 │   │   └── command.rs                  # Undo/Redo stack with resolution-adaptive depth scaling
 │   ├── io/
 │   │   ├── mod.rs
+│   │   ├── aseprite_import.rs          # Binary .ase / .aseprite importer (layers, groups, blend modes, cels, tags, slices)
 │   │   ├── storage.rs                  # Atomic companion file saving (.png + .onianvil.json)
 │   │   ├── autosave.rs                 # 45-second background autosave and crash recovery
-│   │   ├── export.rs                   # Extruded border PNG, animated GIF, engine JSON export
-│   │   ├── packer.rs                   # Tight texture atlas packing with trimming and POT sizing
+│   │   ├── export.rs                   # Extruded PNG, GIF, APNG, ICO/CUR, PNG ZIP, Batch Export ZIP, .aseprite, Godot .tres, JSON
+│   │   ├── packer.rs                   # Tight texture atlas packing (trimming, POT sizing, frame deduplication, skip-empty)
 │   │   ├── updater.rs                  # Asynchronous GitHub Releases update check
-│   │   └── settings.rs                 # App settings, recent files, recent colors
+│   │   └── settings.rs                 # App settings, global canvas BG mode/color, recent files/colors, custom hotkeys, tool presets
 │   ├── model/
 │   │   ├── mod.rs
-│   │   ├── project.rs                  # Core Project: atlas buffer, layer compositing, slicing
+│   │   ├── project.rs                  # Core Project: atlas buffer, 16-mode layer compositing, clipping masks, groups, slicing
 │   │   ├── document.rs                 # Document container with undo history
-│   │   ├── frame.rs                    # Frame metadata, tag directions, layer metadata
+│   │   ├── frame.rs                    # Frame metadata, cel opacities, tag directions, layer/group metadata
+│   │   ├── fire_gen.rs                 # Seamless periodic Fire / VFX loop generator
 │   │   ├── inbetween.rs                # Frame interpolation: Pixel Flow, Coherent Motion, Dither Morph, Cross Dissolve
 │   │   ├── metadata.rs                 # Companion JSON serialization schema
 │   │   ├── palette.rs                  # 25+ retro palettes, live swaps/skins, Bayer dithering
+│   │   ├── proc_anim.rs                # Procedural animation generators (Colour Cycling, Auto-Idle, Hit, Afterimage, Shadow, Slash Arc)
 │   │   └── sketch.rs                   # Background reference sketch state and sampling
 │   ├── tools/
-│   │   ├── mod.rs                      # Active tool definition, brush sizes, stamp brushes
+│   │   ├── mod.rs                      # 18-tool definition, brush sizes, stamp brushes, dynamics & presets
 │   │   ├── stroke.rs                   # Bresenham lines, 1px Pixel-Perfect corner cleaner
 │   │   ├── fill.rs                     # BFS queue flood fill, gradients, HSV adjustments
 │   │   ├── shapes.rs                   # Rectangles, ellipses, 3-click quadratic Bézier curves
 │   │   ├── selection.rs                # Rect marquee, 8-connected polygon lasso, magic wand
-│   │   ├── filters.rs                  # 3x3 convolution kernels (blur, sharpen, edge, emboss)
+│   │   ├── filters.rs                  # 3x3 convolutions + Curves, Posterize, Desaturate, Despeckle
 │   │   └── transforms.rs               # RotSprite, arbitrary rotation, Scale2x upscaling
 │   └── ui/
 │       ├── mod.rs
-│       ├── top_bar.rs                  # Global menu bar (File, Edit, Project, View, Select, Help)
-│       ├── left_dock.rs                # 15-tool palette sidebar, tool properties
+│       ├── top_bar.rs                  # Fitted icon-aligned menu bar (File, Edit, Select, Filters, Pen [Experimental], Generate, View, Language, Help)
+│       ├── left_dock.rs                # 18-tool icons-only sidebar with hover tooltips
 │       ├── center_workspace.rs         # Hardware canvas viewport host
-│       ├── right_dock.rs               # Layers, frame tags, palette skins, preview player
-│       ├── bottom_dock.rs              # Multi-track animation timeline with hold multipliers
+│       ├── right_dock.rs               # Layers (groups, blend modes, clipping), frame tags, palette skins, preview player
+│       ├── bottom_dock.rs              # Multi-track animation timeline with hold multipliers & cel opacity
 │       ├── color_picker.rs             # RGB/HSV sliders, two-point color ramp generator
+│       ├── fire_modal.rs               # Interactive Fire / VFX Loop Generator dialog
+│       ├── phase1_modals.rs            # Phase 1 modals (Command Palette, Visual History, 9-Slice, Proc Anim, Slash Arc, Offset Wrap)
 │       ├── start_screen.rs             # Recents, New Project Wizard, Cat demo starter
-│       └── modals.rs                   # Advanced dialogs (Slicer, 9-Grid, RotSprite, Palette Remap)
+│       └── modals.rs                   # Advanced dialogs (Slicer, 9-Grid, RotSprite, Palette Remap, Pixel Filters, Batch Export, Configure Hotkeys, 3-column Shortcuts)
+├── AGENTS.md                           # Workspace build rules (WinLibs GNU), pre-commit checks & UI/i18n conventions
 ├── build.rs                            # Windows resource compiler integration (gated from wasm)
 ├── build_wasm.ps1, build_wasm.sh       # Convenience WebAssembly compilation scripts
 ├── Cargo.toml                          # Dependency manifest and target configurations
@@ -143,10 +151,10 @@ Instead of storing isolated individual frame images in memory and stitching them
   - Direct hardware upload to GPU textures (`egui::TextureHandle`) with nearest-neighbor texture sampling.
 
 ### 4.2. Multi-Layer Compositing Engine
-- Each frame in the atlas supports multiple discrete layers (`src/model/frame.rs`):
-  - Layer properties: `name`, `visible`, `opacity` ($0.0..=1.0$), `locked`.
+- Each frame in the atlas supports multiple discrete layers and hierarchical layer groups (`src/model/frame.rs`):
+  - Layer properties: `name`, `visible`, `opacity` ($0.0..=1.0$), `locked`, `blend_mode` (16 modes: `Normal`, `Multiply`, `Screen`, `Overlay`, `Darken`, `Lighten`, `ColorDodge`, `ColorBurn`, `HardLight`, `SoftLight`, `Difference`, `Exclusion`, `Hue`, `Saturation`, `Color`, `Luminosity`), `clip_to_below` (clipping mask), `is_group` / `parent_group_id` / `group_collapsed`, and per-frame `cel_opacities`.
   - When editing a specific layer, strokes only mutate pixels belonging to that layer.
-  - The composite view is generated on CPU via multi-layer pixel blend equations and uploaded to the GPU texture cache.
+  - The composite view is generated on CPU via multi-layer pixel blend equations (respecting group visibility/opacity, clipping masks, and per-frame cel opacity) and uploaded to the GPU texture cache.
 
 ### 4.3. Dual Companion Storage Architecture
 - Projects are saved as `filename.png` and `filename.onianvil.json`.
@@ -175,7 +183,8 @@ Instead of storing isolated individual frame images in memory and stitching them
 - Infinite sub-pixel panning with mouse wheel drag or middle mouse button.
 - Cursor-centered zooming from $10\%$ to $6400\%$.
 - Custom shaders and overlay passes in `src/canvas/renderer.rs`:
-  - Checkerboard transparency background with customizable light/dark/CRT patterns.
+  - Checkerboard transparency background with customizable light/dark/CRT/solid/chromakey patterns persisted globally in `AppSettings` (`canvas_bg_mode`, `canvas_bg_custom`) and synchronized across canvas, docks, and modal previews.
+  - **Seamless Tiling Preview (`TiledPreviewMode`):** Supports `None`, `Grid3x3`, `Horizontal`, and `Vertical` modes with per-axis wrap-around painting gating and seam-crossing `wrapped_bresenham_segment` strokes.
   - Sub-pixel grid rendering that gracefully fades when zoomed out to prevent visual moiré noise.
   - **Multi-Frame Onion Skinning:** Configurable ghosting with colored tints (green for past frames, red for future frames) and adjustable opacity falloff.
   - **Selection Marching Ants:** Animated dual-tone boundary outline for active selections.
@@ -193,13 +202,18 @@ Instead of storing isolated individual frame images in memory and stitching them
 4. **RotSprite Arbitrary Rotation (`src/tools/transforms.rs`):**
    - Implements the classic RotSprite algorithm (Scale8x + directional sampling + intermediate error reduction), allowing arbitrary angle rotation of pixel art without blurring.
    - Memory-optimized: directly samples upscaled buffers without redundant 33 MB intermediate allocations, using stack-based frequency tables.
-5. **3x3 Matrix Convolutions (`src/tools/filters.rs`):**
+5. **3x3 Matrix Convolutions & Pixel Adjustments (`src/tools/filters.rs`):**
    - Blur, Sharpen, Edge Detect, and Emboss filters with transparency/alpha preservation.
-6. **Extruded Atlas & Direct Game Engine Exports (`src/io/export.rs`):**
+   - Interactive `Pixel Filters` dialog with live canvas preview for `Curves` (RGB/R/G/B/Alpha LUT), `Posterize`, `Desaturate` (luminosity/lightness/average/max), and `Despeckle` (alpha-aware median filter).
+6. **Extruded Atlas, Binary `.aseprite` Import/Export & Extended Formats (`src/io/export.rs`, `src/io/aseprite_import.rs`, `src/io/packer.rs`):**
    - Duplicates outer frame pixel borders into transparent margins to prevent texture bleed during bilinear filtering and mipmapping in 3D and 2D game engines.
+   - **Smart Atlas Packing (`packer.rs`):** Optional frame deduplication (`Store identical frames once`) and empty-frame filtering (`Skip empty frames`) alongside tight trimming and POT sizing.
    - **Aseprite JSON Array Standard (`encode_sprite_sheet_json` / `encode_packed_atlas_json`):** Includes normalized `frames[i].pivot` (`0.0..=1.0` for Unity/TexturePacker), pixel `frames[i].origin`, per-frame `frames[i].actionPoints`, `meta.frameTags`, `meta.layers`, and `meta.slices` with per-frame `keys`.
-   - **Direct Binary Aseprite Export (`encode_aseprite_bytes`):** Generates standalone `.aseprite` / `.ase` binary files (128-byte header `0xA5E0`, frame headers `0xF1FA`, sRGB profile `0x2007`, palette `0x2019`, layers `0x2004`, frame tags `0x2018`, slices with per-frame keys `0x2022`, and RFC 1950 ZLIB-compressed cel chunks `0x2005`) for zero-plugin import into Unity's official *2D Aseprite Importer* and Godot's *Aseprite Wizard*.
-   - **Native Godot 4 `SpriteFrames` Export (`encode_godot_sprite_frames_tres`):** Generates `.tres` resources (`format=3`) with `AtlasTexture` sub-resources, per-frame `metadata/action_points` + `metadata/origin`, hold durations, and automatic Forward / Reverse / Ping-Pong tag expansion for instant use on `AnimatedSprite2D`.
+   - **Direct Binary Aseprite Import & Export (`aseprite_import.rs`, `encode_aseprite_bytes`):** Imports and exports standalone `.aseprite` / `.ase` binary files (layers, hierarchical groups, blend modes, cels, tags, palettes, and slices) for zero-plugin workflow with Unity's official *2D Aseprite Importer* and Godot's *Aseprite Wizard*.
+   - **Extended Media & Batch Exports:** Animated `APNG`, multi-size Windows `.ico` / `.cur`, numbered PNG sequences in `.zip`, `Batch Export` `.zip` (per-tag / per-layer / per-slice), and native Godot 4 `SpriteFrames` (`.tres`, `format=3`).
+7. **Dynamic Brushes, Presets & Configurable Hotkeys (`src/tools/mod.rs`, `src/canvas/renderer.rs`, `src/io/settings.rs`, `src/ui/modals.rs`):**
+   - 18 tools (`ToolKind::ALL`), including `Spray`, `Smudge`, and `Scatter`, plus stroke stabilizer, stylus pressure-to-size/opacity dynamics, stroke-angle stamp rotation, and localized built-in `ToolPreset`s under the top-bar `Pen` (Experimental) menu.
+   - Interactive `Configure Hotkeys` modal with modifier-key guard (`is_modifier_key`), duplicate-binding auto-unbinding (`set_hotkey_unique`), and persistent `AppSettings`, paired with a 3-column single-screen `Keyboard Shortcuts` reference modal that highlights customized bindings.
 
 ### 4.7. Advanced Color Engine & Palette System
 - Over 25 authentic retro palettes:
@@ -335,11 +349,11 @@ These items were analyzed, designed, or discussed during development and intenti
 Whenever preparing or cutting a new release, all contributors and agents **must strictly adhere** to the 3-phase release procedure specified in [`.agents/skills/release-checklist/SKILL.md`](.agents/skills/release-checklist/SKILL.md):
 
 ### Phase 1: Local Preflight & Version Tagging
-1. Run local test suite:
+1. Run local test suite (on Windows, use `+stable-x86_64-pc-windows-gnu` with WinLibs `mingw64\bin` prepended per `AGENTS.md`):
    ```powershell
-   cargo test --release
-   cargo check --target wasm32-unknown-unknown
-   cargo clippy --all-targets -- -D warnings
+   cargo +stable-x86_64-pc-windows-gnu test --release
+   cargo +stable-x86_64-pc-windows-gnu clippy --all-targets -- -D warnings
+   cargo clippy --target wasm32-unknown-unknown --all-targets -- -D warnings
    ```
    *Must pass with 0 errors and 0 warnings.*
 2. Bump `version = "X.Y.Z"` in `Cargo.toml`.
@@ -566,8 +580,7 @@ Dedicated, full-featured Canvas Size dialog allowing artists to enlarge or crop 
 
 ### 14.3. Navigation, Hotkeys & Internationalization (`src/ui/top_bar.rs`, `src/app.rs`, `assets/locales/`)
 - Accessible via:
-  - `Project -> Canvas Size (Crop / Expand)...`
-  - `Edit -> Canvas Size...`
+  - `Edit -> Canvas Size...` (Project menu items merged into `Edit`)
   - Global keyboard shortcut: `Ctrl+Alt+C` (Windows/Linux) / `Cmd+Alt+C` (macOS).
 - Clears active selection, triggers fit-to-view, records undo history, and displays status notification.
 - 100% key parity across all 37 languages verified by `test_locale_dictionaries_key_parity`.
@@ -656,7 +669,7 @@ Overhaul of the theme selector in `src/theme.rs` and `src/ui/top_bar.rs`:
 
 ## 18. Planned Roadmap — v1.4.0+ Procedural Animation & Game-Dev FX Suite
 
-*Status: Planned (implementation scheduled to start next week).*
+*Status: In Active Development toward `v1.4.0` — Phase 1 & Phase 2 Waves 1, 2A, and 2B complete (`191` passing native tests, `0` native/WASM Clippy warnings).*
 
 ### 18.1. Phase 1 — v1.4.0 Core Workflow, UX & 1-Click Animation Generators
 - [x] **8-Way Diagonal Symmetry (`╲`/`╱`/`8×`) & Quick Selections (`Select Layer Content`, `Select Primary Color`) & `Cleanup Stray Pixels` (`a59548d`):**
@@ -684,23 +697,21 @@ Overhaul of the theme selector in `src/theme.rs` and `src/ui/top_bar.rs`:
 - [x] **Fire / VFX Loop Generator (`src/model/fire_gen.rs`, `src/ui/fire_modal.rs`):**
   - Seamless periodic tileable-noise pixel-art fire, embers, and smoke generator with interactive preview handles (origin + burn direction/length), emitter shapes (`Point`, `Line`, `Circle`), 8 visual presets, configurable width/length/taper/wind/turbulence/flicker/speed/seed, Bayer 4×4 / Checker dithering, 1px outline, active-palette quantization, per-frame Action Point tracking, existing-frame sync, and 1-click bake to current or dedicated new layer (`Fire VFX`).
 
-### 18.2. Phase 2 — v1.5.0+ Artist Pro Tools, Formats & Advanced Procedural FX
-- [ ] **Configurable Hotkeys (`Configure Hotkeys`):**
-  - Interactive keybinding remapping modal persisted in user application settings (`AppSettings`).
-- [ ] **Stylus Pressure Dynamics & Stroke-Angle Stamp Rotation:**
-  - Map stylus pressure to brush size/opacity and rotate custom stamp brushes along stroke direction.
-- [ ] **Per-Frame `Cel Opacity` & `WebM` Video Export:**
-  - Independent per-frame cel opacity multipliers on the timeline and direct `.webm` animation export.
-- [ ] **16 Layer Blend Modes, Clipping Masks (`Clip to layer below`) & Layer Groups:**
-  - Full compositor support for 16 blend modes (`Multiply`, `Screen`, `Overlay`, `Darken`, `Lighten`, `Dodge`, `Burn`, `Hard Light`, `Soft Light`, `Difference`, `Exclusion`, `Hue`, `Saturation`, `Color`, `Luminosity`), clipping masks, and hierarchical layer groups, wired into `.aseprite` and JSON exports.
-- [ ] **Binary `.aseprite` File Import:**
-  - Decode standalone `.ase` / `.aseprite` projects (layers, frames, tags, palettes, slices, cels) alongside existing binary export for seamless migration.
-- [ ] **Smart Atlas Packing & Extended Export Formats:**
+### 18.2. Phase 2 — v1.4.0+ / v1.5.0+ Artist Pro Tools, Formats & Advanced Procedural FX
+- [x] **Wave 1 — 16 Layer Blend Modes, Clipping Masks, Layer Groups, Per-Frame Cel Opacity & Binary `.aseprite` Import (`7fa8a35`):**
+  - Full compositor support for 16 blend modes (`Normal`, `Multiply`, `Screen`, `Overlay`, `Darken`, `Lighten`, `ColorDodge`, `ColorBurn`, `HardLight`, `SoftLight`, `Difference`, `Exclusion`, `Hue`, `Saturation`, `Color`, `Luminosity`), clipping masks (`clip_to_below`), hierarchical layer groups, per-frame cel opacity multipliers, and full binary `.ase` / `.aseprite` import (`src/io/aseprite_import.rs`) wired alongside existing export and JSON formats.
+- [x] **Global Canvas Background Persistence (`9dd06af`):**
+  - Persists `canvas_bg_mode` and `canvas_bg_custom` globally in `AppSettings`, keeping canvas, docks, and modal previews in sync across sessions.
+- [x] **Wave 2A — Smart Atlas Packing & Extended Export Formats (`0c92394`):**
   - Packing options for `Store identical frames once` (frame deduplication) and `Skip empty frames`.
-  - Per-tag / per-layer / per-slice batch export plus `APNG`, `.ico` / `.cur`, and numbered PNG sequence `.zip` exports.
-- [ ] **Additional Brushes & Color Adjustments:**
-  - New brush/FX tools (`Spray`, `Smudge`, `Scatter`), pointer stroke stabilizer, and named tool-setting presets.
-  - Non-destructive / previewed color and pixel filters: `Curves`, `Posterize`, `Desaturate`, and `Despeckle`.
+  - Per-tag / per-layer / per-slice `Batch Export` `.zip`, plus animated `APNG`, Windows `.ico` / `.cur`, and numbered PNG sequence `.zip` exports.
+- [x] **Wave 2B — Pixel Filters, New Brushes, Brush Dynamics, Configurable Hotkeys & UI Polish:**
+  - `Pixel Filters` modal (`Curves`, `Posterize`, `Desaturate`, `Despeckle`) with live preview and full undo.
+  - New brush tools (`Spray`, `Smudge`, `Scatter`, bringing total to 18), pointer stroke stabilizer (slider + numeric input), stylus pressure-to-size/opacity, stroke-angle stamp rotation, and localized `ToolPreset`s moved into the `Pen` (Experimental) menu.
+  - Interactive `Configure Hotkeys` modal (right-pinned scrollbar, modifier-key guard, duplicate conflict resolution, persistence in `AppSettings`) and revamped 3-column single-screen `Keyboard Shortcuts` modal highlighting customized shortcuts.
+  - UI & tiling fixes: icons-only left dock (`34×28`) with hover tooltips; reorganized top menu bar (`File`, `Edit`, `Select`, `Filters`, `Pen`, `Generate`, `View`, `Language`, `Help`) with compact fitted menus, uniform icon gutter, and theme-contrasted checkmarks; per-axis wrap gating and seam-crossing `wrapped_bresenham_segment` fix; native translations across all 37 `assets/locales/*.json` files.
+- [ ] **`WebM` Video Export:**
+  - Direct `.webm` animation export alongside GIF/APNG.
 - [ ] **Cloth Physics FX (`Cloth → Loop Frames`):**
   - Presets (`Cape`, `Flag`, `Banner`, `Hair`, `Skirt`), interactive pin placement, wind/wave/gust parameters, fold shading, and seamless loop baking (`4/6/8/12/16` frames).
 - [ ] **2.5D Light & Texture Engine:**

@@ -126,6 +126,9 @@ mod tests {
                 "\u{f043}",
                 "\u{f5c3}",
                 "\u{f5aa}",
+                "\u{f5bd}",
+                "\u{f043}",
+                "\u{f005}",
             ] {
                 let galley = ui.painter().layout_no_wrap(sample.to_string(), font_id.clone(), egui::Color32::WHITE);
                 assert!(galley.size().x > 0.0);

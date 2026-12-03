@@ -2,7 +2,328 @@ use crate::canvas::viewport::BackgroundMode;
 use crate::i18n::Language;
 use crate::theme::AppTheme;
 use serde::{Deserialize, Serialize};
+use crate::tools::ToolPreset;
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+
+fn default_tool_presets() -> Vec<ToolPreset> {
+    ToolPreset::builtin_presets()
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct KeyBinding {
+    pub key: String,
+    #[serde(default)]
+    pub ctrl: bool,
+    #[serde(default)]
+    pub shift: bool,
+    #[serde(default)]
+    pub alt: bool,
+}
+
+impl KeyBinding {
+    pub fn new(key: &str, ctrl: bool, shift: bool, alt: bool) -> Self {
+        Self {
+            key: key.to_string(),
+            ctrl,
+            shift,
+            alt,
+        }
+    }
+
+    pub fn unbound() -> Self {
+        Self {
+            key: String::new(),
+            ctrl: false,
+            shift: false,
+            alt: false,
+        }
+    }
+
+    pub fn is_unbound(&self) -> bool {
+        self.key.is_empty()
+    }
+
+    pub fn from_egui(key: egui::Key, mods: egui::Modifiers) -> Self {
+        Self {
+            key: key.name().to_string(),
+            ctrl: mods.ctrl || mods.command,
+            shift: mods.shift,
+            alt: mods.alt,
+        }
+    }
+
+    pub fn to_egui_key(&self) -> Option<egui::Key> {
+        if self.is_unbound() {
+            return None;
+        }
+        egui::Key::from_name(&self.key)
+    }
+
+    pub fn to_egui_modifiers(&self) -> egui::Modifiers {
+        egui::Modifiers {
+            alt: self.alt,
+            ctrl: self.ctrl,
+            shift: self.shift,
+            command: self.ctrl,
+            mac_cmd: false,
+        }
+    }
+
+    pub fn matches_modifiers(&self, mods: &egui::Modifiers) -> bool {
+        let ctrl_down = mods.ctrl || mods.command;
+        ctrl_down == self.ctrl && mods.shift == self.shift && mods.alt == self.alt
+    }
+
+    pub fn matches_input_with_physical(&self, input: &egui::InputState) -> bool {
+        let Some(k) = self.to_egui_key() else {
+            return false;
+        };
+        if input.key_pressed(k) && self.matches_modifiers(&input.modifiers) {
+            return true;
+        }
+        input.events.iter().any(|e| match e {
+            egui::Event::Key {
+                key,
+                physical_key,
+                pressed: true,
+                modifiers,
+                ..
+            } => (*key == k || *physical_key == Some(k)) && self.matches_modifiers(modifiers),
+            _ => false,
+        })
+    }
+
+    pub fn display_label(&self) -> String {
+        if self.is_unbound() {
+            return "—".to_string();
+        }
+        let mut parts = Vec::new();
+        if self.ctrl {
+            parts.push("Ctrl".to_string());
+        }
+        if self.shift {
+            parts.push("Shift".to_string());
+        }
+        if self.alt {
+            parts.push("Alt".to_string());
+        }
+        parts.push(self.key.clone());
+        parts.join("+")
+    }
+}
+
+pub fn is_modifier_key(key: egui::Key) -> bool {
+    let n = key.name();
+    n.starts_with("Control")
+        || n.starts_with("Shift")
+        || n.starts_with("Alt")
+        || n.starts_with("Super")
+        || n.starts_with("Meta")
+        || matches!(
+            n,
+            "Command" | "CapsLock" | "NumLock" | "ScrollLock" | "Fn" | "FnLock"
+        )
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum HotkeyAction {
+    NewProject,
+    OpenProject,
+    SaveProject,
+    SaveProjectAs,
+    Undo,
+    Redo,
+    SelectAll,
+    Deselect,
+    Copy,
+    Cut,
+    Paste,
+    FlipHorizontal,
+    FlipVertical,
+    ToggleGrid,
+    ResetZoom,
+    ZoomIn,
+    ZoomOut,
+    FocusMode,
+    ToggleAnimation,
+    PrevFrame,
+    NextFrame,
+    ToolPencil,
+    ToolEraser,
+    ToolFloodFill,
+    ToolEyedropper,
+    ToolLine,
+    ToolRectangle,
+    ToolEllipse,
+    ToolRectSelect,
+    ToolSpray,
+    ToolSmudge,
+    ToolScatter,
+    SwapColors,
+    BrushSmaller,
+    BrushLarger,
+}
+
+impl HotkeyAction {
+    pub const ALL: &'static [HotkeyAction] = &[
+        HotkeyAction::NewProject,
+        HotkeyAction::OpenProject,
+        HotkeyAction::SaveProject,
+        HotkeyAction::SaveProjectAs,
+        HotkeyAction::Undo,
+        HotkeyAction::Redo,
+        HotkeyAction::SelectAll,
+        HotkeyAction::Deselect,
+        HotkeyAction::Copy,
+        HotkeyAction::Cut,
+        HotkeyAction::Paste,
+        HotkeyAction::FlipHorizontal,
+        HotkeyAction::FlipVertical,
+        HotkeyAction::ToggleGrid,
+        HotkeyAction::ResetZoom,
+        HotkeyAction::ZoomIn,
+        HotkeyAction::ZoomOut,
+        HotkeyAction::FocusMode,
+        HotkeyAction::ToggleAnimation,
+        HotkeyAction::PrevFrame,
+        HotkeyAction::NextFrame,
+        HotkeyAction::ToolPencil,
+        HotkeyAction::ToolEraser,
+        HotkeyAction::ToolFloodFill,
+        HotkeyAction::ToolEyedropper,
+        HotkeyAction::ToolLine,
+        HotkeyAction::ToolRectangle,
+        HotkeyAction::ToolEllipse,
+        HotkeyAction::ToolRectSelect,
+        HotkeyAction::ToolSpray,
+        HotkeyAction::ToolSmudge,
+        HotkeyAction::ToolScatter,
+        HotkeyAction::SwapColors,
+        HotkeyAction::BrushSmaller,
+        HotkeyAction::BrushLarger,
+    ];
+
+    pub fn id(self) -> &'static str {
+        match self {
+            HotkeyAction::NewProject => "new_project",
+            HotkeyAction::OpenProject => "open_project",
+            HotkeyAction::SaveProject => "save_project",
+            HotkeyAction::SaveProjectAs => "save_project_as",
+            HotkeyAction::Undo => "undo",
+            HotkeyAction::Redo => "redo",
+            HotkeyAction::SelectAll => "select_all",
+            HotkeyAction::Deselect => "deselect",
+            HotkeyAction::Copy => "copy",
+            HotkeyAction::Cut => "cut",
+            HotkeyAction::Paste => "paste",
+            HotkeyAction::FlipHorizontal => "flip_horizontal",
+            HotkeyAction::FlipVertical => "flip_vertical",
+            HotkeyAction::ToggleGrid => "toggle_grid",
+            HotkeyAction::ResetZoom => "reset_zoom",
+            HotkeyAction::ZoomIn => "zoom_in",
+            HotkeyAction::ZoomOut => "zoom_out",
+            HotkeyAction::FocusMode => "focus_mode",
+            HotkeyAction::ToggleAnimation => "toggle_animation",
+            HotkeyAction::PrevFrame => "prev_frame",
+            HotkeyAction::NextFrame => "next_frame",
+            HotkeyAction::ToolPencil => "tool_pencil",
+            HotkeyAction::ToolEraser => "tool_eraser",
+            HotkeyAction::ToolFloodFill => "tool_flood_fill",
+            HotkeyAction::ToolEyedropper => "tool_eyedropper",
+            HotkeyAction::ToolLine => "tool_line",
+            HotkeyAction::ToolRectangle => "tool_rectangle",
+            HotkeyAction::ToolEllipse => "tool_ellipse",
+            HotkeyAction::ToolRectSelect => "tool_rect_select",
+            HotkeyAction::ToolSpray => "tool_spray",
+            HotkeyAction::ToolSmudge => "tool_smudge",
+            HotkeyAction::ToolScatter => "tool_scatter",
+            HotkeyAction::SwapColors => "swap_colors",
+            HotkeyAction::BrushSmaller => "brush_smaller",
+            HotkeyAction::BrushLarger => "brush_larger",
+        }
+    }
+
+    pub fn label_key(self) -> &'static str {
+        match self {
+            HotkeyAction::NewProject => "menu.file.new",
+            HotkeyAction::OpenProject => "menu.file.open",
+            HotkeyAction::SaveProject => "menu.file.save",
+            HotkeyAction::SaveProjectAs => "menu.file.save_as",
+            HotkeyAction::Undo => "menu.edit.undo",
+            HotkeyAction::Redo => "menu.edit.redo",
+            HotkeyAction::SelectAll => "menu.edit.select_all",
+            HotkeyAction::Deselect => "modal.hotkeys.deselect",
+            HotkeyAction::Copy => "menu.edit.copy",
+            HotkeyAction::Cut => "menu.edit.cut",
+            HotkeyAction::Paste => "menu.edit.paste",
+            HotkeyAction::FlipHorizontal => "menu.edit.flip_h",
+            HotkeyAction::FlipVertical => "menu.edit.flip_v",
+            HotkeyAction::ToggleGrid => "modal.hotkeys.toggle_grid",
+            HotkeyAction::ResetZoom => "hotkeys.reset_zoom",
+            HotkeyAction::ZoomIn => "hotkeys.zoom_in",
+            HotkeyAction::ZoomOut => "hotkeys.zoom_out",
+            HotkeyAction::FocusMode => "modal.hotkeys.toggle_docks",
+            HotkeyAction::ToggleAnimation => "modal.hotkeys.play_pause",
+            HotkeyAction::PrevFrame => "hotkeys.prev_frame",
+            HotkeyAction::NextFrame => "hotkeys.next_frame",
+            HotkeyAction::ToolPencil => "tools.pencil.title",
+            HotkeyAction::ToolEraser => "tools.eraser.title",
+            HotkeyAction::ToolFloodFill => "tools.fill.title",
+            HotkeyAction::ToolEyedropper => "tools.eyedropper.title",
+            HotkeyAction::ToolLine => "tools.line.title",
+            HotkeyAction::ToolRectangle => "tools.rect.title",
+            HotkeyAction::ToolEllipse => "tools.ellipse.title",
+            HotkeyAction::ToolRectSelect => "tools.select_rect.title",
+            HotkeyAction::ToolSpray => "tools.spray.title",
+            HotkeyAction::ToolSmudge => "tools.smudge.title",
+            HotkeyAction::ToolScatter => "tools.scatter.title",
+            HotkeyAction::SwapColors => "modal.hotkeys.swap_colors",
+            HotkeyAction::BrushSmaller => "hotkeys.brush_smaller",
+            HotkeyAction::BrushLarger => "hotkeys.brush_larger",
+        }
+    }
+
+    pub fn default_binding(self) -> KeyBinding {
+        match self {
+            HotkeyAction::NewProject => KeyBinding::new("N", true, false, false),
+            HotkeyAction::OpenProject => KeyBinding::new("O", true, false, false),
+            HotkeyAction::SaveProject => KeyBinding::new("S", true, false, false),
+            HotkeyAction::SaveProjectAs => KeyBinding::new("S", true, true, false),
+            HotkeyAction::Undo => KeyBinding::new("Z", true, false, false),
+            HotkeyAction::Redo => KeyBinding::new("Y", true, false, false),
+            HotkeyAction::SelectAll => KeyBinding::new("A", true, false, false),
+            HotkeyAction::Deselect => KeyBinding::new("D", true, false, false),
+            HotkeyAction::Copy => KeyBinding::new("C", true, false, false),
+            HotkeyAction::Cut => KeyBinding::new("X", true, false, false),
+            HotkeyAction::Paste => KeyBinding::new("V", true, false, false),
+            HotkeyAction::FlipHorizontal => KeyBinding::new("H", false, true, false),
+            HotkeyAction::FlipVertical => KeyBinding::new("V", false, true, false),
+            HotkeyAction::ToggleGrid => KeyBinding::new("G", true, false, false),
+            HotkeyAction::ResetZoom => KeyBinding::new("0", true, false, false),
+            HotkeyAction::ZoomIn => KeyBinding::new("=", true, false, false),
+            HotkeyAction::ZoomOut => KeyBinding::new("-", true, false, false),
+            HotkeyAction::FocusMode => KeyBinding::new("Tab", false, false, false),
+            HotkeyAction::ToggleAnimation => KeyBinding::new("Enter", false, false, false),
+            HotkeyAction::PrevFrame => KeyBinding::new(",", false, false, false),
+            HotkeyAction::NextFrame => KeyBinding::new(".", false, false, false),
+            HotkeyAction::ToolPencil => KeyBinding::new("B", false, false, false),
+            HotkeyAction::ToolEraser => KeyBinding::new("E", false, false, false),
+            HotkeyAction::ToolFloodFill => KeyBinding::new("G", false, false, false),
+            HotkeyAction::ToolEyedropper => KeyBinding::new("I", false, false, false),
+            HotkeyAction::ToolLine => KeyBinding::new("L", false, false, false),
+            HotkeyAction::ToolRectangle => KeyBinding::new("U", false, false, false),
+            HotkeyAction::ToolEllipse => KeyBinding::new("O", false, false, false),
+            HotkeyAction::ToolRectSelect => KeyBinding::new("M", false, false, false),
+            HotkeyAction::ToolSpray => KeyBinding::new("Y", false, false, false),
+            HotkeyAction::ToolSmudge => KeyBinding::new("K", false, false, false),
+            HotkeyAction::ToolScatter => KeyBinding::new("J", false, false, false),
+            HotkeyAction::SwapColors => KeyBinding::new("X", false, false, false),
+            HotkeyAction::BrushSmaller => KeyBinding::new("[", false, false, false),
+            HotkeyAction::BrushLarger => KeyBinding::new("]", false, false, false),
+        }
+    }
+}
 
 fn default_tools_two_columns() -> bool {
     true
@@ -93,6 +414,10 @@ pub struct AppSettings {
     pub background_mode: BackgroundMode,
     #[serde(default = "default_custom_bg_color")]
     pub custom_bg_color: [u8; 4],
+    #[serde(default)]
+    pub custom_hotkeys: HashMap<String, KeyBinding>,
+    #[serde(default = "default_tool_presets")]
+    pub tool_presets: Vec<ToolPreset>,
 }
 
 impl Default for AppSettings {
@@ -106,11 +431,58 @@ impl Default for AppSettings {
             new_project: NewProjectDefaults::default(),
             background_mode: BackgroundMode::DarkCheckerboard,
             custom_bg_color: default_custom_bg_color(),
+            custom_hotkeys: HashMap::new(),
+            tool_presets: default_tool_presets(),
         }
     }
 }
 
 impl AppSettings {
+    pub fn binding_for(&self, action: HotkeyAction) -> KeyBinding {
+        self.custom_hotkeys
+            .get(action.id())
+            .cloned()
+            .unwrap_or_else(|| action.default_binding())
+    }
+
+    pub fn set_hotkey(&mut self, action: HotkeyAction, binding: KeyBinding) {
+        if binding == action.default_binding() {
+            self.custom_hotkeys.remove(action.id());
+        } else {
+            self.custom_hotkeys.insert(action.id().to_string(), binding);
+        }
+    }
+
+    pub fn is_customized(&self, action: HotkeyAction) -> bool {
+        self.custom_hotkeys.contains_key(action.id())
+    }
+
+    pub fn set_hotkey_unique(
+        &mut self,
+        action: HotkeyAction,
+        binding: KeyBinding,
+    ) -> Vec<HotkeyAction> {
+        let mut conflicts = Vec::new();
+        if !binding.is_unbound() {
+            for &other in HotkeyAction::ALL {
+                if other != action && self.binding_for(other) == binding {
+                    self.custom_hotkeys
+                        .insert(other.id().to_string(), KeyBinding::unbound());
+                    conflicts.push(other);
+                }
+            }
+        }
+        self.set_hotkey(action, binding);
+        conflicts
+    }
+
+    pub fn reset_hotkey(&mut self, action: HotkeyAction) -> Vec<HotkeyAction> {
+        self.set_hotkey_unique(action, action.default_binding())
+    }
+
+    pub fn reset_all_hotkeys(&mut self) {
+        self.custom_hotkeys.clear();
+    }
     pub fn settings_file_path() -> PathBuf {
         #[cfg(not(target_arch = "wasm32"))]
         {
@@ -390,6 +762,7 @@ mod tests {
             },
             background_mode: BackgroundMode::SolidGreen,
             custom_bg_color: [20, 40, 60, 255],
+            ..Default::default()
         };
         let json = serde_json::to_string(&original).unwrap();
         let loaded: AppSettings = serde_json::from_str(&json).unwrap();
@@ -404,5 +777,62 @@ mod tests {
         let legacy_loaded: AppSettings = serde_json::from_str("{}").unwrap();
         assert_eq!(legacy_loaded.background_mode, BackgroundMode::DarkCheckerboard);
         assert_eq!(legacy_loaded.custom_bg_color, [56, 62, 74, 255]);
+    }
+
+    #[test]
+    fn test_hotkey_binding_matching_and_settings_roundtrip() {
+        let mut settings = AppSettings::default();
+        for &action in HotkeyAction::ALL {
+            assert!(
+                action.default_binding().to_egui_key().is_some(),
+                "invalid default key for {:?}",
+                action
+            );
+        }
+        assert_eq!(
+            settings.binding_for(HotkeyAction::ToolSpray),
+            KeyBinding::new("Y", false, false, false)
+        );
+        settings.set_hotkey(
+            HotkeyAction::ToolSpray,
+            KeyBinding::new("R", true, true, false),
+        );
+        let custom = settings.binding_for(HotkeyAction::ToolSpray);
+        assert_eq!(custom.display_label(), "Ctrl+Shift+R");
+
+        let json = serde_json::to_string(&settings).unwrap();
+        let reloaded: AppSettings = serde_json::from_str(&json).unwrap();
+        assert_eq!(
+            reloaded.binding_for(HotkeyAction::ToolSpray),
+            KeyBinding::new("R", true, true, false)
+        );
+        assert_eq!(reloaded.tool_presets.len(), ToolPreset::builtin_presets().len());
+
+        // Default hotkeys must all be unique and non-modifier
+        let defaults = AppSettings::default();
+        let mut seen = std::collections::HashSet::new();
+        for &action in HotkeyAction::ALL {
+            let b = defaults.binding_for(action);
+            let k = b.to_egui_key().unwrap();
+            assert!(!is_modifier_key(k));
+            assert!(
+                seen.insert((b.key.clone(), b.ctrl, b.shift, b.alt)),
+                "duplicate default hotkey: {:?} -> {}",
+                action,
+                b.display_label()
+            );
+        }
+
+        // Rebinding to an already-taken shortcut unbinds the conflicting action cleanly
+        let mut s2 = AppSettings::default();
+        let conflicts = s2.set_hotkey_unique(
+            HotkeyAction::ToolSpray,
+            KeyBinding::new("B", false, false, false),
+        );
+        assert_eq!(conflicts, vec![HotkeyAction::ToolPencil]);
+        assert!(s2.binding_for(HotkeyAction::ToolPencil).is_unbound());
+        assert_eq!(s2.binding_for(HotkeyAction::ToolPencil).display_label(), "—");
+        assert!(s2.is_customized(HotkeyAction::ToolSpray));
+        assert!(s2.is_customized(HotkeyAction::ToolPencil));
     }
 }

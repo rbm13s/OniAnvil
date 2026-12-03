@@ -3,7 +3,7 @@ use crate::canvas::viewport::BackgroundMode;
 use crate::i18n::I18n;
 use crate::io::autosave::AutosaveService;
 use crate::io::export::{encode_animated_gif_bytes, encode_scaled_png_bytes};
-use crate::io::settings::AppSettings;
+use crate::io::settings::{AppSettings, HotkeyAction};
 use crate::io::storage::{IoEvent, IoManager};
 use crate::io::updater::UpdateChecker;
 use crate::model::document::ProjectDocument;
@@ -15,7 +15,11 @@ use crate::model::project::Project;
 use crate::model::inbetween::InbetweenMode;
 use crate::theme::{setup_custom_fonts, AppTheme, FA_CLOSE, FA_PLUS};
 use crate::tools::fill::auto_outline_region;
-use crate::tools::filters::cleanup_stray_pixels_in_region;
+use crate::tools::filters::{
+    apply_curves_in_region, apply_desaturate_in_region, apply_despeckle_in_region,
+    apply_posterize_in_region, cleanup_stray_pixels_in_region, CurvesChannel, CurvesFilterConfig,
+    DesaturateMode,
+};
 use crate::tools::transforms::{
     flip_region_horizontal, flip_region_vertical, flip_selection_horizontal,
     flip_selection_vertical, nudge_region, nudge_selection_region, rotate_region_90_cw,
@@ -31,12 +35,15 @@ use crate::ui::modals::{
     show_confirm_delete_palette_slot_modal, show_confirm_delete_pivot_point_modal,
     show_confirm_delete_recent_modal, show_confirm_delete_skin_modal,
     show_confirm_delete_tag_modal, show_confirm_exit_app_modal, show_hotkeys_modal,
-    show_recovery_modal, ColorAdjustAction, ColorAdjustModalState, ConfirmCloseDocAction, ConvolutionAction,
-    ConvolutionModalState, BatchExportModalState, ExportGifModalState, ExportPackedAtlasModalState,
-    ExportScaledPngModalState, ModifySelectionMode, ModifySelectionModalState, NewProjectWizardState, WizardProjectType,
-    OutlineFxAction, OutlineFxModalState,
-    ReGridModalState, RecoveryAction, RemapPaletteAction, RemapPaletteModalState, ReplaceColorAction, ReplaceColorModalState, Resize9GridModalState, RotateAction, RotateModalState, SheetSlicerModalState,
-    BakeSketchAction, BakeSketchModalState, ExtractPaletteAction, ExtractPaletteModalState, InbetweenModalState,
+    show_recovery_modal, ColorAdjustAction, ColorAdjustModalState, ConfigureHotkeysModalState,
+    ConfirmCloseDocAction, ConvolutionAction, ConvolutionModalState, BatchExportModalState,
+    ExportGifModalState, ExportPackedAtlasModalState, ExportScaledPngModalState,
+    ModifySelectionMode, ModifySelectionModalState, NewProjectWizardState, WizardProjectType,
+    OutlineFxAction, OutlineFxModalState, PixelFiltersAction, PixelFiltersModalState,
+    PixelFiltersTab, ReGridModalState, RecoveryAction, RemapPaletteAction,
+    RemapPaletteModalState, ReplaceColorAction, ReplaceColorModalState, Resize9GridModalState,
+    RotateAction, RotateModalState, SheetSlicerModalState, BakeSketchAction, BakeSketchModalState,
+    ExtractPaletteAction, ExtractPaletteModalState, InbetweenModalState,
 };
 use crate::model::sketch::BakePaletteSource;
 use crate::tools::selection::SelectionModifyShape;
@@ -67,6 +74,41 @@ pub enum PendingAfterSave {
     CloseDocThenApp(u64),
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub struct PixelFiltersPreviewKey {
+    pub tab: PixelFiltersTab,
+    pub curves_channel: CurvesChannel,
+    pub curves_shadow: f32,
+    pub curves_midtone: f32,
+    pub curves_highlight: f32,
+    pub posterize_levels: u8,
+    pub desaturate_mode: DesaturateMode,
+    pub desaturate_strength: f32,
+    pub despeckle_threshold: u8,
+    pub despeckle_preserve_alpha: bool,
+    pub all_frames: bool,
+    pub in_selection_only: bool,
+}
+
+impl PixelFiltersPreviewKey {
+    fn from_modal(modal: &PixelFiltersModalState, has_selection: bool) -> Self {
+        Self {
+            tab: modal.tab,
+            curves_channel: modal.curves_cfg.channel,
+            curves_shadow: modal.curves_cfg.shadow,
+            curves_midtone: modal.curves_cfg.midtone,
+            curves_highlight: modal.curves_cfg.highlight,
+            posterize_levels: modal.posterize_levels,
+            desaturate_mode: modal.desaturate_mode,
+            desaturate_strength: modal.desaturate_strength,
+            despeckle_threshold: modal.despeckle_threshold,
+            despeckle_preserve_alpha: modal.despeckle_preserve_alpha,
+            all_frames: modal.all_frames,
+            in_selection_only: modal.in_selection_only && has_selection,
+        }
+    }
+}
+
 pub struct OniAnvilApp {
     pub i18n: I18n,
     pub clipboard: Option<PixelClipboard>,
@@ -90,6 +132,7 @@ pub struct OniAnvilApp {
     pub modify_selection_modal: ModifySelectionModalState,
     pub outline_fx_modal: OutlineFxModalState,
     pub convolution_modal: ConvolutionModalState,
+    pub pixel_filters_modal: PixelFiltersModalState,
     pub remap_palette_modal: RemapPaletteModalState,
     pub extract_palette_modal: ExtractPaletteModalState,
     pub bake_sketch_modal: BakeSketchModalState,
@@ -110,6 +153,9 @@ pub struct OniAnvilApp {
     pub last_convolution_preview_action: Option<ConvolutionAction>,
     pub last_convolution_preview_frame: Option<usize>,
     pub last_convolution_preview_enabled: bool,
+    pub last_pixel_filters_preview_key: Option<PixelFiltersPreviewKey>,
+    pub last_pixel_filters_preview_frame: Option<usize>,
+    pub last_pixel_filters_preview_enabled: bool,
     pub last_rotate_preview_action: Option<RotateAction>,
     pub last_rotate_preview_frame: Option<usize>,
     pub last_rotate_preview_enabled: bool,
@@ -144,6 +190,7 @@ pub struct OniAnvilApp {
     pub focus_saved_docks: Option<(bool, bool, bool)>,
     pub show_about_modal: bool,
     pub show_hotkeys_modal: bool,
+    pub configure_hotkeys_modal: ConfigureHotkeysModalState,
     pub show_confirm_exit_modal: bool,
     pub confirmed_exit: bool,
     pub app_theme: AppTheme,
@@ -193,6 +240,7 @@ impl OniAnvilApp {
             modify_selection_modal: ModifySelectionModalState::default(),
             outline_fx_modal: OutlineFxModalState::default(),
             convolution_modal: ConvolutionModalState::default(),
+            pixel_filters_modal: PixelFiltersModalState::default(),
             remap_palette_modal: RemapPaletteModalState::default(),
             extract_palette_modal: ExtractPaletteModalState::default(),
             bake_sketch_modal: BakeSketchModalState::default(),
@@ -213,6 +261,9 @@ impl OniAnvilApp {
             last_convolution_preview_action: None,
             last_convolution_preview_frame: None,
             last_convolution_preview_enabled: false,
+            last_pixel_filters_preview_key: None,
+            last_pixel_filters_preview_frame: None,
+            last_pixel_filters_preview_enabled: false,
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
@@ -249,6 +300,7 @@ impl OniAnvilApp {
             focus_saved_docks: None,
             show_about_modal: false,
             show_hotkeys_modal: false,
+            configure_hotkeys_modal: ConfigureHotkeysModalState::default(),
             show_confirm_exit_modal: false,
             confirmed_exit: false,
             app_theme: settings.theme,
@@ -959,6 +1011,99 @@ impl OniAnvilApp {
         }
     }
 
+    fn run_pixel_filter_on_project(
+        project: &mut Project,
+        selection: &crate::tools::selection::SelectionMask,
+        key: &PixelFiltersPreviewKey,
+    ) -> bool {
+        let fw = project.metadata.frame_width;
+        let fh = project.metadata.frame_height;
+        let sel_pixels = if key.in_selection_only && !selection.is_empty() {
+            Some(&selection.pixels)
+        } else {
+            None
+        };
+        let frames: Vec<usize> = if key.all_frames {
+            (0..project.metadata.frame_count as usize).collect()
+        } else {
+            vec![project.active_frame]
+        };
+        let mut any_changed = false;
+        for f_idx in frames {
+            let (ox, oy) = project.metadata.frame_origin(f_idx);
+            let step_changed = match key.tab {
+                PixelFiltersTab::Curves => {
+                    let cfg = CurvesFilterConfig {
+                        channel: key.curves_channel,
+                        shadow: key.curves_shadow,
+                        midtone: key.curves_midtone,
+                        highlight: key.curves_highlight,
+                    };
+                    apply_curves_in_region(&mut project.atlas_rgba, ox, oy, fw, fh, &cfg, sel_pixels)
+                }
+                PixelFiltersTab::Posterize => apply_posterize_in_region(
+                    &mut project.atlas_rgba,
+                    ox,
+                    oy,
+                    fw,
+                    fh,
+                    key.posterize_levels,
+                    sel_pixels,
+                ),
+                PixelFiltersTab::Desaturate => apply_desaturate_in_region(
+                    &mut project.atlas_rgba,
+                    ox,
+                    oy,
+                    fw,
+                    fh,
+                    key.desaturate_mode,
+                    key.desaturate_strength,
+                    sel_pixels,
+                ),
+                PixelFiltersTab::Despeckle => apply_despeckle_in_region(
+                    &mut project.atlas_rgba,
+                    ox,
+                    oy,
+                    fw,
+                    fh,
+                    key.despeckle_threshold,
+                    key.despeckle_preserve_alpha,
+                    sel_pixels,
+                ),
+            };
+            any_changed |= step_changed;
+        }
+        any_changed
+    }
+
+    pub fn apply_pixel_filters(&mut self, action: PixelFiltersAction) {
+        self.reset_modal_preview_cache();
+        if action != PixelFiltersAction::Apply {
+            return;
+        }
+        if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            if doc.project.active_layer_locked() {
+                return;
+            }
+            let key = PixelFiltersPreviewKey::from_modal(
+                &self.pixel_filters_modal,
+                !doc.renderer.selection.is_empty(),
+            );
+            let snap = doc.current_snapshot();
+            let changed = Self::run_pixel_filter_on_project(
+                &mut doc.project,
+                &doc.renderer.selection,
+                &key,
+            );
+            doc.project.canvas_dirty = true;
+            if changed {
+                doc.history.push(snap);
+                doc.project.has_unsaved_changes = true;
+                self.status_key = "app.status.filter_applied";
+            }
+        }
+    }
+
     pub fn apply_convolution(&mut self, action: ConvolutionAction) {
         self.reset_modal_preview_cache();
         let batch = action.all_frames;
@@ -1253,6 +1398,9 @@ impl OniAnvilApp {
         self.last_convolution_preview_action = None;
         self.last_convolution_preview_frame = None;
         self.last_convolution_preview_enabled = false;
+        self.last_pixel_filters_preview_key = None;
+        self.last_pixel_filters_preview_frame = None;
+        self.last_pixel_filters_preview_enabled = false;
         self.last_rotate_preview_action = None;
         self.last_rotate_preview_frame = None;
         self.last_rotate_preview_enabled = false;
@@ -1569,6 +1717,7 @@ impl OniAnvilApp {
             || self.modify_selection_modal.open
             || self.outline_fx_modal.open
             || self.convolution_modal.open
+            || self.pixel_filters_modal.open
             || self.remap_palette_modal.open
             || self.extract_palette_modal.open
             || self.bake_sketch_modal.open
@@ -1585,6 +1734,7 @@ impl OniAnvilApp {
             || self.nine_slice_modal.open
             || self.show_about_modal
             || self.show_hotkeys_modal
+            || self.configure_hotkeys_modal.open
             || self.show_confirm_exit_modal
             || self.pending_close_doc_idx.is_some()
             || self.pending_delete_frame.is_some()
@@ -1611,9 +1761,11 @@ impl OniAnvilApp {
             .memory(|m| m.focused())
             .is_some_and(|id| egui::text_edit::TextEditState::load(ctx, id).is_some());
         if !self.any_modal_open() && !self.documents.is_empty() && !text_edit_focused {
-            let tab_pressed =
-                ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Tab));
-            if tab_pressed {
+            let focus_bind = self.settings.binding_for(HotkeyAction::FocusMode);
+            let focus_pressed = focus_bind.to_egui_key().is_some_and(|k| {
+                ctx.input_mut(|i| i.consume_key(focus_bind.to_egui_modifiers(), k))
+            });
+            if focus_pressed {
                 self.toggle_focus_mode();
                 if let Some(focused_id) = ctx.memory(|m| m.focused()) {
                     ctx.memory_mut(|m| m.surrender_focus(focused_id));
@@ -1661,13 +1813,125 @@ impl OniAnvilApp {
         let mut trigger_fullscreen_preview = false;
         let mut trigger_flip_view_h = false;
         let mut trigger_toggle_rulers = false;
+        let mut trigger_flip_h = false;
+        let mut trigger_flip_v = false;
+        let mut trigger_toggle_grid = false;
+        let mut trigger_prev_frame = false;
+        let mut trigger_next_frame = false;
 
         ctx.input(|i| {
+            let hk = |action: HotkeyAction| {
+                self.settings
+                    .binding_for(action)
+                    .matches_input_with_physical(i)
+            };
+
             if i.key_pressed(egui::Key::F1) {
                 self.show_hotkeys_modal = true;
             }
             if i.key_pressed(egui::Key::Space) || i.key_released(egui::Key::Space) {
                 request_repaint = true;
+            }
+
+            if hk(HotkeyAction::NewProject) {
+                trigger_new = true;
+            }
+            if hk(HotkeyAction::OpenProject) {
+                trigger_open = true;
+            }
+            if hk(HotkeyAction::SaveProjectAs) {
+                trigger_save = Some(true);
+            } else if hk(HotkeyAction::SaveProject) {
+                trigger_save = Some(false);
+            }
+            if hk(HotkeyAction::Undo) {
+                trigger_undo = true;
+            }
+            if hk(HotkeyAction::Redo) {
+                trigger_redo = true;
+            }
+            if hk(HotkeyAction::SelectAll) {
+                trigger_select_all = true;
+            }
+            if hk(HotkeyAction::Deselect) {
+                clear_selection = true;
+            }
+            if hk(HotkeyAction::Copy) {
+                trigger_copy = true;
+            }
+            if hk(HotkeyAction::Cut) {
+                trigger_cut = true;
+            }
+            if hk(HotkeyAction::Paste) {
+                trigger_paste = true;
+            }
+            if hk(HotkeyAction::FlipHorizontal) {
+                trigger_flip_h = true;
+            }
+            if hk(HotkeyAction::FlipVertical) {
+                trigger_flip_v = true;
+            }
+            if hk(HotkeyAction::ToggleGrid) {
+                trigger_toggle_grid = true;
+            }
+            if hk(HotkeyAction::ZoomIn) {
+                trigger_zoom_in = true;
+            }
+            if hk(HotkeyAction::ZoomOut) {
+                trigger_zoom_out = true;
+            }
+            if hk(HotkeyAction::ResetZoom) {
+                trigger_zoom_reset = true;
+            }
+            if hk(HotkeyAction::ToggleAnimation) {
+                trigger_toggle_playback = true;
+            }
+            if hk(HotkeyAction::PrevFrame) {
+                trigger_prev_frame = true;
+            }
+            if hk(HotkeyAction::NextFrame) {
+                trigger_next_frame = true;
+            }
+            if hk(HotkeyAction::SwapColors) {
+                self.tools.swap_fg_bg();
+                request_repaint = true;
+            }
+            if hk(HotkeyAction::BrushSmaller) {
+                self.tools.brush_size = self.tools.brush_size.saturating_sub(1).max(1);
+                self.tools.custom_brush = None;
+                request_repaint = true;
+            }
+            if hk(HotkeyAction::BrushLarger) {
+                self.tools.brush_size = (self.tools.brush_size + 1).min(32);
+                self.tools.custom_brush = None;
+                request_repaint = true;
+            }
+            if hk(HotkeyAction::ToolPencil) {
+                self.tools.active_tool = ToolKind::Pencil;
+            } else if hk(HotkeyAction::ToolEraser) {
+                self.tools.active_tool = ToolKind::Eraser;
+            } else if hk(HotkeyAction::ToolFloodFill) {
+                self.tools.active_tool = if self.tools.active_tool == ToolKind::FloodFill {
+                    ToolKind::Gradient
+                } else {
+                    ToolKind::FloodFill
+                };
+            } else if hk(HotkeyAction::ToolEyedropper) {
+                self.tools.active_tool = ToolKind::Eyedropper;
+            } else if hk(HotkeyAction::ToolLine) {
+                self.tools.active_tool = ToolKind::Line;
+            } else if hk(HotkeyAction::ToolRectangle) {
+                self.tools.active_tool = ToolKind::Rectangle;
+            } else if hk(HotkeyAction::ToolEllipse) {
+                self.tools.active_tool = ToolKind::Ellipse;
+            } else if hk(HotkeyAction::ToolRectSelect) {
+                self.tools.active_tool = ToolKind::RectSelect;
+            } else if hk(HotkeyAction::ToolSpray) {
+                self.tools.active_tool = ToolKind::Spray;
+            } else if hk(HotkeyAction::ToolSmudge) {
+                self.tools.active_tool = ToolKind::Smudge;
+            } else if hk(HotkeyAction::ToolScatter) {
+                self.tools.active_tool = ToolKind::Scatter;
             }
 
             for ev in &i.events {
@@ -1692,32 +1956,11 @@ impl OniAnvilApp {
                         ..
                     } => {
                         let is = |target: egui::Key| *key == target || *physical_key == Some(target);
-                        if modifiers.command && is(egui::Key::C) {
-                            if modifiers.alt {
-                                trigger_resize9 = true;
-                            } else {
-                                trigger_copy = true;
-                            }
+                        if modifiers.command && modifiers.alt && is(egui::Key::C) {
+                            trigger_resize9 = true;
                         }
-                        if modifiers.command && !modifiers.alt && is(egui::Key::X) {
-                            trigger_cut = true;
-                        }
-                        if modifiers.command && !modifiers.alt && is(egui::Key::V) {
-                            trigger_paste = true;
-                        }
-                        if modifiers.command && !modifiers.alt && is(egui::Key::A) {
-                            trigger_select_all = true;
-                        }
-                        if modifiers.command && !modifiers.alt && !modifiers.shift && is(egui::Key::Z) {
-                            trigger_undo = true;
-                        }
-                        if (modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::Z))
-                            || (modifiers.command && !modifiers.alt && is(egui::Key::Y))
-                        {
+                        if modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::Z) {
                             trigger_redo = true;
-                        }
-                        if modifiers.command && !modifiers.alt && !modifiers.shift && is(egui::Key::D) {
-                            clear_selection = true;
                         }
                         if modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::D) {
                             trigger_dup_frame = true;
@@ -1725,26 +1968,11 @@ impl OniAnvilApp {
                         if modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::I) {
                             trigger_invert_selection = true;
                         }
-                        if modifiers.command && !modifiers.alt && is(egui::Key::S) {
-                            trigger_save = Some(modifiers.shift);
-                        }
-                        if modifiers.command && !modifiers.alt && is(egui::Key::N) {
-                            trigger_new = true;
-                        }
-                        if modifiers.command && !modifiers.alt && is(egui::Key::O) {
-                            trigger_open = true;
-                        }
                         if modifiers.command && !modifiers.alt && is(egui::Key::W) {
                             trigger_close = true;
                         }
-                        if modifiers.command && !modifiers.alt && (is(egui::Key::Plus) || is(egui::Key::Equals)) {
+                        if modifiers.command && !modifiers.alt && is(egui::Key::Plus) {
                             trigger_zoom_in = true;
-                        }
-                        if modifiers.command && !modifiers.alt && is(egui::Key::Minus) {
-                            trigger_zoom_out = true;
-                        }
-                        if modifiers.command && !modifiers.alt && is(egui::Key::Num0) {
-                            trigger_zoom_reset = true;
                         }
                         if modifiers.command && !modifiers.alt && is(egui::Key::Space) {
                             trigger_toggle_playback = true;
@@ -1784,59 +2012,23 @@ impl OniAnvilApp {
                 }
             }
 
-            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::N) {
-                trigger_new = true;
-            }
-            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::O) {
-                trigger_open = true;
-            }
             if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::W) {
                 trigger_close = true;
             }
-            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::S) {
-                trigger_save = Some(i.modifiers.shift);
-            }
-            if i.modifiers.command && !i.modifiers.alt && !i.modifiers.shift && i.key_pressed(egui::Key::Z) {
-                trigger_undo = true;
-            }
-            if (i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::Z))
-                || (i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::Y))
-            {
+            if i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::Z) {
                 trigger_redo = true;
-            }
-            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::D) && !i.modifiers.shift {
-                clear_selection = true;
             }
             if i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::D) {
                 trigger_dup_frame = true;
             }
-            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::A) {
-                trigger_select_all = true;
-            }
             if i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::I) {
                 trigger_invert_selection = true;
             }
-            if i.modifiers.command && i.key_pressed(egui::Key::C) {
-                if i.modifiers.alt {
-                    trigger_resize9 = true;
-                } else {
-                    trigger_copy = true;
-                }
+            if i.modifiers.command && i.modifiers.alt && i.key_pressed(egui::Key::C) {
+                trigger_resize9 = true;
             }
-            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::X) {
-                trigger_cut = true;
-            }
-            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::V) {
-                trigger_paste = true;
-            }
-            if i.modifiers.command && !i.modifiers.alt && (i.key_pressed(egui::Key::Plus) || i.key_pressed(egui::Key::Equals)) {
+            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::Plus) {
                 trigger_zoom_in = true;
-            }
-            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::Minus) {
-                trigger_zoom_out = true;
-            }
-            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::Num0) {
-                trigger_zoom_reset = true;
             }
             if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::Space) {
                 trigger_toggle_playback = true;
@@ -1891,22 +2083,12 @@ impl OniAnvilApp {
                     clear_selection = true;
                 } else if is_single(egui::Key::Delete) || is_single(egui::Key::Backspace) {
                     delete_selection = true;
-                } else if is_single(egui::Key::OpenBracket) {
-                    self.tools.brush_size = self.tools.brush_size.saturating_sub(1).max(1);
-                    self.tools.custom_brush = None;
-                    request_repaint = true;
-                } else if is_single(egui::Key::CloseBracket) {
-                    self.tools.brush_size = (self.tools.brush_size + 1).min(32);
-                    self.tools.custom_brush = None;
-                    request_repaint = true;
                 } else if is_single(egui::Key::F) {
                     trigger_fit_canvas = true;
                 } else if is_single(egui::Key::Num1) {
                     trigger_view_frame = true;
                 } else if is_single(egui::Key::Num2) {
                     trigger_view_atlas = true;
-                } else if is_single(egui::Key::Enter) {
-                    trigger_toggle_playback = true;
                 } else if is_single(egui::Key::ArrowLeft) {
                     nudge_delta = Some((-1, 0));
                 } else if is_single(egui::Key::ArrowRight) {
@@ -1915,34 +2097,12 @@ impl OniAnvilApp {
                     nudge_delta = Some((0, -1));
                 } else if is_single(egui::Key::ArrowDown) {
                     nudge_delta = Some((0, 1));
-                } else if is_single(egui::Key::X) {
-                    self.tools.swap_fg_bg();
-                } else if is_single(egui::Key::B) {
-                    self.tools.active_tool = ToolKind::Pencil;
-                } else if is_single(egui::Key::E) {
-                    self.tools.active_tool = ToolKind::Eraser;
-                } else if is_single(egui::Key::I) {
-                    self.tools.active_tool = ToolKind::Eyedropper;
-                } else if is_single(egui::Key::G) {
-                    self.tools.active_tool = if self.tools.active_tool == ToolKind::FloodFill {
-                        ToolKind::Gradient
-                    } else {
-                        ToolKind::FloodFill
-                    };
-                } else if is_single(egui::Key::L) {
-                    self.tools.active_tool = ToolKind::Line;
                 } else if is_single(egui::Key::C) {
                     self.tools.active_tool = ToolKind::Curve;
-                } else if is_single(egui::Key::U) {
-                    self.tools.active_tool = ToolKind::Rectangle;
-                } else if is_single(egui::Key::O) {
-                    self.tools.active_tool = ToolKind::Ellipse;
                 } else if is_single(egui::Key::D) {
                     self.tools.active_tool = ToolKind::DitherBrush;
                 } else if is_single(egui::Key::S) {
                     self.tools.active_tool = ToolKind::Shading;
-                } else if is_single(egui::Key::M) {
-                    self.tools.active_tool = ToolKind::RectSelect;
                 } else if is_single(egui::Key::Q) {
                     self.tools.active_tool = ToolKind::Lasso;
                 } else if is_single(egui::Key::W) {
@@ -2060,6 +2220,34 @@ impl OniAnvilApp {
             if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
                 doc.viewport.show_rulers = !doc.viewport.show_rulers;
                 ctx.request_repaint();
+            }
+        }
+        if trigger_flip_h {
+            self.apply_flip_horizontal();
+        }
+        if trigger_flip_v {
+            self.apply_flip_vertical();
+        }
+        if trigger_toggle_grid {
+            if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+                doc.viewport.show_pixel_grid = !doc.viewport.show_pixel_grid;
+                ctx.request_repaint();
+            }
+        }
+        if trigger_prev_frame {
+            if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+                let total = doc.project.metadata.frame_count.max(1) as usize;
+                doc.project.active_frame = if doc.project.active_frame == 0 {
+                    total - 1
+                } else {
+                    doc.project.active_frame - 1
+                };
+            }
+        }
+        if trigger_next_frame {
+            if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+                let total = doc.project.metadata.frame_count.max(1) as usize;
+                doc.project.active_frame = (doc.project.active_frame + 1) % total;
             }
         }
         if clear_selection {
@@ -2449,6 +2637,7 @@ impl eframe::App for OniAnvilApp {
             update_info.as_ref(),
             &mut self.app_theme,
             &self.settings.recent_projects,
+            &self.settings.tool_presets,
         );
         self.sync_global_background_if_changed(bg_before_top);
 
@@ -2893,6 +3082,12 @@ impl eframe::App for OniAnvilApp {
                     .open_with(!doc.renderer.selection.is_empty());
             }
         }
+        if top_actions.open_pixel_filters_modal {
+            if let Some(doc) = self.documents.get(self.active_doc_idx) {
+                self.pixel_filters_modal
+                    .open_with(!doc.renderer.selection.is_empty());
+            }
+        }
         if top_actions.open_remap_palette_modal {
             self.last_remap_palette_preview_action = None;
             self.last_remap_palette_preview_frame = None;
@@ -2947,6 +3142,22 @@ impl eframe::App for OniAnvilApp {
         }
         if top_actions.open_hotkeys_modal {
             self.show_hotkeys_modal = true;
+        }
+        if top_actions.open_configure_hotkeys_modal {
+            self.configure_hotkeys_modal.open = true;
+            self.configure_hotkeys_modal.listening_action = None;
+        }
+        if let Some(preset_name) = top_actions.save_tool_preset_name {
+            self.settings
+                .tool_presets
+                .push(self.tools.to_preset(preset_name));
+            let _ = self.settings.save();
+        }
+        if let Some(idx) = top_actions.delete_tool_preset_idx {
+            if idx < self.settings.tool_presets.len() {
+                self.settings.tool_presets.remove(idx);
+                let _ = self.settings.save();
+            }
         }
         if top_actions.open_demo_project {
             match IoManager::load_demo_cat_project() {
@@ -3537,6 +3748,7 @@ impl eframe::App for OniAnvilApp {
             || self.color_adjust_modal.open
             || self.outline_fx_modal.open
             || self.convolution_modal.open
+            || self.pixel_filters_modal.open
             || self.remap_palette_modal.open
             || self.rotate_modal.open
             || self.bake_sketch_modal.open
@@ -3802,6 +4014,18 @@ impl eframe::App for OniAnvilApp {
             self.apply_convolution(action);
         }
 
+        if let Some(action) = self.pixel_filters_modal.show(ctx, &self.i18n) {
+            match action {
+                PixelFiltersAction::Apply => {
+                    self.restore_modal_preview_backup(None);
+                    self.apply_pixel_filters(action);
+                }
+                PixelFiltersAction::Cancel => {
+                    self.restore_modal_preview_backup(Some(ctx));
+                }
+            }
+        }
+
         if let Some(action) = self.remap_palette_modal.show(ctx, &self.i18n) {
             self.restore_modal_preview_backup(None);
             self.apply_palette_remap(action);
@@ -3944,6 +4168,7 @@ impl eframe::App for OniAnvilApp {
             || self.color_adjust_modal.open
             || self.outline_fx_modal.open
             || self.convolution_modal.open
+            || self.pixel_filters_modal.open
             || self.remap_palette_modal.open
             || self.rotate_modal.open
             || self.bake_sketch_modal.open
@@ -4229,6 +4454,51 @@ impl eframe::App for OniAnvilApp {
                                 self.last_convolution_preview_action = Some(current_action);
                                 self.last_convolution_preview_frame = Some(doc.project.active_frame);
                                 self.last_convolution_preview_enabled = true;
+                                doc.project.canvas_dirty = true;
+                                let _ = doc.renderer.ensure_texture(ctx, &mut doc.project);
+                            }
+                        }
+                    } else if self.pixel_filters_modal.open {
+                        let current_key = PixelFiltersPreviewKey::from_modal(
+                            &self.pixel_filters_modal,
+                            !doc.renderer.selection.is_empty(),
+                        );
+                        if !self.pixel_filters_modal.preview {
+                            if self.last_pixel_filters_preview_enabled {
+                                doc.project.atlas_rgba = orig_rgba.clone();
+                                self.last_pixel_filters_preview_key = None;
+                                self.last_pixel_filters_preview_frame = None;
+                                self.last_pixel_filters_preview_enabled = false;
+                                doc.project.canvas_dirty = true;
+                                let _ = doc.renderer.ensure_texture(ctx, &mut doc.project);
+                            }
+                        } else {
+                            let key_changed =
+                                self.last_pixel_filters_preview_key.as_ref() != Some(&current_key);
+                            let frame_changed =
+                                self.last_pixel_filters_preview_frame != Some(doc.project.active_frame);
+                            let preview_toggled = !self.last_pixel_filters_preview_enabled;
+
+                            if preview_toggled
+                                || frame_changed
+                                || (key_changed
+                                    && Self::should_run_fx_preview(
+                                        ctx,
+                                        &mut self.fx_preview_debounce_until,
+                                        current_key.all_frames,
+                                        doc.project.metadata.frame_count,
+                                    ))
+                            {
+                                doc.project.atlas_rgba = orig_rgba.clone();
+                                let _ = Self::run_pixel_filter_on_project(
+                                    &mut doc.project,
+                                    &doc.renderer.selection,
+                                    &current_key,
+                                );
+                                self.last_pixel_filters_preview_key = Some(current_key);
+                                self.last_pixel_filters_preview_frame =
+                                    Some(doc.project.active_frame);
+                                self.last_pixel_filters_preview_enabled = true;
                                 doc.project.canvas_dirty = true;
                                 let _ = doc.renderer.ensure_texture(ctx, &mut doc.project);
                             }
@@ -4733,7 +5003,13 @@ impl eframe::App for OniAnvilApp {
         }
 
         show_about_modal(ctx, &self.i18n, &mut self.show_about_modal);
-        show_hotkeys_modal(ctx, &mut self.show_hotkeys_modal, &self.i18n);
+        show_hotkeys_modal(ctx, &mut self.show_hotkeys_modal, &self.i18n, &self.settings);
+        if self
+            .configure_hotkeys_modal
+            .show(ctx, &self.i18n, &mut self.settings)
+        {
+            let _ = self.settings.save();
+        }
 
         let recent_id = egui::Id::unique("onianvil_recent_colors");
         let ctx_recents: Option<Vec<[u8; 4]>> = ctx.data(|d| d.get_temp(recent_id));
@@ -4784,6 +5060,7 @@ mod tests {
             modify_selection_modal: ModifySelectionModalState::default(),
             outline_fx_modal: OutlineFxModalState::default(),
             convolution_modal: ConvolutionModalState::default(),
+            pixel_filters_modal: PixelFiltersModalState::default(),
             remap_palette_modal: RemapPaletteModalState::default(),
             extract_palette_modal: ExtractPaletteModalState::default(),
             bake_sketch_modal: BakeSketchModalState::default(),
@@ -4804,6 +5081,9 @@ mod tests {
             last_convolution_preview_action: None,
             last_convolution_preview_frame: None,
             last_convolution_preview_enabled: false,
+            last_pixel_filters_preview_key: None,
+            last_pixel_filters_preview_frame: None,
+            last_pixel_filters_preview_enabled: false,
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
@@ -4840,6 +5120,7 @@ mod tests {
             focus_saved_docks: None,
             show_about_modal: false,
             show_hotkeys_modal: false,
+            configure_hotkeys_modal: ConfigureHotkeysModalState::default(),
             show_confirm_exit_modal: false,
             confirmed_exit: false,
             app_theme: crate::theme::AppTheme::StudioDark,
@@ -4902,6 +5183,7 @@ mod tests {
             modify_selection_modal: ModifySelectionModalState::default(),
             outline_fx_modal: OutlineFxModalState::default(),
             convolution_modal: ConvolutionModalState::default(),
+            pixel_filters_modal: PixelFiltersModalState::default(),
             remap_palette_modal: RemapPaletteModalState::default(),
             extract_palette_modal: ExtractPaletteModalState::default(),
             bake_sketch_modal: BakeSketchModalState::default(),
@@ -4922,6 +5204,9 @@ mod tests {
             last_convolution_preview_action: None,
             last_convolution_preview_frame: None,
             last_convolution_preview_enabled: false,
+            last_pixel_filters_preview_key: None,
+            last_pixel_filters_preview_frame: None,
+            last_pixel_filters_preview_enabled: false,
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
@@ -4958,6 +5243,7 @@ mod tests {
             focus_saved_docks: None,
             show_about_modal: false,
             show_hotkeys_modal: false,
+            configure_hotkeys_modal: ConfigureHotkeysModalState::default(),
             show_confirm_exit_modal: false,
             confirmed_exit: false,
             app_theme: crate::theme::AppTheme::StudioDark,
@@ -5027,6 +5313,7 @@ mod tests {
             modify_selection_modal: ModifySelectionModalState::default(),
             outline_fx_modal: OutlineFxModalState::default(),
             convolution_modal: ConvolutionModalState::default(),
+            pixel_filters_modal: PixelFiltersModalState::default(),
             remap_palette_modal: RemapPaletteModalState::default(),
             extract_palette_modal: ExtractPaletteModalState::default(),
             bake_sketch_modal: BakeSketchModalState::default(),
@@ -5047,6 +5334,9 @@ mod tests {
             last_convolution_preview_action: None,
             last_convolution_preview_frame: None,
             last_convolution_preview_enabled: false,
+            last_pixel_filters_preview_key: None,
+            last_pixel_filters_preview_frame: None,
+            last_pixel_filters_preview_enabled: false,
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
@@ -5083,6 +5373,7 @@ mod tests {
             focus_saved_docks: None,
             show_about_modal: false,
             show_hotkeys_modal: false,
+            configure_hotkeys_modal: ConfigureHotkeysModalState::default(),
             show_confirm_exit_modal: false,
             confirmed_exit: false,
             app_theme: crate::theme::AppTheme::StudioDark,
@@ -5142,6 +5433,7 @@ mod tests {
             modify_selection_modal: ModifySelectionModalState::default(),
             outline_fx_modal: OutlineFxModalState::default(),
             convolution_modal: ConvolutionModalState::default(),
+            pixel_filters_modal: PixelFiltersModalState::default(),
             remap_palette_modal: RemapPaletteModalState::default(),
             extract_palette_modal: ExtractPaletteModalState::default(),
             bake_sketch_modal: BakeSketchModalState::default(),
@@ -5162,6 +5454,9 @@ mod tests {
             last_convolution_preview_action: None,
             last_convolution_preview_frame: None,
             last_convolution_preview_enabled: false,
+            last_pixel_filters_preview_key: None,
+            last_pixel_filters_preview_frame: None,
+            last_pixel_filters_preview_enabled: false,
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
@@ -5198,6 +5493,7 @@ mod tests {
             focus_saved_docks: None,
             show_about_modal: false,
             show_hotkeys_modal: false,
+            configure_hotkeys_modal: ConfigureHotkeysModalState::default(),
             show_confirm_exit_modal: false,
             confirmed_exit: false,
             app_theme: crate::theme::AppTheme::StudioDark,
@@ -5264,6 +5560,7 @@ mod tests {
             modify_selection_modal: ModifySelectionModalState::default(),
             outline_fx_modal: OutlineFxModalState::default(),
             convolution_modal: ConvolutionModalState::default(),
+            pixel_filters_modal: PixelFiltersModalState::default(),
             remap_palette_modal: RemapPaletteModalState::default(),
             extract_palette_modal: ExtractPaletteModalState::default(),
             bake_sketch_modal: BakeSketchModalState::default(),
@@ -5284,6 +5581,9 @@ mod tests {
             last_convolution_preview_action: None,
             last_convolution_preview_frame: None,
             last_convolution_preview_enabled: false,
+            last_pixel_filters_preview_key: None,
+            last_pixel_filters_preview_frame: None,
+            last_pixel_filters_preview_enabled: false,
             last_rotate_preview_action: None,
             last_rotate_preview_frame: None,
             last_rotate_preview_enabled: false,
@@ -5320,6 +5620,7 @@ mod tests {
             focus_saved_docks: None,
             show_about_modal: false,
             show_hotkeys_modal: false,
+            configure_hotkeys_modal: ConfigureHotkeysModalState::default(),
             show_confirm_exit_modal: false,
             confirmed_exit: false,
             app_theme: crate::theme::AppTheme::StudioDark,

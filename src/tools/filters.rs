@@ -278,6 +278,290 @@ pub fn cleanup_stray_pixels_in_region(
     removed
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum CurvesChannel {
+    #[default]
+    Master,
+    Red,
+    Green,
+    Blue,
+}
+
+impl CurvesChannel {
+    pub const ALL: [Self; 4] = [Self::Master, Self::Red, Self::Green, Self::Blue];
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct CurvesFilterConfig {
+    pub channel: CurvesChannel,
+    pub shadow: f32,
+    pub midtone: f32,
+    pub highlight: f32,
+}
+
+pub fn build_curves_lut(cfg: &CurvesFilterConfig) -> [u8; 256] {
+    let mut lut = [0u8; 256];
+    let shadow = cfg.shadow.clamp(-1.0, 1.0);
+    let mid = cfg.midtone.clamp(-1.0, 1.0);
+    let high = cfg.highlight.clamp(-1.0, 1.0);
+    let gamma = 2.0_f32.powf(-mid);
+
+    let black_crush = (-shadow).max(0.0) * 0.25;
+    let white_boost = high.max(0.0) * 0.25;
+    let shadow_lift = shadow.max(0.0) * 0.35;
+    let high_dim = 1.0 - (-high).max(0.0) * 0.35;
+
+    for (i, slot) in lut.iter_mut().enumerate() {
+        let x = i as f32 / 255.0;
+        let denom = (1.0 - white_boost - black_crush).max(0.05);
+        let mapped_in = ((x - black_crush) / denom).clamp(0.0, 1.0);
+        let curved = mapped_in.powf(gamma);
+        let y = (shadow_lift + curved * (high_dim - shadow_lift)).clamp(0.0, 1.0);
+        *slot = (y * 255.0).round().clamp(0.0, 255.0) as u8;
+    }
+    lut
+}
+
+pub fn apply_curves_in_region(
+    atlas_rgba: &mut RgbaImage,
+    origin_x: u32,
+    origin_y: u32,
+    region_w: u32,
+    region_h: u32,
+    cfg: &CurvesFilterConfig,
+    selection: Option<&HashSet<(i32, i32)>>,
+) -> bool {
+    let lut = build_curves_lut(cfg);
+    let aw = atlas_rgba.width();
+    let ah = atlas_rgba.height();
+    let mut changed = false;
+    for ly in 0..region_h as i32 {
+        for lx in 0..region_w as i32 {
+            if let Some(sel) = selection {
+                if !sel.is_empty() && !sel.contains(&(lx, ly)) {
+                    continue;
+                }
+            }
+            let ax = origin_x + lx as u32;
+            let ay = origin_y + ly as u32;
+            if ax >= aw || ay >= ah {
+                continue;
+            }
+            let p = *atlas_rgba.get_pixel(ax, ay);
+            if p[3] == 0 {
+                continue;
+            }
+            let next = match cfg.channel {
+                CurvesChannel::Master => [lut[p[0] as usize], lut[p[1] as usize], lut[p[2] as usize], p[3]],
+                CurvesChannel::Red => [lut[p[0] as usize], p[1], p[2], p[3]],
+                CurvesChannel::Green => [p[0], lut[p[1] as usize], p[2], p[3]],
+                CurvesChannel::Blue => [p[0], p[1], lut[p[2] as usize], p[3]],
+            };
+            if next != p.0 {
+                atlas_rgba.put_pixel(ax, ay, Rgba(next));
+                changed = true;
+            }
+        }
+    }
+    changed
+}
+
+pub fn apply_posterize_in_region(
+    atlas_rgba: &mut RgbaImage,
+    origin_x: u32,
+    origin_y: u32,
+    region_w: u32,
+    region_h: u32,
+    levels: u8,
+    selection: Option<&HashSet<(i32, i32)>>,
+) -> bool {
+    let lv = levels.clamp(2, 32) as f32;
+    let steps = lv - 1.0;
+    let aw = atlas_rgba.width();
+    let ah = atlas_rgba.height();
+    let mut changed = false;
+    for ly in 0..region_h as i32 {
+        for lx in 0..region_w as i32 {
+            if let Some(sel) = selection {
+                if !sel.is_empty() && !sel.contains(&(lx, ly)) {
+                    continue;
+                }
+            }
+            let ax = origin_x + lx as u32;
+            let ay = origin_y + ly as u32;
+            if ax >= aw || ay >= ah {
+                continue;
+            }
+            let p = *atlas_rgba.get_pixel(ax, ay);
+            if p[3] == 0 {
+                continue;
+            }
+            let q = |c: u8| -> u8 { (((c as f32 / 255.0 * steps).round() / steps) * 255.0).round() as u8 };
+            let next = [q(p[0]), q(p[1]), q(p[2]), p[3]];
+            if next != p.0 {
+                atlas_rgba.put_pixel(ax, ay, Rgba(next));
+                changed = true;
+            }
+        }
+    }
+    changed
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum DesaturateMode {
+    #[default]
+    Luminance,
+    Average,
+    Lightness,
+}
+
+impl DesaturateMode {
+    pub const ALL: [Self; 3] = [Self::Luminance, Self::Average, Self::Lightness];
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn apply_desaturate_in_region(
+    atlas_rgba: &mut RgbaImage,
+    origin_x: u32,
+    origin_y: u32,
+    region_w: u32,
+    region_h: u32,
+    mode: DesaturateMode,
+    strength: f32,
+    selection: Option<&HashSet<(i32, i32)>>,
+) -> bool {
+    let t = strength.clamp(0.0, 1.0);
+    let aw = atlas_rgba.width();
+    let ah = atlas_rgba.height();
+    let mut changed = false;
+    for ly in 0..region_h as i32 {
+        for lx in 0..region_w as i32 {
+            if let Some(sel) = selection {
+                if !sel.is_empty() && !sel.contains(&(lx, ly)) {
+                    continue;
+                }
+            }
+            let ax = origin_x + lx as u32;
+            let ay = origin_y + ly as u32;
+            if ax >= aw || ay >= ah {
+                continue;
+            }
+            let p = *atlas_rgba.get_pixel(ax, ay);
+            if p[3] == 0 {
+                continue;
+            }
+            let r = p[0] as f32;
+            let g = p[1] as f32;
+            let b = p[2] as f32;
+            let gray = match mode {
+                DesaturateMode::Luminance => 0.2126 * r + 0.7152 * g + 0.0722 * b,
+                DesaturateMode::Average => (r + g + b) / 3.0,
+                DesaturateMode::Lightness => (r.max(g).max(b) + r.min(g).min(b)) * 0.5,
+            };
+            let lerp = |c: f32| -> u8 { (c + (gray - c) * t).round().clamp(0.0, 255.0) as u8 };
+            let next = [lerp(r), lerp(g), lerp(b), p[3]];
+            if next != p.0 {
+                atlas_rgba.put_pixel(ax, ay, Rgba(next));
+                changed = true;
+            }
+        }
+    }
+    changed
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn apply_despeckle_in_region(
+    atlas_rgba: &mut RgbaImage,
+    origin_x: u32,
+    origin_y: u32,
+    region_w: u32,
+    region_h: u32,
+    threshold: u8,
+    preserve_alpha: bool,
+    selection: Option<&HashSet<(i32, i32)>>,
+) -> bool {
+    if region_w == 0 || region_h == 0 {
+        return false;
+    }
+    let aw = atlas_rgba.width();
+    let ah = atlas_rgba.height();
+    let mut src = vec![[0u8; 4]; (region_w * region_h) as usize];
+    for ly in 0..region_h {
+        for lx in 0..region_w {
+            let ax = origin_x + lx;
+            let ay = origin_y + ly;
+            if ax < aw && ay < ah {
+                src[(ly * region_w + lx) as usize] = atlas_rgba.get_pixel(ax, ay).0;
+            }
+        }
+    }
+
+    let mut changed = false;
+    for ly in 0..region_h as i32 {
+        for lx in 0..region_w as i32 {
+            if let Some(sel) = selection {
+                if !sel.is_empty() && !sel.contains(&(lx, ly)) {
+                    continue;
+                }
+            }
+            let cur = src[(ly as u32 * region_w + lx as u32) as usize];
+            if preserve_alpha && cur[3] == 0 {
+                continue;
+            }
+            let mut rs = Vec::with_capacity(9);
+            let mut gs = Vec::with_capacity(9);
+            let mut bs = Vec::with_capacity(9);
+            let mut alphas = Vec::with_capacity(9);
+            for dy in -1..=1 {
+                for dx in -1..=1 {
+                    let nx = lx + dx;
+                    let ny = ly + dy;
+                    if nx >= 0 && nx < region_w as i32 && ny >= 0 && ny < region_h as i32 {
+                        let np = src[(ny as u32 * region_w + nx as u32) as usize];
+                        if !preserve_alpha || np[3] > 0 {
+                            rs.push(np[0]);
+                            gs.push(np[1]);
+                            bs.push(np[2]);
+                            alphas.push(np[3]);
+                        }
+                    }
+                }
+            }
+            if rs.is_empty() {
+                continue;
+            }
+            rs.sort_unstable();
+            gs.sort_unstable();
+            bs.sort_unstable();
+            alphas.sort_unstable();
+            let mid = rs.len() / 2;
+            let (mr, mg, mb, ma) = (rs[mid], gs[mid], bs[mid], alphas[mid]);
+            let mut diff = cur[0].abs_diff(mr).max(cur[1].abs_diff(mg)).max(cur[2].abs_diff(mb));
+            if !preserve_alpha {
+                diff = diff.max(cur[3].abs_diff(ma));
+            }
+            if diff >= threshold {
+                let next = if preserve_alpha {
+                    [mr, mg, mb, cur[3]]
+                } else if ma == 0 {
+                    [0, 0, 0, 0]
+                } else {
+                    [mr, mg, mb, ma]
+                };
+                if next != cur {
+                    let ax = origin_x + lx as u32;
+                    let ay = origin_y + ly as u32;
+                    if ax < aw && ay < ah {
+                        atlas_rgba.put_pixel(ax, ay, Rgba(next));
+                        changed = true;
+                    }
+                }
+            }
+        }
+    }
+    changed
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -371,5 +655,44 @@ mod tests {
         assert_eq!(img.get_pixel(0, 0)[3], 0);
         assert_eq!(img.get_pixel(2, 2)[3], 255);
         assert_eq!(img.get_pixel(3, 3)[3], 255);
+    }
+
+    #[test]
+    fn test_curves_posterize_desaturate_despeckle_filters() {
+        let lut_id = build_curves_lut(&CurvesFilterConfig::default());
+        for i in 0..=255u8 {
+            assert_eq!(lut_id[i as usize], i);
+        }
+
+        let mut img = RgbaImage::from_pixel(3, 3, Rgba([200, 100, 40, 255]));
+        let mut poster = img.clone();
+        assert!(apply_posterize_in_region(&mut poster, 0, 0, 3, 3, 2, None));
+        assert_eq!(poster.get_pixel(1, 1).0, [255, 0, 0, 255]);
+
+        let mut gray = img.clone();
+        assert!(apply_desaturate_in_region(
+            &mut gray,
+            0,
+            0,
+            3,
+            3,
+            DesaturateMode::Average,
+            1.0,
+            None
+        ));
+        let gp = gray.get_pixel(1, 1).0;
+        assert_eq!(gp[0], gp[1]);
+        assert_eq!(gp[1], gp[2]);
+
+        // Salt noise in center removed by Despeckle median
+        img.put_pixel(1, 1, Rgba([0, 0, 0, 255]));
+        assert!(apply_despeckle_in_region(&mut img, 0, 0, 3, 3, 32, true, None));
+        assert_eq!(img.get_pixel(1, 1).0, [200, 100, 40, 255]);
+
+        // Isolated opaque speck removed when preserve_alpha = false
+        let mut speck = RgbaImage::from_pixel(3, 3, Rgba([0, 0, 0, 0]));
+        speck.put_pixel(1, 1, Rgba([255, 0, 0, 255]));
+        assert!(apply_despeckle_in_region(&mut speck, 0, 0, 3, 3, 32, false, None));
+        assert_eq!(speck.get_pixel(1, 1).0, [0, 0, 0, 0]);
     }
 }

@@ -24,3 +24,21 @@ Before every `git commit` or `git push` involving code changes, run all three ch
 3. `cargo clippy --target wasm32-unknown-unknown --all-targets -- -D warnings` (0 warnings)
 
 Never commit or push code changes without passing local native `cargo test` and Clippy checks first.
+
+## Project Architecture & Context
+
+- Read `PROJECT_CONTEXT.md` as the architectural and roadmap source of truth (18 tools, 16 layer blend modes, clipping masks, layer groups, per-frame cel opacity, binary `.aseprite` import/export, 37 locales, 35 themes; Phase 1 + Phase 2 Waves 1/2A/2B complete).
+
+## Localization Rules (`assets/locales/*.json`)
+
+- All 37 locale JSON files must maintain 100% key parity (verified by `test_locale_dictionaries_key_parity`) and zero missing `i18n.tr(...)` keys across `src/`.
+- Always provide genuine native translations for all 36 non-English locales (no English fallback strings).
+- Simplified and Traditional Chinese files are lowercase: `assets/locales/zh-cn.json` and `assets/locales/zh-tw.json`.
+
+## UI, `egui 0.37` & Repo Conventions
+
+- **Top menu bar (`src/ui/top_bar.rs`):** Menus are `File`, `Edit` (includes Canvas Size / Re-Grid / Auto-Crop), `Select`, `Filters`, `Pen` (marked Experimental inside), `Generate`, `View`, `Language`, `Help`. Use `show_fitted_menu`, `show_fitted_submenu` (with `ui.scope_id()`, not deprecated `ui.id()`), `menu_action`, `menu_checkbox_row`, and `menu_radio_row` so every menu keeps uniform icon alignment, theme-contrasted checkmarks, and compact popup width.
+- **Left dock (`src/ui/left_dock.rs`):** Tool buttons are icons-only (`34×28`) with full hover tooltips; pen/stylus/stabilizer/preset settings belong in the `Pen` top menu, not the contextual toolbar.
+- **Hotkeys (`src/io/settings.rs`, `src/app.rs`, `src/ui/modals.rs`):** Ignore standalone modifier keys via `is_modifier_key` when recording shortcuts, enforce unique bindings via `AppSettings::set_hotkey_unique`, and keep `Tab` Focus Mode handled via `consume_key` before `egui_wants_keyboard_input()`.
+- **Tiled drawing (`src/canvas/renderer.rs`):** Gate wrap-around painting strictly per active `TiledPreviewMode` axis (`Grid3x3` / `Horizontal` / `Vertical`) and use `wrapped_bresenham_segment` when crossing seams.
+- **Line endings & releases:** Older files such as `src/io/settings.rs`, `src/tools/filters.rs`, and `PROJECT_CONTEXT.md` use CRLF line endings. Never bump `Cargo.toml` version or cut release tags without explicit user confirmation; for releases, follow `.agents/skills/release-checklist/SKILL.md`.

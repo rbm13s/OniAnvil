@@ -11,7 +11,7 @@ pub fn show_left_dock(
     tools: &mut ToolSettings,
     mut settings: Option<&mut AppSettings>,
 ) {
-    let panel_w = if tools.two_columns { 106.0 } else { 58.0 };
+    let panel_w = if tools.two_columns { 84.0 } else { 48.0 };
 
     Panel::left("onianvil_left_tool_dock")
         .resizable(false)
@@ -42,11 +42,11 @@ pub fn show_left_dock(
                     .show(ui, |ui| {
                         ui.vertical_centered(|ui| {
                             let cols = if tools.two_columns { 2 } else { 1 };
-                            let btn_size = Vec2::new(44.0, 40.0);
+                            let btn_size = Vec2::new(34.0, 28.0);
 
                             egui::Grid::new("left_dock_tool_grid")
                                 .num_columns(cols)
-                                .spacing([4.0, 4.0])
+                                .spacing([3.0, 3.0])
                                 .show(ui, |ui| {
                                     for (idx, tool) in ToolKind::ALL.iter().copied().enumerate() {
                                         let is_active = tools.active_tool == tool;
@@ -69,28 +69,12 @@ pub fn show_left_dock(
                                             ui.visuals().text_color()
                                         };
 
-                                        let label_color = if is_active || resp.hovered() {
-                                            visuals.fg_stroke.color
-                                        } else {
-                                            ui.visuals().text_color()
-                                        };
-
-                                        let icon_pos = egui::pos2(rect.center().x, rect.center().y - 6.5);
                                         ui.painter().text(
-                                            icon_pos,
+                                            rect.center(),
                                             egui::Align2::CENTER_CENTER,
                                             tool.icon(),
-                                            FontId::proportional(14.0),
+                                            FontId::proportional(15.0),
                                             icon_color,
-                                        );
-
-                                        let label_pos = egui::pos2(rect.center().x, rect.center().y + 8.5);
-                                        ui.painter().text(
-                                            label_pos,
-                                            egui::Align2::CENTER_CENTER,
-                                            i18n.tr(tool.i18n_short_key()),
-                                            FontId::proportional(10.0),
-                                            label_color,
                                         );
 
                                         if resp.clicked() {

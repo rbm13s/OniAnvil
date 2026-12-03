@@ -78,6 +78,112 @@ pub fn apply_axis_constraint(
     }
 }
 
+fn tool_uses_brush_stroke(tool: ToolKind) -> bool {
+    matches!(
+        tool,
+        ToolKind::Pencil
+            | ToolKind::Eraser
+            | ToolKind::DitherBrush
+            | ToolKind::Shading
+            | ToolKind::Spray
+            | ToolKind::Smudge
+            | ToolKind::Scatter
+    )
+}
+
+#[inline]
+fn wrapped_delta(from: i32, to: i32, span: i32, wrap: bool) -> i32 {
+    if wrap && span > 1 {
+        let mut d = (to - from).rem_euclid(span);
+        if d > span / 2 {
+            d -= span;
+        }
+        d
+    } else {
+        to - from
+    }
+}
+
+fn wrapped_bresenham_segment(
+    from: (i32, i32),
+    to: (i32, i32),
+    fw: i32,
+    fh: i32,
+    wrap_x: bool,
+    wrap_y: bool,
+) -> Vec<(i32, i32)> {
+    let dx = wrapped_delta(from.0, to.0, fw, wrap_x);
+    let dy = wrapped_delta(from.1, to.1, fh, wrap_y);
+    bresenham_line((0, 0), (dx, dy))
+        .into_iter()
+        .map(|(sx, sy)| {
+            let nx = if wrap_x && fw > 0 {
+                (from.0 + sx).rem_euclid(fw)
+            } else {
+                from.0 + sx
+            };
+            let ny = if wrap_y && fh > 0 {
+                (from.1 + sy).rem_euclid(fh)
+            } else {
+                from.1 + sy
+            };
+            (nx, ny)
+        })
+        .collect()
+}
+
+#[inline]
+fn hash_step_u32(mut x: u64) -> u32 {
+    x = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
+    x = (x ^ (x >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    x = (x ^ (x >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    ((x ^ (x >> 31)) >> 16) as u32
+}
+
+#[inline]
+fn hash_unit_f32(seed: u64) -> f32 {
+    (hash_step_u32(seed) & 0xFFFF) as f32 / 65536.0
+}
+
+fn rotate_pixel_offset(rx: i32, ry: i32, cx: f32, cy: f32, angle_rad: f32) -> (i32, i32) {
+    let dx = rx as f32 - cx;
+    let dy = ry as f32 - cy;
+    let (s, c) = angle_rad.sin_cos();
+    let nx = dx * c - dy * s + cx;
+    let ny = dx * s + dy * c + cy;
+    (nx.round() as i32, ny.round() as i32)
+}
+
+fn lerp_rgba(a: [u8; 4], b: [u8; 4], t: f32) -> [u8; 4] {
+    let t = t.clamp(0.0, 1.0);
+    let inv = 1.0 - t;
+    [
+        (a[0] as f32 * inv + b[0] as f32 * t).round().clamp(0.0, 255.0) as u8,
+        (a[1] as f32 * inv + b[1] as f32 * t).round().clamp(0.0, 255.0) as u8,
+        (a[2] as f32 * inv + b[2] as f32 * t).round().clamp(0.0, 255.0) as u8,
+        (a[3] as f32 * inv + b[3] as f32 * t).round().clamp(0.0, 255.0) as u8,
+    ]
+}
+
+#[derive(Clone, Copy, Debug)]
+struct StampDynamics {
+    stroke_angle: f32,
+    eff_brush_size: Option<u32>,
+    alpha_scale: f32,
+    step_seed: u64,
+}
+
+impl Default for StampDynamics {
+    fn default() -> Self {
+        Self {
+            stroke_angle: 0.0,
+            eff_brush_size: None,
+            alpha_scale: 1.0,
+            step_seed: 0,
+        }
+    }
+}
+
 struct ActiveStroke {
     tool: ToolKind,
     button: PointerButton,
@@ -90,6 +196,9 @@ struct ActiveStroke {
     base_selection: SelectionMask,
     floating_pixels: Vec<((i32, i32), Rgba<u8>)>,
     axis_constraint: Option<AxisConstraint>,
+    stroke_angle: f32,
+    smudge_carry: Option<[u8; 4]>,
+    step_count: u64,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -125,6 +234,9 @@ pub struct CanvasRenderer {
     pub selection: SelectionMask,
     pub intersect_candidate: Option<SelectionMask>,
     pub active_pivot_target: Option<usize>,
+    stabilized_pos: Option<Pos2>,
+    last_touch_force: Option<f32>,
+    stroke_step_counter: u64,
 }
 
 impl CanvasRenderer {
@@ -136,6 +248,8 @@ impl CanvasRenderer {
         self.dragging_guide_x = None;
         self.dragging_guide_y = None;
         self.selected_guide = None;
+        self.stabilized_pos = None;
+        self.last_touch_force = None;
     }
 
     fn sample_composited_pixel(project: &Project, ax: u32, ay: u32) -> Option<[u8; 4]> {
@@ -604,6 +718,35 @@ impl CanvasRenderer {
         target_frame: usize,
         center_local: (i32, i32),
     ) {
+        Self::apply_point_stamp_dynamic(
+            atlas_rgba,
+            project_meta,
+            selection,
+            viewport,
+            tools,
+            tool,
+            button,
+            target_frame,
+            center_local,
+            StampDynamics::default(),
+            None,
+        );
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn apply_point_stamp_dynamic(
+        atlas_rgba: &mut RgbaImage,
+        project_meta: &crate::model::metadata::ProjectMetadata,
+        selection: &SelectionMask,
+        viewport: &ViewportState,
+        tools: &ToolSettings,
+        tool: ToolKind,
+        button: PointerButton,
+        target_frame: usize,
+        center_local: (i32, i32),
+        dynamics: StampDynamics,
+        mut smudge_carry: Option<&mut Option<[u8; 4]>>,
+    ) {
         let fw = project_meta.frame_width.max(1);
         let fh = project_meta.frame_height.max(1);
 
@@ -613,28 +756,58 @@ impl CanvasRenderer {
             vec![target_frame]
         };
 
-        if tool == ToolKind::Pencil {
+        let wrap_x = viewport.view_mode == CanvasViewMode::Frame && viewport.tiled_preview.is_tiled_x();
+        let wrap_y = viewport.view_mode == CanvasViewMode::Frame && viewport.tiled_preview.is_tiled_y();
+
+        let map_wrap_and_bounds = |raw_lx: i32, raw_ly: i32| -> Option<(i32, i32)> {
+            let lx = if wrap_x {
+                raw_lx.rem_euclid(fw as i32)
+            } else if raw_lx < 0 || (raw_lx as u32) >= fw {
+                return None;
+            } else {
+                raw_lx
+            };
+            let ly = if wrap_y {
+                raw_ly.rem_euclid(fh as i32)
+            } else if raw_ly < 0 || (raw_ly as u32) >= fh {
+                return None;
+            } else {
+                raw_ly
+            };
+            if !selection.contains(lx, ly) {
+                return None;
+            }
+            Some((lx, ly))
+        };
+
+        if matches!(tool, ToolKind::Pencil | ToolKind::Scatter) {
             if let Some(custom) = &tools.custom_brush {
-                let off_x = center_local.0 - (custom.width as i32 / 2);
-                let off_y = center_local.1 - (custom.height as i32 / 2);
+                let (jitter_x, jitter_y) = if tool == ToolKind::Scatter {
+                    let r = tools.scatter_radius.max(1) as f32;
+                    let ang = hash_unit_f32(dynamics.step_seed ^ 0xA11CE) * std::f32::consts::TAU;
+                    let dist = hash_unit_f32(dynamics.step_seed ^ 0xB22DF).sqrt() * r;
+                    ((ang.cos() * dist).round() as i32, (ang.sin() * dist).round() as i32)
+                } else {
+                    (0, 0)
+                };
+                let cx = (custom.width.saturating_sub(1)) as f32 * 0.5;
+                let cy = (custom.height.saturating_sub(1)) as f32 * 0.5;
+                let off_x = center_local.0 + jitter_x - (custom.width as i32 / 2);
+                let off_y = center_local.1 + jitter_y - (custom.height as i32 / 2);
                 for f_idx in frames_to_edit {
                     let (ox, oy) = project_meta.frame_origin(f_idx);
-                    for &((rx, ry), color) in &custom.pixels {
+                    for &((rx, ry), mut color) in &custom.pixels {
                         if color[3] == 0 {
                             continue;
                         }
-                        let raw_lx = off_x + rx;
-                        let raw_ly = off_y + ry;
-                        let (lx, ly) = if tools.wrap_around && viewport.view_mode == CanvasViewMode::Frame {
-                            (raw_lx.rem_euclid(fw as i32), raw_ly.rem_euclid(fh as i32))
-                        } else if raw_lx < 0 || raw_ly < 0 || (raw_lx as u32) >= fw || (raw_ly as u32) >= fh {
-                            continue;
+                        let (rot_x, rot_y) = if tools.rotate_stamp_to_stroke {
+                            rotate_pixel_offset(rx, ry, cx, cy, dynamics.stroke_angle)
                         } else {
-                            (raw_lx, raw_ly)
+                            (rx, ry)
                         };
-                        if !selection.contains(lx, ly) {
+                        let Some((lx, ly)) = map_wrap_and_bounds(off_x + rot_x, off_y + rot_y) else {
                             continue;
-                        }
+                        };
                         let ax = ox + lx as u32;
                         let ay = oy + ly as u32;
                         if ax >= atlas_rgba.width() || ay >= atlas_rgba.height() {
@@ -646,6 +819,18 @@ impl CanvasRenderer {
                         }
                         if button == PointerButton::Secondary {
                             atlas_rgba.put_pixel(ax, ay, Rgba([0, 0, 0, 0]));
+                        } else if dynamics.alpha_scale < 0.999 {
+                            color[3] = ((color[3] as f32) * dynamics.alpha_scale)
+                                .round()
+                                .clamp(1.0, 255.0) as u8;
+                            let blended = crate::model::project::blend_pixel_rgba(
+                                existing.0,
+                                color,
+                                1.0,
+                                crate::model::frame::BlendMode::Normal,
+                                false,
+                            );
+                            atlas_rgba.put_pixel(ax, ay, Rgba(blended));
                         } else {
                             atlas_rgba.put_pixel(ax, ay, Rgba(color));
                         }
@@ -655,38 +840,97 @@ impl CanvasRenderer {
             }
         }
 
-        let brush_size = tool.effective_brush_size(tools.brush_size);
+        let brush_size = dynamics
+            .eff_brush_size
+            .unwrap_or_else(|| tool.effective_brush_size(tools.brush_size));
 
-        let stamped = expand_stamp_points(
-            center_local,
-            brush_size,
-            tools.symmetry,
-            viewport.symmetry_norm_x,
-            viewport.symmetry_norm_y,
-            fw,
-            fh,
-        );
+        let stamped = match tool {
+            ToolKind::Spray => {
+                let radius = ((brush_size.max(1) as f32) * 1.5
+                    + (tools.scatter_radius as f32) * 0.4)
+                    .max(2.0);
+                let count = ((brush_size.max(1) as f32 * 2.5 + 2.0)
+                    * tools.spray_density.clamp(0.05, 1.0))
+                .ceil() as usize;
+                let mut pts = Vec::with_capacity(count);
+                for k in 0..count {
+                    let seed_base = dynamics
+                        .step_seed
+                        .wrapping_mul(0x9E37_79B9)
+                        ^ ((k as u64 + 1) << 17)
+                        ^ ((center_local.0 as i64 as u64) << 7)
+                        ^ (center_local.1 as i64 as u64);
+                    let ang = hash_unit_f32(seed_base) * std::f32::consts::TAU;
+                    let dist = hash_unit_f32(seed_base ^ 0x5555_5555).sqrt() * radius;
+                    let px = center_local.0 + (ang.cos() * dist).round() as i32;
+                    let py = center_local.1 + (ang.sin() * dist).round() as i32;
+                    pts.extend(expand_stamp_points(
+                        (px, py),
+                        1,
+                        tools.symmetry,
+                        viewport.symmetry_norm_x,
+                        viewport.symmetry_norm_y,
+                        fw,
+                        fh,
+                    ));
+                }
+                pts
+            }
+            ToolKind::Scatter => {
+                let r = tools.scatter_radius.max(1) as f32;
+                let seed_base = dynamics.step_seed.wrapping_mul(0x517C_C1B7)
+                    ^ ((center_local.0 as i64 as u64) << 9)
+                    ^ (center_local.1 as i64 as u64);
+                let ang = hash_unit_f32(seed_base) * std::f32::consts::TAU;
+                let dist = hash_unit_f32(seed_base ^ 0x1337_BEEF).sqrt() * r;
+                let sc_center = (
+                    center_local.0 + (ang.cos() * dist).round() as i32,
+                    center_local.1 + (ang.sin() * dist).round() as i32,
+                );
+                expand_stamp_points(
+                    sc_center,
+                    brush_size,
+                    tools.symmetry,
+                    viewport.symmetry_norm_x,
+                    viewport.symmetry_norm_y,
+                    fw,
+                    fh,
+                )
+            }
+            _ => expand_stamp_points(
+                center_local,
+                brush_size,
+                tools.symmetry,
+                viewport.symmetry_norm_x,
+                viewport.symmetry_norm_y,
+                fw,
+                fh,
+            ),
+        };
 
-        let base_draw_color = match (tool, button) {
+        let mut base_draw_color = match (tool, button) {
             (ToolKind::Eraser, PointerButton::Secondary) => tools.bg_color,
             (ToolKind::Eraser, _) => [0, 0, 0, 0],
             (_, PointerButton::Secondary) => tools.bg_color,
             _ => tools.fg_color,
         };
+        if dynamics.alpha_scale < 0.999
+            && !matches!(
+                tool,
+                ToolKind::Eraser | ToolKind::Shading | ToolKind::Smudge
+            )
+        {
+            base_draw_color[3] = ((base_draw_color[3] as f32) * dynamics.alpha_scale)
+                .round()
+                .clamp(1.0, 255.0) as u8;
+        }
 
         for f_idx in frames_to_edit {
             let (ox, oy) = project_meta.frame_origin(f_idx);
             for &(raw_lx, raw_ly) in &stamped {
-                let (lx, ly) = if tools.wrap_around && viewport.view_mode == CanvasViewMode::Frame {
-                    (raw_lx.rem_euclid(fw as i32), raw_ly.rem_euclid(fh as i32))
-                } else if raw_lx < 0 || raw_ly < 0 || (raw_lx as u32) >= fw || (raw_ly as u32) >= fh {
+                let Some((lx, ly)) = map_wrap_and_bounds(raw_lx, raw_ly) else {
                     continue;
-                } else {
-                    (raw_lx, raw_ly)
                 };
-                if !selection.contains(lx, ly) {
-                    continue;
-                }
                 if tool == ToolKind::DitherBrush && !dither_passes(tools.dither_pattern, lx, ly) {
                     continue;
                 }
@@ -709,7 +953,20 @@ impl CanvasRenderer {
                     continue;
                 }
 
-                if tool == ToolKind::Shading {
+                if tool == ToolKind::Smudge {
+                    let strength =
+                        (tools.smudge_strength.clamp(0.05, 0.95) * dynamics.alpha_scale)
+                            .clamp(0.02, 0.98);
+                    if let Some(carry_opt) = smudge_carry.as_deref_mut() {
+                        if let Some(carry) = *carry_opt {
+                            let blended = lerp_rgba(existing.0, carry, strength);
+                            atlas_rgba.put_pixel(ax, ay, Rgba(blended));
+                            *carry_opt = Some(lerp_rgba(carry, existing.0, 0.25));
+                        } else {
+                            *carry_opt = Some(existing.0);
+                        }
+                    }
+                } else if tool == ToolKind::Shading {
                     if existing[3] == 0 {
                         continue;
                     }
@@ -728,6 +985,15 @@ impl CanvasRenderer {
                         let shaded = project_meta.palette.colors[new_pos];
                         atlas_rgba.put_pixel(ax, ay, Rgba(shaded));
                     }
+                } else if dynamics.alpha_scale < 0.999 && tool != ToolKind::Eraser {
+                    let blended = crate::model::project::blend_pixel_rgba(
+                        existing.0,
+                        base_draw_color,
+                        1.0,
+                        crate::model::frame::BlendMode::Normal,
+                        false,
+                    );
+                    atlas_rgba.put_pixel(ax, ay, Rgba(blended));
                 } else {
                     atlas_rgba.put_pixel(ax, ay, Rgba(base_draw_color));
                 }
@@ -1165,6 +1431,14 @@ impl CanvasRenderer {
             {
                 self.curve_state = None;
             }
+            if let Some(force) = ui.input(|i| {
+                i.events.iter().rev().find_map(|ev| match ev {
+                    egui::Event::Touch { force: Some(f), .. } => Some(*f),
+                    _ => None,
+                })
+            }) {
+                self.last_touch_force = Some(force.clamp(0.1, 1.0));
+            }
             let primary_pressed = ui.input(|i| i.pointer.button_pressed(PointerButton::Primary));
             let secondary_pressed =
                 ui.input(|i| i.pointer.button_pressed(PointerButton::Secondary));
@@ -1292,6 +1566,9 @@ impl CanvasRenderer {
                                     base_selection: SelectionMask::default(),
                                     floating_pixels: Vec::new(),
                                     axis_constraint: None,
+                                    stroke_angle: 0.0,
+                                    smudge_carry: None,
+                                    step_count: 0,
                                 });
                             }
                             ToolKind::FloodFill => {
@@ -1394,6 +1671,9 @@ impl CanvasRenderer {
                                     base_selection: SelectionMask::default(),
                                     floating_pixels: Vec::new(),
                                     axis_constraint: None,
+                                    stroke_angle: 0.0,
+                                    smudge_carry: None,
+                                    step_count: 0,
                                 });
                             }
                             ToolKind::Curve => {}
@@ -1401,6 +1681,9 @@ impl CanvasRenderer {
                             | ToolKind::Eraser
                             | ToolKind::DitherBrush
                             | ToolKind::Shading
+                            | ToolKind::Spray
+                            | ToolKind::Smudge
+                            | ToolKind::Scatter
                             | ToolKind::Line
                             | ToolKind::Rectangle
                             | ToolKind::Ellipse
@@ -1427,7 +1710,7 @@ impl CanvasRenderer {
 
                                     let mut floating_pixels = Vec::new();
                                     let mut lifted_bg = None;
-                                    if moving_sel {
+                                    let initial_smudge_carry = if moving_sel {
                                         history.push(project.current_snapshot());
                                         let (ox, oy) = project.metadata.frame_origin(f_idx);
                                         let iw = project.metadata.frame_width.max(1) as i32;
@@ -1445,15 +1728,56 @@ impl CanvasRenderer {
                                             }
                                         }
                                         lifted_bg = Some(bg);
-                                    } else if matches!(
-                                        effective_tool,
-                                        ToolKind::Pencil
-                                            | ToolKind::Eraser
-                                            | ToolKind::DitherBrush
-                                            | ToolKind::Shading
-                                    ) {
+                                        None
+                                    } else if tool_uses_brush_stroke(effective_tool) {
                                         history.push(project.current_snapshot());
-                                        Self::apply_point_stamp(
+                                        self.stabilized_pos = response.hover_pos();
+                                        self.stroke_step_counter =
+                                            self.stroke_step_counter.wrapping_add(1);
+                                        let pressure = self.last_touch_force.unwrap_or(1.0);
+                                        let eff_size = if tools.pressure_size {
+                                            Some(
+                                                ((effective_tool
+                                                    .effective_brush_size(tools.brush_size)
+                                                    as f32)
+                                                    * pressure)
+                                                    .round()
+                                                    .max(1.0)
+                                                    as u32,
+                                            )
+                                        } else {
+                                            None
+                                        };
+                                        let eff_alpha = if tools.pressure_opacity {
+                                            pressure.clamp(0.1, 1.0)
+                                        } else {
+                                            1.0
+                                        };
+                                        let mut initial_smudge_carry = if effective_tool == ToolKind::Smudge {
+                                            let (ox, oy) = project.metadata.frame_origin(f_idx);
+                                            let fw = project.metadata.frame_width;
+                                            let fh = project.metadata.frame_height;
+                                            if lx >= 0 && ly >= 0 && (lx as u32) < fw && (ly as u32) < fh {
+                                                let ax = ox + lx as u32;
+                                                let ay = oy + ly as u32;
+                                                if ax < project.atlas_rgba.width() && ay < project.atlas_rgba.height() {
+                                                    Some(project.atlas_rgba.get_pixel(ax, ay).0)
+                                                } else {
+                                                    None
+                                                }
+                                            } else {
+                                                None
+                                            }
+                                        } else {
+                                            None
+                                        };
+                                        let dyn_params = StampDynamics {
+                                            stroke_angle: 0.0,
+                                            eff_brush_size: eff_size,
+                                            alpha_scale: eff_alpha,
+                                            step_seed: self.stroke_step_counter,
+                                        };
+                                        Self::apply_point_stamp_dynamic(
                                             &mut project.atlas_rgba,
                                             &project.metadata,
                                             &self.selection,
@@ -1463,10 +1787,15 @@ impl CanvasRenderer {
                                             btn,
                                             f_idx,
                                             (lx, ly),
+                                            dyn_params,
+                                            Some(&mut initial_smudge_carry),
                                         );
                                         project.canvas_dirty = true;
                                         project.has_unsaved_changes = true;
-                                    }
+                                        initial_smudge_carry
+                                    } else {
+                                        None
+                                    };
                                     let needs_base_atlas = matches!(
                                         effective_tool,
                                         ToolKind::Pencil | ToolKind::Eraser
@@ -1477,6 +1806,7 @@ impl CanvasRenderer {
                                         && !(effective_tool == ToolKind::Pencil
                                             && tools.custom_brush.is_some());
                                     let needs_base_selection = is_sel_tool;
+                                    let stroke_carry = initial_smudge_carry;
                                     self.active_stroke = Some(ActiveStroke {
                                         tool: effective_tool,
                                         button: btn,
@@ -1506,6 +1836,9 @@ impl CanvasRenderer {
                                         } else {
                                             None
                                         },
+                                        stroke_angle: 0.0,
+                                        smudge_carry: stroke_carry,
+                                        step_count: 1,
                                     });
                                 }
                             }
@@ -1524,7 +1857,24 @@ impl CanvasRenderer {
                     .interact_pointer_pos()
                     .or_else(|| response.hover_pos())
                 {
-                    let (cx, cy) = viewport.screen_to_pixel(canvas_rect, pointer_pos);
+                    let active_tool_is_brush = self
+                        .active_stroke
+                        .as_ref()
+                        .is_some_and(|s| !s.moving_selection && tool_uses_brush_stroke(s.tool));
+                    let smoothed_pos = if active_tool_is_brush && tools.stabilizer > 0.001 {
+                        let alpha = (1.0 - tools.stabilizer.clamp(0.0, 0.92)).max(0.08);
+                        let next_pos = match self.stabilized_pos {
+                            Some(prev) => prev.lerp(pointer_pos, alpha),
+                            None => pointer_pos,
+                        };
+                        self.stabilized_pos = Some(next_pos);
+                        next_pos
+                    } else {
+                        pointer_pos
+                    };
+                    let (cx, cy) = viewport.screen_to_pixel(canvas_rect, smoothed_pos);
+                    let pressure = self.last_touch_force.unwrap_or(1.0);
+                    let step_base = self.stroke_step_counter;
                     if let Some(stroke) = &mut self.active_stroke {
                         let btn = stroke.button;
                         let fw = project.metadata.frame_width.max(1) as i32;
@@ -1580,25 +1930,38 @@ impl CanvasRenderer {
                             }
                         }
 
-                        let (lx, ly) = if matches!(
-                            stroke.tool,
-                            ToolKind::Pencil
-                                | ToolKind::Eraser
-                                | ToolKind::DitherBrush
-                                | ToolKind::Shading
-                        ) && !stroke.moving_selection
+                        let wrap_x = viewport.view_mode == CanvasViewMode::Frame
+                            && viewport.tiled_preview.is_tiled_x();
+                        let wrap_y = viewport.view_mode == CanvasViewMode::Frame
+                            && viewport.tiled_preview.is_tiled_y();
+
+                        let (lx, ly) = if tool_uses_brush_stroke(stroke.tool)
+                            && !stroke.moving_selection
                         {
-                            apply_axis_constraint(
-                                (raw_lx, raw_ly),
+                            let unwrapped_raw = (
+                                stroke.last_local.0 + wrapped_delta(stroke.last_local.0, raw_lx, fw, wrap_x),
+                                stroke.last_local.1 + wrapped_delta(stroke.last_local.1, raw_ly, fh, wrap_y),
+                            );
+                            let (cx_local, cy_local) = apply_axis_constraint(
+                                unwrapped_raw,
                                 stroke.last_local,
                                 shift_down,
                                 &mut stroke.axis_constraint,
+                            );
+                            (
+                                if wrap_x { cx_local.rem_euclid(fw) } else { cx_local.clamp(0, max_lx) },
+                                if wrap_y { cy_local.rem_euclid(fh) } else { cy_local.clamp(0, max_ly) },
                             )
                         } else {
                             (raw_lx, raw_ly)
                         };
 
                         if (lx, ly) != stroke.last_local {
+                            let dx = wrapped_delta(stroke.last_local.0, lx, fw, wrap_x) as f32;
+                            let dy = wrapped_delta(stroke.last_local.1, ly, fh, wrap_y) as f32;
+                            if dx != 0.0 || dy != 0.0 {
+                                stroke.stroke_angle = dy.atan2(dx);
+                            }
                             if stroke.moving_selection {
                                 let total_dx = lx - stroke.start_local.0;
                                 let total_dy = ly - stroke.start_local.1;
@@ -1662,14 +2025,40 @@ impl CanvasRenderer {
                                     ToolKind::Pencil
                                     | ToolKind::Eraser
                                     | ToolKind::DitherBrush
-                                    | ToolKind::Shading => {
-                                        let seg = bresenham_line(stroke.last_local, (lx, ly));
-                                        let eff_brush_size =
+                                    | ToolKind::Shading
+                                    | ToolKind::Spray
+                                    | ToolKind::Smudge
+                                    | ToolKind::Scatter => {
+                                        let seg = wrapped_bresenham_segment(
+                                            stroke.last_local,
+                                            (lx, ly),
+                                            fw,
+                                            fh,
+                                            wrap_x,
+                                            wrap_y,
+                                        );
+                                        let base_brush_size =
                                             stroke.tool.effective_brush_size(tools.brush_size);
-                                        let use_pixel_perfect = tools.is_pixel_perfect_for(stroke.tool)
-                                            && eff_brush_size == 1
+                                        let eff_size_val = if tools.pressure_size {
+                                            ((base_brush_size as f32) * pressure)
+                                                .round()
+                                                .max(1.0)
+                                                as u32
+                                        } else {
+                                            base_brush_size
+                                        };
+                                        let eff_alpha = if tools.pressure_opacity {
+                                            pressure.clamp(0.1, 1.0)
+                                        } else {
+                                            1.0
+                                        };
+                                        let use_pixel_perfect = !wrap_x
+                                            && !wrap_y
+                                            && tools.is_pixel_perfect_for(stroke.tool)
+                                            && eff_size_val == 1
                                             && !(stroke.tool == ToolKind::Pencil
                                                 && tools.custom_brush.is_some())
+                                            && !tools.pressure_opacity
                                             && matches!(
                                                 stroke.tool,
                                                 ToolKind::Pencil | ToolKind::Eraser
@@ -1746,7 +2135,14 @@ impl CanvasRenderer {
                                             }
                                         } else {
                                             for pt in seg {
-                                                Self::apply_point_stamp(
+                                                stroke.step_count = stroke.step_count.wrapping_add(1);
+                                                let dyn_params = StampDynamics {
+                                                    stroke_angle: stroke.stroke_angle,
+                                                    eff_brush_size: Some(eff_size_val),
+                                                    alpha_scale: eff_alpha,
+                                                    step_seed: step_base.wrapping_add(stroke.step_count),
+                                                };
+                                                Self::apply_point_stamp_dynamic(
                                                     &mut project.atlas_rgba,
                                                     &project.metadata,
                                                     &self.selection,
@@ -1756,6 +2152,8 @@ impl CanvasRenderer {
                                                     btn,
                                                     stroke.frame_index,
                                                     pt,
+                                                    dyn_params,
+                                                    Some(&mut stroke.smudge_carry),
                                                 );
                                             }
                                         }
@@ -1890,6 +2288,8 @@ impl CanvasRenderer {
                     }
                 }
             } else if let Some(finished) = self.active_stroke.take() {
+                self.stabilized_pos = None;
+                self.last_touch_force = None;
                 self.intersect_candidate = None;
                 if finished.moving_selection {
                     // Selection movement finished
@@ -2630,5 +3030,143 @@ mod tests {
         let pt_reanchor = apply_axis_constraint((31, 55), (30, 40), true, &mut constraint);
         assert_eq!(pt_reanchor, (30, 55)); // Locks vertically from new anchor
         assert_eq!(constraint.unwrap().axis, Some(AxisLock::Vertical));
+    }
+
+    #[test]
+    fn test_spray_smudge_scatter_and_stamp_rotation() {
+        let meta = ProjectMetadata::default();
+        let selection = SelectionMask::default();
+        let viewport = ViewportState::default();
+
+        // 1. Spray paints scattered droplets inside frame without panicking
+        let mut spray_atlas = RgbaImage::new(meta.frame_width, meta.frame_height);
+        let tools_spray = ToolSettings {
+            fg_color: [255, 0, 0, 255],
+            brush_size: 4,
+            spray_density: 0.75,
+            ..Default::default()
+        };
+        CanvasRenderer::apply_point_stamp_dynamic(
+            &mut spray_atlas,
+            &meta,
+            &selection,
+            &viewport,
+            &tools_spray,
+            ToolKind::Spray,
+            PointerButton::Primary,
+            0,
+            (16, 16),
+            StampDynamics {
+                step_seed: 42,
+                ..Default::default()
+            },
+            None,
+        );
+        let spray_painted = spray_atlas.pixels().filter(|p| p.0[3] > 0).count();
+        assert!(spray_painted > 0);
+
+        // 2. Scatter stamps a dab near center
+        let mut scatter_atlas = RgbaImage::new(meta.frame_width, meta.frame_height);
+        let tools_scatter = ToolSettings {
+            fg_color: [0, 255, 0, 255],
+            brush_size: 2,
+            scatter_radius: 4,
+            ..Default::default()
+        };
+        CanvasRenderer::apply_point_stamp_dynamic(
+            &mut scatter_atlas,
+            &meta,
+            &selection,
+            &viewport,
+            &tools_scatter,
+            ToolKind::Scatter,
+            PointerButton::Primary,
+            0,
+            (16, 16),
+            StampDynamics {
+                step_seed: 99,
+                ..Default::default()
+            },
+            None,
+        );
+        assert!(scatter_atlas.pixels().any(|p| p.0 == [0, 255, 0, 255]));
+
+        // 3. Smudge pulls carry pixel color into neighboring pixel
+        let mut smudge_atlas = RgbaImage::new(meta.frame_width, meta.frame_height);
+        smudge_atlas.put_pixel(10, 10, Rgba([200, 100, 50, 255]));
+        let tools_smudge = ToolSettings {
+            brush_size: 1,
+            smudge_strength: 0.8,
+            ..Default::default()
+        };
+        let mut carry = Some([200, 100, 50, 255]);
+        CanvasRenderer::apply_point_stamp_dynamic(
+            &mut smudge_atlas,
+            &meta,
+            &selection,
+            &viewport,
+            &tools_smudge,
+            ToolKind::Smudge,
+            PointerButton::Primary,
+            0,
+            (11, 10),
+            StampDynamics::default(),
+            Some(&mut carry),
+        );
+        assert!(smudge_atlas.get_pixel(11, 10).0[0] > 100);
+
+        // 4. Custom brush stamp rotation rotates (2, 1) around center (1, 1) by 90 deg -> (1, 2)
+        let rotated = rotate_pixel_offset(2, 1, 1.0, 1.0, std::f32::consts::FRAC_PI_2);
+        assert_eq!(rotated, (1, 2));
+    }
+
+    #[test]
+    fn test_wrapped_bresenham_segment_crosses_seam_without_spanning_sprite() {
+        let seg_h = wrapped_bresenham_segment((79, 10), (0, 10), 80, 64, true, false);
+        assert_eq!(seg_h, vec![(79, 10), (0, 10)]);
+
+        let seg_v = wrapped_bresenham_segment((10, 63), (10, 0), 80, 64, false, true);
+        assert_eq!(seg_v, vec![(10, 63), (10, 0)]);
+    }
+
+    #[test]
+    fn test_spray_does_not_wrap_when_tiled_preview_is_none() {
+        let meta = ProjectMetadata {
+            frame_width: 32,
+            frame_height: 32,
+            ..Default::default()
+        };
+        let selection = SelectionMask::default();
+        let viewport = ViewportState::default(); // tiled_preview == TiledPreviewMode::None
+        let mut atlas = RgbaImage::new(32, 32);
+        let tools = ToolSettings {
+            fg_color: [255, 0, 0, 255],
+            brush_size: 4,
+            spray_density: 1.0,
+            scatter_radius: 4,
+            wrap_around: true,
+            ..Default::default()
+        };
+        CanvasRenderer::apply_point_stamp_dynamic(
+            &mut atlas,
+            &meta,
+            &selection,
+            &viewport,
+            &tools,
+            ToolKind::Spray,
+            PointerButton::Primary,
+            0,
+            (0, 16),
+            StampDynamics {
+                step_seed: 7,
+                ..Default::default()
+            },
+            None,
+        );
+        for x in 20..32 {
+            for y in 0..32 {
+                assert_eq!(atlas.get_pixel(x, y).0[3], 0);
+            }
+        }
     }
 }

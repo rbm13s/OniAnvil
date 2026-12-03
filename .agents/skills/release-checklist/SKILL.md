@@ -15,12 +15,13 @@ This skill provides step-by-step guidance for safely releasing a new version of 
 ## Phase 1: Local Preflight & Version Tagging
 
 1. **Local Test & Build Verification**:
+   On Windows (WinLibs GNU; prepend WinLibs `mingw64\bin` and `$env:USERPROFILE\.cargo\bin` to `$env:PATH` per `AGENTS.md`):
    ```powershell
-   cargo test --release
-   cargo check --target wasm32-unknown-unknown
-   cargo clippy --all-targets -- -D warnings
+   cargo +stable-x86_64-pc-windows-gnu test --release
+   cargo +stable-x86_64-pc-windows-gnu clippy --all-targets -- -D warnings
+   cargo clippy --target wasm32-unknown-unknown --all-targets -- -D warnings
    ```
-   All tests must pass with 0 failures, 0 warnings, and 0 errors.
+   (On Linux/macOS, omit `+stable-x86_64-pc-windows-gnu`.) All tests must pass with 0 failures, 0 warnings, and 0 errors.
 
 2. **Bump Version in `Cargo.toml`**:
    Set `version = "X.Y.Z"`.
@@ -70,6 +71,7 @@ This skill provides step-by-step guidance for safely releasing a new version of 
    Verify Butler logs in the GitHub Actions `Publish GitHub Release & Deploy to itch.io` job:
    - `rbm13s/onianvil:windows`
    - `rbm13s/onianvil:linux`
+   - `rbm13s/onianvil:linux-deb`
    - `rbm13s/onianvil:osx`
    - `rbm13s/onianvil:html5`
 
