@@ -9,7 +9,7 @@
 
 - **Project Name:** OniAnvil (`onianvil`)
 - **Repository:** `https://github.com/rbm13s/OniAnvil`
-- **Current Version:** `v1.3.1` (Released; `main` actively developing toward `v1.4.0` — Phase 1 & Phase 2 Waves 1, 2A, 2B complete)
+- **Current Version:** `v1.4.0` (Released; Phase 1 & Phase 2 Waves 1, 2A, 2B + Full Security, Performance, UI & Localization Audit complete)
 - **License:** MIT License
 - **Author/Maintainer:** rbm13s & OniAnvil Contributors
 
