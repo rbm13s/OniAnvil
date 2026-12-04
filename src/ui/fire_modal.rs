@@ -71,7 +71,7 @@ pub struct FireGenModalState {
     pub preview_idx: usize,
     pub acc_sec: f64,
     dragging_handle: Option<u8>,
-    initialized_dims: bool,
+    initialized_dims: Option<(u32, u32)>,
     preview_frames: Vec<RgbaImage>,
     last_sig: Option<FireGenSig>,
     texture: Option<TextureHandle>,
@@ -95,7 +95,7 @@ impl Default for FireGenModalState {
             preview_idx: 0,
             acc_sec: 0.0,
             dragging_handle: None,
-            initialized_dims: false,
+            initialized_dims: None,
             preview_frames: Vec::new(),
             last_sig: None,
             texture: None,
@@ -108,11 +108,11 @@ impl FireGenModalState {
     pub fn open_fresh(&mut self, project_frame_count: usize, frame_w: u32, frame_h: u32) {
         self.open = true;
         self.sync_with_frames = project_frame_count > 1;
-        if !self.initialized_dims {
+        if self.initialized_dims != Some((frame_w, frame_h)) {
             let max_dim = frame_w.max(frame_h).max(8) as f32;
             self.config.base_width = (frame_w as f32 * 0.28).clamp(3.0, max_dim);
             self.config.flame_length = (frame_h as f32 * 0.55).clamp(4.0, max_dim * 1.4);
-            self.initialized_dims = true;
+            self.initialized_dims = Some((frame_w, frame_h));
         }
         self.last_sig = None;
         self.last_tex_idx = None;

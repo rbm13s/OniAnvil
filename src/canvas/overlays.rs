@@ -3,8 +3,57 @@ use crate::model::metadata::ProjectMetadata;
 use crate::tools::selection::SelectionMask;
 use crate::tools::stroke::expand_stamp_points;
 use crate::tools::SymmetryMode;
-use std::collections::{BTreeMap, HashSet};
-use egui::{Color32, FontId, Painter, Pos2, Rect, Stroke, Vec2};
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::sync::{Arc, Mutex, OnceLock};
+use egui::{Color32, ColorImage, FontId, Painter, Pos2, Rect, Stroke, TextureHandle, TextureOptions, Vec2};
+
+fn get_checkerboard_texture(ctx: &egui::Context, dark: bool) -> TextureHandle {
+    let id = egui::Id::unique(if dark {
+        "onianvil_checker_dark"
+    } else {
+        "onianvil_checker_light"
+    });
+    if let Some(tex) = ctx.data_mut(|d| d.get_temp::<TextureHandle>(id)) {
+        return tex;
+    }
+    let (c1, c2) = if dark {
+        (Color32::from_rgb(34, 34, 34), Color32::from_rgb(46, 46, 46))
+    } else {
+        (
+            Color32::from_rgb(185, 185, 185),
+            Color32::from_rgb(220, 220, 220),
+        )
+    };
+    let img = ColorImage {
+        size: [2, 2],
+        source_size: Vec2::new(2.0, 2.0),
+        pixels: vec![c1, c2, c2, c1],
+    };
+    let name = if dark {
+        "onianvil_checker_dark"
+    } else {
+        "onianvil_checker_light"
+    };
+    let tex = ctx.load_texture(name, img, TextureOptions::NEAREST_REPEAT);
+    ctx.data_mut(|d| d.insert_temp(id, tex.clone()));
+    tex
+}
+
+type BrushContourCache = OnceLock<Mutex<HashMap<u32, Arc<[[Pos2; 2]]>>>>;
+
+fn cached_unit_brush_contour(brush_size: u32) -> Arc<[[Pos2; 2]]> {
+    static CACHE: BrushContourCache = OnceLock::new();
+    let lock = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    let mut map = lock.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(segs) = map.get(&brush_size) {
+        return Arc::clone(segs);
+    }
+    let stamp = expand_stamp_points((0, 0), brush_size, SymmetryMode::None, 0.5, 0.5, 1, 1);
+    let computed: Arc<[[Pos2; 2]]> =
+        compute_pixel_contour_segments(&stamp, Pos2::ZERO, 1.0).into();
+    map.insert(brush_size, Arc::clone(&computed));
+    computed
+}
 
 pub fn draw_canvas_background(
     painter: &Painter,
@@ -32,40 +81,21 @@ pub fn draw_canvas_background(
             painter.rect_filled(clipped, 0.0, Color32::from_rgb(0, 0, 255));
         }
         BackgroundMode::DarkCheckerboard | BackgroundMode::LightCheckerboard => {
-            let (c1, c2) = match viewport.background_mode {
-                BackgroundMode::DarkCheckerboard => (
-                    Color32::from_rgb(34, 34, 34),
-                    Color32::from_rgb(46, 46, 46),
-                ),
-                _ => (
-                    Color32::from_rgb(185, 185, 185),
-                    Color32::from_rgb(220, 220, 220),
-                ),
-            };
-
-            painter.rect_filled(clipped, 0.0, c1);
-
+            let dark = viewport.background_mode == BackgroundMode::DarkCheckerboard;
+            let tex = get_checkerboard_texture(painter.ctx(), dark);
             let tile_size = (viewport.zoom * 4.0).clamp(16.0, 48.0);
-            let start_col = ((clipped.min.x - target_rect.min.x) / tile_size).floor() as i32;
-            let end_col = ((clipped.max.x - target_rect.min.x) / tile_size).ceil() as i32;
-            let start_row = ((clipped.min.y - target_rect.min.y) / tile_size).floor() as i32;
-            let end_row = ((clipped.max.y - target_rect.min.y) / tile_size).ceil() as i32;
-
-            for row in start_row..end_row {
-                for col in start_col..end_col {
-                    if (row + col).rem_euclid(2) == 1 {
-                        let min = Pos2::new(
-                            target_rect.min.x + col as f32 * tile_size,
-                            target_rect.min.y + row as f32 * tile_size,
-                        );
-                        let cell = Rect::from_min_size(min, Vec2::splat(tile_size))
-                            .intersect(clipped);
-                        if cell.is_positive() {
-                            painter.rect_filled(cell, 0.0, c2);
-                        }
-                    }
-                }
-            }
+            let period = (tile_size * 2.0).max(2.0);
+            let uv = Rect::from_min_max(
+                Pos2::new(
+                    (clipped.min.x - target_rect.min.x) / period,
+                    (clipped.min.y - target_rect.min.y) / period,
+                ),
+                Pos2::new(
+                    (clipped.max.x - target_rect.min.x) / period,
+                    (clipped.max.y - target_rect.min.y) / period,
+                ),
+            );
+            painter.image(tex.id(), clipped, uv, Color32::WHITE);
         }
     }
 }
@@ -96,34 +126,15 @@ pub fn draw_preview_background(
             painter.rect_filled(rect, 0.0, Color32::from_rgb(0, 0, 255));
         }
         BackgroundMode::DarkCheckerboard | BackgroundMode::LightCheckerboard => {
-            let (c1, c2) = match mode {
-                BackgroundMode::DarkCheckerboard => (
-                    Color32::from_rgb(34, 34, 34),
-                    Color32::from_rgb(46, 46, 46),
-                ),
-                _ => (
-                    Color32::from_rgb(185, 185, 185),
-                    Color32::from_rgb(220, 220, 220),
-                ),
-            };
-            painter.rect_filled(rect, 0.0, c1);
+            let dark = mode == BackgroundMode::DarkCheckerboard;
+            let tex = get_checkerboard_texture(painter.ctx(), dark);
             let step = tile_size.max(4.0);
-            let cols = (rect.width() / step).ceil() as i32;
-            let rows = (rect.height() / step).ceil() as i32;
-            for r in 0..rows {
-                for c in 0..cols {
-                    if (r + c) % 2 == 1 {
-                        let cell = Rect::from_min_size(
-                            Pos2::new(rect.min.x + c as f32 * step, rect.min.y + r as f32 * step),
-                            Vec2::splat(step),
-                        )
-                        .intersect(rect);
-                        if cell.is_positive() {
-                            painter.rect_filled(cell, 0.0, c2);
-                        }
-                    }
-                }
-            }
+            let period = step * 2.0;
+            let uv = Rect::from_min_max(
+                Pos2::ZERO,
+                Pos2::new(rect.width() / period, rect.height() / period),
+            );
+            painter.image(tex.id(), rect, uv, Color32::WHITE);
         }
     }
 }
@@ -802,30 +813,31 @@ pub fn draw_preview_pixels_and_cursor(
 
     if let Some(hover_px) = hover_local_px {
         if brush_size > 1 {
-            let stamp =
-                expand_stamp_points(hover_px, brush_size, SymmetryMode::None, 0.5, 0.5, 1, 1);
-            let segments = compute_pixel_contour_segments(&stamp, Pos2::ZERO, 1.0);
+            let unit_segments = cached_unit_brush_contour(brush_size);
             let stroke_dark = Stroke::new(2.0, Color32::from_rgba_unmultiplied(15, 15, 15, 180));
             let stroke_light = Stroke::new(1.0, Color32::from_rgba_unmultiplied(245, 245, 245, 230));
-            let mapped: Vec<[Pos2; 2]> = segments
-                .into_iter()
-                .map(|[a, b]| {
-                    [
-                        Pos2::new(
-                            map_pixel_x(active_frame_rect, a.x, zoom, flip_h),
-                            active_frame_rect.min.y + a.y * zoom,
-                        ),
-                        Pos2::new(
-                            map_pixel_x(active_frame_rect, b.x, zoom, flip_h),
-                            active_frame_rect.min.y + b.y * zoom,
-                        ),
-                    ]
-                })
-                .collect();
-            for &[p0, p1] in &mapped {
+            let hx = hover_px.0 as f32;
+            let hy = hover_px.1 as f32;
+            for &[a, b] in unit_segments.iter() {
+                let p0 = Pos2::new(
+                    map_pixel_x(active_frame_rect, hx + a.x, zoom, flip_h),
+                    active_frame_rect.min.y + (hy + a.y) * zoom,
+                );
+                let p1 = Pos2::new(
+                    map_pixel_x(active_frame_rect, hx + b.x, zoom, flip_h),
+                    active_frame_rect.min.y + (hy + b.y) * zoom,
+                );
                 painter.line_segment([p0, p1], stroke_dark);
             }
-            for &[p0, p1] in &mapped {
+            for &[a, b] in unit_segments.iter() {
+                let p0 = Pos2::new(
+                    map_pixel_x(active_frame_rect, hx + a.x, zoom, flip_h),
+                    active_frame_rect.min.y + (hy + a.y) * zoom,
+                );
+                let p1 = Pos2::new(
+                    map_pixel_x(active_frame_rect, hx + b.x, zoom, flip_h),
+                    active_frame_rect.min.y + (hy + b.y) * zoom,
+                );
                 painter.line_segment([p0, p1], stroke_light);
             }
         } else {

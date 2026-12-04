@@ -8,6 +8,8 @@ pub const AUTOSAVE_INTERVAL_SEC: f32 = 45.0;
 static AUTOSAVE_GENERATION: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 #[cfg(not(target_arch = "wasm32"))]
 static AUTOSAVE_CLEAR_GEN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+#[cfg(not(target_arch = "wasm32"))]
+static AUTOSAVE_IO_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 #[cfg(target_arch = "wasm32")]
 const WEB_KEY_PNG_B64: &str = "onianvil_autosave_png_b64";
@@ -110,11 +112,15 @@ impl AutosaveService {
         meta: &mut crate::model::metadata::ProjectMetadata,
         active_atlas: &image::RgbaImage,
     ) {
-        if meta.layers.len() > 1 {
+        if IoManager::metadata_needs_raw_layer_embed(meta) {
             let active_idx = meta
                 .active_layer
                 .min(meta.layers.len().saturating_sub(1));
             for (idx, layer) in meta.layers.iter_mut().enumerate() {
+                if layer.is_group {
+                    layer.embedded_base64 = None;
+                    continue;
+                }
                 let src_opt = if idx == active_idx {
                     Some(active_atlas)
                 } else {
@@ -126,6 +132,10 @@ impl AutosaveService {
                             Some(base64::engine::general_purpose::STANDARD.encode(l_png));
                     }
                 }
+            }
+        } else {
+            for layer in &mut meta.layers {
+                layer.embedded_base64 = None;
             }
         }
     }
@@ -144,8 +154,52 @@ impl AutosaveService {
             return false;
         }
 
-        let mut meta_copy = project.metadata.clone();
-        let composited = project.composited_atlas_rgba();
+        let active_idx = project
+            .metadata
+            .active_layer
+            .min(project.metadata.layers.len().saturating_sub(1));
+        let mut meta_copy = crate::model::metadata::ProjectMetadata {
+            format_version: project.metadata.format_version.clone(),
+            project_name: project.metadata.project_name.clone(),
+            frame_width: project.metadata.frame_width,
+            frame_height: project.metadata.frame_height,
+            columns: project.metadata.columns,
+            rows: project.metadata.rows,
+            frame_count: project.metadata.frame_count,
+            target_color_limit: project.metadata.target_color_limit,
+            fps: project.metadata.fps,
+            frames: project.metadata.frames.clone(),
+            layers: project
+                .metadata
+                .layers
+                .iter()
+                .enumerate()
+                .map(|(idx, l)| crate::model::frame::LayerMeta {
+                    name: l.name.clone(),
+                    visible: l.visible,
+                    locked: l.locked,
+                    opacity: l.opacity,
+                    blend_mode: l.blend_mode,
+                    clip_to_below: l.clip_to_below,
+                    is_group: l.is_group,
+                    child_level: l.child_level,
+                    collapsed: l.collapsed,
+                    cel_opacities: l.cel_opacities.clone(),
+                    embedded_base64: None,
+                    layer_rgba: if idx == active_idx || l.is_group {
+                        None
+                    } else {
+                        l.layer_rgba.clone()
+                    },
+                })
+                .collect(),
+            active_layer: project.metadata.active_layer,
+            tags: project.metadata.tags.clone(),
+            palette: project.metadata.palette.clone(),
+            pivot: project.metadata.pivot.clone(),
+            sketch: project.metadata.sketch.clone(),
+            onion_skin: project.metadata.onion_skin.clone(),
+        };
 
         #[cfg(not(target_arch = "wasm32"))]
         {
@@ -164,6 +218,7 @@ impl AutosaveService {
                         {
                             return;
                         }
+                        let composited = Project::composite_from_parts(&meta_copy, &active_atlas);
                         Self::embed_layer_pngs(&mut meta_copy, &active_atlas);
                         let tmp_png = png_path.with_file_name(format!(
                             "autosave_recovery.{generation}.png.tmp"
@@ -176,6 +231,7 @@ impl AutosaveService {
                         let wrote_json = serde_json::to_string(&meta_copy)
                             .is_ok_and(|s| std::fs::write(&tmp_json, s).is_ok());
 
+                        let _io_guard = AUTOSAVE_IO_LOCK.lock().unwrap_or_else(|e| e.into_inner());
                         if AUTOSAVE_GENERATION.load(Ordering::SeqCst) != generation
                             || AUTOSAVE_CLEAR_GEN.load(Ordering::SeqCst) != clear_gen
                             || !wrote_png
@@ -186,14 +242,7 @@ impl AutosaveService {
                             return;
                         }
 
-                        if !Self::commit_recovery_pair(&tmp_png, &png_path, &tmp_json, &json_path) {
-                            return;
-                        }
-
-                        if AUTOSAVE_CLEAR_GEN.load(Ordering::SeqCst) != clear_gen {
-                            let _ = std::fs::remove_file(&png_path);
-                            let _ = std::fs::remove_file(&json_path);
-                        }
+                        let _ = Self::commit_recovery_pair(&tmp_png, &png_path, &tmp_json, &json_path);
                     });
                 return true;
             }
@@ -202,6 +251,7 @@ impl AutosaveService {
 
         #[cfg(target_arch = "wasm32")]
         {
+            let composited = Project::composite_from_parts(&meta_copy, &project.atlas_rgba);
             Self::embed_layer_pngs(&mut meta_copy, &project.atlas_rgba);
             if let Some(store) = storage {
                 if let (Ok(png_bytes), Ok(json_str)) = (
@@ -250,6 +300,7 @@ impl AutosaveService {
         #[cfg(not(target_arch = "wasm32"))]
         {
             let _ = storage;
+            let _io_guard = AUTOSAVE_IO_LOCK.lock().unwrap_or_else(|e| e.into_inner());
             AUTOSAVE_GENERATION.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
             AUTOSAVE_CLEAR_GEN.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
             if let Some((png_path, json_path)) = Self::native_recovery_paths() {

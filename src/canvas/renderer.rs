@@ -5,6 +5,7 @@ use crate::canvas::overlays::{
 };
 use crate::canvas::viewport::{CanvasViewMode, ViewportState};
 use crate::history::command::HistoryStack;
+use crate::model::frame::BlendMode;
 use crate::model::project::Project;
 use crate::model::sketch::{nearest_palette_color, QuickPeekMode, SketchLayerMode};
 use crate::tools::fill::{
@@ -24,6 +25,7 @@ use egui::{
     Vec2,
 };
 use image::{Rgba, RgbaImage};
+use std::collections::HashMap;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AxisLock {
@@ -157,11 +159,23 @@ fn rotate_pixel_offset(rx: i32, ry: i32, cx: f32, cy: f32, angle_rad: f32) -> (i
 fn lerp_rgba(a: [u8; 4], b: [u8; 4], t: f32) -> [u8; 4] {
     let t = t.clamp(0.0, 1.0);
     let inv = 1.0 - t;
+    let aa = a[3] as f32 / 255.0;
+    let ba = b[3] as f32 / 255.0;
+    let out_a = aa * inv + ba * t;
+    if out_a <= 1e-5 {
+        return [0, 0, 0, 0];
+    }
     [
-        (a[0] as f32 * inv + b[0] as f32 * t).round().clamp(0.0, 255.0) as u8,
-        (a[1] as f32 * inv + b[1] as f32 * t).round().clamp(0.0, 255.0) as u8,
-        (a[2] as f32 * inv + b[2] as f32 * t).round().clamp(0.0, 255.0) as u8,
-        (a[3] as f32 * inv + b[3] as f32 * t).round().clamp(0.0, 255.0) as u8,
+        ((a[0] as f32 * aa * inv + b[0] as f32 * ba * t) / out_a)
+            .round()
+            .clamp(0.0, 255.0) as u8,
+        ((a[1] as f32 * aa * inv + b[1] as f32 * ba * t) / out_a)
+            .round()
+            .clamp(0.0, 255.0) as u8,
+        ((a[2] as f32 * aa * inv + b[2] as f32 * ba * t) / out_a)
+            .round()
+            .clamp(0.0, 255.0) as u8,
+        (out_a * 255.0).round().clamp(0.0, 255.0) as u8,
     ]
 }
 
@@ -199,6 +213,10 @@ struct ActiveStroke {
     stroke_angle: f32,
     smudge_carry: Option<[u8; 4]>,
     step_count: u64,
+    pp_active: bool,
+    pp_filtered: Vec<(i32, i32)>,
+    pp_saved_pixels: HashMap<(u32, u32), [u8; 4]>,
+    pp_paint_counts: HashMap<(u32, u32), u32>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -221,7 +239,7 @@ pub enum CurveState {
 #[derive(Default)]
 pub struct CanvasRenderer {
     atlas_texture: Option<TextureHandle>,
-    layer_textures: Vec<TextureHandle>,
+    layer_textures: Vec<Option<TextureHandle>>,
     sketch_texture: Option<TextureHandle>,
     sketch_bilinear: bool,
     active_stroke: Option<ActiveStroke>,
@@ -253,62 +271,7 @@ impl CanvasRenderer {
     }
 
     fn sample_composited_pixel(project: &Project, ax: u32, ay: u32) -> Option<[u8; 4]> {
-        if ax >= project.atlas_rgba.width() || ay >= project.atlas_rgba.height() {
-            return None;
-        }
-        if project.metadata.layers.is_empty() {
-            let p = *project.atlas_rgba.get_pixel(ax, ay);
-            return (p[3] > 0).then_some([p[0], p[1], p[2], p[3]]);
-        }
-        let active_idx = project
-            .metadata
-            .active_layer
-            .min(project.metadata.layers.len().saturating_sub(1));
-        let mut dst_r = 0.0f32;
-        let mut dst_g = 0.0f32;
-        let mut dst_b = 0.0f32;
-        let mut dst_a = 0.0f32;
-        for (l_idx, layer) in project.metadata.layers.iter().enumerate().rev() {
-            if !layer.visible || layer.opacity <= 0.0 {
-                continue;
-            }
-            let src_buf = if l_idx == active_idx {
-                &project.atlas_rgba
-            } else if let Some(ref buf) = layer.layer_rgba {
-                buf
-            } else {
-                continue;
-            };
-            if ax >= src_buf.width() || ay >= src_buf.height() {
-                continue;
-            }
-            let p = *src_buf.get_pixel(ax, ay);
-            if p[3] == 0 {
-                continue;
-            }
-            let sa = (p[3] as f32 / 255.0) * layer.opacity.clamp(0.0, 1.0);
-            let sr = p[0] as f32 / 255.0;
-            let sg = p[1] as f32 / 255.0;
-            let sb = p[2] as f32 / 255.0;
-            let out_a = sa + dst_a * (1.0 - sa);
-            if out_a > 0.0 {
-                dst_r = (sr * sa + dst_r * dst_a * (1.0 - sa)) / out_a;
-                dst_g = (sg * sa + dst_g * dst_a * (1.0 - sa)) / out_a;
-                dst_b = (sb * sa + dst_b * dst_a * (1.0 - sa)) / out_a;
-                dst_a = out_a;
-            }
-        }
-        if dst_a > 0.0 {
-            let a_u8 = (dst_a * 255.0).round().clamp(1.0, 255.0) as u8;
-            Some([
-                (dst_r * 255.0).round().clamp(0.0, 255.0) as u8,
-                (dst_g * 255.0).round().clamp(0.0, 255.0) as u8,
-                (dst_b * 255.0).round().clamp(0.0, 255.0) as u8,
-                a_u8,
-            ])
-        } else {
-            None
-        }
+        project.sample_composited_pixel(ax, ay)
     }
 
     fn sample_eyedropper(
@@ -380,75 +343,161 @@ impl CanvasRenderer {
             || self.layer_textures.len() != project.metadata.layers.len()
         {
             project.ensure_layers_initialized();
-            project.sync_linked_frames(project.active_frame);
-            project.sync_active_layer();
-            let color_image = project.to_color_image();
-            match &mut self.atlas_texture {
-                Some(handle) => {
-                    if handle.size() == color_image.size {
-                        handle.set(color_image, TextureOptions::NEAREST);
-                    } else {
-                        *handle = ctx.load_texture(
-                            "onianvil_atlas_texture",
-                            color_image,
-                            TextureOptions::NEAREST,
-                        );
-                    }
-                }
-                None => {
-                    self.atlas_texture = Some(ctx.load_texture(
-                        "onianvil_atlas_texture",
-                        color_image,
-                        TextureOptions::NEAREST,
-                    ));
-                }
-            }
-
+            let w = project.atlas_rgba.width().max(1) as usize;
+            let h = project.atlas_rgba.height().max(1) as usize;
             let layer_count = project.metadata.layers.len();
-            if self.layer_textures.len() > layer_count {
-                self.layer_textures.truncate(layer_count);
-            }
             let active_idx = project
                 .metadata
                 .active_layer
                 .min(layer_count.saturating_sub(1));
 
-            for (idx, layer) in project.metadata.layers.iter().enumerate() {
-                let l_img = if idx == active_idx {
-                    &project.atlas_rgba
-                } else {
-                    layer.layer_rgba.as_ref().unwrap_or(&project.atlas_rgba)
-                };
-                let l_size = [l_img.width() as usize, l_img.height() as usize];
-                if idx < self.layer_textures.len() {
-                    if idx == active_idx
-                        || project.layers_dirty
-                        || self.layer_textures[idx].size() != l_size
-                    {
-                        let l_color = egui::ColorImage::from_rgba_unmultiplied(l_size, l_img.as_raw());
-                        if self.layer_textures[idx].size() == l_size {
-                            self.layer_textures[idx].set(l_color, TextureOptions::NEAREST);
-                        } else {
-                            self.layer_textures[idx] = ctx.load_texture(
-                                format!("onianvil_layer_texture_{}", idx),
-                                l_color,
+            let partial_frame = project.partial_dirty_frame.filter(|&f| {
+                project.canvas_dirty
+                    && !project.layers_dirty
+                    && self.atlas_texture.as_ref().is_some_and(|tex| tex.size() == [w, h])
+                    && self.layer_textures.len() == layer_count
+                    && !project.has_linked_dependents(f)
+            });
+
+            if let Some(f_idx) = partial_frame {
+                let (ox, oy) = project.metadata.frame_origin(f_idx);
+                let fw = project.metadata.frame_width.max(1);
+                let fh = project.metadata.frame_height.max(1);
+                if ox + fw <= w as u32
+                    && oy + fh <= h as u32
+                    && project.sync_active_layer_frame(f_idx)
+                {
+                    let sub_color = project.composite_frame_color_image(f_idx);
+                    if let Some(handle) = &mut self.atlas_texture {
+                        handle.set_partial(
+                            [ox as usize, oy as usize],
+                            sub_color,
+                            TextureOptions::NEAREST,
+                        );
+                    }
+                    if let Some(Some(l_tex)) = self.layer_textures.get_mut(active_idx) {
+                        if l_tex.size() == [w, h] {
+                            let src_raw = project.atlas_rgba.as_raw();
+                            let src_stride = w * 4;
+                            let dst_stride = (fw as usize) * 4;
+                            let x_off = (ox as usize) * 4;
+                            let mut l_buf = vec![0u8; (fw as usize) * (fh as usize) * 4];
+                            for row in 0..fh as usize {
+                                let s0 = (oy as usize + row) * src_stride + x_off;
+                                let d0 = row * dst_stride;
+                                l_buf[d0..d0 + dst_stride]
+                                    .copy_from_slice(&src_raw[s0..s0 + dst_stride]);
+                            }
+                            let l_sub = egui::ColorImage::from_rgba_unmultiplied(
+                                [fw as usize, fh as usize],
+                                &l_buf,
+                            );
+                            l_tex.set_partial(
+                                [ox as usize, oy as usize],
+                                l_sub,
                                 TextureOptions::NEAREST,
                             );
                         }
                     }
-                } else {
-                    let l_color = egui::ColorImage::from_rgba_unmultiplied(l_size, l_img.as_raw());
-                    let handle = ctx.load_texture(
-                        format!("onianvil_layer_texture_{}", idx),
-                        l_color,
-                        TextureOptions::NEAREST,
-                    );
-                    self.layer_textures.push(handle);
+                    project.canvas_dirty = false;
+                    project.partial_dirty_frame = None;
                 }
             }
 
-            project.canvas_dirty = false;
-            project.layers_dirty = false;
+            if project.canvas_dirty
+                || project.layers_dirty
+                || self.atlas_texture.is_none()
+                || self.layer_textures.len() != layer_count
+            {
+                project.sync_linked_frames(project.active_frame);
+                project.sync_active_layer();
+                let color_image = project.to_color_image();
+                match &mut self.atlas_texture {
+                    Some(handle) => {
+                        if handle.size() == color_image.size {
+                            handle.set(color_image, TextureOptions::NEAREST);
+                        } else {
+                            *handle = ctx.load_texture(
+                                "onianvil_atlas_texture",
+                                color_image,
+                                TextureOptions::NEAREST,
+                            );
+                        }
+                    }
+                    None => {
+                        self.atlas_texture = Some(ctx.load_texture(
+                            "onianvil_atlas_texture",
+                            color_image,
+                            TextureOptions::NEAREST,
+                        ));
+                    }
+                }
+
+                if self.layer_textures.len() > layer_count {
+                    self.layer_textures.truncate(layer_count);
+                }
+
+                for (idx, layer) in project.metadata.layers.iter().enumerate() {
+                    let single_fast = layer_count == 1
+                        && !layer.is_group
+                        && !layer.clip_to_below
+                        && layer.visible
+                        && (layer.opacity - 1.0).abs() < 1e-4
+                        && layer.blend_mode == BlendMode::Normal
+                        && !layer.has_custom_cel_opacities();
+                    if layer.is_group || single_fast {
+                        if idx < self.layer_textures.len() {
+                            self.layer_textures[idx] = None;
+                        } else {
+                            self.layer_textures.push(None);
+                        }
+                        continue;
+                    }
+
+                    let l_img = if idx == active_idx {
+                        &project.atlas_rgba
+                    } else {
+                        layer.layer_rgba.as_ref().unwrap_or(&project.atlas_rgba)
+                    };
+                    let l_size = [l_img.width() as usize, l_img.height() as usize];
+                    if idx < self.layer_textures.len() {
+                        let needs_upload = idx == active_idx
+                            || project.layers_dirty
+                            || self.layer_textures[idx]
+                                .as_ref()
+                                .is_none_or(|t| t.size() != l_size);
+                        if needs_upload {
+                            let l_color =
+                                egui::ColorImage::from_rgba_unmultiplied(l_size, l_img.as_raw());
+                            match &mut self.layer_textures[idx] {
+                                Some(handle) if handle.size() == l_size => {
+                                    handle.set(l_color, TextureOptions::NEAREST);
+                                }
+                                slot => {
+                                    *slot = Some(ctx.load_texture(
+                                        format!("onianvil_layer_texture_{}", idx),
+                                        l_color,
+                                        TextureOptions::NEAREST,
+                                    ));
+                                }
+                            }
+                        }
+                    } else {
+                        let l_color =
+                            egui::ColorImage::from_rgba_unmultiplied(l_size, l_img.as_raw());
+                        let handle = ctx.load_texture(
+                            format!("onianvil_layer_texture_{}", idx),
+                            l_color,
+                            TextureOptions::NEAREST,
+                        );
+                        self.layer_textures.push(Some(handle));
+                    }
+                }
+
+                project.canvas_dirty = false;
+                project.partial_dirty_frame = None;
+                project.layers_dirty = false;
+            }
         }
 
         let want_bilinear = project.metadata.sketch.bilinear_filter;
@@ -484,7 +533,7 @@ impl CanvasRenderer {
     }
 
     pub fn layer_texture(&self, layer_index: usize) -> Option<&TextureHandle> {
-        self.layer_textures.get(layer_index)
+        self.layer_textures.get(layer_index).and_then(|o| o.as_ref())
     }
 
     pub fn frame_uv(project: &Project, frame_index: usize) -> Rect {
@@ -516,6 +565,7 @@ impl CanvasRenderer {
         active_frame_rect: Rect,
         project: &Project,
         zoom: f32,
+        flip_view_h: bool,
         opacity_override: Option<f32>,
     ) {
         let (sketch_tex, sketch_img) = match (&self.sketch_texture, &project.sketch_rgba) {
@@ -537,10 +587,12 @@ impl CanvasRenderer {
             sketch_img.height(),
         );
 
+        let fw_f = project.metadata.frame_width as f32;
         let mut screen_pts = [Pos2::ZERO; 4];
         for (i, (fx, fy)) in quad_f.iter().copied().enumerate() {
+            let draw_x = if flip_view_h { fw_f - fx } else { fx };
             screen_pts[i] = Pos2::new(
-                active_frame_rect.min.x + fx * zoom,
+                active_frame_rect.min.x + draw_x * zoom,
                 active_frame_rect.min.y + fy * zoom,
             );
         }
@@ -707,6 +759,132 @@ impl CanvasRenderer {
     }
 
     #[allow(clippy::too_many_arguments)]
+    fn pp_update_point_tracking(
+        atlas_rgba: &mut RgbaImage,
+        project_meta: &crate::model::metadata::ProjectMetadata,
+        viewport: &ViewportState,
+        tools: &ToolSettings,
+        target_frame: usize,
+        pt: (i32, i32),
+        saved_pixels: &mut HashMap<(u32, u32), [u8; 4]>,
+        paint_counts: &mut HashMap<(u32, u32), u32>,
+        revert: bool,
+    ) {
+        let fw = project_meta.frame_width.max(1);
+        let fh = project_meta.frame_height.max(1);
+        let aw = atlas_rgba.width();
+        let ah = atlas_rgba.height();
+        let stamped = expand_stamp_points(
+            pt,
+            1,
+            tools.symmetry,
+            viewport.symmetry_norm_x,
+            viewport.symmetry_norm_y,
+            fw,
+            fh,
+        );
+        let frame_end = if tools.batch_mode {
+            project_meta.frame_count.max(1) as usize
+        } else {
+            target_frame + 1
+        };
+        let frame_start = if tools.batch_mode { 0 } else { target_frame };
+        for f_idx in frame_start..frame_end {
+            let (ox, oy) = project_meta.frame_origin(f_idx);
+            for &(sx, sy) in &stamped {
+                if sx >= 0 && sy >= 0 && (sx as u32) < fw && (sy as u32) < fh {
+                    let ax = ox + sx as u32;
+                    let ay = oy + sy as u32;
+                    if ax < aw && ay < ah {
+                        if revert {
+                            if let Some(cnt) = paint_counts.get_mut(&(ax, ay)) {
+                                *cnt = cnt.saturating_sub(1);
+                                if *cnt == 0 {
+                                    paint_counts.remove(&(ax, ay));
+                                    if let Some(&orig) = saved_pixels.get(&(ax, ay)) {
+                                        atlas_rgba.put_pixel(ax, ay, Rgba(orig));
+                                    }
+                                }
+                            }
+                        } else {
+                            saved_pixels
+                                .entry((ax, ay))
+                                .or_insert_with(|| atlas_rgba.get_pixel(ax, ay).0);
+                            *paint_counts.entry((ax, ay)).or_insert(0) += 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn apply_pixel_perfect_step(
+        atlas_rgba: &mut RgbaImage,
+        project_meta: &crate::model::metadata::ProjectMetadata,
+        selection: &SelectionMask,
+        viewport: &ViewportState,
+        tools: &ToolSettings,
+        tool: ToolKind,
+        button: PointerButton,
+        target_frame: usize,
+        pt: (i32, i32),
+        pp_filtered: &mut Vec<(i32, i32)>,
+        saved_pixels: &mut HashMap<(u32, u32), [u8; 4]>,
+        paint_counts: &mut HashMap<(u32, u32), u32>,
+    ) {
+        if pp_filtered.last().copied() == Some(pt) {
+            return;
+        }
+        if pp_filtered.len() >= 2 {
+            let len = pp_filtered.len();
+            let prev = pp_filtered[len - 2];
+            let curr = pp_filtered[len - 1];
+            let d_prev = (curr.0 - prev.0).abs() + (curr.1 - prev.1).abs();
+            let d_next = (pt.0 - curr.0).abs() + (pt.1 - curr.1).abs();
+            let diag_x = (pt.0 - prev.0).abs();
+            let diag_y = (pt.1 - prev.1).abs();
+            if d_prev == 1 && d_next == 1 && diag_x == 1 && diag_y == 1 {
+                pp_filtered.pop();
+                Self::pp_update_point_tracking(
+                    atlas_rgba,
+                    project_meta,
+                    viewport,
+                    tools,
+                    target_frame,
+                    curr,
+                    saved_pixels,
+                    paint_counts,
+                    true,
+                );
+            }
+        }
+        pp_filtered.push(pt);
+        Self::pp_update_point_tracking(
+            atlas_rgba,
+            project_meta,
+            viewport,
+            tools,
+            target_frame,
+            pt,
+            saved_pixels,
+            paint_counts,
+            false,
+        );
+        Self::apply_point_stamp(
+            atlas_rgba,
+            project_meta,
+            selection,
+            viewport,
+            tools,
+            tool,
+            button,
+            target_frame,
+            pt,
+        );
+    }
+
+    #[allow(clippy::too_many_arguments)]
     fn apply_point_stamp(
         atlas_rgba: &mut RgbaImage,
         project_meta: &crate::model::metadata::ProjectMetadata,
@@ -745,7 +923,7 @@ impl CanvasRenderer {
         target_frame: usize,
         center_local: (i32, i32),
         dynamics: StampDynamics,
-        mut smudge_carry: Option<&mut Option<[u8; 4]>>,
+        smudge_carry: Option<&mut Option<[u8; 4]>>,
     ) {
         let fw = project_meta.frame_width.max(1);
         let fh = project_meta.frame_height.max(1);
@@ -925,6 +1103,19 @@ impl CanvasRenderer {
                 .clamp(1.0, 255.0) as u8;
         }
 
+        let smudge_prev_carry = smudge_carry.as_deref().copied().flatten();
+        let smudge_center_before = if tool == ToolKind::Smudge {
+            map_wrap_and_bounds(center_local.0, center_local.1).and_then(|(clx, cly)| {
+                let (cox, coy) = project_meta.frame_origin(target_frame);
+                let cax = cox + clx as u32;
+                let cay = coy + cly as u32;
+                (cax < atlas_rgba.width() && cay < atlas_rgba.height())
+                    .then(|| atlas_rgba.get_pixel(cax, cay).0)
+            })
+        } else {
+            None
+        };
+
         for f_idx in frames_to_edit {
             let (ox, oy) = project_meta.frame_origin(f_idx);
             for &(raw_lx, raw_ly) in &stamped {
@@ -957,14 +1148,9 @@ impl CanvasRenderer {
                     let strength =
                         (tools.smudge_strength.clamp(0.05, 0.95) * dynamics.alpha_scale)
                             .clamp(0.02, 0.98);
-                    if let Some(carry_opt) = smudge_carry.as_deref_mut() {
-                        if let Some(carry) = *carry_opt {
-                            let blended = lerp_rgba(existing.0, carry, strength);
-                            atlas_rgba.put_pixel(ax, ay, Rgba(blended));
-                            *carry_opt = Some(lerp_rgba(carry, existing.0, 0.25));
-                        } else {
-                            *carry_opt = Some(existing.0);
-                        }
+                    if let Some(carry) = smudge_prev_carry {
+                        let blended = lerp_rgba(existing.0, carry, strength);
+                        atlas_rgba.put_pixel(ax, ay, Rgba(blended));
                     }
                 } else if tool == ToolKind::Shading {
                     if existing[3] == 0 {
@@ -997,6 +1183,14 @@ impl CanvasRenderer {
                 } else {
                     atlas_rgba.put_pixel(ax, ay, Rgba(base_draw_color));
                 }
+            }
+        }
+        if tool == ToolKind::Smudge {
+            if let (Some(carry_opt), Some(center_px)) = (smudge_carry, smudge_center_before) {
+                *carry_opt = Some(match *carry_opt {
+                    Some(carry) => lerp_rgba(carry, center_px, 0.25),
+                    None => center_px,
+                });
             }
         }
     }
@@ -1274,6 +1468,19 @@ impl CanvasRenderer {
                 let on_left_ruler = pos.x >= avail_rect.min.x
                     && pos.x <= avail_rect.min.x + RULER_STRIP
                     && pos.y > avail_rect.min.y + RULER_STRIP;
+                let on_ruler_corner = pos.x >= avail_rect.min.x
+                    && pos.x <= avail_rect.min.x + RULER_STRIP
+                    && pos.y >= avail_rect.min.y
+                    && pos.y <= avail_rect.min.y + RULER_STRIP;
+                if on_ruler_corner
+                    && (ui.input(|i| {
+                        i.pointer.button_pressed(PointerButton::Primary)
+                            || i.pointer.button_pressed(PointerButton::Secondary)
+                            || i.pointer.button_down(PointerButton::Primary)
+                    }))
+                {
+                    consumed_by_ruler = true;
+                }
 
                 let hit_x = if on_top_ruler {
                     viewport
@@ -1569,6 +1776,10 @@ impl CanvasRenderer {
                                     stroke_angle: 0.0,
                                     smudge_carry: None,
                                     step_count: 0,
+                                    pp_active: false,
+                                    pp_filtered: Vec::new(),
+                                    pp_saved_pixels: HashMap::new(),
+                                    pp_paint_counts: HashMap::new(),
                                 });
                             }
                             ToolKind::FloodFill => {
@@ -1674,6 +1885,10 @@ impl CanvasRenderer {
                                     stroke_angle: 0.0,
                                     smudge_carry: None,
                                     step_count: 0,
+                                    pp_active: false,
+                                    pp_filtered: Vec::new(),
+                                    pp_saved_pixels: HashMap::new(),
+                                    pp_paint_counts: HashMap::new(),
                                 });
                             }
                             ToolKind::Curve => {}
@@ -1710,6 +1925,12 @@ impl CanvasRenderer {
 
                                     let mut floating_pixels = Vec::new();
                                     let mut lifted_bg = None;
+                                    let mut pp_active = false;
+                                    let mut pp_filtered = Vec::new();
+                                    let mut pp_saved_pixels: HashMap<(u32, u32), [u8; 4]> =
+                                        HashMap::new();
+                                    let mut pp_paint_counts: HashMap<(u32, u32), u32> =
+                                        HashMap::new();
                                     let initial_smudge_carry = if moving_sel {
                                         history.push(project.current_snapshot());
                                         let (ox, oy) = project.metadata.frame_origin(f_idx);
@@ -1771,6 +1992,36 @@ impl CanvasRenderer {
                                         } else {
                                             None
                                         };
+                                        let wrap_x_press = viewport.view_mode == CanvasViewMode::Frame
+                                            && viewport.tiled_preview.is_tiled_x();
+                                        let wrap_y_press = viewport.view_mode == CanvasViewMode::Frame
+                                            && viewport.tiled_preview.is_tiled_y();
+                                        let eff_size_press = eff_size
+                                            .unwrap_or_else(|| effective_tool.effective_brush_size(tools.brush_size));
+                                        pp_active = matches!(
+                                            effective_tool,
+                                            ToolKind::Pencil | ToolKind::Eraser
+                                        ) && !wrap_x_press
+                                            && !wrap_y_press
+                                            && !tools.pressure_opacity
+                                            && tools.is_pixel_perfect_for(effective_tool)
+                                            && eff_size_press == 1
+                                            && !(effective_tool == ToolKind::Pencil
+                                                && tools.custom_brush.is_some());
+                                        if pp_active {
+                                            Self::pp_update_point_tracking(
+                                                &mut project.atlas_rgba,
+                                                &project.metadata,
+                                                viewport,
+                                                tools,
+                                                f_idx,
+                                                (lx, ly),
+                                                &mut pp_saved_pixels,
+                                                &mut pp_paint_counts,
+                                                false,
+                                            );
+                                            pp_filtered.push((lx, ly));
+                                        }
                                         let dyn_params = StampDynamics {
                                             stroke_angle: 0.0,
                                             eff_brush_size: eff_size,
@@ -1790,21 +2041,17 @@ impl CanvasRenderer {
                                             dyn_params,
                                             Some(&mut initial_smudge_carry),
                                         );
-                                        project.canvas_dirty = true;
+                                        if tools.batch_mode {
+                                            project.canvas_dirty = true;
+                                            project.partial_dirty_frame = None;
+                                        } else {
+                                            project.mark_frame_dirty(f_idx);
+                                        }
                                         project.has_unsaved_changes = true;
                                         initial_smudge_carry
                                     } else {
                                         None
                                     };
-                                    let needs_base_atlas = matches!(
-                                        effective_tool,
-                                        ToolKind::Pencil | ToolKind::Eraser
-                                    ) && !moving_sel
-                                        && tools.is_pixel_perfect_for(effective_tool)
-                                        && effective_tool.effective_brush_size(tools.brush_size)
-                                            == 1
-                                        && !(effective_tool == ToolKind::Pencil
-                                            && tools.custom_brush.is_some());
                                     let needs_base_selection = is_sel_tool;
                                     let stroke_carry = initial_smudge_carry;
                                     self.active_stroke = Some(ActiveStroke {
@@ -1814,13 +2061,7 @@ impl CanvasRenderer {
                                         start_local: (lx, ly),
                                         last_local: (lx, ly),
                                         raw_points: vec![(lx, ly)],
-                                        base_atlas: if let Some(bg) = lifted_bg {
-                                            bg
-                                        } else if needs_base_atlas {
-                                            project.atlas_rgba.clone()
-                                        } else {
-                                            RgbaImage::new(1, 1)
-                                        },
+                                        base_atlas: lifted_bg.unwrap_or_else(|| RgbaImage::new(1, 1)),
                                         moving_selection: moving_sel,
                                         base_selection: if needs_base_selection {
                                             self.selection.clone()
@@ -1839,6 +2080,10 @@ impl CanvasRenderer {
                                         stroke_angle: 0.0,
                                         smudge_carry: stroke_carry,
                                         step_count: 1,
+                                        pp_active,
+                                        pp_filtered,
+                                        pp_saved_pixels,
+                                        pp_paint_counts,
                                     });
                                 }
                             }
@@ -1886,7 +2131,18 @@ impl CanvasRenderer {
                         };
                         let (mut raw_lx, mut raw_ly) = match viewport.view_mode {
                             CanvasViewMode::Frame => {
-                                if viewport.tiled_preview.is_any() && stroke.tool != ToolKind::PivotPoint
+                                if viewport.tiled_preview.is_any()
+                                    && !stroke.moving_selection
+                                    && matches!(
+                                        stroke.tool,
+                                        ToolKind::Pencil
+                                            | ToolKind::Eraser
+                                            | ToolKind::DitherBrush
+                                            | ToolKind::Shading
+                                            | ToolKind::Spray
+                                            | ToolKind::Smudge
+                                            | ToolKind::Scatter
+                                    )
                                 {
                                     let nx = if viewport.tiled_preview.is_tiled_x() {
                                         cx.rem_euclid(fw)
@@ -2052,7 +2308,8 @@ impl CanvasRenderer {
                                         } else {
                                             1.0
                                         };
-                                        let use_pixel_perfect = !wrap_x
+                                        let use_pixel_perfect = stroke.pp_active
+                                            && !wrap_x
                                             && !wrap_y
                                             && tools.is_pixel_perfect_for(stroke.tool)
                                             && eff_size_val == 1
@@ -2065,63 +2322,8 @@ impl CanvasRenderer {
                                             );
 
                                         if use_pixel_perfect {
-                                            for pt in seg {
-                                                if stroke.raw_points.last().copied() != Some(pt) {
-                                                    stroke.raw_points.push(pt);
-                                                }
-                                            }
-                                            let fw = project.metadata.frame_width;
-                                            let fh = project.metadata.frame_height;
-                                            let frames_to_revert: Vec<usize> = if tools.batch_mode {
-                                                (0..project.metadata.frame_count as usize).collect()
-                                            } else {
-                                                vec![stroke.frame_index]
-                                            };
-
-                                            // Revert previously touched pixels (including symmetry and batch frames) from base_atlas
-                                            for &pt in &stroke.raw_points {
-                                                let stamped = expand_stamp_points(
-                                                    pt,
-                                                    1,
-                                                    tools.symmetry,
-                                                    viewport.symmetry_norm_x,
-                                                    viewport.symmetry_norm_y,
-                                                    fw,
-                                                    fh,
-                                                );
-                                                for &f_idx in &frames_to_revert {
-                                                    let (ox, oy) =
-                                                        project.metadata.frame_origin(f_idx);
-                                                    for &(sx, sy) in &stamped {
-                                                        if sx >= 0
-                                                            && sy >= 0
-                                                            && (sx as u32) < fw
-                                                            && (sy as u32) < fh
-                                                        {
-                                                            let ax = ox + sx as u32;
-                                                            let ay = oy + sy as u32;
-                                                            if ax < project.atlas_rgba.width()
-                                                                && ay < project.atlas_rgba.height()
-                                                                && ax < stroke.base_atlas.width()
-                                                                && ay < stroke.base_atlas.height()
-                                                            {
-                                                                project.atlas_rgba.put_pixel(
-                                                                    ax,
-                                                                    ay,
-                                                                    *stroke
-                                                                        .base_atlas
-                                                                        .get_pixel(ax, ay),
-                                                                );
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-
-                                            let filtered =
-                                                filter_pixel_perfect(&stroke.raw_points);
-                                            for pt in filtered {
-                                                Self::apply_point_stamp(
+                                            for pt in seg.into_iter().skip(1) {
+                                                Self::apply_pixel_perfect_step(
                                                     &mut project.atlas_rgba,
                                                     &project.metadata,
                                                     &self.selection,
@@ -2131,10 +2333,14 @@ impl CanvasRenderer {
                                                     btn,
                                                     stroke.frame_index,
                                                     pt,
+                                                    &mut stroke.pp_filtered,
+                                                    &mut stroke.pp_saved_pixels,
+                                                    &mut stroke.pp_paint_counts,
                                                 );
                                             }
                                         } else {
-                                            for pt in seg {
+                                            stroke.pp_active = false;
+                                            for pt in seg.into_iter().skip(1) {
                                                 stroke.step_count = stroke.step_count.wrapping_add(1);
                                                 let dyn_params = StampDynamics {
                                                     stroke_angle: stroke.stroke_angle,
@@ -2157,7 +2363,12 @@ impl CanvasRenderer {
                                                 );
                                             }
                                         }
-                                        project.canvas_dirty = true;
+                                        if tools.batch_mode {
+                                            project.canvas_dirty = true;
+                                            project.partial_dirty_frame = None;
+                                        } else {
+                                            project.mark_frame_dirty(stroke.frame_index);
+                                        }
                                         project.has_unsaved_changes = true;
                                     }
                                     ToolKind::RectSelect => {
@@ -2473,7 +2684,14 @@ impl CanvasRenderer {
         if project.metadata.sketch.visible
             && project.metadata.sketch.layer_mode == SketchLayerMode::Underlay
         {
-            self.draw_sketch_mesh(&painter, active_frame_rect, project, viewport.zoom, None);
+            self.draw_sketch_mesh(
+                &painter,
+                active_frame_rect,
+                project,
+                viewport.zoom,
+                viewport.flip_view_h,
+                None,
+            );
         }
 
         // Layer 3: Multi-Frame Onion Skinning
@@ -2525,7 +2743,14 @@ impl CanvasRenderer {
         if project.metadata.sketch.visible
             && project.metadata.sketch.layer_mode == SketchLayerMode::Overlay
         {
-            self.draw_sketch_mesh(&painter, active_frame_rect, project, viewport.zoom, None);
+            self.draw_sketch_mesh(
+                &painter,
+                active_frame_rect,
+                project,
+                viewport.zoom,
+                viewport.flip_view_h,
+                None,
+            );
         }
 
         // Layer 6b: Spacebar Quick Peek (PreviousFrame / SketchOverlay / Both)
@@ -2566,6 +2791,7 @@ impl CanvasRenderer {
                     active_frame_rect,
                     project,
                     viewport.zoom,
+                    viewport.flip_view_h,
                     Some(peek_opacity),
                 );
             }
@@ -3168,5 +3394,109 @@ mod tests {
                 assert_eq!(atlas.get_pixel(x, y).0[3], 0);
             }
         }
+    }
+
+    #[test]
+    fn test_smudge_premultiplied_lerp_no_dark_halo_and_uniform_dab() {
+        let blended = lerp_rgba([255, 100, 0, 255], [0, 0, 0, 0], 0.5);
+        assert_eq!(blended[0], 255);
+        assert_eq!(blended[1], 100);
+        assert_eq!(blended[2], 0);
+        assert!((blended[3] as i32 - 128).abs() <= 1);
+
+        let meta = ProjectMetadata::new_config("smudge".to_string(), 16, 16, 1, 1, None);
+        let selection = SelectionMask::default();
+        let viewport = ViewportState::default();
+        let mut atlas = RgbaImage::new(16, 16);
+        let tools = ToolSettings {
+            brush_size: 4,
+            smudge_strength: 0.8,
+            ..Default::default()
+        };
+        let mut carry = Some([200, 100, 50, 255]);
+        CanvasRenderer::apply_point_stamp_dynamic(
+            &mut atlas,
+            &meta,
+            &selection,
+            &viewport,
+            &tools,
+            ToolKind::Smudge,
+            PointerButton::Primary,
+            0,
+            (8, 8),
+            StampDynamics::default(),
+            Some(&mut carry),
+        );
+        // Every pixel inside the 4px dab receives uniform carry blend instead of decaying to 0 across scanlines
+        assert_eq!(atlas.get_pixel(8, 8).0, atlas.get_pixel(7, 8).0);
+        assert!(atlas.get_pixel(7, 8).0[3] > 180);
+    }
+
+    #[test]
+    fn test_incremental_pixel_perfect_matches_batch_and_self_crossing() {
+        use crate::tools::stroke::filter_pixel_perfect;
+
+        let meta = ProjectMetadata::new_config("pp".to_string(), 8, 8, 1, 1, None);
+        let selection = SelectionMask::default();
+        let viewport = ViewportState::default();
+        let tools = ToolSettings {
+            brush_size: 1,
+            pixel_perfect: true,
+            fg_color: [255, 40, 20, 255],
+            ..Default::default()
+        };
+        let pts = vec![
+            (1, 1),
+            (2, 1), // L-corner with (2, 2)
+            (2, 2),
+            (3, 2), // L-corner with (3, 3)
+            (3, 3),
+            (2, 2), // Crosses back over (2, 2)
+            (2, 1), // Crosses over reverted (2, 1)
+            (1, 1), // Crosses back over (1, 1)
+            (1, 2), // L-corner with (2, 2)? (2,1)->(1,1)->(1,2): yes!
+            (2, 2),
+        ];
+
+        // Incremental stroke
+        let mut inc_atlas = RgbaImage::from_pixel(8, 8, Rgba([10, 20, 30, 255]));
+        let mut pp_filtered = Vec::new();
+        let mut saved = HashMap::new();
+        let mut counts = HashMap::new();
+        for &pt in &pts {
+            CanvasRenderer::apply_pixel_perfect_step(
+                &mut inc_atlas,
+                &meta,
+                &selection,
+                &viewport,
+                &tools,
+                ToolKind::Pencil,
+                PointerButton::Primary,
+                0,
+                pt,
+                &mut pp_filtered,
+                &mut saved,
+                &mut counts,
+            );
+        }
+
+        // Batch stroke
+        let batch_filtered = filter_pixel_perfect(&pts);
+        assert_eq!(pp_filtered, batch_filtered);
+        let mut batch_atlas = RgbaImage::from_pixel(8, 8, Rgba([10, 20, 30, 255]));
+        for &pt in &batch_filtered {
+            CanvasRenderer::apply_point_stamp(
+                &mut batch_atlas,
+                &meta,
+                &selection,
+                &viewport,
+                &tools,
+                ToolKind::Pencil,
+                PointerButton::Primary,
+                0,
+                pt,
+            );
+        }
+        assert_eq!(inc_atlas.as_raw(), batch_atlas.as_raw());
     }
 }

@@ -316,8 +316,11 @@ pub fn render_fire_step(
     origin_override: Option<[f32; 2]>,
     cfg: &FireGenConfig,
 ) -> RgbaImage {
-    let w = base.width().max(1);
-    let h = base.height().max(1);
+    if base.width() == 0 || base.height() == 0 {
+        return RgbaImage::new(0, 0);
+    }
+    let w = base.width();
+    let h = base.height();
     let count = count.max(1);
     let t_loop = (k % count) as f32 / count as f32;
 
@@ -545,15 +548,26 @@ pub fn render_fire_step(
                         frame.put_pixel(x, y, fp);
                     } else {
                         let sa = fp[3] as f32 / 255.0;
+                        let da = bp[3] as f32 / 255.0;
+                        let out_a = sa + da * (1.0 - sa);
+                        if out_a <= 1e-5 {
+                            continue;
+                        }
                         let inv = 1.0 - sa;
                         frame.put_pixel(
                             x,
                             y,
                             Rgba([
-                                (fp[0] as f32 * sa + bp[0] as f32 * inv).round() as u8,
-                                (fp[1] as f32 * sa + bp[1] as f32 * inv).round() as u8,
-                                (fp[2] as f32 * sa + bp[2] as f32 * inv).round() as u8,
-                                bp[3].max(fp[3]),
+                                ((fp[0] as f32 * sa + bp[0] as f32 * da * inv) / out_a)
+                                    .round()
+                                    .clamp(0.0, 255.0) as u8,
+                                ((fp[1] as f32 * sa + bp[1] as f32 * da * inv) / out_a)
+                                    .round()
+                                    .clamp(0.0, 255.0) as u8,
+                                ((fp[2] as f32 * sa + bp[2] as f32 * da * inv) / out_a)
+                                    .round()
+                                    .clamp(0.0, 255.0) as u8,
+                                (out_a * 255.0).round().clamp(1.0, 255.0) as u8,
                             ]),
                         );
                     }
@@ -741,5 +755,12 @@ mod tests {
             }
         }
         assert!(opaque_count > 0);
+    }
+
+    #[test]
+    fn test_fire_gen_zero_dims_does_not_panic() {
+        let empty = RgbaImage::new(0, 0);
+        let out = render_fire_step(&empty, 0, 4, None, &FireGenConfig::default());
+        assert_eq!(out.dimensions(), (0, 0));
     }
 }

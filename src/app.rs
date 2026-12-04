@@ -436,6 +436,37 @@ impl OniAnvilApp {
             self.documents.remove(idx);
             if self.documents.is_empty() {
                 self.active_doc_idx = 0;
+                self.regrid_modal.open = false;
+                self.inbetween_modal.open = false;
+                self.resize9_modal.open = false;
+                self.export_png_modal.open = false;
+                self.export_gif_modal.open = false;
+                self.replace_color_modal.open = false;
+                self.replace_color_modal.picking = None;
+                self.color_adjust_modal.open = false;
+                self.modify_selection_modal.open = false;
+                self.outline_fx_modal.open = false;
+                self.convolution_modal.open = false;
+                self.pixel_filters_modal.open = false;
+                self.remap_palette_modal.open = false;
+                self.extract_palette_modal.close();
+                self.bake_sketch_modal.open = false;
+                self.rotate_modal.open = false;
+                self.pack_atlas_modal.open = false;
+                self.batch_export_modal.open = false;
+                self.command_palette.open = false;
+                self.history_modal.open = false;
+                self.offset_wrap_modal.open = false;
+                self.fullscreen_preview_modal.open = false;
+                self.proc_anim_modal.open = false;
+                self.slash_arc_modal.open = false;
+                self.fire_gen_modal.open = false;
+                self.nine_slice_modal.open = false;
+                self.pending_delete_frame = None;
+                self.pending_delete_layer = None;
+                self.pending_delete_skin = None;
+                self.pending_delete_pivot_point = None;
+                self.pending_delete_tag = None;
             } else if self.active_doc_idx >= self.documents.len() {
                 self.active_doc_idx = self.documents.len() - 1;
             } else if self.active_doc_idx > idx {
@@ -784,36 +815,8 @@ impl OniAnvilApp {
                 return;
             }
             let snap = doc.current_snapshot();
-            let final_frames = if append_after_current {
-                let count = doc.project.metadata.frame_count.max(1) as usize;
-                let fw = doc.project.metadata.frame_width.max(1);
-                let fh = doc.project.metadata.frame_height.max(1);
-                let mut existing = Vec::with_capacity(count);
-                for f_idx in 0..count {
-                    let (ox, oy) = doc.project.metadata.frame_origin(f_idx);
-                    let mut frame = image::RgbaImage::new(fw, fh);
-                    for y in 0..fh {
-                        for x in 0..fw {
-                            let ax = ox + x;
-                            let ay = oy + y;
-                            if ax < doc.project.atlas_rgba.width() && ay < doc.project.atlas_rgba.height() {
-                                frame.put_pixel(x, y, *doc.project.atlas_rgba.get_pixel(ax, ay));
-                            }
-                        }
-                    }
-                    existing.push(frame);
-                }
-                let insert_at = (doc.project.active_frame + 1).min(existing.len());
-                existing.splice(insert_at..insert_at, generated);
-                existing
-            } else {
-                generated
-            };
-            doc.project.rebuild_atlas_from_frames(&final_frames);
+            doc.project.splice_generated_frames(generated, append_after_current);
             doc.history.push(snap);
-            doc.project.has_unsaved_changes = true;
-            doc.project.canvas_dirty = true;
-            doc.project.layers_dirty = true;
             self.status_key = "app.status.filter_applied";
         }
     }
@@ -828,66 +831,9 @@ impl OniAnvilApp {
         }
         if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
             let snap = doc.current_snapshot();
-            let prev_count = doc.project.metadata.frame_count.max(1) as usize;
-            let fw = doc.project.metadata.frame_width.max(1);
-            let fh = doc.project.metadata.frame_height.max(1);
-            let target_count = generated.len();
-
-            doc.project.ensure_layers_initialized();
-            doc.project.sync_active_layer();
-
-            if target_count != prev_count {
-                let mut resized_layers = Vec::with_capacity(doc.project.metadata.layers.len());
-                for layer in &doc.project.metadata.layers {
-                    if let Some(src_atlas) = &layer.layer_rgba {
-                        let mut frames = Vec::with_capacity(target_count);
-                        for f_idx in 0..target_count {
-                            let mut f_img = image::RgbaImage::new(fw, fh);
-                            if f_idx < prev_count {
-                                let (ox, oy) = doc.project.metadata.frame_origin(f_idx);
-                                for y in 0..fh {
-                                    for x in 0..fw {
-                                        let ax = ox + x;
-                                        let ay = oy + y;
-                                        if ax < src_atlas.width() && ay < src_atlas.height() {
-                                            f_img.put_pixel(x, y, *src_atlas.get_pixel(ax, ay));
-                                        }
-                                    }
-                                }
-                            }
-                            frames.push(f_img);
-                        }
-                        resized_layers.push(frames);
-                    } else {
-                        resized_layers.push(Vec::new());
-                    }
-                }
-                doc.project.metadata.frame_count = target_count as u32;
-                let cols = doc.project.metadata.columns.max(1);
-                doc.project.metadata.rows = (target_count as u32).div_ceil(cols).max(1);
-                let packed_layers: Vec<Option<image::RgbaImage>> = resized_layers
-                    .iter()
-                    .map(|l_frames| {
-                        if l_frames.is_empty() {
-                            None
-                        } else {
-                            Some(doc.project.pack_frames_into_atlas(l_frames))
-                        }
-                    })
-                    .collect();
-                for (layer, packed) in doc.project.metadata.layers.iter_mut().zip(packed_layers) {
-                    if let Some(atlas) = packed {
-                        layer.layer_rgba = Some(atlas);
-                    }
-                }
-            }
-
-            doc.project.add_layer(layer_name.to_string());
-            doc.project.rebuild_atlas_from_frames(&generated);
+            doc.project
+                .bake_generated_frames_to_top_layer(layer_name.to_string(), generated);
             doc.history.push(snap);
-            doc.project.has_unsaved_changes = true;
-            doc.project.canvas_dirty = true;
-            doc.project.layers_dirty = true;
             self.status_key = "app.status.filter_applied";
         }
     }
@@ -1349,7 +1295,6 @@ impl OniAnvilApp {
             if doc.project.active_layer_locked() {
                 return;
             }
-            doc.record_history();
             let fw = doc.project.metadata.frame_width;
             let fh = doc.project.metadata.frame_height;
             let frames: Vec<usize> = if batch {
@@ -1357,15 +1302,30 @@ impl OniAnvilApp {
             } else {
                 vec![doc.project.active_frame]
             };
+            let aw = doc.project.atlas_rgba.width();
+            let ah = doc.project.atlas_rgba.height();
+            let has_opaque = frames.iter().any(|&f_idx| {
+                let (ox, oy) = doc.project.metadata.frame_origin(f_idx);
+                (0..fh).any(|ly| {
+                    let ay = oy + ly;
+                    ay < ah
+                        && (0..fw).any(|lx| {
+                            let ax = ox + lx;
+                            ax < aw && doc.project.atlas_rgba.get_pixel(ax, ay).0[3] > 0
+                        })
+                })
+            });
+            if !has_opaque {
+                return;
+            }
+            doc.record_history();
             for f_idx in frames {
                 let (ox, oy) = doc.project.metadata.frame_origin(f_idx);
                 for ly in 0..fh {
                     for lx in 0..fw {
                         let ax = ox + lx;
                         let ay = oy + ly;
-                        if ax < doc.project.atlas_rgba.width()
-                            && ay < doc.project.atlas_rgba.height()
-                        {
+                        if ax < aw && ay < ah {
                             doc.project
                                 .atlas_rgba
                                 .put_pixel(ax, ay, Rgba([0, 0, 0, 0]));
@@ -1377,6 +1337,7 @@ impl OniAnvilApp {
             doc.project.sync_active_layer();
             doc.project.canvas_dirty = true;
             doc.project.layers_dirty = true;
+            doc.project.has_unsaved_changes = true;
         }
     }
 
@@ -1444,6 +1405,9 @@ impl OniAnvilApp {
         if let Some((b_idx, b_layer, orig_rgba)) = self.modal_preview_backup.take() {
             if let Some(doc) = self.documents.get_mut(b_idx) {
                 doc.project.ensure_layers_initialized();
+                if orig_rgba.dimensions() != doc.project.atlas_rgba.dimensions() {
+                    return;
+                }
                 if b_layer == doc.project.metadata.active_layer {
                     doc.project.atlas_rgba = orig_rgba;
                     doc.project.sync_active_layer();
@@ -1629,7 +1593,6 @@ impl OniAnvilApp {
             if doc.project.active_layer_locked() || doc.renderer.selection.is_empty() {
                 return;
             }
-            doc.record_history();
             let fw = doc.project.metadata.frame_width;
             let fh = doc.project.metadata.frame_height;
             let frames: Vec<usize> = if batch {
@@ -1637,15 +1600,31 @@ impl OniAnvilApp {
             } else {
                 vec![doc.project.active_frame]
             };
+            let aw = doc.project.atlas_rgba.width();
+            let ah = doc.project.atlas_rgba.height();
+            let has_opaque = frames.iter().any(|&f_idx| {
+                let (ox, oy) = doc.project.metadata.frame_origin(f_idx);
+                doc.renderer.selection.pixels.iter().any(|&(lx, ly)| {
+                    if lx >= 0 && ly >= 0 && (lx as u32) < fw && (ly as u32) < fh {
+                        let ax = ox + lx as u32;
+                        let ay = oy + ly as u32;
+                        ax < aw && ay < ah && doc.project.atlas_rgba.get_pixel(ax, ay).0[3] > 0
+                    } else {
+                        false
+                    }
+                })
+            });
+            if !has_opaque {
+                return;
+            }
+            doc.record_history();
             for f_idx in frames {
                 let (ox, oy) = doc.project.metadata.frame_origin(f_idx);
                 for &(lx, ly) in &doc.renderer.selection.pixels {
                     if lx >= 0 && ly >= 0 && (lx as u32) < fw && (ly as u32) < fh {
                         let ax = ox + lx as u32;
                         let ay = oy + ly as u32;
-                        if ax < doc.project.atlas_rgba.width()
-                            && ay < doc.project.atlas_rgba.height()
-                        {
+                        if ax < aw && ay < ah {
                             doc.project
                                 .atlas_rgba
                                 .put_pixel(ax, ay, Rgba([0, 0, 0, 0]));
@@ -1654,6 +1633,7 @@ impl OniAnvilApp {
                 }
             }
             doc.project.canvas_dirty = true;
+            doc.project.has_unsaved_changes = true;
         }
     }
 
@@ -1762,8 +1742,15 @@ impl OniAnvilApp {
             .is_some_and(|id| egui::text_edit::TextEditState::load(ctx, id).is_some());
         if !self.any_modal_open() && !self.documents.is_empty() && !text_edit_focused {
             let focus_bind = self.settings.binding_for(HotkeyAction::FocusMode);
-            let focus_pressed = focus_bind.to_egui_key().is_some_and(|k| {
-                ctx.input_mut(|i| i.consume_key(focus_bind.to_egui_modifiers(), k))
+            let focus_pressed = ctx.input_mut(|i| {
+                if focus_bind.matches_input_with_physical(i) {
+                    if let Some(k) = focus_bind.to_egui_key() {
+                        i.consume_key(focus_bind.to_egui_modifiers(), k);
+                    }
+                    true
+                } else {
+                    false
+                }
             });
             if focus_pressed {
                 self.toggle_focus_mode();
@@ -1820,10 +1807,16 @@ impl OniAnvilApp {
         let mut trigger_next_frame = false;
 
         ctx.input(|i| {
-            let hk = |action: HotkeyAction| {
-                self.settings
+            let mut hotkey_matched = false;
+            let mut hk = |action: HotkeyAction| -> bool {
+                let matched = self
+                    .settings
                     .binding_for(action)
-                    .matches_input_with_physical(i)
+                    .matches_input_with_physical(i);
+                if matched {
+                    hotkey_matched = true;
+                }
+                matched
             };
 
             if i.key_pressed(egui::Key::F1) {
@@ -1934,181 +1927,191 @@ impl OniAnvilApp {
                 self.tools.active_tool = ToolKind::Scatter;
             }
 
-            for ev in &i.events {
-                match ev {
-                    egui::Event::Copy => trigger_copy = true,
-                    egui::Event::Cut => trigger_cut = true,
-                    egui::Event::Paste(text) => {
-                        if let Some(rest) = text.strip_prefix(CLIPBOARD_PREFIX) {
-                            if let Ok(pixels) = serde_json::from_str::<Vec<((i32, i32), [u8; 4])>>(rest) {
-                                self.clipboard = Some(PixelClipboard { pixels });
+            if !hotkey_matched {
+                for ev in &i.events {
+                    match ev {
+                        egui::Event::Copy if !self.settings.is_customized(HotkeyAction::Copy) => {
+                            trigger_copy = true;
+                        }
+                        egui::Event::Cut if !self.settings.is_customized(HotkeyAction::Cut) => {
+                            trigger_cut = true;
+                        }
+                        egui::Event::Paste(text)
+                            if !self.settings.is_customized(HotkeyAction::Paste) =>
+                        {
+                            if let Some(rest) = text.strip_prefix(CLIPBOARD_PREFIX) {
+                                if let Ok(pixels) =
+                                    serde_json::from_str::<Vec<((i32, i32), [u8; 4])>>(rest)
+                                {
+                                    self.clipboard = Some(PixelClipboard { pixels });
+                                    trigger_paste = true;
+                                }
+                            } else if text.is_empty() && self.clipboard.is_some() {
                                 trigger_paste = true;
                             }
-                        } else if text.is_empty() && self.clipboard.is_some() {
-                            trigger_paste = true;
                         }
-                    }
-                    egui::Event::Key {
-                        key,
-                        physical_key,
-                        pressed: true,
-                        modifiers,
-                        ..
-                    } => {
-                        let is = |target: egui::Key| *key == target || *physical_key == Some(target);
-                        if modifiers.command && modifiers.alt && is(egui::Key::C) {
-                            trigger_resize9 = true;
-                        }
-                        if modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::Z) {
-                            trigger_redo = true;
-                        }
-                        if modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::D) {
-                            trigger_dup_frame = true;
-                        }
-                        if modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::I) {
-                            trigger_invert_selection = true;
-                        }
-                        if modifiers.command && !modifiers.alt && is(egui::Key::W) {
-                            trigger_close = true;
-                        }
-                        if modifiers.command && !modifiers.alt && is(egui::Key::Plus) {
-                            trigger_zoom_in = true;
-                        }
-                        if modifiers.command && !modifiers.alt && is(egui::Key::Space) {
-                            trigger_toggle_playback = true;
-                        }
-                        if !modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::R) {
-                            trigger_replace_color = true;
-                        }
-                        if modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::R) {
-                            trigger_rotate_modal = true;
-                        }
-                        if !modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::O) {
-                            trigger_outline_fx = true;
-                        }
-                        if modifiers.command && !modifiers.shift && !modifiers.alt && is(egui::Key::U) {
-                            trigger_color_adjust = true;
-                        }
-                        if modifiers.command && !modifiers.shift && !modifiers.alt && is(egui::Key::B) {
-                            trigger_custom_brush = true;
-                        }
-                        if modifiers.command && !modifiers.shift && !modifiers.alt && is(egui::Key::K) {
-                            trigger_command_palette = true;
-                        }
-                        if modifiers.command && modifiers.alt && is(egui::Key::H) {
-                            trigger_history_modal = true;
-                        }
-                        if modifiers.command && modifiers.alt && is(egui::Key::F) {
-                            trigger_fullscreen_preview = true;
-                        }
-                        if !modifiers.command && !modifiers.shift && modifiers.alt && is(egui::Key::F) {
-                            trigger_flip_view_h = true;
-                        }
-                        if modifiers.command && !modifiers.shift && !modifiers.alt && is(egui::Key::R) {
-                            trigger_toggle_rulers = true;
-                        }
-                    }
-                    _ => {}
-                }
-            }
-
-            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::W) {
-                trigger_close = true;
-            }
-            if i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::Z) {
-                trigger_redo = true;
-            }
-            if i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::D) {
-                trigger_dup_frame = true;
-            }
-            if i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::I) {
-                trigger_invert_selection = true;
-            }
-            if i.modifiers.command && i.modifiers.alt && i.key_pressed(egui::Key::C) {
-                trigger_resize9 = true;
-            }
-            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::Plus) {
-                trigger_zoom_in = true;
-            }
-            if i.modifiers.command && !i.modifiers.alt && i.key_pressed(egui::Key::Space) {
-                trigger_toggle_playback = true;
-            }
-            if !i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::R) {
-                trigger_replace_color = true;
-            }
-            if i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::R) {
-                trigger_rotate_modal = true;
-            }
-            if !i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::O) {
-                trigger_outline_fx = true;
-            }
-            if i.modifiers.command && !i.modifiers.shift && !i.modifiers.alt && i.key_pressed(egui::Key::U) {
-                trigger_color_adjust = true;
-            }
-            if i.modifiers.command && !i.modifiers.shift && !i.modifiers.alt && i.key_pressed(egui::Key::B) {
-                trigger_custom_brush = true;
-            }
-            if i.modifiers.command && !i.modifiers.shift && !i.modifiers.alt && i.key_pressed(egui::Key::K) {
-                trigger_command_palette = true;
-            }
-            if i.modifiers.command && i.modifiers.alt && i.key_pressed(egui::Key::H) {
-                trigger_history_modal = true;
-            }
-            if i.modifiers.command && i.modifiers.alt && i.key_pressed(egui::Key::F) {
-                trigger_fullscreen_preview = true;
-            }
-            if !i.modifiers.command && !i.modifiers.shift && i.modifiers.alt && i.key_pressed(egui::Key::F) {
-                trigger_flip_view_h = true;
-            }
-            if i.modifiers.command && !i.modifiers.shift && !i.modifiers.alt && i.key_pressed(egui::Key::R) {
-                trigger_toggle_rulers = true;
-            }
-
-            let is_single = |target: egui::Key| -> bool {
-                i.key_pressed(target)
-                    || i.events.iter().any(|e| match e {
                         egui::Event::Key {
-                            key: k,
+                            key,
                             physical_key,
                             pressed: true,
                             modifiers,
                             ..
-                        } => !modifiers.any() && (*k == target || *physical_key == Some(target)),
-                        _ => false,
-                    })
-            };
+                        } => {
+                            let is = |target: egui::Key| *key == target || *physical_key == Some(target);
+                            if modifiers.command && modifiers.alt && !modifiers.shift && is(egui::Key::C) {
+                                trigger_resize9 = true;
+                            }
+                            if modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::Z) {
+                                trigger_redo = true;
+                            }
+                            if modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::D) {
+                                trigger_dup_frame = true;
+                            }
+                            if modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::I) {
+                                trigger_invert_selection = true;
+                            }
+                            if modifiers.command && !modifiers.alt && !modifiers.shift && is(egui::Key::W) {
+                                trigger_close = true;
+                            }
+                            if modifiers.command && !modifiers.alt && !modifiers.shift && is(egui::Key::Plus) {
+                                trigger_zoom_in = true;
+                            }
+                            if modifiers.command && !modifiers.alt && !modifiers.shift && is(egui::Key::Space) {
+                                trigger_toggle_playback = true;
+                            }
+                            if !modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::R) {
+                                trigger_replace_color = true;
+                            }
+                            if modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::R) {
+                                trigger_rotate_modal = true;
+                            }
+                            if !modifiers.command && !modifiers.alt && modifiers.shift && is(egui::Key::O) {
+                                trigger_outline_fx = true;
+                            }
+                            if modifiers.command && !modifiers.shift && !modifiers.alt && is(egui::Key::U) {
+                                trigger_color_adjust = true;
+                            }
+                            if modifiers.command && !modifiers.shift && !modifiers.alt && is(egui::Key::B) {
+                                trigger_custom_brush = true;
+                            }
+                            if modifiers.command && !modifiers.shift && !modifiers.alt && is(egui::Key::K) {
+                                trigger_command_palette = true;
+                            }
+                            if modifiers.command && modifiers.alt && !modifiers.shift && is(egui::Key::H) {
+                                trigger_history_modal = true;
+                            }
+                            if modifiers.command && modifiers.alt && !modifiers.shift && is(egui::Key::F) {
+                                trigger_fullscreen_preview = true;
+                            }
+                            if !modifiers.command && !modifiers.shift && modifiers.alt && is(egui::Key::F) {
+                                trigger_flip_view_h = true;
+                            }
+                            if modifiers.command && !modifiers.shift && !modifiers.alt && is(egui::Key::R) {
+                                trigger_toggle_rulers = true;
+                            }
+                        }
+                        _ => {}
+                    }
+                }
 
-            if !i.modifiers.any() {
-                if is_single(egui::Key::Escape) {
-                    clear_selection = true;
-                } else if is_single(egui::Key::Delete) || is_single(egui::Key::Backspace) {
-                    delete_selection = true;
-                } else if is_single(egui::Key::F) {
-                    trigger_fit_canvas = true;
-                } else if is_single(egui::Key::Num1) {
-                    trigger_view_frame = true;
-                } else if is_single(egui::Key::Num2) {
-                    trigger_view_atlas = true;
-                } else if is_single(egui::Key::ArrowLeft) {
-                    nudge_delta = Some((-1, 0));
-                } else if is_single(egui::Key::ArrowRight) {
-                    nudge_delta = Some((1, 0));
-                } else if is_single(egui::Key::ArrowUp) {
-                    nudge_delta = Some((0, -1));
-                } else if is_single(egui::Key::ArrowDown) {
-                    nudge_delta = Some((0, 1));
-                } else if is_single(egui::Key::C) {
-                    self.tools.active_tool = ToolKind::Curve;
-                } else if is_single(egui::Key::D) {
-                    self.tools.active_tool = ToolKind::DitherBrush;
-                } else if is_single(egui::Key::S) {
-                    self.tools.active_tool = ToolKind::Shading;
-                } else if is_single(egui::Key::Q) {
-                    self.tools.active_tool = ToolKind::Lasso;
-                } else if is_single(egui::Key::W) {
-                    self.tools.active_tool = ToolKind::MagicWand;
-                } else if is_single(egui::Key::P) {
-                    self.tools.active_tool = ToolKind::PivotPoint;
+                if i.modifiers.command && !i.modifiers.alt && !i.modifiers.shift && i.key_pressed(egui::Key::W) {
+                    trigger_close = true;
+                }
+                if i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::Z) {
+                    trigger_redo = true;
+                }
+                if i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::D) {
+                    trigger_dup_frame = true;
+                }
+                if i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::I) {
+                    trigger_invert_selection = true;
+                }
+                if i.modifiers.command && i.modifiers.alt && !i.modifiers.shift && i.key_pressed(egui::Key::C) {
+                    trigger_resize9 = true;
+                }
+                if i.modifiers.command && !i.modifiers.alt && !i.modifiers.shift && i.key_pressed(egui::Key::Plus) {
+                    trigger_zoom_in = true;
+                }
+                if i.modifiers.command && !i.modifiers.alt && !i.modifiers.shift && i.key_pressed(egui::Key::Space) {
+                    trigger_toggle_playback = true;
+                }
+                if !i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::R) {
+                    trigger_replace_color = true;
+                }
+                if i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::R) {
+                    trigger_rotate_modal = true;
+                }
+                if !i.modifiers.command && !i.modifiers.alt && i.modifiers.shift && i.key_pressed(egui::Key::O) {
+                    trigger_outline_fx = true;
+                }
+                if i.modifiers.command && !i.modifiers.shift && !i.modifiers.alt && i.key_pressed(egui::Key::U) {
+                    trigger_color_adjust = true;
+                }
+                if i.modifiers.command && !i.modifiers.shift && !i.modifiers.alt && i.key_pressed(egui::Key::B) {
+                    trigger_custom_brush = true;
+                }
+                if i.modifiers.command && !i.modifiers.shift && !i.modifiers.alt && i.key_pressed(egui::Key::K) {
+                    trigger_command_palette = true;
+                }
+                if i.modifiers.command && i.modifiers.alt && !i.modifiers.shift && i.key_pressed(egui::Key::H) {
+                    trigger_history_modal = true;
+                }
+                if i.modifiers.command && i.modifiers.alt && !i.modifiers.shift && i.key_pressed(egui::Key::F) {
+                    trigger_fullscreen_preview = true;
+                }
+                if !i.modifiers.command && !i.modifiers.shift && i.modifiers.alt && i.key_pressed(egui::Key::F) {
+                    trigger_flip_view_h = true;
+                }
+                if i.modifiers.command && !i.modifiers.shift && !i.modifiers.alt && i.key_pressed(egui::Key::R) {
+                    trigger_toggle_rulers = true;
+                }
+
+                let is_single = |target: egui::Key| -> bool {
+                    i.key_pressed(target)
+                        || i.events.iter().any(|e| match e {
+                            egui::Event::Key {
+                                key: k,
+                                physical_key,
+                                pressed: true,
+                                modifiers,
+                                ..
+                            } => !modifiers.any() && (*k == target || *physical_key == Some(target)),
+                            _ => false,
+                        })
+                };
+
+                if !i.modifiers.any() {
+                    if is_single(egui::Key::Escape) {
+                        clear_selection = true;
+                    } else if is_single(egui::Key::Delete) || is_single(egui::Key::Backspace) {
+                        delete_selection = true;
+                    } else if is_single(egui::Key::F) {
+                        trigger_fit_canvas = true;
+                    } else if is_single(egui::Key::Num1) {
+                        trigger_view_frame = true;
+                    } else if is_single(egui::Key::Num2) {
+                        trigger_view_atlas = true;
+                    } else if is_single(egui::Key::ArrowLeft) {
+                        nudge_delta = Some((-1, 0));
+                    } else if is_single(egui::Key::ArrowRight) {
+                        nudge_delta = Some((1, 0));
+                    } else if is_single(egui::Key::ArrowUp) {
+                        nudge_delta = Some((0, -1));
+                    } else if is_single(egui::Key::ArrowDown) {
+                        nudge_delta = Some((0, 1));
+                    } else if is_single(egui::Key::C) {
+                        self.tools.active_tool = ToolKind::Curve;
+                    } else if is_single(egui::Key::D) {
+                        self.tools.active_tool = ToolKind::DitherBrush;
+                    } else if is_single(egui::Key::S) {
+                        self.tools.active_tool = ToolKind::Shading;
+                    } else if is_single(egui::Key::Q) {
+                        self.tools.active_tool = ToolKind::Lasso;
+                    } else if is_single(egui::Key::W) {
+                        self.tools.active_tool = ToolKind::MagicWand;
+                    } else if is_single(egui::Key::P) {
+                        self.tools.active_tool = ToolKind::PivotPoint;
+                    }
                 }
             }
         });
@@ -2126,6 +2129,8 @@ impl OniAnvilApp {
             self.request_close_doc(self.active_doc_idx);
         }
         if let Some(force_as) = trigger_save {
+            self.restore_modal_preview_backup(Some(ctx));
+            self.restore_modal_selection_preview_backup();
             if let Some(doc) = self.documents.get(self.active_doc_idx) {
                 let should_force_dialog = force_as || doc.project.file_path.is_none();
                 self.io
@@ -2414,9 +2419,12 @@ impl OniAnvilApp {
             } => {
                 if let Some(doc_idx) = self.doc_index_by_id(doc_id) {
                     if let Some(doc) = self.documents.get_mut(doc_idx) {
-                        doc.record_history();
-                        if doc.project.replace_single_frame_rgba(frame_index, &rgba) {
-                            self.status_key = "app.status.frame_imported";
+                        if !doc.project.active_layer_locked() {
+                            let snap = doc.current_snapshot();
+                            if doc.project.replace_single_frame_rgba(frame_index, &rgba) {
+                                doc.history.push(snap);
+                                self.status_key = "app.status.frame_imported";
+                            }
                         }
                     }
                 }
@@ -2572,7 +2580,7 @@ impl eframe::App for OniAnvilApp {
         }
 
         if crate::web::check_and_fetch_web_fonts(self.i18n.language()) {
-            ctx.request_repaint();
+            ctx.request_repaint_after(std::time::Duration::from_millis(100));
         }
 
         let doc_suffix = if let Some(doc) = self.documents.get(self.active_doc_idx) {
@@ -2915,6 +2923,8 @@ impl eframe::App for OniAnvilApp {
             self.io.trigger_import_frame_sequence_dialog(ctx.clone());
         }
         if top_actions.trigger_save_project {
+            self.restore_modal_preview_backup(Some(ctx));
+            self.restore_modal_selection_preview_backup();
             if let Some(doc) = self.documents.get(self.active_doc_idx) {
                 let should_force_dialog = doc.project.file_path.is_none();
                 self.io
@@ -2922,6 +2932,8 @@ impl eframe::App for OniAnvilApp {
             }
         }
         if top_actions.trigger_save_project_as {
+            self.restore_modal_preview_backup(Some(ctx));
+            self.restore_modal_selection_preview_backup();
             if let Some(doc) = self.documents.get(self.active_doc_idx) {
                 self.io
                     .trigger_save(doc.id, &doc.project, true, ctx.clone());
@@ -3030,7 +3042,8 @@ impl eframe::App for OniAnvilApp {
             }
         }
         if top_actions.open_batch_export_modal {
-            self.batch_export_modal.open = true;
+            self.batch_export_modal
+                .open_for(&self.nine_slice_modal.config);
         }
         if top_actions.trigger_flip_h {
             self.apply_flip_horizontal();
@@ -3550,7 +3563,7 @@ impl eframe::App for OniAnvilApp {
 
                 if let Some(doc) = self.documents.get(self.active_doc_idx) {
                     if let Some((lx, ly)) = doc.viewport.hover_pixel {
-                        if ctx.input(|i| i.pointer.primary_clicked()) {
+                        if ctx.input(|i| i.pointer.primary_pressed() || i.pointer.primary_clicked()) {
                             let (ox, oy) = doc.project.metadata.frame_origin(doc.project.active_frame);
                             let ax = ox + lx as u32;
                             let ay = oy + ly as u32;
@@ -3734,11 +3747,15 @@ impl eframe::App for OniAnvilApp {
 
         if let Some(batch_cfg) = self.batch_export_modal.show(ctx, &self.i18n) {
             if let Some(doc) = self.documents.get(self.active_doc_idx) {
-                let ns = &self.nine_slice_modal.config;
+                let nine_slice = if self.batch_export_modal.include_nine_slice {
+                    Some(self.batch_export_modal.nine_slice_margins)
+                } else {
+                    None
+                };
                 self.io.trigger_batch_export_zip_dialog(
                     &doc.project,
                     &batch_cfg,
-                    Some((ns.left, ns.right, ns.top, ns.bottom)),
+                    nine_slice,
                     ctx.clone(),
                 );
             }
@@ -3986,21 +4003,23 @@ impl eframe::App for OniAnvilApp {
             }
         }
 
-        let outline_tags = self
-            .documents
-            .get(self.active_doc_idx)
-            .map(|d| d.project.metadata.tags.clone())
-            .unwrap_or_default();
-        if let Some(action) = self.outline_fx_modal.show(
-            ctx,
-            &self.i18n,
-            self.tools.fg_color,
-            self.tools.bg_color,
-            &outline_tags,
-            Some(&mut self.settings),
-        ) {
-            self.restore_modal_preview_backup(None);
-            self.apply_outline_fx(action);
+        if self.outline_fx_modal.open {
+            let outline_tags = self
+                .documents
+                .get(self.active_doc_idx)
+                .map(|d| d.project.metadata.tags.clone())
+                .unwrap_or_default();
+            if let Some(action) = self.outline_fx_modal.show(
+                ctx,
+                &self.i18n,
+                self.tools.fg_color,
+                self.tools.bg_color,
+                &outline_tags,
+                Some(&mut self.settings),
+            ) {
+                self.restore_modal_preview_backup(None);
+                self.apply_outline_fx(action);
+            }
         }
         if self.outline_fx_modal.request_click_outline {
             self.outline_fx_modal.request_click_outline = false;
@@ -4157,7 +4176,8 @@ impl eframe::App for OniAnvilApp {
         };
         if let Some(action) = fire_action {
             if action.bake_to_new_layer {
-                self.apply_generated_frames_to_new_layer("Fire VFX", action.frames);
+                let fire_layer_name = self.i18n.tr("modal.fire_gen.layer_name").to_string();
+                self.apply_generated_frames_to_new_layer(&fire_layer_name, action.frames);
             } else {
                 self.apply_generated_frames_to_doc(action.frames, action.append_after_current);
             }

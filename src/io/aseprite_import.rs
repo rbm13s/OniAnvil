@@ -94,11 +94,15 @@ struct ParsedAseLayer {
     locked: bool,
     is_group: bool,
     is_tilemap: bool,
+    is_background: bool,
     collapsed: bool,
     child_level: u16,
     blend_mode: BlendMode,
     opacity: f32,
 }
+
+const MAX_ASE_LAYERS: usize = 256;
+const MAX_ASE_ATLAS_DIM: u32 = 8192;
 
 #[derive(Clone)]
 enum CelPayload {
@@ -158,6 +162,7 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
     }
     let bpp: usize = (color_depth / 8) as usize;
     let opacity_valid = (flags & 1) != 0;
+    let group_opacity_valid = (flags & 2) != 0;
 
     let mut palette_entries: Vec<[u8; 4]> = vec![[0, 0, 0, 255]; 256];
     let mut palette_count: usize = 0;
@@ -167,7 +172,11 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
     let mut frame_durations_ms: Vec<u16> = Vec::with_capacity(frame_count);
     let mut frame_cels: Vec<Vec<ParsedCel>> = Vec::with_capacity(frame_count);
     let mut tags: Vec<FrameTag> = Vec::new();
-    let mut pivot = PivotConfig::default();
+    let mut pivot = PivotConfig {
+        origin_x: (width / 2) as i32,
+        origin_y: height as i32,
+        ..PivotConfig::default()
+    };
     let mut action_point_frames: Vec<(usize, ActionPointCoord)> = Vec::new();
 
     for f_idx in 0..frame_count {
@@ -176,6 +185,9 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
         }
         let frame_start = cur.pos;
         let frame_bytes = cur.read_u32()? as usize;
+        if frame_bytes < 16 {
+            return Err(format!("Invalid frame size {frame_bytes} at frame {f_idx}"));
+        }
         let frame_magic = cur.read_u16()?;
         if frame_magic != 0xF1FA {
             return Err(format!(
@@ -209,6 +221,11 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
             match chunk_type {
                 // Layer Chunk
                 0x2004 => {
+                    if ase_layers.len() >= MAX_ASE_LAYERS {
+                        return Err(format!(
+                            "Too many layers in .aseprite file (max {MAX_ASE_LAYERS})"
+                        ));
+                    }
                     let mut c = Cursor::new(chunk_data);
                     let l_flags = c.read_u16()?;
                     let layer_type = c.read_u16()?;
@@ -222,21 +239,30 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
                     let visible = (l_flags & 1) != 0;
                     let editable = (l_flags & 2) != 0;
                     let locked = !editable || (l_flags & 4) != 0;
+                    let is_background = (l_flags & 8) != 0;
                     let collapsed = (l_flags & 32) != 0;
-                    let opacity = if opacity_valid || raw_opacity > 0 {
-                        raw_opacity as f32 / 255.0
+                    let is_group = layer_type == 1;
+                    let (opacity, blend_mode) = if is_group {
+                        if group_opacity_valid {
+                            (raw_opacity as f32 / 255.0, BlendMode::from_aseprite_id(blend_id))
+                        } else {
+                            (1.0, BlendMode::Normal)
+                        }
+                    } else if opacity_valid || raw_opacity > 0 {
+                        (raw_opacity as f32 / 255.0, BlendMode::from_aseprite_id(blend_id))
                     } else {
-                        1.0
+                        (1.0, BlendMode::from_aseprite_id(blend_id))
                     };
                     ase_layers.push(ParsedAseLayer {
                         name,
                         visible,
                         locked,
-                        is_group: layer_type == 1,
+                        is_group,
                         is_tilemap: layer_type == 2,
+                        is_background,
                         collapsed,
                         child_level,
-                        blend_mode: BlendMode::from_aseprite_id(blend_id),
+                        blend_mode,
                         opacity: opacity.clamp(0.0, 1.0),
                     });
                 }
@@ -283,8 +309,9 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
                                 .saturating_mul(bpp);
                             if cw > 0 && ch > 0 && expected <= 64 * 1024 * 1024 {
                                 let compressed = &chunk_data[c.pos..];
-                                let mut decoder = ZlibDecoder::new(compressed);
-                                let mut raw = Vec::with_capacity(expected);
+                                let mut decoder = ZlibDecoder::new(compressed)
+                                    .take((expected as u64).saturating_add(1));
+                                let mut raw = Vec::with_capacity(expected.min(1024 * 1024));
                                 if decoder.read_to_end(&mut raw).is_ok() && raw.len() >= expected {
                                     raw.truncate(expected);
                                     cels_this_frame.push(ParsedCel {
@@ -305,28 +332,35 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
                     let from_idx = c.read_u32()? as usize;
                     let to_idx = c.read_u32()? as usize;
                     let _ = c.skip(8);
-                    let needed = new_size.max(to_idx + 1).min(4096);
+                    let end_idx = to_idx.saturating_add(1).min(4096);
+                    let needed = new_size.max(end_idx).min(4096);
                     if palette_entries.len() < needed {
                         palette_entries.resize(needed, [0, 0, 0, 255]);
                     }
-                    for idx in from_idx..=to_idx {
-                        if c.remaining() < 6 {
-                            break;
-                        }
-                        let entry_flags = c.read_u16()?;
-                        let r = c.read_u8()?;
-                        let g = c.read_u8()?;
-                        let b = c.read_u8()?;
-                        let a = c.read_u8()?;
-                        if idx < palette_entries.len() {
-                            palette_entries[idx] = [r, g, b, a];
-                        }
-                        if (entry_flags & 1) != 0 {
-                            let _ = c.read_string();
+                    let mut decoded_max = 0usize;
+                    if needed > 0 && from_idx < end_idx {
+                        for idx in from_idx..end_idx {
+                            if c.remaining() < 6 {
+                                break;
+                            }
+                            let entry_flags = c.read_u16()?;
+                            let r = c.read_u8()?;
+                            let g = c.read_u8()?;
+                            let b = c.read_u8()?;
+                            let a = c.read_u8()?;
+                            if idx < palette_entries.len() {
+                                palette_entries[idx] = [r, g, b, a];
+                                decoded_max = decoded_max.max(idx + 1);
+                            }
+                            if (entry_flags & 1) != 0 {
+                                let _ = c.read_string();
+                            }
                         }
                     }
-                    palette_count = palette_count.max(new_size).max(to_idx + 1).min(256);
-                    has_new_palette = true;
+                    if decoded_max > 0 {
+                        palette_count = palette_count.max(decoded_max).min(256);
+                        has_new_palette = true;
+                    }
                 }
                 // Old Palette Chunks (0..255 or 0..63)
                 0x0004 | 0x0011 if !has_new_palette => {
@@ -414,16 +448,16 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
                         let sy = c.read_i32()?;
                         let _sw = c.read_u32()?;
                         let _sh = c.read_u32()?;
-                        if (s_flags & 1) != 0 {
-                            let _ = c.skip(16);
+                        if (s_flags & 1) != 0 && c.skip(16).is_err() {
+                            break;
                         }
                         let (px, py) = if (s_flags & 2) != 0 && c.remaining() >= 8 {
                             (c.read_i32()?, c.read_i32()?)
                         } else {
                             (0, 0)
                         };
-                        let pt_x = sx + px;
-                        let pt_y = sy + py;
+                        let pt_x = sx.saturating_add(px);
+                        let pt_y = sy.saturating_add(py);
                         if first_coord.is_none() {
                             first_coord = Some((pt_x, pt_y));
                         }
@@ -471,6 +505,7 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
             locked: false,
             is_group: false,
             is_tilemap: false,
+            is_background: false,
             collapsed: false,
             child_level: 0,
             blend_mode: BlendMode::Normal,
@@ -478,11 +513,32 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
         });
     }
 
-    // Build grid dimensions respecting 8192x8192 atlas safety.
+    // Build grid dimensions respecting 8192x8192 atlas safety (both width AND height).
     let actual_frames = frame_cels.len().max(1);
-    let cols = (actual_frames as f32).sqrt().ceil().max(1.0) as u32;
-    let cols = cols.min((8192 / width.max(1)).max(1));
-    let rows = (actual_frames as u32).div_ceil(cols.max(1)).max(1);
+    let max_f = actual_frames - 1;
+    for tag in &mut tags {
+        tag.start_frame = tag.start_frame.min(max_f);
+        tag.end_frame = tag.end_frame.min(max_f).max(tag.start_frame);
+    }
+    for (kf, _) in &mut action_point_frames {
+        *kf = (*kf).min(max_f);
+    }
+
+    let max_cols = (MAX_ASE_ATLAS_DIM / width.max(1)).max(1);
+    let max_rows = (MAX_ASE_ATLAS_DIM / height.max(1)).max(1);
+    let mut cols = ((actual_frames as f32).sqrt().ceil().max(1.0) as u32).min(max_cols);
+    let mut rows = (actual_frames as u32).div_ceil(cols.max(1)).max(1);
+    if rows > max_rows {
+        cols = ((actual_frames as u32).div_ceil(max_rows.max(1))).clamp(1, max_cols);
+        rows = (actual_frames as u32).div_ceil(cols.max(1)).max(1);
+    }
+    let atlas_w_u64 = (cols as u64).saturating_mul(width as u64);
+    let atlas_h_u64 = (rows as u64).saturating_mul(height as u64);
+    if atlas_w_u64 > MAX_ASE_ATLAS_DIM as u64 || atlas_h_u64 > MAX_ASE_ATLAS_DIM as u64 {
+        return Err(format!(
+            "Aseprite atlas dimensions ({atlas_w_u64}x{atlas_h_u64}) exceed 8192x8192 limit"
+        ));
+    }
 
     // Compute FPS & per-frame hold multipliers
     let base_ms = frame_durations_ms
@@ -492,7 +548,7 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
         .min()
         .unwrap_or(100)
         .max(1);
-    let fps = ((1000.0 / base_ms as f32).round() as u32).clamp(1, 240);
+    let fps = ((1000.0 / base_ms as f32).round() as u32).clamp(1, 120);
     let mut frames_meta = Vec::with_capacity(actual_frames);
     for (f_idx, &dur) in frame_durations_ms.iter().enumerate() {
         let hold = ((dur as f32 / base_ms as f32).round() as u32).clamp(1, 60);
@@ -510,19 +566,38 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
     }
 
     // Decode cels into per-layer frame RGBA images (keyed by original ase_layer index).
+    // Group and tilemap layers do not store pixel frames.
     let mut layer_frames: Vec<Vec<RgbaImage>> = ase_layers
         .iter()
-        .map(|_| vec![RgbaImage::from_pixel(width, height, Rgba([0, 0, 0, 0])); actual_frames])
+        .map(|l| {
+            if l.is_group || l.is_tilemap {
+                Vec::new()
+            } else {
+                vec![RgbaImage::from_pixel(width, height, Rgba([0, 0, 0, 0])); actual_frames]
+            }
+        })
         .collect();
-    let mut layer_cel_opacities: Vec<Vec<f32>> =
-        ase_layers.iter().map(|_| vec![1.0; actual_frames]).collect();
+    let mut layer_cel_opacities: Vec<Vec<f32>> = ase_layers
+        .iter()
+        .map(|l| {
+            if l.is_group || l.is_tilemap {
+                Vec::new()
+            } else {
+                vec![1.0; actual_frames]
+            }
+        })
+        .collect();
     let mut decoded_cel_cache: HashMap<(usize, usize), (i32, i32, RgbaImage, u8)> = HashMap::new();
 
     for (f_idx, cels) in frame_cels.iter().enumerate() {
         for cel in cels {
-            if cel.layer_idx >= ase_layers.len() || ase_layers[cel.layer_idx].is_tilemap {
+            if cel.layer_idx >= ase_layers.len()
+                || ase_layers[cel.layer_idx].is_tilemap
+                || ase_layers[cel.layer_idx].is_group
+            {
                 continue;
             }
+            let is_bg = ase_layers[cel.layer_idx].is_background;
             let resolved = match &cel.payload {
                 CelPayload::Image { x, y, w, h, raw } => {
                     let img = decode_raw_cel_image(
@@ -531,15 +606,23 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
                         raw,
                         color_depth,
                         transparent_index,
+                        is_bg,
                         &palette_entries,
                     );
                     decoded_cel_cache.insert((cel.layer_idx, f_idx), (*x, *y, img.clone(), cel.opacity));
                     Some((*x, *y, img, cel.opacity))
                 }
-                CelPayload::Linked { src_frame } => decoded_cel_cache
-                    .get(&(cel.layer_idx, *src_frame))
-                    .cloned()
-                    .map(|(x, y, img, _)| (x, y, img, cel.opacity)),
+                CelPayload::Linked { src_frame } => {
+                    if let Some((x, y, img, _)) =
+                        decoded_cel_cache.get(&(cel.layer_idx, *src_frame)).cloned()
+                    {
+                        decoded_cel_cache
+                            .insert((cel.layer_idx, f_idx), (x, y, img.clone(), cel.opacity));
+                        Some((x, y, img, cel.opacity))
+                    } else {
+                        None
+                    }
+                }
             };
 
             if let Some((cx, cy, cel_img, cel_op)) = resolved {
@@ -630,11 +713,7 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
                 active_layer_idx = Some(built_layers.len());
             }
         } else {
-            layer_meta.layer_rgba = Some(RgbaImage::from_pixel(
-                atlas_w.max(1),
-                atlas_h.max(1),
-                Rgba([0, 0, 0, 0]),
-            ));
+            layer_meta.layer_rgba = None;
         }
         built_layers.push(layer_meta);
     }
@@ -657,7 +736,6 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
 
     let mut project = Project::from_loaded(meta, initial_atlas, None);
     project.normalize_layer_levels();
-    project.ensure_layers_initialized();
     project.canvas_dirty = true;
     project.layers_dirty = true;
     Ok(project)
@@ -669,6 +747,7 @@ fn decode_raw_cel_image(
     raw: &[u8],
     color_depth: u16,
     transparent_index: u8,
+    is_background: bool,
     palette: &[[u8; 4]],
 ) -> RgbaImage {
     let mut img = RgbaImage::from_pixel(w, h, Rgba([0, 0, 0, 0]));
@@ -689,7 +768,7 @@ fn decode_raw_cel_image(
         }
         8 => {
             for (i, &idx) in raw.iter().take((w * h) as usize).enumerate() {
-                if idx == transparent_index {
+                if !is_background && idx == transparent_index {
                     continue;
                 }
                 let rgba = palette.get(idx as usize).copied().unwrap_or([0, 0, 0, 255]);
@@ -891,5 +970,132 @@ mod tests {
         let (f1_ox, f1_oy) = proj.metadata.frame_origin(1);
         assert_eq!(proj.atlas_rgba.get_pixel(f1_ox, f1_oy).0, [12, 34, 56, 255]);
         assert!((proj.metadata.layers[0].cel_opacity(1) - 0.5).abs() < 0.02);
+    }
+
+    #[test]
+    fn test_aseprite_import_group_flags_zlib_bounds_atlas_height_and_linked_chain() {
+        use flate2::write::ZlibEncoder;
+        use flate2::Compression;
+        use std::io::Write;
+
+        let make_header = |frames: u16, w: u16, h: u16, bpp: u16, flags: u32| -> Vec<u8> {
+            let mut hdr = vec![0u8; 128];
+            hdr[4..6].copy_from_slice(&0xA5E0u16.to_le_bytes());
+            hdr[6..8].copy_from_slice(&frames.to_le_bytes());
+            hdr[8..10].copy_from_slice(&w.to_le_bytes());
+            hdr[10..12].copy_from_slice(&h.to_le_bytes());
+            hdr[12..14].copy_from_slice(&bpp.to_le_bytes());
+            hdr[14..18].copy_from_slice(&flags.to_le_bytes());
+            hdr[18..20].copy_from_slice(&100u16.to_le_bytes());
+            hdr
+        };
+        let make_frame = |chunks: &[Vec<u8>]| -> Vec<u8> {
+            let mut body = Vec::new();
+            for ch in chunks {
+                body.extend_from_slice(ch);
+            }
+            let mut f = Vec::new();
+            f.extend_from_slice(&((16 + body.len()) as u32).to_le_bytes());
+            f.extend_from_slice(&0xF1FAu16.to_le_bytes());
+            f.extend_from_slice(&(chunks.len() as u16).to_le_bytes());
+            f.extend_from_slice(&100u16.to_le_bytes());
+            f.extend_from_slice(&0u16.to_le_bytes());
+            f.extend_from_slice(&(chunks.len() as u32).to_le_bytes());
+            f.extend_from_slice(&body);
+            f
+        };
+        let make_chunk = |ctype: u16, payload: &[u8]| -> Vec<u8> {
+            let mut ch = Vec::new();
+            ch.extend_from_slice(&((6 + payload.len()) as u32).to_le_bytes());
+            ch.extend_from_slice(&ctype.to_le_bytes());
+            ch.extend_from_slice(payload);
+            ch
+        };
+
+        // 1. Oversized atlas height (4096x4096 x 6 frames => cols=2, rows=3 => 12288 > 8192) returns Err
+        let mut oversized = make_header(6, 4096, 4096, 32, 1);
+        for _ in 0..6 {
+            oversized.extend_from_slice(&make_frame(&[]));
+        }
+        assert!(decode_aseprite_bytes(&oversized, None).is_err());
+
+        // 2. frame_bytes == 0 returns Err instead of rewinding cursor
+        let mut bad_frame = make_header(1, 4, 4, 32, 1);
+        bad_frame.extend_from_slice(&[0u8; 16]);
+        assert!(decode_aseprite_bytes(&bad_frame, None).is_err());
+
+        // 3. Group with flags=1 & raw_opacity=0 imports at opacity=1.0; chained linked cel (2->1->0) resolves;
+        //    oversized zlib payload on 1x1 cel does not OOM and stays truncated safely;
+        //    8bpp background layer keeps transparent_index=0 opaque.
+        let mut buf = make_header(3, 2, 2, 8, 1);
+        let mut pal = Vec::new();
+        pal.extend_from_slice(&2u32.to_le_bytes());
+        pal.extend_from_slice(&0u32.to_le_bytes());
+        pal.extend_from_slice(&1u32.to_le_bytes());
+        pal.extend_from_slice(&[0u8; 8]);
+        pal.extend_from_slice(&[0, 0, 77, 88, 99, 255]);
+        pal.extend_from_slice(&[0, 0, 10, 20, 30, 255]);
+
+        let make_layer = |l_flags: u16, l_type: u16, lvl: u16, raw_op: u8, name: &str| -> Vec<u8> {
+            let mut l = Vec::new();
+            l.extend_from_slice(&l_flags.to_le_bytes());
+            l.extend_from_slice(&l_type.to_le_bytes());
+            l.extend_from_slice(&lvl.to_le_bytes());
+            l.extend_from_slice(&0u32.to_le_bytes());
+            l.extend_from_slice(&0u16.to_le_bytes());
+            l.push(raw_op);
+            l.extend_from_slice(&[0u8; 3]);
+            l.extend_from_slice(&(name.len() as u16).to_le_bytes());
+            l.extend_from_slice(name.as_bytes());
+            l
+        };
+        let grp_chunk = make_chunk(0x2004, &make_layer(3, 1, 0, 0, "Grp"));
+        let bg_chunk = make_chunk(0x2004, &make_layer(1 | 2 | 8, 0, 1, 255, "BG"));
+
+        let mut enc = ZlibEncoder::new(Vec::new(), Compression::fast());
+        enc.write_all(&vec![0u8; 64 * 1024]).unwrap();
+        let compressed_big = enc.finish().unwrap();
+        let mut cel0 = Vec::new();
+        cel0.extend_from_slice(&1u16.to_le_bytes());
+        cel0.extend_from_slice(&0i32.to_le_bytes());
+        cel0.push(255);
+        cel0.extend_from_slice(&2u16.to_le_bytes());
+        cel0.extend_from_slice(&[0u8; 7]);
+        cel0.extend_from_slice(&1u16.to_le_bytes());
+        cel0.extend_from_slice(&1u16.to_le_bytes());
+        cel0.extend_from_slice(&compressed_big);
+
+        let mut cel1 = Vec::new();
+        cel1.extend_from_slice(&1u16.to_le_bytes());
+        cel1.extend_from_slice(&0i32.to_le_bytes());
+        cel1.push(255);
+        cel1.extend_from_slice(&1u16.to_le_bytes());
+        cel1.extend_from_slice(&[0u8; 7]);
+        cel1.extend_from_slice(&0u16.to_le_bytes());
+
+        let mut cel2 = Vec::new();
+        cel2.extend_from_slice(&1u16.to_le_bytes());
+        cel2.extend_from_slice(&0i32.to_le_bytes());
+        cel2.push(255);
+        cel2.extend_from_slice(&1u16.to_le_bytes());
+        cel2.extend_from_slice(&[0u8; 7]);
+        cel2.extend_from_slice(&1u16.to_le_bytes()); // chained link: 2 -> 1 -> 0
+
+        buf.extend_from_slice(&make_frame(&[
+            make_chunk(0x2019, &pal),
+            grp_chunk,
+            bg_chunk,
+            make_chunk(0x2005, &cel0),
+        ]));
+        buf.extend_from_slice(&make_frame(&[make_chunk(0x2005, &cel1)]));
+        buf.extend_from_slice(&make_frame(&[make_chunk(0x2005, &cel2)]));
+        let len = buf.len() as u32;
+        buf[0..4].copy_from_slice(&len.to_le_bytes());
+
+        let proj = decode_aseprite_bytes(&buf, Some("test")).expect("decode valid");
+        assert!((proj.metadata.layers[0].opacity - 1.0).abs() < 1e-4);
+        assert_eq!(proj.atlas_rgba.get_pixel(0, 0).0, [77, 88, 99, 255]);
+        let (f2x, f2y) = proj.metadata.frame_origin(2);
+        assert_eq!(proj.atlas_rgba.get_pixel(f2x, f2y).0, [77, 88, 99, 255]);
     }
 }

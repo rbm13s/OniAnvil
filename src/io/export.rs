@@ -122,8 +122,10 @@ pub fn encode_animated_gif_bytes(
 
     let fw = project.metadata.frame_width.max(1);
     let fh = project.metadata.frame_height.max(1);
-    let sfw = (fw * scale).min(4096) as u16;
-    let sfh = (fh * scale).min(4096) as u16;
+    let max_scale = (4096 / fw).min(4096 / fh).max(1);
+    let eff_scale = scale.min(max_scale);
+    let sfw = fw.saturating_mul(eff_scale).min(4096) as u16;
+    let sfh = fh.saturating_mul(eff_scale).min(4096) as u16;
 
     let mut gif_bytes = Vec::new();
     {
@@ -147,12 +149,12 @@ pub fn encode_animated_gif_bytes(
             let mut scaled = RgbaImage::new(sfw as u32, sfh as u32);
             let sfw_sz = sfw as usize;
             let sfh_sz = sfh as usize;
-            if scale == 1 && fw as usize <= sfw_sz && fh as usize <= sfh_sz {
+            if eff_scale == 1 && fw as usize <= sfw_sz && fh as usize <= sfh_sz {
                 scaled = src.clone();
             } else {
                 let src_raw = src.as_raw();
                 let dst_raw: &mut [u8] = &mut scaled;
-                let scale_sz = scale as usize;
+                let scale_sz = eff_scale as usize;
                 let fw_sz = fw as usize;
                 let fh_sz = fh as usize;
                 let src_stride = fw_sz * 4;
@@ -198,7 +200,67 @@ pub fn encode_animated_gif_bytes(
         }
     }
 
+    patch_gif_disposal_background(&mut gif_bytes);
     Ok(gif_bytes)
+}
+
+/// Walks GIF blocks structurally and sets Graphic Control Extension disposal method to
+/// `2` (Restore to Background Color) so transparent frames do not smear across ticks.
+fn patch_gif_disposal_background(bytes: &mut [u8]) {
+    if bytes.len() < 13 || (!bytes.starts_with(b"GIF89a") && !bytes.starts_with(b"GIF87a")) {
+        return;
+    }
+    let packed = bytes[10];
+    let mut pos = 13usize;
+    if (packed & 0x80) != 0 {
+        let gct_entries = 1usize << ((packed & 0x07) + 1);
+        pos = pos.saturating_add(gct_entries * 3);
+    }
+
+    fn skip_sub_blocks(data: &[u8], mut p: usize) -> usize {
+        while p < data.len() {
+            let block_len = data[p] as usize;
+            p += 1;
+            if block_len == 0 {
+                break;
+            }
+            p = p.saturating_add(block_len);
+        }
+        p
+    }
+
+    while pos < bytes.len() {
+        match bytes[pos] {
+            0x3B => break, // GIF Trailer
+            0x21 => {
+                if pos + 1 >= bytes.len() {
+                    break;
+                }
+                let label = bytes[pos + 1];
+                if label == 0xF9 && pos + 7 < bytes.len() && bytes[pos + 2] == 4 {
+                    bytes[pos + 3] = (bytes[pos + 3] & !0x1C) | 0x08;
+                }
+                pos = skip_sub_blocks(bytes, pos + 2);
+            }
+            0x2C => {
+                if pos + 10 > bytes.len() {
+                    break;
+                }
+                let lct_packed = bytes[pos + 9];
+                pos += 10;
+                if (lct_packed & 0x80) != 0 {
+                    let lct_entries = 1usize << ((lct_packed & 0x07) + 1);
+                    pos = pos.saturating_add(lct_entries * 3);
+                }
+                if pos >= bytes.len() {
+                    break;
+                }
+                pos += 1; // LZW minimum code size
+                pos = skip_sub_blocks(bytes, pos);
+            }
+            _ => break,
+        }
+    }
 }
 
 /// Builds the standard Aseprite `meta.layers` and `meta.slices` arrays for `project`.
@@ -210,24 +272,38 @@ pub fn build_aseprite_meta_layers_and_slices(
     let frame_count = project.metadata.frame_count.max(1) as usize;
 
     let mut layers_arr = Vec::new();
-    for (idx, layer) in project.metadata.layers.iter().enumerate().rev() {
-        let opacity_u8 = (layer.opacity.clamp(0.0, 1.0) * 255.0).round() as u8;
-        let group_name = project
-            .parent_group_idx(idx)
-            .and_then(|p| project.metadata.layers.get(p))
-            .map(|p| p.name.clone());
-        let mut obj = serde_json::json!({
-            "name": layer.name,
-            "opacity": opacity_u8,
-            "blendMode": layer.blend_mode.as_json_str()
-        });
-        if let Some(g) = group_name {
-            if let Some(map) = obj.as_object_mut() {
-                map.insert("group".to_string(), serde_json::Value::String(g));
+    let tree = crate::model::project::build_layer_tree(&project.metadata.layers);
+    fn push_layers_json(
+        nodes: &[crate::model::project::LayerTreeNode],
+        project: &Project,
+        out: &mut Vec<serde_json::Value>,
+    ) {
+        for node in nodes.iter().rev() {
+            let Some(layer) = project.metadata.layers.get(node.idx) else {
+                continue;
+            };
+            let opacity_u8 = (layer.opacity.clamp(0.0, 1.0) * 255.0).round() as u8;
+            let group_name = project
+                .parent_group_idx(node.idx)
+                .and_then(|p| project.metadata.layers.get(p))
+                .map(|p| p.name.clone());
+            let mut obj = serde_json::json!({
+                "name": layer.name,
+                "opacity": opacity_u8,
+                "blendMode": layer.blend_mode.as_json_str()
+            });
+            if let Some(g) = group_name {
+                if let Some(map) = obj.as_object_mut() {
+                    map.insert("group".to_string(), serde_json::Value::String(g));
+                }
+            }
+            out.push(obj);
+            if !node.children.is_empty() {
+                push_layers_json(&node.children, project, out);
             }
         }
-        layers_arr.push(obj);
     }
+    push_layers_json(&tree, project, &mut layers_arr);
 
     let mut slices_arr = Vec::new();
 
@@ -820,7 +896,7 @@ pub fn encode_aseprite_bytes(project: &Project) -> Vec<u8> {
     file_bytes.extend_from_slice(&fw.to_le_bytes()); // 8..10: Width in pixels
     file_bytes.extend_from_slice(&fh.to_le_bytes()); // 10..12: Height in pixels
     file_bytes.extend_from_slice(&32u16.to_le_bytes()); // 12..14: Color depth = 32 bpp (RGBA)
-    file_bytes.extend_from_slice(&1u32.to_le_bytes()); // 14..18: Flags = 1 (Layer opacity has valid value)
+    file_bytes.extend_from_slice(&3u32.to_le_bytes()); // 14..18: Flags = 3 (Layer + Group opacity/blend valid)
     let default_speed = (1000 / fps).clamp(1, 65535) as u16;
     file_bytes.extend_from_slice(&default_speed.to_le_bytes()); // 18..20: Speed (deprecated, ms)
     file_bytes.extend_from_slice(&0u32.to_le_bytes()); // 20..24: Set be 0
@@ -846,7 +922,7 @@ fn sanitize_filename(name: &str) -> String {
     let cleaned: String = name
         .chars()
         .map(|c| {
-            if c.is_ascii_alphanumeric() || c == '-' || c == '_' {
+            if c.is_alphanumeric() || c == '-' || c == '_' {
                 c
             } else {
                 '_'
@@ -1014,6 +1090,10 @@ pub fn encode_zip_archive(entries: &[(String, Vec<u8>)]) -> Result<Vec<u8>, Stri
     use flate2::{write::DeflateEncoder, Compression};
     use std::io::Write;
 
+    if entries.len() > u16::MAX as usize {
+        return Err("ZIP archive exceeds 65535 entries".to_string());
+    }
+
     let mut out = Vec::new();
     struct CentralDirEntry {
         name_bytes: Vec<u8>,
@@ -1028,8 +1108,12 @@ pub fn encode_zip_archive(entries: &[(String, Vec<u8>)]) -> Result<Vec<u8>, Stri
     for (name, data) in entries {
         let norm_name = name.replace('\\', "/");
         let name_bytes = norm_name.into_bytes();
+        if name_bytes.len() > u16::MAX as usize {
+            return Err("ZIP entry filename exceeds 65535 bytes".to_string());
+        }
+        let uncomp_size = u32::try_from(data.len())
+            .map_err(|_| "ZIP entry exceeds 4 GiB limit".to_string())?;
         let crc = crc32fast::hash(data);
-        let uncomp_size = data.len() as u32;
 
         let lower = name.to_ascii_lowercase();
         let already_compressed = lower.ends_with(".png")
@@ -1039,27 +1123,38 @@ pub fn encode_zip_archive(entries: &[(String, Vec<u8>)]) -> Result<Vec<u8>, Stri
             || lower.ends_with(".cur")
             || lower.ends_with(".zip");
 
-        let (method, payload): (u16, Vec<u8>) = if already_compressed || data.is_empty() {
-            (0, data.clone())
-        } else {
-            let mut enc = DeflateEncoder::new(Vec::new(), Compression::fast());
-            if enc.write_all(data).is_ok() {
-                if let Ok(compressed) = enc.finish() {
-                    if compressed.len() < data.len() {
-                        (8, compressed)
+        let (method, payload): (u16, std::borrow::Cow<'_, [u8]>) =
+            if already_compressed || data.is_empty() {
+                (0, std::borrow::Cow::Borrowed(data.as_slice()))
+            } else {
+                let mut enc = DeflateEncoder::new(Vec::new(), Compression::fast());
+                if enc.write_all(data).is_ok() {
+                    if let Ok(compressed) = enc.finish() {
+                        if compressed.len() < data.len() {
+                            (8, std::borrow::Cow::Owned(compressed))
+                        } else {
+                            (0, std::borrow::Cow::Borrowed(data.as_slice()))
+                        }
                     } else {
-                        (0, data.clone())
+                        (0, std::borrow::Cow::Borrowed(data.as_slice()))
                     }
                 } else {
-                    (0, data.clone())
+                    (0, std::borrow::Cow::Borrowed(data.as_slice()))
                 }
-            } else {
-                (0, data.clone())
-            }
-        };
+            };
 
-        let comp_size = payload.len() as u32;
-        let local_offset = out.len() as u32;
+        let comp_size = u32::try_from(payload.len())
+            .map_err(|_| "Compressed ZIP entry exceeds 4 GiB limit".to_string())?;
+        let local_offset = u32::try_from(out.len())
+            .map_err(|_| "ZIP archive exceeds 4 GiB offset limit".to_string())?;
+        if (out.len() as u64)
+            .saturating_add(30)
+            .saturating_add(name_bytes.len() as u64)
+            .saturating_add(payload.len() as u64)
+            > u32::MAX as u64
+        {
+            return Err("ZIP archive exceeds 4 GiB ZIP32 limit".to_string());
+        }
 
         // Local File Header (30 bytes + name)
         out.extend_from_slice(&0x0403_4b50u32.to_le_bytes());
@@ -1086,7 +1181,8 @@ pub fn encode_zip_archive(entries: &[(String, Vec<u8>)]) -> Result<Vec<u8>, Stri
         });
     }
 
-    let cd_offset = out.len() as u32;
+    let cd_offset = u32::try_from(out.len())
+        .map_err(|_| "ZIP central directory exceeds 4 GiB limit".to_string())?;
     for cd in &cd_entries {
         out.extend_from_slice(&0x0201_4b50u32.to_le_bytes());
         out.extend_from_slice(&20u16.to_le_bytes()); // version made by
@@ -1107,8 +1203,9 @@ pub fn encode_zip_archive(entries: &[(String, Vec<u8>)]) -> Result<Vec<u8>, Stri
         out.extend_from_slice(&cd.local_offset.to_le_bytes());
         out.extend_from_slice(&cd.name_bytes);
     }
-    let cd_size = (out.len() as u32).saturating_sub(cd_offset);
-    let count = cd_entries.len().min(u16::MAX as usize) as u16;
+    let cd_size = u32::try_from(out.len().saturating_sub(cd_offset as usize))
+        .map_err(|_| "ZIP central directory exceeds 4 GiB limit".to_string())?;
+    let count = cd_entries.len() as u16;
 
     // End of Central Directory (22 bytes)
     out.extend_from_slice(&0x0605_4b50u32.to_le_bytes());
@@ -1169,7 +1266,7 @@ pub fn encode_batch_export_zip_bytes(
     let mut entries: Vec<(String, Vec<u8>)> = Vec::new();
 
     if config.export_per_tag {
-        let tag_ranges: Vec<(String, usize, usize)> = if project.metadata.tags.is_empty() {
+        let raw_ranges: Vec<(String, usize, usize)> = if project.metadata.tags.is_empty() {
             vec![("all".to_string(), 0, total_frames - 1)]
         } else {
             project
@@ -1184,21 +1281,31 @@ pub fn encode_batch_export_zip_bytes(
                 .collect()
         };
 
-        for (tag_name, s_idx, e_idx) in tag_ranges {
+        let mut used_tag_names = std::collections::HashSet::new();
+        for (base_name, s_idx, e_idx) in raw_ranges {
+            let mut tag_name = base_name.clone();
+            let mut suffix = 2usize;
+            while !used_tag_names.insert(tag_name.to_lowercase()) {
+                tag_name = format!("{base_name}_{suffix}");
+                suffix += 1;
+            }
+
             let count = (e_idx - s_idx + 1) as u32;
             let first = scale_nearest_rgba(&composited_frames[s_idx], scale, MAX_EXPORT_ATLAS_DIM);
             let (cw, ch) = first.dimensions();
-            let strip_w = cw.saturating_mul(count).min(MAX_EXPORT_ATLAS_DIM);
-            let mut strip = RgbaImage::from_pixel(strip_w.max(1), ch.max(1), Rgba([0, 0, 0, 0]));
+            let cols = (MAX_EXPORT_ATLAS_DIM / cw.max(1)).max(1).min(count.max(1));
+            let rows = count.div_ceil(cols).max(1);
+            let strip_w = cw.saturating_mul(cols).clamp(1, MAX_EXPORT_ATLAS_DIM);
+            let strip_h = ch.saturating_mul(rows).clamp(1, MAX_EXPORT_ATLAS_DIM);
+            let mut strip = RgbaImage::from_pixel(strip_w, strip_h, Rgba([0, 0, 0, 0]));
             for (offset, idx) in (s_idx..=e_idx).enumerate() {
                 let scaled = scale_nearest_rgba(&composited_frames[idx], scale, MAX_EXPORT_ATLAS_DIM);
-                let ox = (offset as u32).saturating_mul(cw);
-                if ox + scaled.width() <= strip.width() {
-                    for y in 0..scaled.height().min(strip.height()) {
-                        for x in 0..scaled.width() {
-                            strip.put_pixel(ox + x, y, *scaled.get_pixel(x, y));
-                        }
-                    }
+                let col = (offset as u32) % cols;
+                let row = (offset as u32) / cols;
+                let ox = col.saturating_mul(cw);
+                let oy = row.saturating_mul(ch);
+                if ox + scaled.width() <= strip.width() && oy + scaled.height() <= strip.height() {
+                    image::imageops::replace(&mut strip, &scaled, ox as i64, oy as i64);
                 }
                 let frame_png = IoManager::encode_png_bytes(&scaled)?;
                 entries.push((format!("tags/{tag_name}/{tag_name}_{:03}.png", offset + 1), frame_png));
@@ -1514,5 +1621,55 @@ mod tests {
         assert!(batch_zip.windows(b"tags/idle.png".len()).any(|w| w == b"tags/idle.png"));
         assert!(batch_zip.windows(b"slices/slices.json".len()).any(|w| w == b"slices/slices.json"));
         assert!(batch_zip.windows(b"slices/9slice_c.png".len()).any(|w| w == b"slices/9slice_c.png"));
+    }
+
+    #[test]
+    fn test_gif_disposal_and_unicode_duplicate_batch_tags() {
+        let mut meta = ProjectMetadata::new_config("Персонаж".to_string(), 8, 8, 2, 2, None);
+        meta.tags = vec![
+            crate::model::frame::FrameTag {
+                name: "Idle".to_string(),
+                start_frame: 0,
+                end_frame: 0,
+                color: [255, 0, 0, 255],
+                direction: crate::model::frame::TagDirection::Forward,
+            },
+            crate::model::frame::FrameTag {
+                name: "idle".to_string(),
+                start_frame: 1,
+                end_frame: 1,
+                color: [0, 255, 0, 255],
+                direction: crate::model::frame::TagDirection::Forward,
+            },
+            crate::model::frame::FrameTag {
+                name: "Бег".to_string(),
+                start_frame: 0,
+                end_frame: 1,
+                color: [0, 0, 255, 255],
+                direction: crate::model::frame::TagDirection::Forward,
+            },
+        ];
+        let mut proj = Project::new(meta);
+        proj.atlas_rgba.put_pixel(1, 1, Rgba([255, 0, 0, 255]));
+        proj.atlas_rgba.put_pixel(9, 1, Rgba([0, 255, 0, 255]));
+
+        let gif = encode_animated_gif_bytes(&proj, 0, 1, 1024).expect("gif");
+        // Packed byte at GCE must have disposal method 2 ((packed & 0x1C) == 0x08).
+        let gce_pos = gif
+            .windows(3)
+            .position(|w| w == [0x21, 0xF9, 0x04])
+            .expect("GCE block");
+        assert_eq!(gif[gce_pos + 3] & 0x1C, 0x08);
+
+        let batch_zip = encode_batch_export_zip_bytes(
+            &proj,
+            &BatchExportConfig::default(),
+            None,
+        )
+        .expect("batch zip");
+        assert!(batch_zip.windows(b"tags/Idle.png".len()).any(|w| w == b"tags/Idle.png"));
+        assert!(batch_zip.windows(b"tags/idle_2.png".len()).any(|w| w == b"tags/idle_2.png"));
+        let non_ascii_tag = "tags/Бег.png".as_bytes();
+        assert!(batch_zip.windows(non_ascii_tag.len()).any(|w| w == non_ascii_tag));
     }
 }

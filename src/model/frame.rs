@@ -143,6 +143,28 @@ impl BlendMode {
         }
     }
 
+    pub fn i18n_key(self) -> &'static str {
+        match self {
+            Self::Normal => "blend.normal",
+            Self::Multiply => "blend.multiply",
+            Self::Screen => "blend.screen",
+            Self::Overlay => "blend.overlay",
+            Self::Darken => "blend.darken",
+            Self::Lighten => "blend.lighten",
+            Self::Dodge => "blend.dodge",
+            Self::Burn => "blend.burn",
+            Self::HardLight => "blend.hard_light",
+            Self::SoftLight => "blend.soft_light",
+            Self::Difference => "blend.difference",
+            Self::Exclusion => "blend.exclusion",
+            Self::Hue => "blend.hue",
+            Self::Saturation => "blend.saturation",
+            Self::Color => "blend.color",
+            Self::Luminosity => "blend.luminosity",
+        }
+    }
+
+    #[allow(dead_code)]
     pub fn display_name(self) -> &'static str {
         match self {
             Self::Normal => "Normal",

@@ -1194,20 +1194,22 @@ pub fn show_top_bars(
                     let active_grad_preset = GRADIENT_PRESETS
                         .iter()
                         .find(|&&(_, c0, c1)| c0 == tools.fg_color && c1 == tools.bg_color)
-                        .map(|&(name, _, _)| name);
+                        .map(|&(name_key, _, _)| name_key);
                     egui::ComboBox::from_id_salt("context_gradient_preset_combo")
                         .selected_text(
-                            active_grad_preset.unwrap_or_else(|| i18n.tr("panel.palette.preset")),
+                            active_grad_preset
+                                .map(|k| i18n.tr(k))
+                                .unwrap_or_else(|| i18n.tr("panel.palette.preset")),
                         )
                         .width(150.0)
                         .show_ui(ui, |ui| {
-                            for &(name, c0, c1) in GRADIENT_PRESETS {
+                            for &(name_key, c0, c1) in GRADIENT_PRESETS {
                                 if draw_gradient_preset_item(
                                     ui,
-                                    name,
+                                    i18n.tr(name_key),
                                     c0,
                                     c1,
-                                    active_grad_preset == Some(name),
+                                    active_grad_preset == Some(name_key),
                                 ) {
                                     tools.fg_color = c0;
                                     tools.bg_color = c1;

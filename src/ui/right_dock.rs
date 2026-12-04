@@ -647,6 +647,7 @@ pub fn show_right_dock(
                                         swap.colors = cols;
                                     }
                                     tools.fg_color = project.metadata.palette.colors[0];
+                                    project.has_unsaved_changes = true;
                                 }
                             }
                         });
@@ -685,6 +686,7 @@ pub fn show_right_dock(
                                 for swap in &mut project.metadata.palette.swaps {
                                     swap.colors.push(tools.fg_color);
                                 }
+                                project.has_unsaved_changes = true;
                             }
 
                             if cols[1]
@@ -1057,6 +1059,7 @@ pub fn show_right_dock(
                                                 for swap in &mut project.metadata.palette.swaps {
                                                     swap.colors.push(rc);
                                                 }
+                                                project.has_unsaved_changes = true;
                                             }
                                         }
                                     }
@@ -1123,6 +1126,7 @@ pub fn show_right_dock(
                                         });
                                         project.metadata.palette.active_swap_index =
                                             project.metadata.palette.swaps.len() - 1;
+                                        project.has_unsaved_changes = true;
                                     }
 
                                     if project.metadata.palette.swaps.len() > 1
@@ -1166,11 +1170,16 @@ pub fn show_right_dock(
                                     if let Some(swap) =
                                         project.metadata.palette.swaps.get_mut(cur_s)
                                     {
-                                        ui.add_sized(
-                                            [ui.available_width(), 19.0],
-                                            egui::TextEdit::singleline(&mut swap.name)
-                                                .hint_text(i18n.tr("panel.palette.skin_name_hint")),
-                                        );
+                                        if ui
+                                            .add_sized(
+                                                [ui.available_width(), 19.0],
+                                                egui::TextEdit::singleline(&mut swap.name)
+                                                    .hint_text(i18n.tr("panel.palette.skin_name_hint")),
+                                            )
+                                            .changed()
+                                        {
+                                            project.has_unsaved_changes = true;
+                                        }
                                     }
                                 });
                             });
@@ -1530,6 +1539,7 @@ pub fn show_right_dock(
                                     (project.metadata.frame_width / 2) as i32;
                                 project.metadata.pivot.origin_y =
                                     project.metadata.frame_height as i32;
+                                project.has_unsaved_changes = true;
                             }
                             if ui
                                 .small_button(i18n.tr("panel.pivots.center"))
@@ -1540,22 +1550,33 @@ pub fn show_right_dock(
                                     (project.metadata.frame_width / 2) as i32;
                                 project.metadata.pivot.origin_y =
                                     (project.metadata.frame_height / 2) as i32;
+                                project.has_unsaved_changes = true;
                             }
                         });
                         ui.columns(2, |cols| {
                             cols[0].horizontal(|ui| {
                                 ui.small(i18n.tr("panel.pivots.origin_x"));
-                                ui.add(
-                                    egui::DragValue::new(&mut project.metadata.pivot.origin_x)
-                                        .range(-512..=2048),
-                                );
+                                if ui
+                                    .add(
+                                        egui::DragValue::new(&mut project.metadata.pivot.origin_x)
+                                            .range(-512..=2048),
+                                    )
+                                    .changed()
+                                {
+                                    project.has_unsaved_changes = true;
+                                }
                             });
                             cols[1].horizontal(|ui| {
                                 ui.small(i18n.tr("panel.pivots.origin_y"));
-                                ui.add(
-                                    egui::DragValue::new(&mut project.metadata.pivot.origin_y)
-                                        .range(-512..=2048),
-                                );
+                                if ui
+                                    .add(
+                                        egui::DragValue::new(&mut project.metadata.pivot.origin_y)
+                                            .range(-512..=2048),
+                                    )
+                                    .changed()
+                                {
+                                    project.has_unsaved_changes = true;
+                                }
                             });
                         });
 

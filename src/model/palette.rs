@@ -138,18 +138,18 @@ pub fn format_palette_act(colors: &[[u8; 4]]) -> Vec<u8> {
 
 /// Curated two-point pixel-art gradient presets `(name_key, start_rgba, end_rgba)`.
 pub const GRADIENT_PRESETS: &[(&str, [u8; 4], [u8; 4])] = &[
-    ("Gold", [255, 244, 150, 255], [176, 94, 18, 255]),
-    ("Steel", [228, 238, 248, 255], [64, 78, 98, 255]),
-    ("Fire", [255, 245, 130, 255], [190, 34, 24, 255]),
-    ("Ice", [235, 252, 255, 255], [46, 126, 214, 255]),
-    ("Blood", [242, 68, 76, 255], [76, 10, 20, 255]),
-    ("Emerald", [176, 248, 120, 255], [22, 112, 68, 255]),
-    ("Arcane", [238, 168, 255, 255], [78, 36, 168, 255]),
-    ("Twilight", [255, 166, 130, 255], [56, 36, 108, 255]),
-    ("Stone", [198, 202, 204, 255], [76, 78, 86, 255]),
-    ("Copper", [245, 178, 128, 255], [96, 48, 38, 255]),
-    ("Poison", [204, 255, 84, 255], [62, 122, 24, 255]),
-    ("Plasma", [255, 132, 224, 255], [68, 188, 245, 255]),
+    ("gradient.preset.gold", [255, 244, 150, 255], [176, 94, 18, 255]),
+    ("gradient.preset.steel", [228, 238, 248, 255], [64, 78, 98, 255]),
+    ("gradient.preset.fire", [255, 245, 130, 255], [190, 34, 24, 255]),
+    ("gradient.preset.ice", [235, 252, 255, 255], [46, 126, 214, 255]),
+    ("gradient.preset.blood", [242, 68, 76, 255], [76, 10, 20, 255]),
+    ("gradient.preset.emerald", [176, 248, 120, 255], [22, 112, 68, 255]),
+    ("gradient.preset.arcane", [238, 168, 255, 255], [78, 36, 168, 255]),
+    ("gradient.preset.twilight", [255, 166, 130, 255], [56, 36, 108, 255]),
+    ("gradient.preset.stone", [198, 202, 204, 255], [76, 78, 86, 255]),
+    ("gradient.preset.copper", [245, 178, 128, 255], [96, 48, 38, 255]),
+    ("gradient.preset.poison", [204, 255, 84, 255], [62, 122, 24, 255]),
+    ("gradient.preset.plasma", [255, 132, 224, 255], [68, 188, 245, 255]),
 ];
 
 /// Algorithms for extracting a representative palette from an image or sprite sheet.

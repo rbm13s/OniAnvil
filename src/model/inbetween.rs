@@ -498,25 +498,30 @@ fn close_cracks(img: &mut RgbaImage, passes: usize) {
 
                     // Opposite bridge (horizontal or vertical) or 3+ orthogonal neighbors
                     if (op_up && op_dn) || (op_lt && op_rt) || count >= 3 {
-                        let mut neighbors = Vec::with_capacity(8);
+                        let mut neighbors = [[0u8; 4]; 4];
+                        let mut n_len = 0usize;
                         if op_up {
-                            neighbors.push(n_up);
+                            neighbors[n_len] = n_up;
+                            n_len += 1;
                         }
                         if op_dn {
-                            neighbors.push(n_dn);
+                            neighbors[n_len] = n_dn;
+                            n_len += 1;
                         }
                         if op_lt {
-                            neighbors.push(n_lt);
+                            neighbors[n_len] = n_lt;
+                            n_len += 1;
                         }
                         if op_rt {
-                            neighbors.push(n_rt);
+                            neighbors[n_len] = n_rt;
+                            n_len += 1;
                         }
                         let fill_color = if op_up && op_dn && n_up == n_dn {
                             n_up
                         } else if op_lt && op_rt && n_lt == n_rt {
                             n_lt
                         } else {
-                            majority_color(&neighbors)
+                            majority_color(&neighbors[..n_len])
                         };
                         img.put_pixel(x, y, Rgba(fill_color));
                     }
@@ -550,8 +555,9 @@ fn regularize_flow_field(
                     continue;
                 }
 
-                let mut xs = Vec::with_capacity(25);
-                let mut ys = Vec::with_capacity(25);
+                let mut xs = [0.0f32; 25];
+                let mut ys = [0.0f32; 25];
+                let mut len = 0usize;
 
                 for dy in -1..=1 {
                     for dx in -1..=1 {
@@ -560,8 +566,9 @@ fn regularize_flow_field(
                         if nx >= 0 && nx < w_i && ny >= 0 && ny < h_i {
                             let nidx = (ny as usize) * w + (nx as usize);
                             if has_flow[nidx] {
-                                xs.push(orig_x[nidx]);
-                                ys.push(orig_y[nidx]);
+                                xs[len] = orig_x[nidx];
+                                ys[len] = orig_y[nidx];
+                                len += 1;
                             }
                         }
                     }
@@ -569,9 +576,8 @@ fn regularize_flow_field(
 
                 // If part of a connected stroke (at least 1 immediate neighbor) but < 3 flow samples
                 // in 3x3, widen to 5x5 to suppress small outlier pairs.
-                if xs.len() == 2 {
-                    xs.clear();
-                    ys.clear();
+                if len == 2 {
+                    len = 0;
                     for dy in -2..=2 {
                         for dx in -2..=2 {
                             let nx = x + dx;
@@ -579,19 +585,20 @@ fn regularize_flow_field(
                             if nx >= 0 && nx < w_i && ny >= 0 && ny < h_i {
                                 let nidx = (ny as usize) * w + (nx as usize);
                                 if has_flow[nidx] {
-                                    xs.push(orig_x[nidx]);
-                                    ys.push(orig_y[nidx]);
+                                    xs[len] = orig_x[nidx];
+                                    ys[len] = orig_y[nidx];
+                                    len += 1;
                                 }
                             }
                         }
                     }
                 }
 
-                if xs.len() >= 3 {
-                    xs.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
-                    ys.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
-                    flow_x[idx] = xs[xs.len() / 2];
-                    flow_y[idx] = ys[ys.len() / 2];
+                if len >= 3 {
+                    xs[..len].sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+                    ys[..len].sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+                    flow_x[idx] = xs[len / 2];
+                    flow_y[idx] = ys[len / 2];
                 }
             }
         }
@@ -1171,7 +1178,8 @@ fn fill_flow_gaps(
                 let mut sum_vx = 0.0f32;
                 let mut sum_vy = 0.0f32;
                 let mut flow_count = 0.0f32;
-                let mut neighbor_colors = Vec::with_capacity(8);
+                let mut neighbor_colors = [[0u8; 4]; 8];
+                let mut nc_len = 0usize;
 
                 for dy in -1..=1 {
                     for dx in -1..=1 {
@@ -1183,7 +1191,8 @@ fn fill_flow_gaps(
                         if nx >= 0 && nx < w_i && ny >= 0 && ny < h_i {
                             let np = copy.get_pixel(nx as u32, ny as u32).0;
                             if np[3] > 0 {
-                                neighbor_colors.push(np);
+                                neighbor_colors[nc_len] = np;
+                                nc_len += 1;
                                 let nidx = (ny as usize) * w_usize + (nx as usize);
                                 if copy_has[nidx] {
                                     sum_vx += copy_vx[nidx];
@@ -1247,7 +1256,7 @@ fn fill_flow_gaps(
                         }
                     }
                 } else if ortho_bridge || diag_bridge || count_4 >= 3 || count_8 >= 5 {
-                    majority_color(&neighbor_colors)
+                    majority_color(&neighbor_colors[..nc_len])
                 } else {
                     [0, 0, 0, 0]
                 };

@@ -97,11 +97,11 @@ pub fn generate_breathing_frames(
         }
 
         // Bridge any upward seam gap between upper and lower halves
-        if dy < 0 {
+        if dy < 0 && split_y > 0 {
             let seam_start = (split_y as i32 + dy).max(0) as u32;
             for gap_y in seam_start..split_y {
                 for x in 0..w {
-                    if frame.get_pixel(x, gap_y)[3] == 0 {
+                    if frame.get_pixel(x, gap_y)[3] == 0 && src.get_pixel(x, split_y - 1)[3] > 0 {
                         let p = *src.get_pixel(x, split_y);
                         if p[3] > 0 {
                             frame.put_pixel(x, gap_y, p);
@@ -325,8 +325,11 @@ impl Default for SlashArcConfig {
 
 /// Renders one step `k` (out of `count` total steps) of a weapon/magic slash arc onto `base`.
 fn render_slash_arc_step(base: &RgbaImage, k: usize, count: usize, cfg: &SlashArcConfig) -> RgbaImage {
-    let w = base.width().max(1);
-    let h = base.height().max(1);
+    if base.width() == 0 || base.height() == 0 {
+        return RgbaImage::new(0, 0);
+    }
+    let w = base.width();
+    let h = base.height();
     let count = count.max(1);
     let trail_len = cfg.trail_len_pct.clamp(0.15, 1.0);
     let max_width = cfg.width.clamp(1.0, 24.0);
@@ -401,7 +404,38 @@ fn render_slash_arc_step(base: &RgbaImage, k: usize, count: usize, cfg: &SlashAr
         for x in 0..w {
             let ap = *arc_buf.get_pixel(x, y);
             if ap[3] > 0 {
-                frame.put_pixel(x, y, ap);
+                if ap[3] == 255 || !cfg.composite_over_sprite {
+                    frame.put_pixel(x, y, ap);
+                } else {
+                    let bp = *frame.get_pixel(x, y);
+                    if bp[3] == 0 {
+                        frame.put_pixel(x, y, ap);
+                    } else {
+                        let sa = ap[3] as f32 / 255.0;
+                        let da = bp[3] as f32 / 255.0;
+                        let out_a = sa + da * (1.0 - sa);
+                        if out_a <= 1e-5 {
+                            continue;
+                        }
+                        let inv = 1.0 - sa;
+                        frame.put_pixel(
+                            x,
+                            y,
+                            Rgba([
+                                ((ap[0] as f32 * sa + bp[0] as f32 * da * inv) / out_a)
+                                    .round()
+                                    .clamp(0.0, 255.0) as u8,
+                                ((ap[1] as f32 * sa + bp[1] as f32 * da * inv) / out_a)
+                                    .round()
+                                    .clamp(0.0, 255.0) as u8,
+                                ((ap[2] as f32 * sa + bp[2] as f32 * da * inv) / out_a)
+                                    .round()
+                                    .clamp(0.0, 255.0) as u8,
+                                (out_a * 255.0).round().clamp(1.0, 255.0) as u8,
+                            ]),
+                        );
+                    }
+                }
             }
         }
     }
@@ -480,11 +514,14 @@ impl Default for NineSliceConfig {
 
 /// Stretches `src` to `cfg.target_w × cfg.target_h` preserving the 4 corner margins.
 pub fn render_nine_slice_preview(src: &RgbaImage, cfg: &NineSliceConfig) -> RgbaImage {
-    let sw = src.width().max(1);
-    let sh = src.height().max(1);
     let dw = cfg.target_w.clamp(1, 512);
     let dh = cfg.target_h.clamp(1, 512);
     let mut dst = RgbaImage::from_pixel(dw, dh, Rgba([0, 0, 0, 0]));
+    if src.width() == 0 || src.height() == 0 {
+        return dst;
+    }
+    let sw = src.width();
+    let sh = src.height();
 
     let left = cfg.left.min(sw);
     let right = cfg.right.min(sw.saturating_sub(left));
@@ -658,5 +695,16 @@ mod tests {
         assert_eq!(*frames[0].get_pixel(0, 0), Rgba([255, 0, 0, 180]));
         assert_eq!(*frames[0].get_pixel(1, 0), Rgba([0, 0, 255, 255]));
         assert_eq!(*frames[0].get_pixel(2, 0), Rgba([0, 0, 0, 0]));
+    }
+
+    #[test]
+    fn test_slash_arc_and_nine_slice_handle_zero_dims_without_panic() {
+        let empty = RgbaImage::new(0, 0);
+        let slash = generate_slash_arc_frames(&empty, &SlashArcConfig::default());
+        assert!(!slash.is_empty());
+        assert_eq!(slash[0].dimensions(), (0, 0));
+
+        let nine = render_nine_slice_preview(&empty, &NineSliceConfig::default());
+        assert_eq!(nine.dimensions(), (64, 40));
     }
 }

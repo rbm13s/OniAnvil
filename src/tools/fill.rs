@@ -326,12 +326,13 @@ pub fn outline_connected_component_at(
                 if (dx != 0 || dy != 0) && corner_style.contains_offset(dx, dy, t) {
                     let nx = lx + dx;
                     let ny = ly + dy;
-                    if nx < 0 || ny < 0 || (nx as u32) >= region_w || (ny as u32) >= region_h {
-                        continue;
-                    }
+                    let in_bounds = nx >= 0
+                        && ny >= 0
+                        && (nx as u32) < region_w
+                        && (ny as u32) < region_h;
                     match placement {
                         OutlinePlacement::Outside => {
-                            if !comp.contains(&(nx, ny)) {
+                            if in_bounds && !comp.contains(&(nx, ny)) {
                                 let ax = origin_x + nx as u32;
                                 let ay = origin_y + ny as u32;
                                 if ax < atlas_rgba.width()
@@ -343,7 +344,7 @@ pub fn outline_connected_component_at(
                             }
                         }
                         OutlinePlacement::Inside => {
-                            if !comp.contains(&(nx, ny)) {
+                            if !in_bounds || !comp.contains(&(nx, ny)) {
                                 paint_coords.insert((origin_x + lx as u32, origin_y + ly as u32));
                             }
                         }

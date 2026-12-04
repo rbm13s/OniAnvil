@@ -105,7 +105,7 @@ pub fn pack_project_atlas(
     let composited = project.composited_atlas_rgba();
     let mut items: Vec<ItemToPack> = Vec::with_capacity(frame_count);
     let mut dedup_aliases: Vec<DedupAlias> = Vec::new();
-    let mut seen_tiles: HashMap<(u32, u32, Vec<u8>), usize> = HashMap::new();
+    let mut seen_tiles: HashMap<u64, Vec<usize>> = HashMap::new();
     let mut skipped_empty_count = 0usize;
     let mut deduplicated_count = 0usize;
 
@@ -161,8 +161,20 @@ pub fn pack_project_atlas(
         }
 
         if settings.deduplicate_frames {
-            let key = (trim_w, trim_h, sub_img.as_raw().clone());
-            if let Some(&canonical_id) = seen_tiles.get(&key) {
+            use std::hash::{Hash as _, Hasher as _};
+            let mut hasher = std::collections::hash_map::DefaultHasher::new();
+            trim_w.hash(&mut hasher);
+            trim_h.hash(&mut hasher);
+            sub_img.as_raw().hash(&mut hasher);
+            let hash = hasher.finish();
+            let canonical_hit = seen_tiles.get(&hash).and_then(|bucket| {
+                bucket.iter().copied().find(|&id| {
+                    items[id].trimmed_w == trim_w
+                        && items[id].trimmed_h == trim_h
+                        && items[id].image.as_raw() == sub_img.as_raw()
+                })
+            });
+            if let Some(canonical_id) = canonical_hit {
                 dedup_aliases.push(DedupAlias {
                     frame_index: idx,
                     canonical_item_id: canonical_id,
@@ -175,7 +187,7 @@ pub fn pack_project_atlas(
                 continue;
             }
             let item_id = items.len();
-            seen_tiles.insert(key, item_id);
+            seen_tiles.entry(hash).or_default().push(item_id);
             items.push(ItemToPack {
                 item_id,
                 frame_index: idx,
@@ -349,13 +361,20 @@ pub fn pack_project_atlas(
         .ok_or_else(|| String::from("Sprite sheet is too large to pack within max texture dimensions"))?;
 
     // 3. Render packed atlas image
-    let (final_w, final_h) = if settings.power_of_two {
-        (placed.sheet_w, placed.sheet_h)
-    } else {
-        let max_used_x = items.iter().zip(&placed.positions).map(|(i, &(px, _))| px + i.pack_w).max().unwrap_or(placed.sheet_w);
-        let max_used_y = items.iter().zip(&placed.positions).map(|(i, &(_, py))| py + i.pack_h).max().unwrap_or(placed.sheet_h);
-        (max_used_x.max(1), max_used_y.max(1))
-    };
+    // Compute tight packed extent before scaling so `power_of_two` rounds once on the scaled dimensions.
+    let max_used_x = items
+        .iter()
+        .zip(&placed.positions)
+        .map(|(i, &(px, _))| px + i.pack_w)
+        .max()
+        .unwrap_or(placed.sheet_w);
+    let max_used_y = items
+        .iter()
+        .zip(&placed.positions)
+        .map(|(i, &(_, py))| py + i.pack_h)
+        .max()
+        .unwrap_or(placed.sheet_h);
+    let (final_w, final_h) = (max_used_x.max(1), max_used_y.max(1));
 
     let scale = settings.scale.clamp(1, 8);
     let raw_sw = (final_w as u64).saturating_mul(scale as u64);
@@ -534,17 +553,50 @@ pub fn encode_packed_atlas_json(
         }));
     }
 
+    let frame_to_out: std::collections::HashMap<usize, usize> = result
+        .rects
+        .iter()
+        .enumerate()
+        .map(|(out_idx, r)| (r.frame_index, out_idx))
+        .collect();
+
     let mut frame_tags = Vec::new();
     for tag in &project.metadata.tags {
-        frame_tags.push(serde_json::json!({
-            "name": tag.name,
-            "from": tag.start_frame,
-            "to": tag.end_frame,
-            "direction": tag.direction.as_direction_str()
-        }));
+        let mut min_out: Option<usize> = None;
+        let mut max_out: Option<usize> = None;
+        for (out_idx, r) in result.rects.iter().enumerate() {
+            if r.frame_index >= tag.start_frame && r.frame_index <= tag.end_frame {
+                min_out = Some(min_out.map_or(out_idx, |m| m.min(out_idx)));
+                max_out = Some(max_out.map_or(out_idx, |m| m.max(out_idx)));
+            }
+        }
+        if let (Some(from_out), Some(to_out)) = (min_out, max_out) {
+            frame_tags.push(serde_json::json!({
+                "name": tag.name,
+                "from": from_out,
+                "to": to_out,
+                "direction": tag.direction.as_direction_str()
+            }));
+        }
     }
 
-    let (layers, slices) = crate::io::export::build_aseprite_meta_layers_and_slices(project, scale);
+    let (layers, mut slices) = crate::io::export::build_aseprite_meta_layers_and_slices(project, scale);
+    for slice in &mut slices {
+        if let Some(keys) = slice.get_mut("keys").and_then(|v| v.as_array_mut()) {
+            let mut remapped = Vec::with_capacity(keys.len());
+            for mut k in keys.drain(..) {
+                if let Some(orig_f) = k.get("frame").and_then(|v| v.as_u64()).map(|v| v as usize) {
+                    if let Some(&out_idx) = frame_to_out.get(&orig_f) {
+                        if let Some(obj) = k.as_object_mut() {
+                            obj.insert("frame".to_string(), serde_json::json!(out_idx));
+                        }
+                        remapped.push(k);
+                    }
+                }
+            }
+            *keys = remapped;
+        }
+    }
 
     let out = serde_json::json!({
         "frames": frames_arr,
@@ -718,5 +770,75 @@ mod tests {
             (res.rects[0].x, res.rects[0].y, res.rects[0].width, res.rects[0].height),
             (res.rects[1].x, res.rects[1].y, res.rects[1].width, res.rects[1].height)
         );
+    }
+
+    #[test]
+    fn test_pack_pot_scale_single_rounding_and_json_tag_slice_remap() {
+        use crate::model::frame::{ActionPoint, FrameTag, TagDirection};
+        // Two frames, each 10x10 opaque pixels -> tight packed 20x10 with padding=0.
+        // At scale=3: 20*3 = 60 -> single POT rounds to 64 (not 32*3 = 96 -> 128).
+        let meta = ProjectMetadata::new_config("remap".to_string(), 10, 10, 4, 4, None);
+        let mut proj = Project::new(meta);
+        // Make frame 0 empty, frame 1 opaque, frame 2 empty, frame 3 opaque.
+        for f in [1usize, 3usize] {
+            let (ox, oy) = proj.metadata.frame_origin(f);
+            for y in 0..10 {
+                for x in 0..10 {
+                    proj.atlas_rgba.put_pixel(ox + x, oy + y, Rgba([200, 100, 50, 255]));
+                }
+            }
+        }
+        proj.metadata.tags = vec![
+            FrameTag {
+                name: "walk".to_string(),
+                start_frame: 1,
+                end_frame: 3,
+                color: [255, 0, 0, 255],
+                direction: TagDirection::Forward,
+            },
+            FrameTag {
+                name: "empty_only".to_string(),
+                start_frame: 0,
+                end_frame: 0,
+                color: [0, 255, 0, 255],
+                direction: TagDirection::Forward,
+            },
+        ];
+        proj.metadata.pivot.action_points.push(ActionPoint {
+            name: "hand".to_string(),
+            color: [0, 255, 255, 255],
+            x: 4,
+            y: 5,
+        });
+
+        let settings = PackerSettings {
+            padding: 0,
+            trim: false,
+            power_of_two: true,
+            scale: 3,
+            deduplicate_frames: false,
+            skip_empty_frames: true,
+        };
+        let res = pack_project_atlas(&proj, &settings).expect("pack");
+        assert_eq!(res.rects.len(), 2);
+        // Tight extent 20x10 * 3 = 60x30 -> next_power_of_two = 64x32 (single rounding)
+        assert_eq!(res.width, 64);
+        assert_eq!(res.height, 32);
+
+        let json_str = encode_packed_atlas_json(&res, &proj, "remap.png");
+        let parsed: serde_json::Value = serde_json::from_str(&json_str).expect("valid json");
+        let tags = parsed["meta"]["frameTags"].as_array().expect("frameTags");
+        assert_eq!(tags.len(), 1);
+        assert_eq!(tags[0]["name"], "walk");
+        assert_eq!(tags[0]["from"], 0);
+        assert_eq!(tags[0]["to"], 1);
+
+        let slices = parsed["meta"]["slices"].as_array().expect("slices");
+        for s in slices {
+            let keys = s["keys"].as_array().expect("keys");
+            assert_eq!(keys.len(), 2);
+            assert_eq!(keys[0]["frame"], 0);
+            assert_eq!(keys[1]["frame"], 1);
+        }
     }
 }

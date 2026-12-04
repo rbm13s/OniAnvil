@@ -508,35 +508,50 @@ pub fn apply_despeckle_in_region(
             if preserve_alpha && cur[3] == 0 {
                 continue;
             }
-            let mut rs = Vec::with_capacity(9);
-            let mut gs = Vec::with_capacity(9);
-            let mut bs = Vec::with_capacity(9);
-            let mut alphas = Vec::with_capacity(9);
+            let mut rs = [0u8; 9];
+            let mut gs = [0u8; 9];
+            let mut bs = [0u8; 9];
+            let mut rgb_len = 0usize;
+            let mut alphas = [0u8; 9];
+            let mut a_len = 0usize;
             for dy in -1..=1 {
                 for dx in -1..=1 {
                     let nx = lx + dx;
                     let ny = ly + dy;
                     if nx >= 0 && nx < region_w as i32 && ny >= 0 && ny < region_h as i32 {
                         let np = src[(ny as u32 * region_w + nx as u32) as usize];
+                        if np[3] > 0 {
+                            rs[rgb_len] = np[0];
+                            gs[rgb_len] = np[1];
+                            bs[rgb_len] = np[2];
+                            rgb_len += 1;
+                        }
                         if !preserve_alpha || np[3] > 0 {
-                            rs.push(np[0]);
-                            gs.push(np[1]);
-                            bs.push(np[2]);
-                            alphas.push(np[3]);
+                            alphas[a_len] = np[3];
+                            a_len += 1;
                         }
                     }
                 }
             }
-            if rs.is_empty() {
+            if a_len == 0 || (preserve_alpha && rgb_len == 0) {
                 continue;
             }
-            rs.sort_unstable();
-            gs.sort_unstable();
-            bs.sort_unstable();
-            alphas.sort_unstable();
-            let mid = rs.len() / 2;
-            let (mr, mg, mb, ma) = (rs[mid], gs[mid], bs[mid], alphas[mid]);
-            let mut diff = cur[0].abs_diff(mr).max(cur[1].abs_diff(mg)).max(cur[2].abs_diff(mb));
+            alphas[..a_len].sort_unstable();
+            let ma = alphas[a_len / 2];
+            let (mr, mg, mb) = if rgb_len > 0 {
+                rs[..rgb_len].sort_unstable();
+                gs[..rgb_len].sort_unstable();
+                bs[..rgb_len].sort_unstable();
+                let mid = rgb_len / 2;
+                (rs[mid], gs[mid], bs[mid])
+            } else {
+                (cur[0], cur[1], cur[2])
+            };
+            let mut diff = if preserve_alpha || ma > 0 {
+                cur[0].abs_diff(mr).max(cur[1].abs_diff(mg)).max(cur[2].abs_diff(mb))
+            } else {
+                0
+            };
             if !preserve_alpha {
                 diff = diff.max(cur[3].abs_diff(ma));
             }

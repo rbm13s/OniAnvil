@@ -132,21 +132,41 @@ pub struct ThemePalette {
     pub is_light: bool,
 }
 
+fn srgb_channel_linear(v: u8) -> f32 {
+    let c = v as f32 / 255.0;
+    if c <= 0.04045 {
+        c / 12.92
+    } else {
+        ((c + 0.055) / 1.055).powf(2.4)
+    }
+}
+
+pub fn relative_luminance(c: Color32) -> f32 {
+    0.2126 * srgb_channel_linear(c.r())
+        + 0.7152 * srgb_channel_linear(c.g())
+        + 0.0722 * srgb_channel_linear(c.b())
+}
+
+pub fn contrast_ratio(a: Color32, b: Color32) -> f32 {
+    let la = relative_luminance(a);
+    let lb = relative_luminance(b);
+    let (hi, lo) = if la >= lb { (la, lb) } else { (lb, la) };
+    (hi + 0.05) / (lo + 0.05)
+}
+
 pub fn is_dark_color(c: Color32) -> bool {
-    (c.r() as u32 * 299 + c.g() as u32 * 587 + c.b() as u32 * 114) / 1000 < 135
+    relative_luminance(c) < 0.18
 }
 
 pub fn contrast_fg(bg: Color32, preferred_fg: Color32) -> Color32 {
-    let bg_is_dark = is_dark_color(bg);
-    let fg_is_dark = is_dark_color(preferred_fg);
-    if bg_is_dark == fg_is_dark {
-        if bg_is_dark {
-            Color32::WHITE
-        } else {
-            Color32::from_rgb(0, 0, 0)
-        }
+    if contrast_ratio(bg, preferred_fg) >= 4.5 {
+        return preferred_fg;
+    }
+    let dark = Color32::from_rgb(10, 12, 16);
+    if contrast_ratio(bg, Color32::WHITE) >= contrast_ratio(bg, dark) {
+        Color32::WHITE
     } else {
-        preferred_fg
+        dark
     }
 }
 
@@ -302,14 +322,14 @@ impl AppTheme {
                 Color32::from_rgb(60, 100, 210),
             ),
             Self::GameBoy => (
-                Color32::from_rgb(48, 98, 48),
+                Color32::from_rgb(36, 78, 36),
                 Color32::from_rgb(15, 56, 15),
-                Color32::from_rgb(62, 117, 62),
-                Color32::from_rgb(82, 143, 82),
-                Color32::from_rgb(32, 72, 32),
-                Color32::from_rgb(28, 68, 28),
-                Color32::from_rgb(155, 188, 15),
-                Color32::from_rgb(155, 188, 15),
+                Color32::from_rgb(48, 96, 48),
+                Color32::from_rgb(60, 112, 60),
+                Color32::from_rgb(26, 62, 26),
+                Color32::from_rgb(24, 58, 24),
+                Color32::from_rgb(196, 224, 96),
+                Color32::from_rgb(196, 224, 96),
                 Color32::from_rgb(139, 172, 15),
             ),
             Self::CyberpunkNeon => (
@@ -321,7 +341,7 @@ impl AppTheme {
                 Color32::from_rgb(255, 0, 85),
                 Color32::from_rgb(0, 240, 255),
                 Color32::from_rgb(230, 249, 255),
-                Color32::from_rgb(255, 0, 85),
+                Color32::from_rgb(205, 0, 72),
             ),
             Self::Synthwave => (
                 Color32::from_rgb(36, 23, 52),
@@ -361,10 +381,10 @@ impl AppTheme {
                 Color32::from_rgb(0, 43, 54),
                 Color32::from_rgb(11, 66, 80),
                 Color32::from_rgb(19, 82, 99),
-                Color32::from_rgb(26, 98, 118),
+                Color32::from_rgb(20, 82, 98),
                 Color32::from_rgb(26, 94, 112),
                 Color32::from_rgb(42, 161, 152),
-                Color32::from_rgb(147, 161, 161),
+                Color32::from_rgb(178, 194, 194),
                 Color32::from_rgb(42, 161, 152),
             ),
             Self::CrtAmber => (
@@ -535,12 +555,12 @@ impl AppTheme {
             Self::GameBoyLight => (
                 Color32::from_rgb(22, 92, 78),
                 Color32::from_rgb(10, 52, 44),
-                Color32::from_rgb(32, 120, 102),
-                Color32::from_rgb(38, 136, 116),
-                Color32::from_rgb(48, 162, 138),
+                Color32::from_rgb(24, 96, 82),
+                Color32::from_rgb(28, 108, 92),
+                Color32::from_rgb(34, 122, 104),
                 Color32::from_rgb(16, 74, 62),
                 Color32::from_rgb(72, 255, 216),
-                Color32::from_rgb(180, 255, 235),
+                Color32::from_rgb(195, 255, 240),
                 Color32::from_rgb(45, 185, 156),
             ),
             Self::SuperGameBoy => (
@@ -599,12 +619,12 @@ impl AppTheme {
                 Color32::from_rgb(0, 0, 128),
             ),
             Self::AmigaWorkbench => (
-                Color32::from_rgb(0, 85, 170),
-                Color32::from_rgb(0, 50, 105),
-                Color32::from_rgb(18, 102, 192),
-                Color32::from_rgb(32, 120, 216),
-                Color32::from_rgb(45, 138, 238),
-                Color32::from_rgb(0, 68, 140),
+                Color32::from_rgb(0, 74, 152),
+                Color32::from_rgb(0, 44, 96),
+                Color32::from_rgb(12, 88, 174),
+                Color32::from_rgb(22, 102, 192),
+                Color32::from_rgb(28, 110, 204),
+                Color32::from_rgb(0, 62, 132),
                 Color32::from_rgb(255, 136, 0),
                 Color32::from_rgb(255, 255, 255),
                 Color32::from_rgb(255, 136, 0),
@@ -640,7 +660,7 @@ impl AppTheme {
                 Color32::from_rgb(32, 48, 32),
                 Color32::from_rgb(154, 76, 222),
                 Color32::from_rgb(52, 230, 88),
-                Color32::from_rgb(26, 140, 52),
+                Color32::from_rgb(20, 122, 44),
             ),
             Self::DosCga => (
                 Color32::from_rgb(0, 0, 140),
@@ -1061,7 +1081,7 @@ impl AppTheme {
         visuals.widgets.active.bg_fill = p.bg_widget_active;
         visuals.widgets.active.weak_bg_fill = p.bg_widget_active;
         visuals.widgets.active.bg_stroke = Stroke::new(1.0, p.border_focused);
-        visuals.widgets.active.fg_stroke = Stroke::new(1.0, strong_fg);
+        visuals.widgets.active.fg_stroke = Stroke::new(1.0, contrast_fg(p.bg_widget_active, strong_fg));
         visuals.widgets.active.corner_radius = CornerRadius::same(3);
 
         visuals.widgets.open.bg_fill = p.bg_widget_hovered;
@@ -1074,13 +1094,13 @@ impl AppTheme {
         visuals.selection.stroke = Stroke::new(1.0, contrast_fg(p.selection_bg, Color32::WHITE));
 
         if p.is_light {
-            visuals.warn_fg_color = Color32::from_rgb(215, 120, 20);
-            visuals.error_fg_color = Color32::from_rgb(205, 35, 35);
-            visuals.hyperlink_color = Color32::from_rgb(30, 95, 205);
+            visuals.warn_fg_color = Color32::from_rgb(122, 56, 0);
+            visuals.error_fg_color = Color32::from_rgb(160, 12, 12);
+            visuals.hyperlink_color = Color32::from_rgb(12, 68, 175);
         } else {
-            visuals.warn_fg_color = Color32::from_rgb(250, 195, 60);
-            visuals.error_fg_color = Color32::from_rgb(245, 90, 90);
-            visuals.hyperlink_color = Color32::from_rgb(100, 175, 255);
+            visuals.warn_fg_color = Color32::from_rgb(255, 204, 72);
+            visuals.error_fg_color = Color32::from_rgb(255, 185, 185);
+            visuals.hyperlink_color = Color32::from_rgb(150, 210, 255);
         }
 
         visuals.window_corner_radius = CornerRadius::same(4);
@@ -1092,6 +1112,18 @@ impl AppTheme {
         style.visuals = visuals;
 
         ctx.set_global_style(style);
+    }
+
+    pub fn timeline_colors_for_visuals(self, is_dark_ui: bool) -> TimelineColors {
+        if self == Self::System {
+            if is_dark_ui {
+                Self::StudioDark.timeline_colors()
+            } else {
+                Self::StudioLight.timeline_colors()
+            }
+        } else {
+            self.timeline_colors()
+        }
     }
 
     pub fn timeline_colors(self) -> TimelineColors {
@@ -1739,6 +1771,45 @@ mod tests {
                 theme
             );
         }
+    }
+
+    #[test]
+    fn test_all_themes_meet_wcag_aa_contrast_and_system_light_timeline() {
+        let ctx = egui::Context::default();
+        for theme in AppTheme::ALL {
+            if theme == AppTheme::System {
+                continue;
+            }
+            theme.apply(&ctx);
+            let vis = ctx.global_style().visuals.clone();
+            let pairs = [
+                ("noninteractive", vis.panel_fill, vis.widgets.noninteractive.fg_stroke.color),
+                ("inactive", vis.widgets.inactive.bg_fill, vis.widgets.inactive.fg_stroke.color),
+                ("hovered", vis.widgets.hovered.bg_fill, vis.widgets.hovered.fg_stroke.color),
+                ("active", vis.widgets.active.bg_fill, vis.widgets.active.fg_stroke.color),
+                ("open", vis.widgets.open.bg_fill, vis.widgets.open.fg_stroke.color),
+                ("selection", vis.selection.bg_fill, vis.selection.stroke.color),
+                ("warn", vis.panel_fill, vis.warn_fg_color),
+                ("error", vis.panel_fill, vis.error_fg_color),
+                ("link", vis.panel_fill, vis.hyperlink_color),
+            ];
+            for (state, bg, fg) in pairs {
+                let ratio = contrast_ratio(bg, fg);
+                assert!(
+                    ratio >= 4.5,
+                    "Theme {:?} state '{}' contrast {:.2} < 4.5 (bg={:?}, fg={:?})",
+                    theme, state, ratio, bg, fg
+                );
+            }
+        }
+        assert_eq!(
+            AppTheme::System.timeline_colors_for_visuals(false).ruler_cell_bg,
+            AppTheme::StudioLight.timeline_colors().ruler_cell_bg
+        );
+        assert_eq!(
+            AppTheme::System.timeline_colors_for_visuals(true).ruler_cell_bg,
+            AppTheme::StudioDark.timeline_colors().ruler_cell_bg
+        );
     }
 
     #[test]

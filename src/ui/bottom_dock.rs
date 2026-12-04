@@ -30,7 +30,7 @@ pub fn show_bottom_dock(
 ) -> BottomDockActions {
     let mut actions = BottomDockActions::default();
     project.ensure_layers_initialized();
-    let colors = theme.timeline_colors();
+    let colors = theme.timeline_colors_for_visuals(ui.visuals().dark_mode);
 
     Panel::bottom("onianvil_bottom_timeline_dock")
         .resizable(true)
@@ -81,7 +81,12 @@ pub fn show_bottom_dock(
 
                 ui.separator();
                 ui.label(i18n.tr("timeline.fps"));
-                ui.add(egui::DragValue::new(&mut project.metadata.fps).range(1..=120));
+                if ui
+                    .add(egui::DragValue::new(&mut project.metadata.fps).range(1..=120))
+                    .changed()
+                {
+                    project.has_unsaved_changes = true;
+                }
 
                 ui.separator();
                 let fps = project.metadata.fps.max(1) as f64;
@@ -231,11 +236,16 @@ pub fn show_bottom_dock(
                     .min(project.metadata.frames.len().saturating_sub(1));
                 if let Some(frame_meta) = project.metadata.frames.get_mut(active) {
                     ui.label(i18n.tr("timeline.hold"));
-                    ui.add(
-                        egui::DragValue::new(&mut frame_meta.hold_multiplier)
-                            .range(1..=32)
-                            .suffix("x"),
-                    );
+                    if ui
+                        .add(
+                            egui::DragValue::new(&mut frame_meta.hold_multiplier)
+                                .range(1..=32)
+                                .suffix("x"),
+                        )
+                        .changed()
+                    {
+                        project.has_unsaved_changes = true;
+                    }
                 }
             });
             });
@@ -261,6 +271,7 @@ pub fn show_bottom_dock(
                         }
 
                         let max_frame_1based = project.metadata.frame_count.max(1) as usize;
+                        let mut tags_dirty = false;
 
                         for (t_idx, tag) in project.metadata.tags.iter_mut().enumerate() {
                             ui.separator();
@@ -272,6 +283,7 @@ pub fn show_bottom_dock(
                                     preview.active_tag_index = Some(t_idx);
                                 }
                             }
+                            let prev_color = tag.color;
                             modern_color_picker_button(
                                 ui,
                                 ("tag_col", t_idx),
@@ -279,7 +291,15 @@ pub fn show_bottom_dock(
                                 i18n,
                                 None,
                             );
-                            ui.add(egui::TextEdit::singleline(&mut tag.name).desired_width(64.0));
+                            if tag.color != prev_color {
+                                tags_dirty = true;
+                            }
+                            if ui
+                                .add(egui::TextEdit::singleline(&mut tag.name).desired_width(64.0))
+                                .changed()
+                            {
+                                tags_dirty = true;
+                            }
 
                             let mut start_1 = (tag.start_frame + 1).min(max_frame_1based);
                             let mut end_1 = (tag.end_frame + 1).min(max_frame_1based).max(start_1);
@@ -292,6 +312,7 @@ pub fn show_bottom_dock(
                                 if tag.end_frame < tag.start_frame {
                                     tag.end_frame = tag.start_frame;
                                 }
+                                tags_dirty = true;
                             }
                             ui.small("..");
                             if ui
@@ -299,8 +320,10 @@ pub fn show_bottom_dock(
                                 .changed()
                             {
                                 tag.end_frame = end_1.saturating_sub(1).max(tag.start_frame);
+                                tags_dirty = true;
                             }
 
+                            let prev_dir = tag.direction;
                             egui::ComboBox::from_id_salt(("tag_dir", t_idx))
                                 .selected_text(match tag.direction {
                                     TagDirection::Forward => i18n.tr("tag.direction.forward"),
@@ -324,6 +347,9 @@ pub fn show_bottom_dock(
                                         i18n.tr("tag.direction.pingpong"),
                                     );
                                 });
+                            if tag.direction != prev_dir {
+                                tags_dirty = true;
+                            }
 
                             if ui
                                 .small_button(FA_TRASH)
@@ -332,6 +358,10 @@ pub fn show_bottom_dock(
                             {
                                 actions.request_delete_tag = Some((t_idx, tag.name.clone()));
                             }
+                        }
+
+                        if tags_dirty {
+                            project.has_unsaved_changes = true;
                         }
 
                         if ui
@@ -359,6 +389,7 @@ pub fn show_bottom_dock(
                                 color,
                                 direction: TagDirection::Forward,
                             });
+                            project.has_unsaved_changes = true;
                         }
                     });
                 });
@@ -571,6 +602,16 @@ pub fn show_bottom_dock(
                                 .unwrap_or((true, false, false, 0, false));
                         let can_indent = project.can_indent_layer(layer_idx);
                         let can_outdent = project.can_outdent_layer(layer_idx);
+                        let can_clip_below = !is_group
+                            && layer_idx + 1 < layer_count
+                            && project.parent_group_idx(layer_idx)
+                                == project.parent_group_idx(layer_idx + 1);
+                        let (layer_opacity, layer_blend_mode) = project
+                            .metadata
+                            .layers
+                            .get(layer_idx)
+                            .map(|l| (l.opacity, l.blend_mode))
+                            .unwrap_or((1.0, BlendMode::Normal));
                         let merge_enabled = !is_group
                             && layer_count > 1
                             && ((layer_idx + 1 < layer_count
@@ -702,22 +743,17 @@ pub fn show_bottom_dock(
                                         deferred_select_layer = Some(layer_idx);
                                     }
 
-                                    let eye_icon = if layer_meta.visible {
+                                    let eye_icon = if layer_visible {
                                         FA_EYE
                                     } else {
                                         FA_EYE_SLASH
                                     };
-                                    if ui
+                                    let eye_clicked = ui
                                         .small_button(eye_icon)
                                         .on_hover_text(i18n.tr("tooltip.layer_visibility"))
-                                        .clicked()
-                                    {
-                                        layer_meta.visible = !layer_meta.visible;
-                                        project.canvas_dirty = true;
-                                        project.has_unsaved_changes = true;
-                                    }
+                                        .clicked();
 
-                                    let lock_icon = if layer_meta.locked {
+                                    let lock_icon = if layer_locked {
                                         FA_LOCK
                                     } else {
                                         FA_LOCK_OPEN
@@ -730,57 +766,73 @@ pub fn show_bottom_dock(
                                         layer_meta.locked = !layer_meta.locked;
                                         project.has_unsaved_changes = true;
                                     }
+                                    if eye_clicked {
+                                        let snap = project.current_snapshot();
+                                        history.push(snap);
+                                        if let Some(lm) = project.metadata.layers.get_mut(layer_idx) {
+                                            lm.visible = !lm.visible;
+                                        }
+                                        project.canvas_dirty = true;
+                                        project.has_unsaved_changes = true;
+                                    }
                                 }
                             });
 
                             // Track header bottom row: Opacity %, Blend Mode, Clip, Indent/Outdent, Up/Down/Dup/Merge/Del
                             hdr_ui.horizontal(|ui| {
-                                if let Some(layer_meta) = project.metadata.layers.get_mut(layer_idx)
-                                {
-                                    let mut pct = (layer_meta.opacity * 100.0).round() as i32;
-                                    if ui
-                                        .add(
-                                            egui::DragValue::new(&mut pct)
-                                                .range(0..=100)
-                                                .suffix("%"),
-                                        )
-                                        .on_hover_text(i18n.tr("tooltip.layer_opacity"))
-                                        .changed()
-                                    {
+                                let mut pct = (layer_opacity * 100.0).round() as i32;
+                                let op_resp = ui
+                                    .add(
+                                        egui::DragValue::new(&mut pct)
+                                            .range(0..=100)
+                                            .suffix("%"),
+                                    )
+                                    .on_hover_text(i18n.tr("tooltip.layer_opacity"));
+                                if op_resp.drag_started() || (op_resp.changed() && !op_resp.dragged()) {
+                                    history.push(project.current_snapshot());
+                                }
+                                if op_resp.changed() {
+                                    if let Some(layer_meta) = project.metadata.layers.get_mut(layer_idx) {
                                         layer_meta.opacity = (pct as f32 / 100.0).clamp(0.0, 1.0);
                                         project.canvas_dirty = true;
                                         project.has_unsaved_changes = true;
                                     }
+                                }
 
-                                    let combo_resp = egui::ComboBox::from_id_salt(("layer_blend_mode", layer_idx))
-                                        .width(72.0)
-                                        .selected_text(egui::RichText::new(layer_meta.blend_mode.display_name()).small())
-                                        .show_ui(ui, |ui| {
-                                            for &mode in BlendMode::ALL {
-                                                if ui
-                                                    .selectable_value(
-                                                        &mut layer_meta.blend_mode,
-                                                        mode,
-                                                        mode.display_name(),
-                                                    )
-                                                    .changed()
-                                                {
-                                                    project.canvas_dirty = true;
-                                                    project.has_unsaved_changes = true;
-                                                }
-                                            }
-                                        });
-                                    combo_resp.response.on_hover_text(i18n.tr("tooltip.layer_blend_mode"));
+                                let mut next_blend = layer_blend_mode;
+                                let combo_resp = egui::ComboBox::from_id_salt(("layer_blend_mode", layer_idx))
+                                    .width(72.0)
+                                    .selected_text(egui::RichText::new(i18n.tr(layer_blend_mode.i18n_key())).small())
+                                    .show_ui(ui, |ui| {
+                                        for &mode in BlendMode::ALL {
+                                            ui.selectable_value(
+                                                &mut next_blend,
+                                                mode,
+                                                i18n.tr(mode.i18n_key()),
+                                            );
+                                        }
+                                    });
+                                combo_resp.response.on_hover_text(i18n.tr("tooltip.layer_blend_mode"));
+                                if next_blend != layer_blend_mode {
+                                    history.push(project.current_snapshot());
+                                    if let Some(layer_meta) = project.metadata.layers.get_mut(layer_idx) {
+                                        layer_meta.blend_mode = next_blend;
+                                        project.canvas_dirty = true;
+                                        project.has_unsaved_changes = true;
+                                    }
+                                }
 
-                                    if !is_group
-                                        && ui
-                                            .selectable_label(
-                                                layer_meta.clip_to_below,
-                                                egui::RichText::new("↳").small(),
-                                            )
-                                            .on_hover_text(i18n.tr("tooltip.layer_clip_mask"))
-                                            .clicked()
-                                    {
+                                if can_clip_below
+                                    && ui
+                                        .selectable_label(
+                                            clip_to_below,
+                                            egui::RichText::new("↳").small(),
+                                        )
+                                        .on_hover_text(i18n.tr("tooltip.layer_clip_mask"))
+                                        .clicked()
+                                {
+                                    history.push(project.current_snapshot());
+                                    if let Some(layer_meta) = project.metadata.layers.get_mut(layer_idx) {
                                         layer_meta.clip_to_below = !layer_meta.clip_to_below;
                                         project.canvas_dirty = true;
                                         project.has_unsaved_changes = true;
@@ -806,7 +858,7 @@ pub fn show_bottom_dock(
 
                                 if ui
                                     .add_enabled(
-                                        layer_idx > 0,
+                                        project.can_move_layer_up(layer_idx),
                                         egui::Button::new(egui::RichText::new(FA_ARROW_UP).small()),
                                     )
                                     .on_hover_text(i18n.tr("tooltip.layer_move_up"))
@@ -816,7 +868,7 @@ pub fn show_bottom_dock(
                                 }
                                 if ui
                                     .add_enabled(
-                                        layer_idx + 1 < layer_count,
+                                        project.can_move_layer_down(layer_idx),
                                         egui::Button::new(
                                             egui::RichText::new(FA_ARROW_DOWN).small(),
                                         ),
@@ -1085,38 +1137,54 @@ pub fn show_bottom_dock(
                                             .color(ui.visuals().text_color()),
                                         );
                                         ui.separator();
-                                        if !is_group {
-                                            if let Some(layer_meta) =
-                                                project.metadata.layers.get_mut(layer_idx)
-                                            {
-                                                ui.horizontal(|ui| {
-                                                    ui.label(i18n.tr("timeline.cel_opacity"));
-                                                    let cur_op = layer_meta.cel_opacity(idx);
-                                                    let mut cel_pct = (cur_op * 100.0).round() as i32;
-                                                    if ui
-                                                        .add(
-                                                            egui::DragValue::new(&mut cel_pct)
-                                                                .range(0..=100)
-                                                                .suffix("%"),
-                                                        )
-                                                        .on_hover_text(i18n.tr("tooltip.cel_opacity"))
-                                                        .changed()
-                                                    {
-                                                        layer_meta.set_cel_opacity(
-                                                            idx,
-                                                            (cel_pct as f32 / 100.0).clamp(0.0, 1.0),
-                                                        );
-                                                        project.canvas_dirty = true;
-                                                        project.has_unsaved_changes = true;
-                                                    }
-                                                    if cur_op < 0.999 && ui.small_button("100%").clicked() {
-                                                        layer_meta.set_cel_opacity(idx, 1.0);
-                                                        project.canvas_dirty = true;
-                                                        project.has_unsaved_changes = true;
-                                                    }
-                                                });
-                                                ui.separator();
+                                        if !is_group && layer_idx < project.metadata.layers.len() {
+                                            let cur_op = project.metadata.layers[layer_idx].cel_opacity(idx);
+                                            let mut cel_pct = (cur_op * 100.0).round() as i32;
+                                            let mut reset_cel_op = false;
+                                            let mut changed_cel_op = false;
+                                            ui.horizontal(|ui| {
+                                                ui.label(i18n.tr("timeline.cel_opacity"));
+                                                let cel_resp = ui
+                                                    .add(
+                                                        egui::DragValue::new(&mut cel_pct)
+                                                            .range(0..=100)
+                                                            .suffix("%"),
+                                                    )
+                                                    .on_hover_text(i18n.tr("tooltip.cel_opacity"));
+                                                if cel_resp.drag_started()
+                                                    || (cel_resp.changed() && !cel_resp.dragged())
+                                                {
+                                                    history.push(project.current_snapshot());
+                                                }
+                                                if cel_resp.changed() {
+                                                    changed_cel_op = true;
+                                                }
+                                                if cur_op < 0.999 && ui.small_button("100%").clicked() {
+                                                    history.push(project.current_snapshot());
+                                                    reset_cel_op = true;
+                                                }
+                                            });
+                                            if reset_cel_op {
+                                                if let Some(layer_meta) =
+                                                    project.metadata.layers.get_mut(layer_idx)
+                                                {
+                                                    layer_meta.set_cel_opacity(idx, 1.0);
+                                                    project.canvas_dirty = true;
+                                                    project.has_unsaved_changes = true;
+                                                }
+                                            } else if changed_cel_op {
+                                                if let Some(layer_meta) =
+                                                    project.metadata.layers.get_mut(layer_idx)
+                                                {
+                                                    layer_meta.set_cel_opacity(
+                                                        idx,
+                                                        (cel_pct as f32 / 100.0).clamp(0.0, 1.0),
+                                                    );
+                                                    project.canvas_dirty = true;
+                                                    project.has_unsaved_changes = true;
+                                                }
                                             }
+                                            ui.separator();
                                         }
                                         if ui
                                             .button(format!(
@@ -1327,7 +1395,12 @@ pub fn show_bottom_dock(
             }
             if let Some((la, lb)) = deferred_swap_layers {
                 let snap = project.current_snapshot();
-                if project.swap_layers(la, lb) {
+                let moved = if lb < la {
+                    project.move_layer_up(la)
+                } else {
+                    project.move_layer_down(la)
+                };
+                if moved {
                     history.push(snap);
                 }
             }

@@ -2046,13 +2046,30 @@ impl ExportPackedAtlasModalState {
     }
 }
 
-#[derive(Default)]
 pub struct BatchExportModalState {
     pub open: bool,
     pub config: BatchExportConfig,
+    pub include_nine_slice: bool,
+    pub nine_slice_margins: (u32, u32, u32, u32),
+}
+
+impl Default for BatchExportModalState {
+    fn default() -> Self {
+        Self {
+            open: false,
+            config: BatchExportConfig::default(),
+            include_nine_slice: false,
+            nine_slice_margins: (4, 4, 4, 4),
+        }
+    }
 }
 
 impl BatchExportModalState {
+    pub fn open_for(&mut self, ns: &crate::model::proc_anim::NineSliceConfig) {
+        self.open = true;
+        self.nine_slice_margins = (ns.left, ns.right, ns.top, ns.bottom);
+    }
+
     pub fn show(&mut self, ctx: &Context, i18n: &I18n) -> Option<BatchExportConfig> {
         if !self.open {
             return None;
@@ -2093,6 +2110,26 @@ impl BatchExportModalState {
                     &mut self.config.export_per_slice,
                     i18n.tr("modal.batch_export.per_slice"),
                 );
+                if self.config.export_per_slice {
+                    ui.indent("batch_export_nine_slice_indent", |ui| {
+                        ui.checkbox(
+                            &mut self.include_nine_slice,
+                            i18n.tr("modal.batch_export.include_nine_slice"),
+                        );
+                        if self.include_nine_slice {
+                            ui.horizontal(|ui| {
+                                ui.label("L:");
+                                ui.add(egui::DragValue::new(&mut self.nine_slice_margins.0).range(0..=512));
+                                ui.label("R:");
+                                ui.add(egui::DragValue::new(&mut self.nine_slice_margins.1).range(0..=512));
+                                ui.label("T:");
+                                ui.add(egui::DragValue::new(&mut self.nine_slice_margins.2).range(0..=512));
+                                ui.label("B:");
+                                ui.add(egui::DragValue::new(&mut self.nine_slice_margins.3).range(0..=512));
+                            });
+                        }
+                    });
+                }
                 ui.add_space(4.0);
                 ui.horizontal(|ui| {
                     ui.label(i18n.tr("modal.pack_atlas.scale"));
@@ -3438,7 +3475,8 @@ impl PixelFiltersModalState {
                     if ui
                         .button(RichText::new(i18n.tr("modal.replace_color.apply")).strong())
                         .clicked()
-                        || ui.input(|inp| inp.key_pressed(egui::Key::Enter))
+                        || (!ui.ctx().egui_wants_keyboard_input()
+                            && ui.input(|inp| inp.key_pressed(egui::Key::Enter)))
                     {
                         triggered = Some(PixelFiltersAction::Apply);
                     }
@@ -3474,6 +3512,7 @@ impl ConfigureHotkeysModalState {
         let mut settings_changed = false;
         let mut window_open = self.open;
         let mut close_clicked = false;
+        let mut cancelled_listening_this_frame = false;
 
         if let Some(target_action) = self.listening_action {
             let captured = ctx.input(|i| {
@@ -3491,6 +3530,7 @@ impl ConfigureHotkeysModalState {
             if let Some((key, mods)) = captured {
                 if key == egui::Key::Escape && !mods.any() {
                     self.listening_action = None;
+                    cancelled_listening_this_frame = true;
                 } else {
                     let binding = KeyBinding::from_egui(key, mods);
                     let conflicts = settings.set_hotkey_unique(target_action, binding);
@@ -3578,7 +3618,7 @@ impl ConfigureHotkeysModalState {
                         for (row_idx, &action) in HotkeyAction::ALL.iter().enumerate() {
                             let action_label = i18n.tr(action.label_key());
                             let binding = settings.binding_for(action);
-                            let key_label = binding.display_label();
+                            let key_label = crate::i18n::adapt_shortcuts(&binding.display_label());
                             if !filter.is_empty()
                                 && !action_label.to_lowercase().contains(&filter)
                                 && !key_label.to_lowercase().contains(&filter)
@@ -3665,6 +3705,7 @@ impl ConfigureHotkeysModalState {
                         close_clicked = true;
                     }
                     if self.listening_action.is_none()
+                        && !cancelled_listening_this_frame
                         && ui.input(|inp| inp.key_pressed(egui::Key::Escape))
                     {
                         close_clicked = true;
@@ -3914,6 +3955,7 @@ pub struct ExtractPaletteModalState {
     pub ignore_transparent: bool,
 
     occurrences: Vec<ColorOccurrence>,
+    occurrence_map: std::collections::HashMap<[u8; 4], u32>,
     total_pixels: usize,
     source_image: Option<RgbaImage>,
 
@@ -3932,6 +3974,7 @@ impl Default for ExtractPaletteModalState {
             append_mode: false,
             ignore_transparent: true,
             occurrences: Vec::new(),
+            occurrence_map: std::collections::HashMap::new(),
             total_pixels: 0,
             source_image: None,
             cached_palette: Vec::new(),
@@ -3958,8 +4001,10 @@ impl ExtractPaletteModalState {
     pub fn rebuild_occurrences(&mut self) {
         if let Some(img) = &self.source_image {
             self.occurrences = extract_color_occurrences(img, self.ignore_transparent);
+            self.occurrence_map = self.occurrences.iter().map(|o| (o.color, o.count)).collect();
         } else {
             self.occurrences.clear();
+            self.occurrence_map.clear();
         }
         self.recompute();
     }
@@ -4124,8 +4169,7 @@ impl ExtractPaletteModalState {
                     .corner_radius(4.0)
                     .inner_margin(egui::Margin::same(6))
                     .show(ui, |ui| {
-                        let occ_map: std::collections::HashMap<[u8; 4], u32> =
-                            self.occurrences.iter().map(|o| (o.color, o.count)).collect();
+                        let occ_map = &self.occurrence_map;
                         egui::ScrollArea::vertical()
                             .max_height(140.0)
                             .auto_shrink([false, true])
@@ -4193,7 +4237,10 @@ impl ExtractPaletteModalState {
                     }
                 });
 
-                if !self.cached_palette.is_empty() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
+                if !self.cached_palette.is_empty()
+                    && !ui.ctx().egui_wants_keyboard_input()
+                    && ui.input(|i| i.key_pressed(egui::Key::Enter))
+                {
                     triggered = Some(ExtractPaletteAction::Apply {
                         colors: self.cached_palette.clone(),
                         append: self.append_mode,
@@ -4207,12 +4254,17 @@ impl ExtractPaletteModalState {
             });
 
         if !window_open || close_requested {
-            self.open = false;
-            self.source_image = None;
-            self.occurrences.clear();
+            self.close();
         }
 
         triggered
+    }
+
+    pub fn close(&mut self) {
+        self.open = false;
+        self.source_image = None;
+        self.occurrences.clear();
+        self.occurrence_map.clear();
     }
 }
 
@@ -5781,24 +5833,55 @@ fn render_keycap_pill(ui: &mut Ui, token: &str, is_custom: bool) {
 
 fn render_key_combo(ui: &mut Ui, combo: &str, is_custom: bool) {
     let adapted = crate::i18n::adapt_shortcuts(combo);
+    let slash_parts: Vec<&str> = if adapted.contains(" / ") {
+        adapted.split(" / ").collect()
+    } else if adapted.contains('/')
+        && adapted.split('/').all(|s| !s.trim().is_empty())
+    {
+        adapted.split('/').collect()
+    } else {
+        vec![adapted.as_str()]
+    };
+
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = 2.0;
-        let plus_parts: Vec<&str> = adapted.split('+').collect();
-        for (pi, ppart) in plus_parts.iter().enumerate() {
-            let slash_parts: Vec<&str> = ppart.split('/').collect();
-            for (si, spart) in slash_parts.iter().enumerate() {
-                render_keycap_pill(ui, spart.trim(), is_custom);
-                if si + 1 < slash_parts.len() {
+        for (si, spart) in slash_parts.iter().enumerate() {
+            let mut rest = spart.trim();
+            let mut mods_and_key: Vec<&str> = Vec::new();
+            const MOD_PREFIXES: &[&str] = &[
+                "Ctrl+", "Cmd+", "Opt+", "Alt+", "Shift+", "Super+", "Meta+", "Win+",
+                "⌘+", "⌥+", "⌃+", "⇧+",
+            ];
+            loop {
+                let mut matched = false;
+                for &pref in MOD_PREFIXES {
+                    if let Some(after) = rest.strip_prefix(pref) {
+                        mods_and_key.push(&pref[..pref.len() - 1]);
+                        rest = after;
+                        matched = true;
+                        break;
+                    }
+                }
+                if !matched {
+                    break;
+                }
+            }
+            if !rest.is_empty() {
+                mods_and_key.push(rest);
+            }
+            for (pi, part) in mods_and_key.iter().enumerate() {
+                render_keycap_pill(ui, part, is_custom);
+                if pi + 1 < mods_and_key.len() {
                     ui.label(
-                        RichText::new("/")
+                        RichText::new("+")
                             .size(9.5)
                             .color(ui.visuals().weak_text_color()),
                     );
                 }
             }
-            if pi + 1 < plus_parts.len() {
+            if si + 1 < slash_parts.len() {
                 ui.label(
-                    RichText::new("+")
+                    RichText::new("/")
                         .size(9.5)
                         .color(ui.visuals().weak_text_color()),
                 );

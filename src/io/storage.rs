@@ -300,8 +300,14 @@ impl IoManager {
             tag.end_frame = tag.end_frame.min(max_f).max(tag.start_frame);
         }
 
+        if metadata.layers.len() > 256 {
+            return Err("Too many layers in metadata (max 256)".to_string());
+        }
+
         let mut active_rgba = rgba;
-        if metadata.layers.len() > 1 {
+        let has_embedded_layers =
+            metadata.layers.len() > 1 || metadata.layers.iter().any(|l| l.embedded_base64.is_some());
+        if has_embedded_layers {
             let expected_dims = active_rgba.dimensions();
             for layer in &mut metadata.layers {
                 if let Some(b64) = layer.embedded_base64.take() {
@@ -345,6 +351,7 @@ impl IoManager {
         }
 
         let mut project = Project::from_loaded(metadata, active_rgba, file_path.clone());
+        project.normalize_layer_levels();
         if json_bytes.is_none() {
             let limit = project
                 .metadata
@@ -517,11 +524,24 @@ impl IoManager {
         }
     }
 
+    pub(crate) fn metadata_needs_raw_layer_embed(meta: &ProjectMetadata) -> bool {
+        if meta.layers.len() > 1 {
+            return true;
+        }
+        meta.layers.first().is_some_and(|l| {
+            !l.visible
+                || (l.opacity - 1.0).abs() > 1e-4
+                || l.has_custom_cel_opacities()
+                || l.clip_to_below
+                || l.is_group
+        })
+    }
+
     fn populate_embedded_media(
         meta: &mut ProjectMetadata,
         project: &Project,
     ) -> Result<(), String> {
-        if meta.layers.len() > 1 {
+        if Self::metadata_needs_raw_layer_embed(meta) {
             let active_idx = project
                 .metadata
                 .active_layer
@@ -1953,18 +1973,19 @@ impl IoManager {
         is_cursor: bool,
         ctx: egui::Context,
     ) {
-        let frames = project.extract_all_frames();
-        let active_img = frames
-            .get(project.active_frame.min(frames.len().saturating_sub(1)))
-            .cloned()
-            .unwrap_or_else(|| {
-                image::RgbaImage::new(
-                    project.metadata.frame_width.max(1),
-                    project.metadata.frame_height.max(1),
-                )
-            });
-        let hx = project.metadata.pivot.origin_x.max(0) as u16;
-        let hy = project.metadata.pivot.origin_y.max(0) as u16;
+        let total_frames = project.metadata.frame_count.max(1) as usize;
+        let frame_idx = project.active_frame.min(total_frames - 1);
+        let (ox, oy) = project.metadata.frame_origin(frame_idx);
+        let fw = project.metadata.frame_width.max(1);
+        let fh = project.metadata.frame_height.max(1);
+        let composited = project.composited_atlas_rgba();
+        let active_img = if ox + fw <= composited.width() && oy + fh <= composited.height() {
+            image::imageops::crop_imm(&composited, ox, oy, fw, fh).to_image()
+        } else {
+            image::RgbaImage::new(fw, fh)
+        };
+        let hx = project.metadata.pivot.origin_x.clamp(0, u16::MAX as i32) as u16;
+        let hy = project.metadata.pivot.origin_y.clamp(0, u16::MAX as i32) as u16;
         match crate::io::export::encode_ico_or_cur_bytes(&active_img, is_cursor, hx, hy) {
             Ok(bytes) => {
                 let (ext, filter_name) = if is_cursor {
@@ -2270,5 +2291,40 @@ mod tests {
         assert_eq!(loaded.metadata.frames.len(), 3);
         assert_eq!(loaded.metadata.frames[0].hold_multiplier, 1000);
         assert_eq!(loaded.metadata.fps, 1);
+    }
+
+    #[test]
+    fn test_single_layer_hidden_and_partial_opacity_roundtrip_preserves_raw_pixels() {
+        let save_and_reload = |proj: &Project| -> Project {
+            let composited = proj.composited_atlas_rgba();
+            let png_bytes = IoManager::encode_png_bytes(&composited).expect("encode composited");
+            let mut meta = proj.metadata.clone();
+            IoManager::populate_embedded_media(&mut meta, proj).expect("embed media");
+            let json_bytes = serde_json::to_vec(&meta).expect("serialize metadata");
+            IoManager::build_project_from_bytes(&png_bytes, Some(&json_bytes), None)
+                .expect("reload project")
+        };
+
+        // Case A: hidden single layer must not lose raw pixel data
+        let meta_hidden = ProjectMetadata::new_config("hidden".to_string(), 4, 4, 1, 1, None);
+        let mut proj_hidden = Project::new(meta_hidden);
+        proj_hidden.atlas_rgba.put_pixel(1, 2, image::Rgba([200, 120, 40, 255]));
+        proj_hidden.sync_active_layer();
+        proj_hidden.metadata.layers[0].visible = false;
+        let reloaded_hidden = save_and_reload(&proj_hidden);
+        assert!(!reloaded_hidden.metadata.layers[0].visible);
+        assert_eq!(reloaded_hidden.atlas_rgba.get_pixel(1, 2).0, [200, 120, 40, 255]);
+
+        // Case B: single layer with partial opacity & cel opacity must not double-apply opacity
+        let meta_op = ProjectMetadata::new_config("op".to_string(), 4, 4, 2, 2, None);
+        let mut proj_op = Project::new(meta_op);
+        proj_op.atlas_rgba.put_pixel(0, 0, image::Rgba([100, 180, 220, 255]));
+        proj_op.sync_active_layer();
+        proj_op.metadata.layers[0].opacity = 0.5;
+        proj_op.metadata.layers[0].set_cel_opacity(0, 0.4);
+        let reloaded_op = save_and_reload(&proj_op);
+        assert_eq!(reloaded_op.atlas_rgba.get_pixel(0, 0).0, [100, 180, 220, 255]);
+        assert!((reloaded_op.metadata.layers[0].opacity - 0.5).abs() < 1e-4);
+        assert!((reloaded_op.metadata.layers[0].cel_opacity(0) - 0.4).abs() < 1e-4);
     }
 }

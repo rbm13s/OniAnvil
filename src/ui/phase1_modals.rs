@@ -434,6 +434,8 @@ impl FullscreenPreviewModalState {
         }
         if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
             self.open = false;
+            self.texture = None;
+            self.last_frame_key = None;
             return;
         }
 
@@ -486,7 +488,7 @@ impl FullscreenPreviewModalState {
                     }
                     ui.label(format!("{}/{}", self.current_frame + 1, total));
                     ui.separator();
-                    ui.selectable_value(&mut self.zoom_override, None, "Fit");
+                    ui.selectable_value(&mut self.zoom_override, None, i18n.tr("modal.fullscreen.fit"));
                     for z in [1.0, 2.0, 4.0, 8.0] {
                         ui.selectable_value(&mut self.zoom_override, Some(z), format!("{}×", z as u32));
                     }
@@ -512,11 +514,17 @@ impl FullscreenPreviewModalState {
                         Vec2::new(fw as f32 * zoom, fh as f32 * zoom),
                     );
                     let uv = Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0));
-                    ui.painter().image(tex.id(), dst, uv, Color32::WHITE);
+                    ui.painter()
+                        .with_clip_rect(area)
+                        .image(tex.id(), dst, uv, Color32::WHITE);
                 }
             });
 
         self.open = window_open && !close_requested;
+        if !self.open {
+            self.texture = None;
+            self.last_frame_key = None;
+        }
     }
 }
 
@@ -1169,18 +1177,18 @@ impl SlashArcModalState {
                             let active_preset = GRADIENT_PRESETS
                                 .iter()
                                 .find(|&&(_, c0, c1)| c0 == self.config.c0 && c1 == self.config.c1)
-                                .map(|&(name, _, _)| name);
+                                .map(|&(name_key, _, _)| name_key);
                             egui::ComboBox::from_id_salt("slash_grad_preset")
-                                .selected_text(active_preset.unwrap_or("..."))
+                                .selected_text(active_preset.map(|k| i18n.tr(k)).unwrap_or("..."))
                                 .width(155.0)
                                 .show_ui(ui, |ui| {
-                                    for &(name, c0, c1) in GRADIENT_PRESETS {
+                                    for &(name_key, c0, c1) in GRADIENT_PRESETS {
                                         if draw_gradient_preset_item(
                                             ui,
-                                            name,
+                                            i18n.tr(name_key),
                                             c0,
                                             c1,
-                                            active_preset == Some(name),
+                                            active_preset == Some(name_key),
                                         ) {
                                             self.config.c0 = c0;
                                             self.config.c1 = c1;
@@ -1253,11 +1261,20 @@ pub struct NineSliceModalState {
     pub copied_feedback: bool,
     src_tex: Option<TextureHandle>,
     dst_tex: Option<TextureHandle>,
+    cached_src_img: Option<RgbaImage>,
     last_src_frame: Option<(usize, u32, u32)>,
     last_cfg: Option<NineSliceConfig>,
 }
 
 impl NineSliceModalState {
+    fn clear_cache(&mut self) {
+        self.cached_src_img = None;
+        self.src_tex = None;
+        self.dst_tex = None;
+        self.last_src_frame = None;
+        self.last_cfg = None;
+    }
+
     pub fn open_fresh(&mut self, frame_w: u32, frame_h: u32) {
         self.open = true;
         self.copied_feedback = false;
@@ -1267,8 +1284,7 @@ impl NineSliceModalState {
         self.config.bottom = (frame_h / 4).max(1);
         self.config.target_w = (frame_w * 2).clamp(16, 256);
         self.config.target_h = (frame_h + 16).clamp(16, 256);
-        self.last_src_frame = None;
-        self.last_cfg = None;
+        self.clear_cache();
     }
 
     pub fn show(
@@ -1283,22 +1299,29 @@ impl NineSliceModalState {
         }
         if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
             self.open = false;
+            self.clear_cache();
             return;
         }
 
         let fw = project.metadata.frame_width.max(1);
         let fh = project.metadata.frame_height.max(1);
-        let src_img = extract_frame_from_project(project, project.active_frame);
         let src_key = (project.active_frame, fw, fh);
-        if self.src_tex.is_none() || self.last_src_frame != Some(src_key) {
+        if self.src_tex.is_none()
+            || self.cached_src_img.is_none()
+            || self.last_src_frame != Some(src_key)
+        {
+            let src_img = extract_frame_from_project(project, project.active_frame);
             update_nearest_texture(ctx, &mut self.src_tex, "nine_slice_src", &src_img);
+            self.cached_src_img = Some(src_img);
             self.last_src_frame = Some(src_key);
             self.last_cfg = None;
         }
         if self.dst_tex.is_none() || self.last_cfg != Some(self.config) {
-            let stretched = render_nine_slice_preview(&src_img, &self.config);
-            update_nearest_texture(ctx, &mut self.dst_tex, "nine_slice_dst", &stretched);
-            self.last_cfg = Some(self.config);
+            if let Some(ref src_img) = self.cached_src_img {
+                let stretched = render_nine_slice_preview(src_img, &self.config);
+                update_nearest_texture(ctx, &mut self.dst_tex, "nine_slice_dst", &stretched);
+                self.last_cfg = Some(self.config);
+            }
         }
 
         let mut window_open = self.open;
@@ -1401,6 +1424,9 @@ impl NineSliceModalState {
             });
 
         self.open = window_open && !close_requested;
+        if !self.open {
+            self.clear_cache();
+        }
     }
 }
 

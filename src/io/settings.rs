@@ -573,24 +573,56 @@ impl AppSettings {
         None
     }
 
+    fn sanitize_loaded(&mut self) {
+        self.recent_projects.truncate(10);
+        if self.recent_colors.is_empty() {
+            self.recent_colors = default_recent_colors();
+        }
+        self.recent_colors.truncate(10);
+
+        self.custom_hotkeys.retain(|_, binding| {
+            binding.is_unbound() || binding.to_egui_key().is_some_and(|k| !is_modifier_key(k))
+        });
+
+        let mut used: Vec<KeyBinding> = Vec::new();
+        for &action in HotkeyAction::ALL {
+            let b = self.binding_for(action);
+            if b.is_unbound() {
+                continue;
+            }
+            if used.contains(&b) {
+                self.custom_hotkeys
+                    .insert(action.id().to_string(), KeyBinding::unbound());
+            } else {
+                used.push(b);
+            }
+        }
+    }
+
     pub fn load(storage: Option<&dyn eframe::Storage>) -> Self {
         #[cfg(not(target_arch = "wasm32"))]
         {
             let _ = storage;
             let path = Self::settings_file_path();
-            if let Ok(txt) = std::fs::read_to_string(&path) {
-                if let Ok(mut cfg) = serde_json::from_str::<Self>(&txt) {
-                    cfg.recent_projects.truncate(10);
-                    if cfg.recent_colors.is_empty() {
-                        cfg.recent_colors = default_recent_colors();
-                    }
-                    cfg.recent_colors.truncate(10);
-                    return cfg;
-                }
+            if !path.exists() {
+                let def = Self::default();
+                let _ = def.save();
+                return def;
             }
-            let def = Self::default();
-            let _ = def.save();
-            def
+            match std::fs::read_to_string(&path) {
+                Ok(txt) => match serde_json::from_str::<Self>(&txt) {
+                    Ok(mut cfg) => {
+                        cfg.sanitize_loaded();
+                        cfg
+                    }
+                    Err(_) => {
+                        let bak = path.with_extension("json.corrupt.bak");
+                        let _ = std::fs::copy(&path, &bak);
+                        Self::default()
+                    }
+                },
+                Err(_) => Self::default(),
+            }
         }
 
         #[cfg(target_arch = "wasm32")]
@@ -598,22 +630,14 @@ impl AppSettings {
             if let Some(storage) = storage {
                 if let Some(json) = storage.get_string("onianvil_settings") {
                     if let Ok(mut cfg) = serde_json::from_str::<Self>(&json) {
-                        cfg.recent_projects.truncate(10);
-                        if cfg.recent_colors.is_empty() {
-                            cfg.recent_colors = default_recent_colors();
-                        }
-                        cfg.recent_colors.truncate(10);
+                        cfg.sanitize_loaded();
                         return cfg;
                     }
                 }
             }
             if let Some(json) = Self::load_web_cookie() {
                 if let Ok(mut cfg) = serde_json::from_str::<Self>(&json) {
-                    cfg.recent_projects.truncate(10);
-                    if cfg.recent_colors.is_empty() {
-                        cfg.recent_colors = default_recent_colors();
-                    }
-                    cfg.recent_colors.truncate(10);
+                    cfg.sanitize_loaded();
                     return cfg;
                 }
             }
@@ -633,28 +657,56 @@ impl AppSettings {
             }
             let json = serde_json::to_string_pretty(self)
                 .map_err(|e| format!("Failed to serialize settings: {}", e))?;
-            let tmp_path = path.with_extension("json.tmp");
-            let write_res = (|| -> std::io::Result<()> {
-                use std::io::Write as _;
-                let mut f = std::fs::File::create(&tmp_path)?;
-                f.write_all(json.as_bytes())?;
-                f.sync_all()
-            })();
-            if let Err(e) = write_res {
-                let _ = std::fs::remove_file(&tmp_path);
-                return Err(format!(
-                    "Failed to write settings to {}: {}",
-                    tmp_path.display(),
-                    e
-                ));
+            fn write_settings_atomic_native(path: &Path, json: &str) -> Result<(), String> {
+                if let Some(parent) = path.parent() {
+                    let _ = std::fs::create_dir_all(parent);
+                }
+                let tmp_path = path.with_extension("json.tmp");
+                let write_res = (|| -> std::io::Result<()> {
+                    use std::io::Write as _;
+                    let mut f = std::fs::File::create(&tmp_path)?;
+                    f.write_all(json.as_bytes())?;
+                    f.sync_all()
+                })();
+                if let Err(e) = write_res {
+                    let _ = std::fs::remove_file(&tmp_path);
+                    return Err(format!(
+                        "Failed to write settings to {}: {}",
+                        tmp_path.display(),
+                        e
+                    ));
+                }
+                if let Err(e) = std::fs::rename(&tmp_path, path) {
+                    let _ = std::fs::remove_file(&tmp_path);
+                    return Err(format!(
+                        "Failed to write settings to {}: {}",
+                        path.display(),
+                        e
+                    ));
+                }
+                Ok(())
             }
-            if let Err(e) = std::fs::rename(&tmp_path, &path) {
-                let _ = std::fs::remove_file(&tmp_path);
-                return Err(format!(
-                    "Failed to write settings to {}: {}",
-                    path.display(),
-                    e
-                ));
+
+            static SETTINGS_WRITER: std::sync::OnceLock<
+                std::sync::mpsc::Sender<(PathBuf, String)>,
+            > = std::sync::OnceLock::new();
+            let tx = SETTINGS_WRITER.get_or_init(|| {
+                let (tx, rx) = std::sync::mpsc::channel::<(PathBuf, String)>();
+                let _ = std::thread::Builder::new()
+                    .name("onianvil_settings_writer".into())
+                    .spawn(move || {
+                        while let Ok((mut target_path, mut latest_json)) = rx.recv() {
+                            while let Ok((next_path, next_json)) = rx.try_recv() {
+                                target_path = next_path;
+                                latest_json = next_json;
+                            }
+                            let _ = write_settings_atomic_native(&target_path, &latest_json);
+                        }
+                    });
+                tx
+            });
+            if let Err(std::sync::mpsc::SendError((p, j))) = tx.send((path.clone(), json)) {
+                write_settings_atomic_native(&p, &j)?;
             }
         }
 
@@ -834,5 +886,33 @@ mod tests {
         assert_eq!(s2.binding_for(HotkeyAction::ToolPencil).display_label(), "—");
         assert!(s2.is_customized(HotkeyAction::ToolSpray));
         assert!(s2.is_customized(HotkeyAction::ToolPencil));
+    }
+
+    #[test]
+    fn test_sanitize_loaded_strips_invalid_modifier_keys_and_resolves_duplicates() {
+        let mut settings = AppSettings::default();
+        settings.custom_hotkeys.insert(
+            HotkeyAction::ToolSpray.id().to_string(),
+            KeyBinding::new("NotARealKey", false, false, false),
+        );
+        settings.custom_hotkeys.insert(
+            HotkeyAction::ToolSmudge.id().to_string(),
+            KeyBinding::new("ControlLeft", true, false, false),
+        );
+        settings.custom_hotkeys.insert(
+            HotkeyAction::ToolScatter.id().to_string(),
+            HotkeyAction::ToolPencil.default_binding(),
+        );
+        settings.sanitize_loaded();
+
+        assert_eq!(
+            settings.binding_for(HotkeyAction::ToolSpray),
+            HotkeyAction::ToolSpray.default_binding()
+        );
+        assert_eq!(
+            settings.binding_for(HotkeyAction::ToolSmudge),
+            HotkeyAction::ToolSmudge.default_binding()
+        );
+        assert!(settings.binding_for(HotkeyAction::ToolScatter).is_unbound());
     }
 }
