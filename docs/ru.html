@@ -91,8 +91,9 @@
       <nav class="main-nav">
         <a href="#features">Возможности</a>
         <a href="#tools">Инструменты</a>
+        <a href="#videos">Видео</a>
         <a href="#showcase">Скриншоты</a>
-        <a href="#shortcuts">Горячие клавиши</a>
+        <a href="#shortcuts">Клавиши</a>
         <a href="#downloads">Скачать</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
       </nav>
@@ -157,7 +158,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Высокопроизводительная кроссплатформенная рабочая станция для пиксель-арта на Rust. Профессиональный многодорожечный таймлайн, гибкая калька (Onion Skinning), слой эскизов с пипеткой, скины палитр и экспорт для игровых движков.
+        Быстрая и лёгкая рабочая станция для пиксель-арта и анимации на Rust. Классический интерфейс, группы слоёв и 16 режимов наложения, калька (Onion Skinning) и интерполяция кадров, растеризатор эскизов, процедурные VFX-генераторы, 35 тем, 37 языков и сборки для ПК и браузера.
       </p>
 
       <div class="hero-cta">
@@ -177,135 +178,79 @@
     <div class="container">
       <div class="section-head">
         <h2 class="section-title">Создано для инди-разработчиков и пиксель-артистов</h2>
-        <p class="section-desc">Полный цикл разработки — от наброска на бумаге до готовых спрайтшитов, анимаций и метаданных для игровых движков (Godot, Bevy, Raylib).</p>
+        <p class="section-desc">Всё необходимое — от первого наброска до готовых спрайтшитов, анимированных GIF и метаданных для игровых движков.</p>
       </div>
 
       <div class="features-grid">
         <div class="card">
           <div class="card-icon">🎬</div>
-          <h3 class="card-title">Многодорожечный таймлайн</h3>
+          <h3 class="card-title">Группы слоёв, 16 режимов и таймлайн</h3>
           <p class="card-body">
-            Многодорожечный таймлайн с независимыми слоями (<code>V1, V2, V3...</code>), переупорядочиванием дорожек, слиянием вниз, множителями длительности кадров, связанными кадрами и зацикливанием по тегам.
+            Сворачиваемые группы слоёв, 16 режимов наложения, обтравочные маски, покадровая прозрачность (Cel Opacity), связанные ячейки, множители удержания и воспроизведение Вперёд / Назад / Пинг-понг.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🧅</div>
-          <h3 class="card-title">Настраиваемый Onion Skinning</h3>
+          <h3 class="card-title">Калька и интерполяция кадров</h3>
           <p class="card-body">
-            Многокадровые полупрозрачные призраки с раздельной тонировкой предыдущих (красный) и следующих (синий) кадров, кривыми затухания непрозрачности и циклическим переходом через край анимации.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗺️</div>
-          <h3 class="card-title">Атлас-центричная архитектура</h3>
-          <p class="card-body">
-            Игровой текстурный атлас — первоисточник данных. Рисуйте в покадровом режиме или свободно переключайтесь в обзор всего атласа: все тайлы синхронизируются мгновенно.
+            Настраиваемое просвечивание соседних кадров с зацикливанием, а также экспериментальная генерация промежуточных кадров с 4 алгоритмами (Pixel Flow, Coherent Motion, Dither Morph, Cross Dissolve).
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📐</div>
-          <h3 class="card-title">Слой эскизов и референсов</h3>
+          <h3 class="card-title">Слой-референс и запекание эскиза</h3>
           <p class="card-body">
-            Импорт референсных артов и концептов (PNG, JPEG, WebP) в качестве подложки под холстом. Панорамирование, масштабирование, прозрачность и взятие цветов пипеткой прямо с подложки.
+            Обводите PNG/JPEG/WebP-референсы с масштабом/поворотом и <code>1:1 пиксели</code> или превращайте концепт/ИИ-арт в пиксель-арт через 7 режимов семплирования, 10 алгоритмов дизеринга и Chroma Key.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">Процедурные VFX и генераторы анимации</h3>
+          <p class="card-body">
+            Бесшовный Генератор огня / VFX с отслеживанием Action Point, Генератор дуги удара, Вспышка урона, Шлейф, Авто-покой, Цикл цветов, Тень и Циклический сдвиг (Wrap) с живым превью.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✏️</div>
-          <h3 class="card-title">Прецизионный пиксельный инструментарий</h3>
+          <h3 class="card-title">18 инструментов, симметрия и фильтры</h3>
           <p class="card-body">
-            Алгоритмический режим Pixel-Perfect (без паразитных двойных углов), создание кистей-штампов из выделения, кривые Безье по трем точкам, заливка контура лассо и выделение кликом.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3 class="card-title">Скины и замена палитр</h3>
-          <p class="card-body">
-            Создание цветовых вариантов персонажей и окружения (День/Ночь, Команды, Стихии) без перерисовки. Импорт и экспорт форматов GPL, PAL и HEX.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Живые фильтры и RotSprite</h3>
-          <p class="card-body">
-            Интерактивная замена цвета с пипеткой, HSV-коррекция, автогенератор пиксельной обводки, матричные фильтры 3x3 и алгоритм чистого поворота RotSprite без размытия.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">✂️</div>
-          <h3 class="card-title">Нарезка листов и 9-Grid UI</h3>
-          <p class="card-body">
-            Автоматическое распознавание границ спрайтов на сырых листах, настройка отступов 9-slice масштабируемого UI для окон и кнопок, упаковка текстур с защитой от артефактов.
+            Инкрементальный Pixel-Perfect, Спрей/Палец/Разброс, пользовательские штампы, 8-сторонняя и диагональная симметрия, пиксельные фильтры (Кривые/Постеризация/Деспекл), RotSprite, Scale2x и меню «Перо».
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Экспорт для игровых движков</h3>
+          <h3 class="card-title">Атлас, .aseprite и экспорт в движки</h3>
           <p class="card-body">
-            Экспорт масштабированных PNG с экструзией краевых пикселей (защита от артефактов фильтрации GPU), сборка анимированных GIF и JSON-манифестов для Godot, Bevy и Raylib.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">📺</div>
-          <h3 class="card-title">35 ретро и современных тем</h3>
-          <p class="card-body">
-            Аутентичные стили классических консолей и компьютеров: CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, Commodore 64, PSX и эргономичные студийные темы.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 class="card-title">Точка вращения и слоты действий</h3>
-          <p class="card-body">
-            Установка точки вращения спрайта (Pivot) и расстановка именованных интерактивных точек (дуло оружия, хват руки, источник частиц) для каждого кадра с экспортом координат.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🌐</div>
-          <h3 class="card-title">Нативный десктоп и WebAssembly</h3>
-          <p class="card-body">
-            Написан на чистом Rust для бескомпромиссной отзывчивости на Windows, Linux и macOS. Также доступна веб-версия через WebAssembly (носит статус экспериментальной, возможны специфичные для браузера баги).
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚓</div>
-          <h3 class="card-title">Изменение размера холста по 9 точкам</h3>
-          <p class="card-body">
-            Кадрирование и расширение холста с интерактивной 9-точечной сеткой якорей (<kbd>Ctrl+Alt+C</kbd>) и привязкой рисунка к любому углу или центру.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🪄</div>
-          <h3 class="card-title">Генерация промежуточных кадров (Inbetweening)</h3>
-          <p class="card-body">
-            Синтез плавных фаз движения по 4 алгоритмам (Pixel Flow, Coherent Motion, Dither Morph, Cross Dissolve) с интерактивным окном предпросмотра.
+            Бинарный импорт и экспорт <code>.aseprite</code>, умная дедупликация атласа, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, пакетный <code>.zip</code>, Нарезчик листов и интерактивный 9-Slice.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🎨</div>
-          <h3 class="card-title">Маркеры DaisyUI и компактное меню тем</h3>
+          <h3 class="card-title">Скины персонажей и палитры</h3>
           <p class="card-body">
-            Четырёхцветные маркеры палитры тем в стиле DaisyUI, компактное меню с прокруткой и выверенные аутентичные цвета консолей (SNES, PS1, Dreamcast, Win98).
+            Создавайте цветовые скины (день/ночь, стихии) с мгновенным перекрашиванием атласа, генератор цветовых рамп, 25+ ретро-палитр и импорт/экспорт GPL/PAL/HEX/ACT/PNG.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">📂</div>
-          <h3 class="card-title">История недавних проектов</h3>
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">Классический UI, 35 тем и 37 языков</h3>
           <p class="card-body">
-            Быстрый повторный доступ к проектам через <code>Файл &rarr; Недавние проекты</code> (до 10 файлов) и очистка истории в один клик.
+            Привычный интерфейс без лишнего шума, режим фокуса по <kbd>Tab</kbd>, Палитра команд с поиском, переназначение горячих клавиш, 35 тем с проверкой WCAG AA и 37 нативных переводов.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🌐</div>
+          <h3 class="card-title">Быстрое ядро Rust, ПК и браузер</h3>
+          <p class="card-body">
+            Молниеносные нативные сборки для Windows, Linux и macOS Universal (<code>wgpu</code>), веб-приложение WebAssembly без установки, фоновое автосохранение каждые 45с с восстановлением и Визуальная история.
           </p>
         </div>
       </div>
@@ -316,9 +261,9 @@
   <section id="tools" class="tools-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Подробный справочник инструментов</h2>
+        <h2 class="section-title">Полный справочник инструментов</h2>
         <p class="section-desc">
-          Левая док-панель содержит 15 специализированных инструментов для создания пиксель-арта и анимации. Переключатель <kbd>«</kbd> / <kbd>»</kbd> позволяет выбирать между компактным 1-колоночным и развернутым 2-колоночным режимом. Быстрая смена основного и дополнительного цвета по клавише <kbd>X</kbd>.
+          Левая панель содержит 18 инструментов с иконками для пиксель-арта и спрайтовой анимации. Переключайтесь между компактной 1-колоночной и расширенной 2-колоночной панелью кнопкой <kbd>«</kbd> / <kbd>»</kbd> или переназначайте клавиши в меню <strong>Настройка горячих клавиш</strong>. Меняйте основной и фоновый цвета местами по <kbd>X</kbd>.
         </p>
       </div>
 
@@ -328,8 +273,8 @@
             <tr>
               <th style="width: 220px;">Инструмент</th>
               <th style="width: 100px;">Клавиша</th>
-              <th style="width: 200px;">Параметры и режимы</th>
-              <th>Назначение и функционал</th>
+              <th style="width: 200px;">Параметры и опции</th>
+              <th>Описание и рабочий процесс</th>
             </tr>
           </thead>
           <tbody>
@@ -339,16 +284,16 @@
                   <span class="tool-icon-badge"><i class="fa-solid fa-pencil"></i></span>
                   <div>
                     <div>Карандаш</div>
-                    <small style="color: var(--text-muted);">Pencil Tool</small>
+                    <small style="color: var(--text-muted);">Pencil</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>P</kbd></td>
+              <td><kbd>B</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
+                <span class="tag-badge">1–32 px</span>
                 <span class="tag-badge">Pixel-Perfect</span>
               </td>
-              <td>Базовый инструмент рисования с точностью до пикселя. Режим Pixel-Perfect автоматически устраняет паразитные угловые сдвоенные пиксели (L-формы) на диагоналях, формируя идеально чистые контуры.</td>
+              <td>Основной инструмент рисования с инкрементальной очисткой углов Pixel-Perfect, пользовательскими штампами из выделения (<kbd>Ctrl/Cmd+B</kbd>) и поворотом штампа.</td>
             </tr>
 
             <tr>
@@ -357,16 +302,16 @@
                   <span class="tool-icon-badge"><i class="fa-solid fa-eraser"></i></span>
                   <div>
                     <div>Ластик</div>
-                    <small style="color: var(--text-muted);">Eraser Tool</small>
+                    <small style="color: var(--text-muted);">Eraser</small>
                   </div>
                 </div>
               </td>
               <td><kbd>E</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
+                <span class="tag-badge">1–32 px</span>
                 <span class="tag-badge">Очистка альфы</span>
               </td>
-              <td>Стирает нарисованные пиксели обратно до полной прозрачности на активном слое, не затрагивая соседние видимые слои.</td>
+              <td>Стирает пиксели до полной прозрачности на активном слое, поддерживает Pixel-Perfect на 1px и замену цвета правой кнопкой мыши.</td>
             </tr>
 
             <tr>
@@ -384,7 +329,7 @@
                 <span class="tag-badge">Холст / Эскиз</span>
                 <span class="tag-badge">Привязка к палитре</span>
               </td>
-              <td>Мгновенное считывание цвета с пикселей холста или подложки референсного эскиза. Левый клик задает Основной цвет; Правый клик — Дополнительный цвет. Поддерживает автопривязку к ближайшему цвету палитры.</td>
+              <td>Берёт цвет с холста, слоёв или скетч-референса. ЛКМ задаёт основной цвет, ПКМ — фоновый. Поддерживает привязку к ближайшему цвету палитры.</td>
             </tr>
 
             <tr>
@@ -393,17 +338,16 @@
                   <span class="tool-icon-badge"><i class="fa-solid fa-fill-drip"></i></span>
                   <div>
                     <div>Заливка</div>
-                    <small style="color: var(--text-muted);">Paint Bucket</small>
+                    <small style="color: var(--text-muted);">Flood Fill</small>
                   </div>
                 </div>
               </td>
               <td><kbd>G</kbd></td>
               <td>
                 <span class="tag-badge">Допуск 0–255</span>
-                <span class="tag-badge">Связная / Вся область</span>
-                <span class="tag-badge">4 / 8 направлений</span>
+                <span class="tag-badge">Смежная / Глобальная</span>
               </td>
-              <td>Заливает сплошным цветом непрерывную область одинакового оттенка или заменяет совпадающий цвет по всему холсту. Настраиваемый допуск позволяет заливать градиентные или зашумленные области.</td>
+              <td>Быстрая заливка (BFS) смежной области или всех совпадающих пикселей с настраиваемым допуском цвета и учётом границ выделения.</td>
             </tr>
 
             <tr>
@@ -412,16 +356,16 @@
                   <span class="tool-icon-badge"><i class="fa-solid fa-brush"></i></span>
                   <div>
                     <div>Градиент</div>
-                    <small style="color: var(--text-muted);">Gradient Tool</small>
+                    <small style="color: var(--text-muted);">Gradient</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>U</kbd></td>
+              <td><kbd>G</kbd> <small>(перекл.)</small></td>
               <td>
-                <span class="tag-badge">Линейный / Радиальный</span>
+                <span class="tag-badge">Линейный / Радиальный / Угловой</span>
                 <span class="tag-badge">Дизеринг</span>
               </td>
-              <td>Интерактивная плавная интерполяция между Основным и Дополнительным цветами вдоль нарисованного вектора. Поддерживает наложение ретро-дизеринга по матрице Байера.</td>
+              <td>Градиентные переходы между основным и фоновым цветами со встроенными пресетами и опциональным дизерингом Bayer.</td>
             </tr>
 
             <tr>
@@ -430,16 +374,16 @@
                   <span class="tool-icon-badge"><i class="fa-solid fa-slash"></i></span>
                   <div>
                     <div>Линия</div>
-                    <small style="color: var(--text-muted);">Line Tool</small>
+                    <small style="color: var(--text-muted);">Line</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>V</kbd></td>
+              <td><kbd>L</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Привязка угла (Shift)</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">Привязка Shift</span>
               </td>
-              <td>Растеризация прямых отрезков по алгоритму Брезенхэма с живым предварительным просмотром. Удержание <kbd>Shift</kbd> фиксирует угол наклона: строго горизонтально (0°), вертикально (90°) или под 45°.</td>
+              <td>Прямые пиксельные линии по алгоритму Брезенхэма с живым предпросмотром. Удерживайте <kbd>Shift</kbd> для фиксации углов 45° и 90°.</td>
             </tr>
 
             <tr>
@@ -447,17 +391,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-bezier-curve"></i></span>
                   <div>
-                    <div>Кривая Безье</div>
-                    <small style="color: var(--text-muted);">Quadratic Spline</small>
+                    <div>Кривая</div>
+                    <small style="color: var(--text-muted);">Bézier Curve</small>
                   </div>
                 </div>
               </td>
               <td><kbd>C</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">3 точки</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">3-точечный сплайн</span>
               </td>
-              <td>Построение квадратичной кривой Безье по трем точкам: клик задает начало, перетаскивание — конец, а смещение центрального узла выгибает плавный органический изгиб.</td>
+              <td>Квадратичная кривая Безье в 3 клика: начальная точка, конечная точка и изгиб контрольной точкой. Поддерживает Pixel-Perfect на 1px.</td>
             </tr>
 
             <tr>
@@ -470,12 +414,12 @@
                   </div>
                 </div>
               </td>
-              <td><kbd>R</kbd></td>
+              <td><kbd>U</kbd></td>
               <td>
-                <span class="tag-badge">Контур / Заливка / Оба</span>
-                <span class="tag-badge">Квадрат (Shift)</span>
+                <span class="tag-badge">Контур / Заливка</span>
+                <span class="tag-badge">Shift-квадрат</span>
               </td>
-              <td>Создание прямоугольных форм и рамок. Переключение между тонким контуром, сплошным заполнением или заливкой с обводкой. Удержание <kbd>Shift</kbd> создает правильный квадрат 1:1.</td>
+              <td>Контурные и залитые прямоугольники. Удерживайте <kbd>Shift</kbd> для построения ровного квадрата 1:1.</td>
             </tr>
 
             <tr>
@@ -484,16 +428,16 @@
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle"></i></span>
                   <div>
                     <div>Эллипс</div>
-                    <small style="color: var(--text-muted);">Ellipse / Circle</small>
+                    <small style="color: var(--text-muted);">Ellipse</small>
                   </div>
                 </div>
               </td>
               <td><kbd>O</kbd></td>
               <td>
-                <span class="tag-badge">Контур / Заливка / Оба</span>
-                <span class="tag-badge">Круг (Shift)</span>
+                <span class="tag-badge">Контур / Заливка</span>
+                <span class="tag-badge">Shift-круг</span>
               </td>
-              <td>Растеризатор эллипсов и окружностей по методу средней точки. Режимы контура, сплошной заливки или заливки с окантовкой. Удержание <kbd>Shift</kbd> принудительно строит идеальный круг.</td>
+              <td>Растеризация эллипсов и окружностей. Удерживайте <kbd>Shift</kbd> для идеального круга.</td>
             </tr>
 
             <tr>
@@ -508,10 +452,10 @@
               </td>
               <td><kbd>D</kbd></td>
               <td>
-                <span class="tag-badge">Байер 2×2 / 4×4 / 8×8</span>
-                <span class="tag-badge">Шахматка / Диагональ</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Шахматка / Паттерны</span>
               </td>
-              <td>Аутентичная техника затенения эпохи ретро-консолей. Автоматически чередует основной и дополнительный цвет по классическим матрицам, позволяя визуально передавать полутона при жестко ограниченной палитре.</td>
+              <td>Аутентичное ретро-затенение: рисует чередующимися пикселями основного и фонового цветов по заданному паттерну дизеринга.</td>
             </tr>
 
             <tr>
@@ -519,17 +463,71 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle-half-stroke"></i></span>
                   <div>
-                    <div>Светотень</div>
-                    <small style="color: var(--text-muted);">Shading Ramp</small>
+                    <div>Шейдинг</div>
+                    <small style="color: var(--text-muted);">Shading</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>H</kbd></td>
+              <td><kbd>S</kbd></td>
               <td>
-                <span class="tag-badge">Осветление / Затемнение</span>
-                <span class="tag-badge">Цветовые шкалы</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Рампы палитры</span>
               </td>
-              <td>Сдвигает цвет пикселя на один шаг светлее или темнее вдоль цветовой градации (ramp), заданной в текущей палитре. Идеально для неразрушающей прорисовки бликов и теней.</td>
+              <td>Инкрементальное осветление (Dodge) и затемнение (Burn) пикселей вдоль цветовых рамп активной палитры.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-spray-can"></i></span>
+                  <div>
+                    <div>Спрей</div>
+                    <small style="color: var(--text-muted);">Spray</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>Y</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Тайловый перенос</span>
+              </td>
+              <td>Случайное распыление пикселей с настраиваемой плотностью и радиусом, а также поддержкой бесшовного переноса в тайловом режиме.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-hand-pointer"></i></span>
+                  <div>
+                    <div>Палец</div>
+                    <small style="color: var(--text-muted);">Smudge</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>K</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Предумноженная альфа</span>
+              </td>
+              <td>Альфа-безопасное смазывание пикселей, позволяющее плавно смешивать цвета без появления тёмных ореолов на границах.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-wand-sparkles"></i></span>
+                  <div>
+                    <div>Разброс</div>
+                    <small style="color: var(--text-muted);">Scatter</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>J</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Штампы и поворот</span>
+              </td>
+              <td>Разбрасывает отпечатки кисти или захваченные пользовательские штампы вдоль мазка со случайным сдвигом и поворотом.</td>
             </tr>
 
             <tr>
@@ -545,10 +543,9 @@
               <td><kbd>M</kbd></td>
               <td>
                 <span class="tag-badge">Бегущие муравьи</span>
-                <span class="tag-badge">Буфер обмена</span>
-                <span class="tag-badge">Перетаскивание</span>
+                <span class="tag-badge">Добавить / Вычесть / Пересечь</span>
               </td>
-              <td>Выделение прямоугольного участка пикселей с анимированной границей «бегущих муравьев». Поддерживает копирование (<kbd>Ctrl/Cmd+C</kbd>), вырезание (<kbd>Ctrl/Cmd+X</kbd>), вставку на другой кадр (<kbd>Ctrl/Cmd+V</kbd>) и перемещение.</td>
+              <td>Прямоугольное выделение с анимацией границы, модификаторами булевых операций и перетаскиванием области.</td>
             </tr>
 
             <tr>
@@ -561,12 +558,12 @@
                   </div>
                 </div>
               </td>
-              <td><kbd>L</kbd></td>
+              <td><kbd>Q</kbd></td>
               <td>
-                <span class="tag-badge">Произвольный полигон</span>
-                <span class="tag-badge">Автозамыкание</span>
+                <span class="tag-badge">Свободный полигон</span>
+                <span class="tag-badge">Non-zero winding</span>
               </td>
-              <td>Свободное полигональное выделение контуров любой сложной геометрии. Позволяет точно изолировать силуэт персонажа или детали окружения для трансформации.</td>
+              <td>Свободное многоугольное лассо с построчной заливкой по правилу non-zero winding даже для самопересекающихся петель.</td>
             </tr>
 
             <tr>
@@ -582,9 +579,9 @@
               <td><kbd>W</kbd></td>
               <td>
                 <span class="tag-badge">Допуск 0–255</span>
-                <span class="tag-badge">Связное / По всему кадру</span>
+                <span class="tag-badge">Смежное / Глобальное</span>
               </td>
-              <td>Выделяет соприкасающиеся или разрозненные пиксели одного цветового диапазона на основе заданного порога чувствительности к RGB-разнице.</td>
+              <td>Выделяет смежные или все совпадающие по цвету пиксели с настраиваемым порогом допуска RGB.</td>
             </tr>
 
             <tr>
@@ -592,116 +589,115 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-crosshairs"></i></span>
                   <div>
-                    <div>Точка вращения и слоты</div>
-                    <small style="color: var(--text-muted);">Pivot &amp; Sockets</small>
+                    <div>Пивот и точки привязки</div>
+                    <small style="color: var(--text-muted);">Pivot &amp; Action</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>Y</kbd></td>
+              <td><kbd>P</kbd></td>
               <td>
                 <span class="tag-badge">Центр вращения</span>
-                <span class="tag-badge">Именованные слоты</span>
+                <span class="tag-badge">Action Points</span>
               </td>
-              <td>Задает локальный центр вращения спрайта (Pivot) и расставляет именованные точки крепления (<code>muzzle</code>, <code>grip</code>, <code>particles</code>, <code>mount</code>) для экспорта в игровые движки.</td>
+              <td>Интерактивная установка точки опоры спрайта (Origin) и именованных игровых Action Points (<code>weapon</code>, <code>head</code>, <code>emitter</code> и др.).</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
+
   <!-- Video Demos Section -->
   <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
+        <h2 class="section-title">Видеодемонстрации</h2>
+        <p class="section-desc">Короткие ролики, показывающие инструменты OniAnvil, кальку, растеризацию эскизов и процедурные генераторы в действии.</p>
       </div>
+
       <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'Рабочий процесс и калька')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_workflow.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Рабочий процесс и калька</strong> — Рисование в Pixel-Perfect, Onion Skinning, живой предпросмотр и режим фокуса.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Запечь скетч в спрайт')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Запечь скетч в спрайт</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Запечь скетч в спрайт</strong> — Растеризация референса с семплированием, дизерингом и удалением фона Chroma Key.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Вставить промежуточные кадры (Экспериментально)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Вставить промежуточные кадры (Экспериментально)</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Интерполяция кадров')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Интерполяция кадров</strong> — Генерация промежуточных кадров анимации между ключевыми позами.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Генератор огня / VFX')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Генератор огня / VFX</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Генератор огня / VFX</strong> — Бесшовный зацикленный огонь и дым с отслеживанием Action Point.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Генератор дуги удара')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Генератор дуги удара</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Генератор дуги удара</strong> — Создание анимации взмаха оружия прямо в атлас.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Генератор процедурных анимаций')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Генератор процедурных анимаций</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Процедурные анимации')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Процедурные анимации</strong> — Вспышка урона, Шлейф, Авто-покой, Цикл цветов и Тень на земле.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', 'Сетка 3×3')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Сетка 3&#215;3</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', 'Тайлинг 3×3 и симметрия')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Тайлинг 3×3 и симметрия</strong> — Бесшовное рисование с переносом через границы тайла.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Кривая')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Кривая</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Кривая Безье')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_curve.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Кривая Безье</strong> — Пиксель-перфект кривая в 3 клика с живым управлением изгибом.</div>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- Showcase Section -->
-  <!-- Video Demos Section -->
-  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
-      </div>
-      <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Запечь скетч в спрайт')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Запечь скетч в спрайт</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Вставить промежуточные кадры (Экспериментально)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Вставить промежуточные кадры (Экспериментально)</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Генератор огня / VFX')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Генератор огня / VFX</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Генератор дуги удара')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Генератор дуги удара</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Генератор процедурных анимаций')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Генератор процедурных анимаций</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', 'Сетка 3×3')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Сетка 3&#215;3</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Кривая')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Кривая</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="showcase" class="showcase-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Визуальный обзор возможностей</h2>
-        <p class="section-desc">Интерфейс программы и ключевые рабочие модули на реальных скриншотах.</p>
+        <h2 class="section-title">Визуальный обзор</h2>
+        <p class="section-desc">Подробный взгляд на интерфейс и ключевые творческие модули.</p>
       </div>
 
       <!-- Tab 0: Workspace -->
@@ -709,7 +705,7 @@
         <h3 class="showcase-block-title">1. Рабочее пространство</h3>
         <div class="screenshot-showcase">
           <img src="screenshots/main.png" alt="Основное рабочее пространство OniAnvil (Тёмная тема)">
-          <div class="caption">Основное рабочее пространство OniAnvil (Тёмная тема): многодорожечный таймлайн, холст с пиксельной сеткой и функциональные доки.</div>
+          <div class="caption">Основное рабочее пространство OniAnvil (Тёмная тема) с многодорожечным таймлайном, холстом с пиксельной сеткой и панелями инструментов.</div>
         </div>
         <div class="screenshot-showcase" style="margin-top: 24px;">
           <img src="screenshots/main_light.png" alt="Основное рабочее пространство OniAnvil (Светлая тема)">
@@ -719,15 +715,15 @@
 
       <!-- Tab 1: Tools & Toolbar -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">2. Панели инструментов</h3>
+        <h3 class="showcase-block-title">2. Инструменты и панель настроек</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/tools.png" alt="Развернутая 2-колоночная панель инструментов">
-            <div class="caption">Развернутая 2-колоночная панель инструментов с иконками, названиями и горячими клавишами.</div>
+            <img src="screenshots/tools.png" alt="2-колоночная панель инструментов">
+            <div class="caption">2-колоночная панель инструментов (18 инструментов с иконками, подсказками и горячими клавишами).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/toolbar.png" alt="Горизонтальная контекстная панель инструментов">
-            <div class="caption">Верхняя панель: настройки кисти, режим Pixel-Perfect, допуск заливки и режимы отображения.</div>
+            <img src="screenshots/toolbar.png" alt="Контекстная панель инструментов">
+            <div class="caption">Чистая верхняя контекстная панель: размер кисти, Pixel-Perfect, блокировка альфы, симметрия и режимы просмотра.</div>
           </div>
         </div>
       </div>
@@ -736,47 +732,51 @@
       <div class="showcase-block">
         <h3 class="showcase-block-title">3. Таймлайн и слои</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/timeline.png" alt="Многодорожечный студийный таймлайн">
-          <div class="caption">Многодорожечный таймлайн с независимыми треками слоев (V1, V2...), длительностями кадров, блокировкой и транспортом воспроизведения.</div>
+          <img src="screenshots/timeline.png" alt="Многодорожечный таймлайн">
+          <div class="caption">Многодорожечный таймлайн с группами слоёв, 16 режимами наложения, обтравочными масками, прозрачностью ячеек, множителями удержания и связанными кадрами.</div>
         </div>
       </div>
 
       <!-- Tab 3: Live Preview -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">4. Живое превью</h3>
+        <h3 class="showcase-block-title">4. Живой предпросмотр</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/live_preview.png" alt="Плавающее окно предпросмотра анимации">
-            <div class="caption">Плавающее окно предпросмотра с реальным FPS, масштабированием и непрерывным воспроизведением.</div>
+            <img src="screenshots/live_preview.png" alt="Окно живого предпросмотра">
+            <div class="caption">Панель живого предпросмотра с фильтрацией по тегам, настройкой FPS и масштабированием.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/live_preview_scroll_test.png" alt="Тест предпросмотра крупного спрайта">
-            <div class="caption">Окно предпросмотра со свободным зумом и скроллом для крупных спрайтов и детализированных сцен.</div>
+            <img src="screenshots/live_preview_scroll_test.png" alt="Крупный спрайт в окне предпросмотра">
+            <div class="caption">Окно предпросмотра с плавной прокруткой и зумом для крупных анимационных последовательностей.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fullscreen_preview.png" alt="Полноэкранный предпросмотр спрайта">
+            <div class="caption">Модальное окно полноэкранного предпросмотра для проверки силуэта и тайминга без отвлекающих деталей.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 4: Palette & Swaps -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">5. Палитры и замена цвета</h3>
+        <h3 class="showcase-block-title">5. Палитра и скины</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/palette_and_swaps.png" alt="Редактор палитры и замена цветов">
-            <div class="caption">Док палитры с цветовыми кругами, HSV/RGB ползунками, таблицей свопов и поддержкой форматов GPL/HEX.</div>
+            <img src="screenshots/palette_and_swaps.png" alt="Редактор палитры и скины">
+            <div class="caption">Панель палитры со слайдерами HSV/RGB, свопами цветов и импортом/экспортом GPL/HEX.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/remap_to_palette.png" alt="Диалог ремаппинга в палитру">
-            <div class="caption">Глобальный ремаппинг изображения с автоматическим сведением любых произвольных цветов к индексам активной палитры.</div>
+            <img src="screenshots/remap_to_palette.png" alt="Диалог привязки к палитре">
+            <div class="caption">Глобальная привязка цветов спрайта к выбранной ограниченной палитре.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 5: Pivot & Action Points -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">6. Точки привязки и слоты</h3>
+        <h3 class="showcase-block-title">6. Пивот и Action Points</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/pivot_and_action_points.png" alt="Точки привязки и слоты">
-          <div class="caption">Интерактивная установка центра вращения спрайта и расстановка именованных точек привязки (дуло, хват, эффекты).</div>
+          <img src="screenshots/pivot_and_action_points.png" alt="Пивот и точки привязки">
+          <div class="caption">Интерактивный центр вращения и именованные точки привязки (дуло, рука, крепление) с экспортом координат.</div>
         </div>
       </div>
 
@@ -784,86 +784,110 @@
       <div class="showcase-block">
         <h3 class="showcase-block-title">7. Эскиз и калька (Onion Skin)</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/sketch_and_onion_skin.png" alt="Эскиз-подложка и калька">
-          <div class="caption">Импорт референсного наброска под холст с регулировкой прозрачности в сочетании с многокадровой цветной калькой (Onion Skinning).</div>
+          <img src="screenshots/sketch_and_onion_skin.png" alt="Подложка эскиза и калька">
+          <div class="caption">Слой-референс для обводки с регулировкой прозрачности и многокадровой калькой.</div>
         </div>
         <div class="screenshot-gallery" style="margin-top: 24px;">
           <div class="gallery-item">
-            <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Окно выпечки эскиза в спрайт">
-            <div class="caption">Окно Bake Sketch to Sprite с 7 режимами сэмплирования и привязкой к целевой палитре.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Окно Запечь скетч в спрайт">
+            <div class="caption">Диалог «Запечь скетч в спрайт» с 7 режимами семплирования и привязкой к палитре.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Живой предпросмотр выпечки">
-            <div class="caption">Живой предпросмотр выпечки с 10 алгоритмами продвинутого дизеринга.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Живой предпросмотр запекания">
+            <div class="caption">Живой предпросмотр запекания с 10 алгоритмами дизеринга.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Режимы сэмплирования">
-            <div class="caption">7 алгоритмов выборки: Dominant, Median, Contrast Priority, Max Chroma, Gaussian и др.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Режимы семплирования">
+            <div class="caption">7 режимов семплирования: Доминирующий, Медианный, Приоритет контраста, Макс. цветность, Гаусс и др.</div>
           </div>
           <div class="gallery-item">
             <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 алгоритмов дизеринга">
-            <div class="caption">10 режимов дизеринга: Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, Burkes, Sierra Lite, Stucki, Blue Noise и Scanlines.</div>
+            <div class="caption">10 режимов дизеринга: Bayer 2×2/4×4/8×8, Флойд-Стейнберг, Аткинсон, Бёркс, Сьерра Лайт, Штуки, Синий шум и Сканлайны.</div>
           </div>
           <div class="gallery-item">
             <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Удаление фона и цветокоррекция">
-            <div class="caption">Удаление фона Chroma Key (заливка или по всему холсту, по пикселизованному или исходному изображению) и цветокоррекция.</div>
+            <div class="caption">Удаление фона Chroma Key (заливкой или глобально, по пикселизации или оригиналу) и цветокоррекция.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 7: Slicer & 9-Slice UI -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">8. Нарезка листов и 9-Slice UI</h3>
+        <h3 class="showcase-block-title">8. Нарезчик листов и 9-Slice UI</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/slicer.png" alt="Инструмент нарезки листов">
-            <div class="caption">Автоматический поиск непрозрачных островов и интерактивная нарезка спрайт-листов на кадры.</div>
+            <img src="screenshots/slicer.png" alt="Нарезчик спрайтшитов">
+            <div class="caption">Автоматическое распознавание границ спрайтов и интерактивная нарезка листа.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/3x3.png" alt="Редактор 9-Slice UI отступов">
-            <div class="caption">Интерактивный редактор отступов 9-Slice (3×3) для масштабируемых интерфейсных плашек, окон и кнопок в играх.</div>
+            <img src="screenshots/3x3.png" alt="Редактор полей 9-Slice">
+            <div class="caption">Редактор масштабируемых полей 9-slice UI для кнопок, диалогов и элементов HUD.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/nine_slice_preview.png" alt="Интерактивный предпросмотр 9-Slice">
+            <div class="caption">Интерактивное окно предпросмотра 9-Slice с ручками изменения размера и копированием JSON в 1 клик.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 8: Live FX & Filters -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">9. Живые фильтры и матрица</h3>
+        <h3 class="showcase-block-title">9. Живые эффекты и фильтры</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
+            <img src="screenshots/pixel_filters.png" alt="Пиксельные фильтры">
+            <div class="caption">Пиксельные фильтры: Кривые (RGB/R/G/B), Постеризация, Обесцвечивание и Деспекл с живым превью.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fire_generator.png" alt="Генератор огня / VFX">
+            <div class="caption">Бесшовный Генератор огня / VFX с пресетами, дизерингом, ветром и отслеживанием Action Point.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/proc_anim.png" alt="Генераторы процедурной анимации">
+            <div class="caption">Процедурные анимации: Вспышка урона, Шлейф, Авто-покой, Цикл цветов и Тень на земле.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/slash_arc.png" alt="Генератор дуги удара">
+            <div class="caption">Генератор дуги удара для создания чётких следов оружия прямо в атлас.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/offset_wrap.png" alt="Циклический сдвиг (Wrap)">
+            <div class="caption">Циклический сдвиг холста (Wrap) с живым предпросмотром для бесшовных тайловых текстур.</div>
+          </div>
+          <div class="gallery-item">
             <img src="screenshots/outline_generator.png" alt="Генератор контура">
-            <div class="caption">Генератор автоматической пиксельной обводки силуэта с настройкой толщины и режима диагональных пикселей.</div>
+            <div class="caption">Автоматический генератор пиксельной обводки с настройкой толщины и типа углов.</div>
           </div>
           <div class="gallery-item">
             <img src="screenshots/replace_color.png" alt="Замена цвета">
-            <div class="caption">Диалог выборочной замены цветов с интерактивной пипеткой и мгновенным предварительным просмотром.</div>
+            <div class="caption">Интерактивная замена цвета с пипеткой на холсте и живым предпросмотром.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/hue_saturation_contrast.png" alt="Коррекция HSV и контраста">
-            <div class="caption">Коррекция тона (Hue), насыщенности (Saturation) и контраста (Contrast) для слоя или всего кадра.</div>
+            <img src="screenshots/hue_saturation_contrast.png" alt="Тон, насыщенность и контраст">
+            <div class="caption">Диалог коррекции цветового тона, насыщенности и контраста (HSV).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/matrix_filter.png" alt="Матричные фильтры 3x3">
-            <div class="caption">Сверточные матричные фильтры 3×3: пресеты резкости, размытия, тиснения (emboss) и выделения контуров.</div>
+            <img src="screenshots/matrix_filter.png" alt="Матричный фильтр 3x3">
+            <div class="caption">Фильтр матрицы свёртки 3×3 с пресетами резкости, размытия, тиснения и выделения краёв.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 9: 35 Retro Themes -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">10. 35 ретро-тем</h3>
+        <h3 class="showcase-block-title">10. 35 ретро и студийных тем</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/themes.png" alt="Меню выбора тем оформления">
-            <div class="caption">Меню выбора из 35 встроенных тем ретро-консолей и современных студийных палитр.</div>
+            <img src="screenshots/themes.png" alt="Меню тем оформления">
+            <div class="caption">Меню выбора из 35 ретро-консольных и современных студийных тем оформления.</div>
           </div>
           <div class="gallery-item">
             <img src="screenshots/crt_orange_theme.png" alt="Янтарная CRT-тема">
-            <div class="caption">Аутентичная ретро-тема оранжево-янтарного монохромного ЭЛТ-монитора (CRT Amber).</div>
+            <div class="caption">Ретро-тема янтарно-оранжевого люминофора ЭЛТ-монитора (CRT Amber).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/psx_theme.png" alt="Тема консоли PSX">
-            <div class="caption">Ретро-тема в стилистике оригинальной 32-битной консоли PlayStation 1990-х годов.</div>
+            <img src="screenshots/psx_theme.png" alt="Тема PlayStation (PSX)">
+            <div class="caption">Классическая консольная эстетика PlayStation (PSX) 1990-х годов.</div>
           </div>
         </div>
       </div>
@@ -873,64 +897,79 @@
         <h3 class="showcase-block-title">11. Сетки и фоны холста</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Темная шахматка с сеткой">
-            <div class="caption">Контрастная пиксельная сетка поверх темной шахматки для темных и ярких спрайтов.</div>
+            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Тёмная шахматка с сеткой">
+            <div class="caption">Контрастная пиксельная сетка поверх тёмной шахматки.</div>
           </div>
           <div class="gallery-item">
             <img src="screenshots/no_grid_light_checkerboard.png" alt="Светлая шахматка без сетки">
-            <div class="caption">Чистый холст без сетки поверх светлой шахматки для оценки целостности силуэта.</div>
+            <div class="caption">Чистый холст без сетки поверх светлой шахматки.</div>
           </div>
           <div class="gallery-item">
             <img src="screenshots/custom_solid_background.png" alt="Пользовательский сплошной фон">
-            <div class="caption">Сплошной цветной фон холста для тестирования контраста спрайта на фоне будущих игровых уровней.</div>
+            <div class="caption">Сплошной цветной фон для проверки контраста спрайта на игровых уровнях.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 11: Menus & Dialogs -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">12. Меню и создание проекта</h3>
+        <h3 class="showcase-block-title">12. Меню и диалоги</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
             <img src="screenshots/file_menu.png" alt="Меню Файл">
-            <div class="caption">Меню Файл: управление проектами, импорт спрайтов и экспорт для игровых движков.</div>
+            <div class="caption">Меню Файл: управление проектами, импорт и экспорт для игровых движков.</div>
           </div>
           <div class="gallery-item">
             <img src="screenshots/edit_menu.png" alt="Меню Правка">
-            <div class="caption">Меню Правка: операции буфера обмена, история отмены/повтора и цветовые фильтры.</div>
+            <div class="caption">Меню Правка: буфер обмена, история отмены, Размер холста, Переразметка сетки и Авто-обрезка.</div>
           </div>
           <div class="gallery-item">
             <img src="screenshots/select_menu.png" alt="Меню Выделение">
-            <div class="caption">Меню Выделение: инвертирование, сброс, сжатие и расширение границ выделения.</div>
+            <div class="caption">Меню Выделение: инвертировать, снять, сжать и расширить выделение.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/filters_menu.png" alt="Меню Фильтры">
+            <div class="caption">Меню Фильтры: Пиксельные фильтры, Матрица свёртки, Контур, Замена цвета и Очистка одиночных пикселей.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/pen_menu.png" alt="Меню Перо (Экспериментально)">
+            <div class="caption">Меню Перо (Экспериментально): динамика давления планшета, стабилизатор кисти и пресеты.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/generate_menu.png" alt="Меню Генерация">
+            <div class="caption">Меню Генерация: Огонь/VFX, Процедурные анимации, Дуга удара, Интерполяция кадров и Циклический сдвиг.</div>
           </div>
           <div class="gallery-item">
             <img src="screenshots/view_menu.png" alt="Меню Вид">
-            <div class="caption">Меню Вид: линейки, направляющие, фоны шахматки и пресеты масштабирования.</div>
+            <div class="caption">Меню Вид: линейки, направляющие, тайловый предпросмотр, Режим фокуса, Полноэкранное превью и темы.</div>
           </div>
-          <div class="gallery-item"><img src="screenshots/filters_menu.png" alt="Фильтры"><div class="caption">Фильтры</div></div>
-          <div class="gallery-item"><img src="screenshots/pen_menu.png" alt="Перо"><div class="caption">Перо</div></div>
-          <div class="gallery-item"><img src="screenshots/generate_menu.png" alt="Генерация"><div class="caption">Генерация</div></div>
-          <div class="gallery-item"><img src="screenshots/command_palette.png" alt="Палитра команд"><div class="caption">Палитра команд</div></div>
-          <div class="gallery-item"><img src="screenshots/configure_hotkeys.png" alt="Настройка горячих клавиш"><div class="caption">Настройка горячих клавиш</div></div>
+          <div class="gallery-item">
+            <img src="screenshots/command_palette.png" alt="Палитра команд">
+            <div class="caption">Палитра команд с поиском для быстрого запуска любого действия или сочетания клавиш.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/configure_hotkeys.png" alt="Настройка горячих клавиш">
+            <div class="caption">Окно настройки горячих клавиш с автоматическим разрешением конфликтов.</div>
+          </div>
           <div class="gallery-item">
             <img src="screenshots/new_project.png" alt="Окно создания проекта">
-            <div class="caption">Создание нового проекта с популярными пресетами разрешений ретро и инди-игр.</div>
+            <div class="caption">Окно нового проекта со стандартными ретро и современными пресетами разрешений.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/new_project_palettes.png" alt="Встроенные палитры нового проекта">
-            <div class="caption">Выбор встроенных исторических палитр при создании проекта (PICO-8, Game Boy, NES, C64).</div>
+            <img src="screenshots/new_project_palettes.png" alt="Палитры нового проекта">
+            <div class="caption">Встроенные ретро-палитры при создании проекта (PICO-8, Game Boy, NES, C64).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/canvas_size.png" alt="Изменение размера холста по 9 точкам">
-            <div class="caption">Окно изменения размера холста по 9 точкам привязки (<kbd>Ctrl+Alt+C</kbd>).</div>
+            <img src="screenshots/canvas_size.png" alt="Изменение размера холста 9-Grid">
+            <div class="caption">Окно изменения размера холста по 9 точкам привязки (Ctrl+Alt+C).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Генерация промежуточных кадров">
-            <div class="caption">Генерация промежуточных кадров (Inbetweening) с 4 алгоритмами и плеером.</div>
+            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Интерполяция кадров">
+            <div class="caption">Экспериментальное окно интерполяции кадров с 4 алгоритмами движения и живым превью.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/help.png" alt="Окно справки и горячих клавиш">
-            <div class="caption">Интерактивное окно помощи с полным списком клавиатурных сокращений и документацией.</div>
+            <img src="screenshots/help.png" alt="Справка по горячим клавишам">
+            <div class="caption">Интерактивная справка со сгруппированным списком всех горячих клавиш.</div>
           </div>
         </div>
       </div>
@@ -943,7 +982,7 @@
     <div class="container">
       <div class="section-head">
         <h2 class="section-title">Справочник горячих клавиш</h2>
-        <p class="section-desc">Оптимизировано для быстрой работы одной рукой без отрыва от холста (на macOS используйте <kbd>Command (⌘)</kbd> вместо <kbd>Ctrl</kbd>).</p>
+        <p class="section-desc">Оптимизировано для быстрой работы одной рукой (на macOS используйте <kbd>Command (⌘)</kbd> вместо <kbd>Ctrl</kbd>).</p>
       </div>
 
       <table class="shortcuts-table">
@@ -956,7 +995,7 @@
         </thead>
         <tbody>
           <tr>
-            <td><kbd>P</kbd></td>
+            <td><kbd>B</kbd></td>
             <td>Карандаш</td>
             <td>Рисование с точностью 1px и режимом Pixel-Perfect</td>
           </tr>
@@ -968,97 +1007,97 @@
           <tr>
             <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
             <td>Пипетка</td>
-            <td>Считывание цвета с холста или слоя эскиза-референса</td>
+            <td>Захват цвета с активного холста или слоя референса</td>
           </tr>
           <tr>
             <td><kbd>G</kbd></td>
-            <td>Заливка</td>
-            <td>Заливка связной или глобальной цветовой области с допуском</td>
+            <td>Заливка / Градиент</td>
+            <td>Переключение между заливкой области и градиентом с дизерингом</td>
           </tr>
           <tr>
-            <td><kbd>U</kbd></td>
-            <td>Градиент</td>
-            <td>Линейные и радиальные переходы с поддержкой дизеринга</td>
-          </tr>
-          <tr>
-            <td><kbd>V</kbd></td>
+            <td><kbd>L</kbd></td>
             <td>Линия</td>
-            <td>Прямые линии с ограничением угла наклона по <kbd>Shift</kbd></td>
+            <td>Прямые линии с фиксацией углов по <kbd>Shift</kbd></td>
           </tr>
           <tr>
             <td><kbd>C</kbd></td>
             <td>Кривая Безье</td>
-            <td>Плавные квадратичные кривые по трем опорным точкам</td>
+            <td>Плавная квадратичная кривая в 3 клика</td>
           </tr>
           <tr>
-            <td><kbd>R</kbd></td>
+            <td><kbd>U</kbd></td>
             <td>Прямоугольник</td>
-            <td>Рамки и залитые прямоугольники (<kbd>Shift</kbd> для квадрата)</td>
+            <td>Контурные и залитые прямоугольники (<kbd>Shift</kbd> для квадрата)</td>
           </tr>
           <tr>
             <td><kbd>O</kbd></td>
             <td>Эллипс</td>
-            <td>Окружности и эллипсы (<kbd>Shift</kbd> для правильного круга)</td>
+            <td>Контурные и залитые эллипсы (<kbd>Shift</kbd> для круга)</td>
           </tr>
           <tr>
             <td><kbd>D</kbd></td>
             <td>Дизеринг-кисть</td>
-            <td>Рисование полутоновыми паттернами Байера и шахматки</td>
+            <td>Рисование шахматными паттернами и матрицами дизеринга</td>
           </tr>
           <tr>
-            <td><kbd>H</kbd></td>
-            <td>Светотень</td>
-            <td>Осветление или затемнение вдоль цветовых шкал палитры</td>
+            <td><kbd>S</kbd></td>
+            <td>Шейдинг</td>
+            <td>Осветление или затемнение по цветовым рампам палитры</td>
+          </tr>
+          <tr>
+            <td><kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd></td>
+            <td>Спрей / Палец / Разброс</td>
+            <td>Распыление пикселей, альфа-безопасное смазывание и разброс штампов</td>
           </tr>
           <tr>
             <td><kbd>M</kbd></td>
-            <td>Прямоугольное выделение</td>
-            <td>Выделение прямоугольных областей с бегущими муравьями</td>
+            <td>Прямоуг. выделение</td>
+            <td>Выделение прямоугольной области с «бегущими муравьями»</td>
           </tr>
           <tr>
-            <td><kbd>L</kbd></td>
+            <td><kbd>Q</kbd></td>
             <td>Лассо</td>
-            <td>Свободное полигональное выделение контуров</td>
+            <td>Свободное многоугольное выделение</td>
           </tr>
           <tr>
             <td><kbd>W</kbd></td>
             <td>Волшебная палочка</td>
-            <td>Выделение связных цветовых кластеров с допуском</td>
+            <td>Выделение смежных цветовых областей с допуском</td>
           </tr>
           <tr>
-            <td><kbd>Y</kbd></td>
-            <td>Точка вращения и слоты</td>
-            <td>Расстановка локального Pivot и именованных слотов действий</td>
+            <td><kbd>P</kbd></td>
+            <td>Пивот и точки привязки</td>
+            <td>Расстановка центра вращения и именованных Action Points</td>
+          </tr>
+          <tr>
+            <td><kbd>Tab</kbd> / <kbd>Alt</kbd>+<kbd>F</kbd></td>
+            <td>Режим фокуса / Отразить вид</td>
+            <td>Скрыть боковые панели (<kbd>Tab</kbd>) или отзеркалить вид (<kbd>Alt</kbd>+<kbd>F</kbd>)</td>
           </tr>
           <tr>
             <td><kbd>X</kbd></td>
-            <td>Смена цветов</td>
-            <td>Быстрое переключение между основным и дополнительным цветом</td>
+            <td>Поменять цвета</td>
+            <td>Поменять местами основной и фоновый цвета</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
             <td>Буфер обмена</td>
-            <td>Копирование, вырезание и вставка пикселей между кадрами</td>
+            <td>Копирование, вырезание и вставка выделенных пикселей между кадрами</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
             <td>Размер холста</td>
-            <td>Окно изменения размера холста по 9 точкам привязки</td>
+            <td>Открыть диалог изменения размера холста по 9 точкам привязки</td>
           </tr>
           <tr>
-            <td><kbd>Space</kbd></td>
+            <td><kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd></td>
             <td>Пуск / Пауза</td>
             <td>Воспроизведение и остановка анимации на таймлайне</td>
           </tr>
           <tr>
-            <td><kbd>A</kbd> / <kbd>D</kbd></td>
-            <td>Переход по кадрам</td>
-            <td>Шаг к предыдущему или следующему кадру анимации</td>
-          </tr>
-          <tr>
             <td><kbd>Shift</kbd> + <kbd>R</kbd></td>
             <td>Замена цвета</td>
-            <td>Окно интерактивной замены оттенков с пипеткой</td>
+            <td>Окно замены цвета с пипеткой и живым предпросмотром</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd></td>
@@ -1066,19 +1105,19 @@
             <td>Регулировка тона, насыщенности и контраста (HSV)</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd></td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td>
             <td>Свободный поворот</td>
             <td>Поворот на произвольный угол по алгоритму RotSprite</td>
           </tr>
           <tr>
             <td><kbd>Space</kbd> + <kbd>Перетаскивание</kbd></td>
             <td>Панорамирование</td>
-            <td>Плавное перемещение холста в рабочей области</td>
+            <td>Плавное перемещение по холсту</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Колесо мыши</kbd></td>
-            <td>Масштабирование</td>
-            <td>Пиксельно-четкий зум с центрированием на курсоре</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Колесо</kbd></td>
+            <td>Масштаб</td>
+            <td>Пиксельно-чёткий зум относительно курсора мыши</td>
           </tr>
         </tbody>
       </table>
@@ -1136,7 +1175,6 @@
       </p>
     </div>
   </footer>
-
 
   <!-- Video Lightbox Modal -->
   <div id="videoModal" class="video-modal-backdrop" onclick="if (event.target === this) closeVideoModal()">

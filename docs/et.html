@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OniAnvil — Pikslikunsti ja sibulakoore animatsioonistuudio mänguvalmis sprite-lehtedele</title>
-  <meta name="description" content="Kõrge jõudlusega platvormideülene pikslikunsti tööjaam Rustis. Mitmerajaline ajaskaala, konfigureeritav sibulakook (Onion Skinning), visandikiht ja eksport mängumootoritele.">
+  <meta name="description" content="Kiire, natiivne pikslikunsti redaktor ja mitmerajaline animatsioonistuudio Rustis koos mänguvalmis atlaste sünkroniseerimisega.">
   <link rel="icon" type="image/x-icon" href="assets/icon.ico">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -91,9 +91,10 @@
       <nav class="main-nav">
         <a href="#features">Funktsioonid</a>
         <a href="#tools">Tööriistad</a>
-        <a href="#showcase">Kuvatõmmised</a>
+        <a href="#videos">Videod</a>
+        <a href="#showcase">Ekraanipildid</a>
         <a href="#shortcuts">Kiirklahvid</a>
-        <a href="#downloads">Allalaadimised</a>
+        <a href="#downloads">Allalaadimine</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
       </nav>
 
@@ -139,7 +140,7 @@
             <option value="ko.html">🇰🇷 한국어</option>
           </select>
         </div>
-        <a href="app/?lang=et" class="btn btn-primary btn-sm">Online</a>
+        <a href="app/?lang=et" class="btn btn-primary btn-sm">Proovi veebis</a>
       </div>
     </div>
   </header>
@@ -149,25 +150,25 @@
     <div class="container">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span>v1.4.0 • Open Source MIT • Native Desktop &amp; WebAssembly</span>
+        <span>v1.4.0 avaldatud • Avatud lähtekood MIT • Natiivne töölaud &amp; WebAssembly</span>
       </div>
 
       <h1 class="hero-title">
-        Pikslikunsti ja sibulakoore animatsioonistuudio mänguvalmis sprite-lehtedele
+        Pikslikunsti ja sibulakoore animatsioonistuudio<br/>loodud mänguvalmis atlaste jaoks
       </h1>
 
       <p class="hero-subtitle">
-        Kõrge jõudlusega platvormideülene pikslikunsti tööjaam Rustis. Mitmerajaline ajaskaala, konfigureeritav sibulakook (Onion Skinning), visandikiht ja eksport mängumootoritele.
+        Kiire ja kerge pikslikunsti ning animatsiooni tööjaam Rustis. Klassikaline liides, mitmerajalised kihid ja 16 segamisrežiimi, sibulakoore kiht ja vahekaadrite loomine, eskiisi rasterdamine, protseduurilised VFX-generaatorid, 35 teemat, 37 keelt ning natiivsed + brauseriversioonid.
       </p>
 
       <div class="hero-cta">
-        <a href="#downloads" class="btn btn-primary">Allalaadimised</a>
-        <a href="app/?lang=et" class="btn btn-secondary">🚀 Launch in Browser (WASM, Experimental)</a>
-        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Star on GitHub</a>
+        <a href="#downloads" class="btn btn-primary">Laadi alla tasuta</a>
+        <a href="app/?lang=et" class="btn btn-secondary">🚀 Proovi brauseris (WASM, eksperimentaalne)</a>
+        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Täht GitHubis</a>
       </div>
 
       <div class="hero-preview">
-        <img src="screenshots/main.png" alt="OniAnvil Studio Workspace">
+        <img src="screenshots/main.png" alt="OniAnvil stuudio tööruum">
       </div>
     </div>
   </section>
@@ -176,104 +177,80 @@
   <section id="features" class="features-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Funktsioonid</h2>
-        <p class="section-desc">Designed for Indie Game Developers &amp; Pixel Artists</p>
+        <h2 class="section-title">Loodud indie-mänguarendajatele ja pikslikunstnikele</h2>
+        <p class="section-desc">Kõik vajalik alates esimesest eskiisist kuni tootmisvalmis spraidilehtede, animeeritud GIF-ide ja mängumootori metaandmeteni.</p>
       </div>
 
       <div class="features-grid">
         <div class="card">
           <div class="card-icon">🎬</div>
-          <h3 class="card-title">Multi-Track Studio Timeline</h3>
+          <h3 class="card-title">Kihirühmad, 16 segamisrežiimi ja ajajoon</h3>
           <p class="card-body">
-            Independent layer tracks (V1, V2, V3...), layer visibility/locking, merge down, variable frame duration multipliers, linked frames, and loop tags.
+            Kokkupandavad kihirühmad, 16 segamisrežiimi, lõikemaskid, kaadripõhine lahtri läbipaistmatus, lingitud lahtrid, kestuskordajad ning Edasi / Tagasi / Edasi-tagasi taasesitus.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🧅</div>
-          <h3 class="card-title">Configurable Onion Skinning</h3>
+          <h3 class="card-title">Sibulakoore kiht ja vahekaadrid</h3>
           <p class="card-body">
-            Real-time multi-frame ghosting with independent previous and next frame tinting (red/blue), opacity falloff curves, and loop wrap-around support.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗺️</div>
-          <h3 class="card-title">Dual Atlas-Centric Architecture</h3>
-          <p class="card-body">
-            The game sprite atlas texture is the single source of truth. Edit individual frames or switch seamlessly to the global atlas view while keeping tiles synchronized.
+            Seadistatav eelmise/järgmise kaadri kummituspilt tsükli ülekandumisega ning eksperimentaalne vahekaadrite loomine 4 interpoleerimisrežiimiga (Pikslivool, Sidus liikumine, Puidersulatus, Ristlahustumine).
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📐</div>
-          <h3 class="card-title">Sketch &amp; Reference Layer</h3>
+          <h3 class="card-title">Viitekiht ja eskiisi rasterdaja</h3>
           <p class="card-body">
-            Load concept art or reference photos (PNG, JPEG, WebP) as an underlay with free pan, zoom, opacity, and smart color sampling with palette snapping.
+            Jälgi PNG/JPEG/WebP viiteid panoraamimise, suumi, pööramise ja <code>1:1 pikslid</code> abil või muuda kontseptsiooni-/AI-kunst pikslispraitideks 7 valimirežiimi, 10 puidri algoritmi ja Chroma Key eemaldusega.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">Protseduurilised VFX- ja animatsioonigeneraatorid</h3>
+          <p class="card-body">
+            Sujuv Tule / VFX generaator tegevuspunktide jälgimisega, Löögi kaar, Tabamuse sähvatus, Järelkujutis, Automaatne jõudeolek, Värvitsükkel, Maapinna vari ja reaalajas eelvaatega Nihe mähkimisega.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✏️</div>
-          <h3 class="card-title">Precision Pixel Art Toolset</h3>
+          <h3 class="card-title">18 tööriista, sümmeetria ja pikslifiltrid</h3>
           <p class="card-body">
-            Pixel-perfect line mode, custom brush stamping from selection, 3-click quadratic Bézier curves, solid flood-fill lasso, magic wand, and marching ants.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3 class="card-title">Palette Swapping &amp; Skins</h3>
-          <p class="card-body">
-            Create character skin variants (Day/Night, Team colors, Elemental skins) with instant palette swapping. Import and export GPL, PAL, and HEX palette formats.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Live FX &amp; RotSprite</h3>
-          <p class="card-body">
-            Color replacement with canvas/palette eyedropper, HSV adjustments, automatic outline generator, 3x3 convolution filters, and RotSprite free rotation.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">✂️</div>
-          <h3 class="card-title">Sheet Slicer &amp; 9-Grid UI</h3>
-          <p class="card-body">
-            Auto-detect sprite boundaries from raw sheets, configure 9-slice scalable UI margins, and pack textures with power-of-two padding and border extrusion.
+            Inkrementaalne pikslitäpne joonistamine, Pihusti/Määrimine/Hajutus, kohandatud templid, 8-suunaline ja diagonaalne sümmeetria, Kõverate/Posteriseerimise/Täpieemalduse pikslifiltrid, RotSprite, Scale2x ja eksperimentaalne Sule menüü.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Game Engine Ready Export</h3>
+          <h3 class="card-title">Atlas-kesksus, .aseprite ja mootorieksport</h3>
           <p class="card-body">
-            Export scaled PNGs with extruded borders to eliminate texture bleeding, generate animated GIFs, and produce standard sprite sheet JSON metadata.
+            Binaarne <code>.aseprite</code> import ja eksport, nutikas atlaste dubleerimise eemaldamine, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, pakett-eksport <code>.zip</code>, lehe viilutaja ja interaktiivne 9-Slice eelvaade.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">📺</div>
-          <h3 class="card-title">35 Retro &amp; Modern Themes</h3>
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Paletivahetus ja tegelaste nahad</h3>
           <p class="card-body">
-            Immerse yourself with authentic vintage hardware aesthetics including CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, Commodore 64, and PSX.
+            Loo päeva/öö või elementide nahku reaalajas atlase ümbervärvimisega, värvigradienti generaator, 25+ retropaletti ning GPL/PAL/HEX/ACT/PNG palettide import ja eksport.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 class="card-title">Pivot &amp; Socket Action Points</h3>
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">Klassikaline UI, 35 teemat ja 37 keelt</h3>
           <p class="card-body">
-            Set custom origin rotation pivots and place named game socket points (e.g. muzzle flash, item grip, particle source) per frame with automatic metadata export.
+            Tuttav häiringuvaba paigutus, <kbd>Tab</kbd> fookusrežiim, otsitav Käsipalett, muudetavad kiirklahvid, 35 WCAG AA kontrollitud teemat ja 37 emakeelset tõlget.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 class="card-title">Native Desktop &amp; WebAssembly</h3>
+          <h3 class="card-title">Kiire Rusti tuum, töölaud ja brauser</h3>
           <p class="card-body">
-            Written in Rust for blistering performance on Windows, Linux, and macOS. A zero-install browser build is also available via WebAssembly (experimental status).
+            Välkkiired natiivsed versioonid Windowsile, Linuxile ja macOS Universalile (<code>wgpu</code>), paigaldusvaba WebAssembly brauserirakendus, 45 s taustal automaatsalvestus krahhitaastusega ja Visuaalne ajalugu.
           </p>
         </div>
       </div>
@@ -284,9 +261,9 @@
   <section id="tools" class="tools-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Tööriistad</h2>
+        <h2 class="section-title">Põhjalik tööriistade viide</h2>
         <p class="section-desc">
-          Comprehensive 15-tool precision pixel art suite with 1-column / 2-column dock layouts and instant swatch swapping (<kbd>X</kbd>).
+          Vasak dokk sisaldab 18 ikoonipõhist pikslikunsti ja spraidianimatsiooni tööriista. Lülitu kitsa 1-veerulise ja laiendatud 2-veerulise paigutuse vahel lülitiga <kbd>«</kbd> / <kbd>»</kbd> või muuda kiirklahve menüüs <strong>Seadista kiirklahve</strong>. Vaheta esi- ja taustavärv koheselt klahviga <kbd>X</kbd>.
         </p>
       </div>
 
@@ -294,10 +271,10 @@
         <table class="tools-table">
           <thead>
             <tr>
-              <th style="width: 220px;">Tool</th>
-              <th style="width: 100px;">Shortcut</th>
-              <th style="width: 200px;">Settings &amp; Options</th>
-              <th>Description &amp; Workflow</th>
+              <th style="width: 220px;">Tööriist</th>
+              <th style="width: 100px;">Kiirklahv</th>
+              <th style="width: 200px;">Seaded ja valikud</th>
+              <th>Kirjeldus ja töövoog</th>
             </tr>
           </thead>
           <tbody>
@@ -306,17 +283,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-pencil"></i></span>
                   <div>
-                    <div>Pencil</div>
-                    <small style="color: var(--text-muted);">Pencil Tool</small>
+                    <div>Pliiats</div>
+                    <small style="color: var(--text-muted);">Pencil</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>P</kbd></td>
+              <td><kbd>B</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Pixel-Perfect</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Pikslitäpne</span>
               </td>
-              <td>The fundamental pixel art instrument. Pixel-Perfect mode algorithmically eliminates staircase corners and double pixels on diagonal strokes.</td>
+              <td>Peamine pikslikunsti tööriist. Pikslitäpne režiim eemaldab algoritmiliselt treppnurgad ja topeltpikslid diagonaalsetelt tõmmetelt.</td>
             </tr>
 
             <tr>
@@ -324,17 +301,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eraser"></i></span>
                   <div>
-                    <div>Eraser</div>
-                    <small style="color: var(--text-muted);">Eraser Tool</small>
+                    <div>Kustutuskumm</div>
+                    <small style="color: var(--text-muted);">Eraser</small>
                   </div>
                 </div>
               </td>
               <td><kbd>E</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Alpha Clear</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Alfa tühjaks</span>
               </td>
-              <td>Removes pixel data back to transparency on the active layer without altering adjacent locked or unlocked layers.</td>
+              <td>Eemaldab piksliandmed aktiivsel kihil läbipaistvaks, toetab Pikslitäpsust 1 px juures ja paremklõpsuga värviasendust.</td>
             </tr>
 
             <tr>
@@ -342,17 +319,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eye-dropper"></i></span>
                   <div>
-                    <div>Eyedropper</div>
-                    <small style="color: var(--text-muted);">Pipette</small>
+                    <div>Pipett</div>
+                    <small style="color: var(--text-muted);">Eyedropper</small>
                   </div>
                 </div>
               </td>
               <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
               <td>
-                <span class="tag-badge">Canvas / Sketch</span>
-                <span class="tag-badge">Palette Snap</span>
+                <span class="tag-badge">Lõuend / Eskiis</span>
+                <span class="tag-badge">Paletihaare</span>
               </td>
-              <td>Samples pixel colors directly from the canvas or reference sketch. Left-click assigns Primary swatch; Right-click sets Secondary swatch.</td>
+              <td>Võtab pikslivärvi otse lõuendilt või viiteeskiisilt. Vasak klõps määrab esiplaani värvi; parem klõps taustavärvi.</td>
             </tr>
 
             <tr>
@@ -360,17 +337,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-fill-drip"></i></span>
                   <div>
-                    <div>Paint Bucket</div>
+                    <div>Täiteämber</div>
                     <small style="color: var(--text-muted);">Flood Fill</small>
                   </div>
                 </div>
               </td>
               <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Tolerants 0–255</span>
+                <span class="tag-badge">Külgnev / Globaalne</span>
               </td>
-              <td>Flood-fills contiguous color regions or replaces all matching color pixels across the frame with adjustable color tolerance.</td>
+              <td>Täidab külgnevad sama värvi piirkonnad või asendab kõik vastavad pikslid reguleeritava värvitolerantsiga.</td>
             </tr>
 
             <tr>
@@ -378,17 +355,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-brush"></i></span>
                   <div>
-                    <div>Gradient</div>
-                    <small style="color: var(--text-muted);">Linear &amp; Radial</small>
+                    <div>Värviüleminek</div>
+                    <small style="color: var(--text-muted);">Lineaarne &amp; radiaalne</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>U</kbd></td>
+              <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Linear / Radial</span>
-                <span class="tag-badge">Dithering</span>
+                <span class="tag-badge">Lineaarne / Radiaalne / Nurk</span>
+                <span class="tag-badge">Puider</span>
               </td>
-              <td>Interactive two-point gradient interpolation between Primary and Secondary swatches with optional retro Bayer pattern dithering.</td>
+              <td>Interaktiivne üleminek esiplaani ja taustavärvi vahel eelseadete ja Bayeri puidri valikutega.</td>
             </tr>
 
             <tr>
@@ -396,17 +373,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-slash"></i></span>
                   <div>
-                    <div>Line</div>
-                    <small style="color: var(--text-muted);">Bresenham Line</small>
+                    <div>Joon</div>
+                    <small style="color: var(--text-muted);">Bresenhami joon</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>V</kbd></td>
+              <td><kbd>L</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Shift-Snap</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">Shift-lukk</span>
               </td>
-              <td>Draws straight pixel lines using Bresenham algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 0°, 45°, and 90°.</td>
+              <td>Joonistab sirgeid pikslijooni reaalajas eelvaatega. Hoia all <kbd>Shift</kbd>, et lukustada nurk 0°, 45° või 90° peale.</td>
             </tr>
 
             <tr>
@@ -414,17 +391,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-bezier-curve"></i></span>
                   <div>
-                    <div>Bézier Curve</div>
-                    <small style="color: var(--text-muted);">Quadratic Spline</small>
+                    <div>Kõver</div>
+                    <small style="color: var(--text-muted);">Bézier' kõver</small>
                   </div>
                 </div>
               </td>
               <td><kbd>C</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">3-Point Spline</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">3-punktiline kõver</span>
               </td>
-              <td>Three-point quadratic Bézier curve: click to establish start point, drag to end point, and drag middle control node for silky organic curves.</td>
+              <td>Kolme klõpsuga ruut-Bézier' kõver: alguspunkt, lõpp-punkt ja keskmine juhtpunkt sujuvate kaarte jaoks.</td>
             </tr>
 
             <tr>
@@ -432,17 +409,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-square"></i></span>
                   <div>
-                    <div>Rectangle</div>
-                    <small style="color: var(--text-muted);">Geometric Box</small>
+                    <div>Ristkülik</div>
+                    <small style="color: var(--text-muted);">Rectangle</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>R</kbd></td>
+              <td><kbd>U</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Square</span>
+                <span class="tag-badge">Kontuur / Täidetud</span>
+                <span class="tag-badge">Shift-ruut</span>
               </td>
-              <td>Rasterizes boxes and rectangles. Toggle stroke outline, solid color fill, or filled with border. Holding <kbd>Shift</kbd> constrains to a square.</td>
+              <td>Joonistab kontuuriga või täidetud ristkülikuid. Hoia all <kbd>Shift</kbd> 1:1 ruudu jaoks.</td>
             </tr>
 
             <tr>
@@ -450,17 +427,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle"></i></span>
                   <div>
-                    <div>Ellipse</div>
-                    <small style="color: var(--text-muted);">Midpoint Circle</small>
+                    <div>Ellips</div>
+                    <small style="color: var(--text-muted);">Ellipse</small>
                   </div>
                 </div>
               </td>
               <td><kbd>O</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Circle</span>
+                <span class="tag-badge">Kontuur / Täidetud</span>
+                <span class="tag-badge">Shift-ring</span>
               </td>
-              <td>Midpoint ellipse and circle rasterizer. Toggle outline or solid fill modes. Holding <kbd>Shift</kbd> forces an equidistant circle.</td>
+              <td>Keskpunkti ellipsi ja ringi tööriist. Hoia all <kbd>Shift</kbd> täiusliku ringi joonistamiseks.</td>
             </tr>
 
             <tr>
@@ -468,17 +445,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-chess-board"></i></span>
                   <div>
-                    <div>Dither Brush</div>
-                    <small style="color: var(--text-muted);">Pattern Shader</small>
+                    <div>Puiderpintsel</div>
+                    <small style="color: var(--text-muted);">Dither Brush</small>
                   </div>
                 </div>
               </td>
               <td><kbd>D</kbd></td>
               <td>
                 <span class="tag-badge">Bayer 2×2 / 4×4 / 8×8</span>
-                <span class="tag-badge">Checker / Diagonal</span>
+                <span class="tag-badge">Malelaud / Diagonaal</span>
               </td>
-              <td>Authentic retro hardware shading alternating primary and secondary pixels according to classic Bayer and custom matrices.</td>
+              <td>Autentsed retroriistvara varjud, mis vaheldavad esi- ja taustavärvi piksleid Bayeri ja mustrimaatriksite järgi.</td>
             </tr>
 
             <tr>
@@ -486,17 +463,71 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle-half-stroke"></i></span>
                   <div>
-                    <div>Shading</div>
-                    <small style="color: var(--text-muted);">Ramp Stepper</small>
+                    <div>Varjutustööriist</div>
+                    <small style="color: var(--text-muted);">Shading</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>H</kbd></td>
+              <td><kbd>S</kbd></td>
               <td>
-                <span class="tag-badge">Lighten / Darken</span>
-                <span class="tag-badge">Palette Ramps</span>
+                <span class="tag-badge">Heledam / Tumedam</span>
+                <span class="tag-badge">Paletiastmed</span>
               </td>
-              <td>Steps pixel colors up or down within color ramps defined in the current palette. Ideal for non-destructive highlights and shadows.</td>
+              <td>Nihutab pikslivärvi aktiivses paletis heledamaks või tumedamaks sujuvate varjude ja helkide jaoks.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-spray-can"></i></span>
+                  <div>
+                    <div>Pihusti</div>
+                    <small style="color: var(--text-muted);">Spray</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>Y</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Paanitud mähkimine</span>
+              </td>
+              <td>Juhuslikustatud pikslipihusti reguleeritava tiheduse/raadiusega ja sujuva servade mähkimisega paanirežiimis.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-hand-pointer"></i></span>
+                  <div>
+                    <div>Määrimine</div>
+                    <small style="color: var(--text-muted);">Smudge</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>K</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Eelmullitud alfa</span>
+              </td>
+              <td>Eelmullitud alfadele ohutu pikslimäärimine, mis segab värve sujuvalt ilma tumedate servarantideta.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-wand-sparkles"></i></span>
+                  <div>
+                    <div>Hajutus</div>
+                    <small style="color: var(--text-muted);">Scatter</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>J</kbd></td>
+              <td>
+                <span class="tag-badge">Kohandatud templid</span>
+                <span class="tag-badge">Pööramine</span>
+              </td>
+              <td>Hajutab pintslitäppe või valikust salvestatud templeid piki tõmmet juhusliku nihke ja pööramisega.</td>
             </tr>
 
             <tr>
@@ -504,17 +535,18 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-vector-square"></i></span>
                   <div>
-                    <div>Rect Select</div>
-                    <small style="color: var(--text-muted);">Marquee Selection</small>
+                    <div>Ristkülikukujuline valik</div>
+                    <small style="color: var(--text-muted);">Rect Select</small>
                   </div>
                 </div>
               </td>
               <td><kbd>M</kbd></td>
               <td>
-                <span class="tag-badge">Marching Ants</span>
-                <span class="tag-badge">Clipboard</span>
+                <span class="tag-badge">Liikuvad sipelgad</span>
+                <span class="tag-badge">Lõikepuhver</span>
+                <span class="tag-badge">Lohistamine</span>
               </td>
-              <td>Defines rectangular pixel bounding boxes with animated marching ants boundary. Supports clipboard copy, cut, paste, and move.</td>
+              <td>Määrab ristkülikukujulise pikslivaliku animeeritud piiriga. Toetab lõikepuhvrit, Lisa/Lahuta/Lõika režiime ja liigutamist.</td>
             </tr>
 
             <tr>
@@ -522,17 +554,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-draw-polygon"></i></span>
                   <div>
-                    <div>Lasso Select</div>
-                    <small style="color: var(--text-muted);">Polygonal Lasso</small>
+                    <div>Lassovalik</div>
+                    <small style="color: var(--text-muted);">Lasso Select</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>L</kbd></td>
+              <td><kbd>Q</kbd></td>
               <td>
-                <span class="tag-badge">Freehand Polygon</span>
-                <span class="tag-badge">Auto-Close</span>
+                <span class="tag-badge">Vabakäe hulknurk</span>
+                <span class="tag-badge">Non-zero winding</span>
               </td>
-              <td>Freeform polygonal selection tool. Draw organic boundaries around complex shapes, characters, and props for isolated manipulation.</td>
+              <td>Vabakäe hulknurkne lasso kaadriga piiratud non-zero winding täitega ka ristuvatel silmustel.</td>
             </tr>
 
             <tr>
@@ -540,17 +572,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                   <div>
-                    <div>Magic Wand</div>
-                    <small style="color: var(--text-muted);">Color Selector</small>
+                    <div>Võlusau</div>
+                    <small style="color: var(--text-muted);">Magic Wand</small>
                   </div>
                 </div>
               </td>
               <td><kbd>W</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Tolerants 0–255</span>
+                <span class="tag-badge">Külgnev / Globaalne</span>
               </td>
-              <td>Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color within an adjustable RGB tolerance.</td>
+              <td>Valib külgnevad või üle kogu kaadri ulatuvad sama värvi pikslikogumid reguleeritava RGB-tolerantsiga.</td>
             </tr>
 
             <tr>
@@ -558,319 +590,387 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-crosshairs"></i></span>
                   <div>
-                    <div>Pivot &amp; Sockets</div>
-                    <small style="color: var(--text-muted);">Action Points</small>
+                    <div>Pöörde- ja tegevuspunktid</div>
+                    <small style="color: var(--text-muted);">Pivot &amp; Action Points</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>Y</kbd></td>
+              <td><kbd>P</kbd></td>
               <td>
-                <span class="tag-badge">Rotation Pivot</span>
-                <span class="tag-badge">Named Sockets</span>
+                <span class="tag-badge">Pöördepunkt</span>
+                <span class="tag-badge">Nimelised punktid</span>
               </td>
-              <td>Defines frame rotation pivot center and assigns custom named socket points (e.g. <code>muzzle</code>, <code>grip</code>, <code>sparks</code>, <code>mount</code>).</td>
+              <td>Määrab kaadri pöördepunkti ja lisab nimelisi mängupunkte (nt <code>relv</code>, <code>pea</code>, <code>kiirgur</code>) atlase metaandmetesse.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
+
   <!-- Video Demos Section -->
   <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
+        <h2 class="section-title">Videodemod</h2>
+        <p class="section-desc">Lühikesed ülevaated OniAnvili tööriistadest, sibulakoore kihist, eskiisi rasterdamisest ja protseduurilistest generaatoritest tegevuses.</p>
       </div>
+
       <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'Töövoog ja sibulakoor')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_workflow.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Töövoog ja sibulakoor</strong> — Joonistamine pikslitäpse režiimi, sibulakoore, reaalajas eelvaate ja fookusrežiimiga.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Baka skiss till sprite')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Baka skiss till sprite</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Küpseta eskiis spraidiks')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Küpseta eskiis spraidiks</strong> — Eskiisi aluskihi rasterdamine valimirežiimide, puidri ja Chroma Key eemaldusega.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Sisesta vahekaader/-kaadrid (Eksperimentaalne)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Sisesta vahekaader/-kaadrid (Eksperimentaalne)</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Vahekaadrite loomine')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Vahekaadrite loomine</strong> — Vahepealsete animatsioonikaadrite genereerimine võtmekaadrite vahele.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Tule / VFX generaator')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Tule / VFX generaator</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Tule / VFX generaator</strong> — Sujuvalt tsükeldav tuli ja suits tegevuspunktide jälgimisega.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Löögikaare generaator')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>L&#246;&#246;gikaare generaator</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Löögi kaare generaator')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Löögi kaare generaator</strong> — Lähivõitlusrelva löögikaare animatsioonide loomine otse atlasesse.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Protseduurilise animatsiooni generaatorid')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Protseduurilise animatsiooni generaatorid</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Protseduurilised animatsioonid')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Protseduurilised animatsioonid</strong> — Tabamuse sähvatus, Järelkujutis, Automaatne jõudeolek, Värvitsükkel ja Maapinna vari.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 Võrgustik')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 V&#245;rgustik</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 paanimine ja sümmeetria')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>3×3 paanimine ja sümmeetria</strong> — Sujuv üle servade ulatuv joonistamine paanipiiridel.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Kõver')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>K&#245;ver</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Ruut-Bézier kõver')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_curve.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Ruut-Bézier' kõver</strong> — 3-klõpsuline pikslitäpne kõvera joonistamine reaalajas painutusega.</div>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- Showcase Section -->
-  <!-- Video Demos Section -->
-  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
-      </div>
-      <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Baka skiss till sprite')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Baka skiss till sprite</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Sisesta vahekaader/-kaadrid (Eksperimentaalne)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Sisesta vahekaader/-kaadrid (Eksperimentaalne)</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Tule / VFX generaator')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Tule / VFX generaator</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Löögikaare generaator')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>L&#246;&#246;gikaare generaator</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Protseduurilise animatsiooni generaatorid')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Protseduurilise animatsiooni generaatorid</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 Võrgustik')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 V&#245;rgustik</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Kõver')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>K&#245;ver</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="showcase" class="showcase-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Kuvatõmmised</h2>
-        <p class="section-desc">A deep dive into the user interface and key creative modules.</p>
+        <h2 class="section-title">Visuaalne ülevaade</h2>
+        <p class="section-desc">Põhjalik pilk kasutajaliidesele ja peamistele loomingulistele moodulitele.</p>
       </div>
 
-      <!-- Tab 0: Workspace -->
+      <!-- 1. Workspace -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">1. Workspace</h3>
+        <h3 class="showcase-block-title">1. Tööruum</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/main.png" alt="OniAnvil Main Workspace">
-          <div class="caption">OniAnvil main workspace featuring multi-track studio timeline, viewport canvas with pixel grid, and dock panels.</div>
+          <img src="screenshots/main.png" alt="OniAnvil põhitööruum (tume)">
+          <div class="caption">OniAnvili põhitööruum (tume teema) mitmerajalise ajajoone, piksliruudustikuga lõuendi ja dokipaneelidega.</div>
+        </div>
+        <div class="screenshot-showcase" style="margin-top: 24px;">
+          <img src="screenshots/main_light.png" alt="OniAnvil põhitööruum (hele)">
+          <div class="caption">OniAnvili põhitööruum (hele teema).</div>
         </div>
       </div>
 
-      <!-- Tab 1: Tools & Toolbar -->
+      <!-- 2. Tools & Toolbar -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">2. Tools & Toolbar</h3>
+        <h3 class="showcase-block-title">2. Tööriistad ja toiminguriba</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/tools.png" alt="Expanded 2-column tools panel">
-            <div class="caption">Expanded 2-column tools dock with icons, tool labels, and hotkeys.</div>
+            <img src="screenshots/tools.png" alt="2-veeruline tööriistapaneel">
+            <div class="caption">Ikoonipõhine 2-veeruline tööriistapaneel (18 tööriista vihjete ja kiirklahvidega).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/toolbar.png" alt="Horizontal context toolbar">
-            <div class="caption">Top toolbar with tool options, brush size, pixel-perfect toggle, and view modes.</div>
+            <img src="screenshots/toolbar.png" alt="Kontekstuaalne tööriistariba">
+            <div class="caption">Puhas ülemine kontekstiriba pintsli suuruse, Pikselitäpsuse, Alfa lukustamise, sümmeetria ja vaaterežiimidega.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 2: Timeline & Layers -->
+      <!-- 3. Timeline & Layers -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">3. Timeline & Layers</h3>
+        <h3 class="showcase-block-title">3. Ajajoon ja kihid</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/timeline.png" alt="Studio Multi-Track Timeline">
-          <div class="caption">Studio multi-track timeline with independent layer tracks (V1, V2...), frame duration multipliers, visibility/lock toggles, and playback transport.</div>
+          <img src="screenshots/timeline.png" alt="Mitmerajaline ajajoon">
+          <div class="caption">Stuudio mitmerajaline ajajoon kihirühmade, 16 segamisrežiimi, lõikemaskide, lahtri läbipaistmatuse, kestuskordajate, lingitud kaadrite ja taasesitusega.</div>
         </div>
       </div>
 
-      <!-- Tab 3: Live Preview -->
+      <!-- 4. Live Preview -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">4. Live Preview</h3>
+        <h3 class="showcase-block-title">4. Reaalajas eelvaade</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/live_preview.png" alt="Floating Live Animation Preview">
-            <div class="caption">Floating live playback preview window with real-time FPS counter and zoom controls.</div>
+            <img src="screenshots/live_preview.png" alt="Reaalajas animatsiooni eelvaade">
+            <div class="caption">Reaalajas eelvaate dokk siltide filtreerimise, FPS-kiiruse ja suumijuhtidega.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/live_preview_scroll_test.png" alt="Large Sprite Test in Preview">
-            <div class="caption">Preview window supporting smooth scrolling and zooming for large multi-frame animation sequences.</div>
+            <img src="screenshots/live_preview_scroll_test.png" alt="Suure spraidi kerimine eelvaates">
+            <div class="caption">Eelvaateaken toetab sujuvat kerimist ja suumimist suurte animatsioonide jaoks.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fullscreen_preview.png" alt="Täisekraani spraidi eelvaade">
+            <div class="caption">Täisekraani spraidi eelvaate aken häiringuvabaks silueti ja ajastuse kontrolliks.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 4: Palette & Swaps -->
+      <!-- 5. Palette & Swaps -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">5. Palette & Swaps</h3>
+        <h3 class="showcase-block-title">5. Palett ja värvivahetused</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/palette_and_swaps.png" alt="Palette Editor and Color Swaps">
-            <div class="caption">Palette editor dock with HSV/RGB sliders, color swaps, and GPL/HEX import/export.</div>
+            <img src="screenshots/palette_and_swaps.png" alt="Paletiredaktor ja värvivahetused">
+            <div class="caption">Paletiredaktor HSV/RGB liugurite, värvivahetuste ja GPL/HEX impordi/ekspordiga.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/remap_to_palette.png" alt="Palette Remapping Dialog">
-            <div class="caption">Global palette remapping dialog for snapping arbitrary sprite colors to index-constrained palettes.</div>
+            <img src="screenshots/remap_to_palette.png" alt="Paletile vastendamise dialoog">
+            <div class="caption">Ülemaailmne paletile vastendamise dialoog spraidi värvide sobitamiseks indekseeritud paletile.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 5: Pivot & Action Points -->
+      <!-- 6. Pivot & Action Points -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">6. Pivot & Action Points</h3>
+        <h3 class="showcase-block-title">6. Pöörde- ja tegevuspunktid</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/pivot_and_action_points.png" alt="Pivot and Socket Action Points">
-          <div class="caption">Interactive rotation pivot point and named socket attachment points (muzzle, hand, mount) with coordinates export.</div>
+          <img src="screenshots/pivot_and_action_points.png" alt="Pöörde- ja tegevuspunktid">
+          <div class="caption">Interaktiivne pöördepunkt ja nimelised mängupunktid (relv, käsi, kinnitus) koordinaatide ekspordiga.</div>
         </div>
       </div>
 
-      <!-- Tab 6: Sketch & Onion Skin -->
+      <!-- 7. Sketch & Onion Skin -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">7. Sketch & Onion Skin</h3>
+        <h3 class="showcase-block-title">7. Eskiis ja sibulakoor</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/sketch_and_onion_skin.png" alt="Sketch Underlay and Onion Skinning">
-          <div class="caption">Reference sketch tracing underlay with opacity slider, along with multi-frame onion skin ghosting.</div>
+          <img src="screenshots/sketch_and_onion_skin.png" alt="Eskiisi aluskiht ja sibulakoor">
+          <div class="caption">Viiteeskiisi läbipaistev aluskiht koos mitmekaadrilise sibulakoore kihiga.</div>
         </div>
-      </div>
-
-      <!-- Tab 7: Slicer & 9-Slice UI -->
-      <div class="showcase-block">
-        <h3 class="showcase-block-title">8. Slicer & 9-Slice UI</h3>
-        <div class="screenshot-gallery">
+        <div class="screenshot-gallery" style="margin-top: 24px;">
           <div class="gallery-item">
-            <img src="screenshots/slicer.png" alt="Sheet Slicer Tool">
-            <div class="caption">Automatic sprite boundary detection and interactive sheet slicer.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Küpseta eskiis spraidiks dialoog">
+            <div class="caption">Küpseta eskiis spraidiks dialoog 7 valimirežiimi ja paletile lukustamisega.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/3x3.png" alt="9-Slice Scalable UI Margin Editor">
-            <div class="caption">9-slice scalable UI margin editor for buttons, dialog boxes, and HUD components.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 8: Live FX & Filters -->
-      <div class="showcase-block">
-        <h3 class="showcase-block-title">9. Live FX & Filters</h3>
-        <div class="screenshot-gallery">
-          <div class="gallery-item">
-            <img src="screenshots/outline_generator.png" alt="Pixel Outline Generator Modal">
-            <div class="caption">Automatic pixel outline generator modal with customizable thickness and diagonal connection modes.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Küpseta eskiis reaalajas eelvaade">
+            <div class="caption">Reaalajas küpsetamise eelvaade 10 puidri algoritmiga.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/replace_color.png" alt="Interactive Color Replacement Modal">
-            <div class="caption">Interactive color replacement modal with canvas dropper and live preview.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Valimirežiimid">
+            <div class="caption">7 valimirežiimi: Domineeriv, Mediaan, Kontrasti prioriteet, Maksimaalne kroma, Gaussi jt.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/hue_saturation_contrast.png" alt="HSV and Contrast Adjustment Dialog">
-            <div class="caption">Hue shift, saturation, and contrast adjustment dialog.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 puidrialgoritmi">
+            <div class="caption">10 puidrirežiimi: Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, Burkes, Sierra Lite, Stucki, Sinine müra ja Skaneerimisjooned.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/matrix_filter.png" alt="3x3 Convolution Matrix Filter Modal">
-            <div class="caption">3x3 convolution matrix filter modal featuring sharpen, blur, emboss, and edge detection presets.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Taustaeemaldus ja värviseaded">
+            <div class="caption">Chroma Key taustaeemaldus (täitmine või globaalne, pikseldunud või algse eskiisi peal) ja värvide häälestus.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 9: 35 Retro Themes -->
+      <!-- 8. Slicer & 9-Slice UI -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">10. 35 Retro Themes</h3>
+        <h3 class="showcase-block-title">8. Viilutaja ja 9-Slice UI</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/themes.png" alt="Theme Selection Menu">
-            <div class="caption">Theme selection menu featuring 35 retro gaming and modern studio themes.</div>
+            <img src="screenshots/slicer.png" alt="Lehe viilutaja">
+            <div class="caption">Automaatne spraidipiiride tuvastamine ja interaktiivne lehe viilutaja.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/crt_orange_theme.png" alt="Retro CRT Amber Phosphor Theme">
-            <div class="caption">Retro CRT Amber/Orange phosphor terminal theme.</div>
+            <img src="screenshots/3x3.png" alt="9-Slice veeriste redaktor">
+            <div class="caption">9-Slice veeriste redaktor skaleeritavate nuppude, dialoogide ja HUD-elementide jaoks.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Aesthetic Theme">
-            <div class="caption">Classic 90s PlayStation (PSX) console aesthetic theme.</div>
+            <img src="screenshots/nine_slice_preview.png" alt="Interaktiivne 9-Slice eelvaade">
+            <div class="caption">Interaktiivne 9-Slice eelvaade reaalajas suuruse muutmise ja ühe klõpsuga JSON-ekspordiga.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 10: Viewports & Backgrounds -->
+      <!-- 9. Live FX & Filters -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">11. Viewports & Backgrounds</h3>
+        <h3 class="showcase-block-title">9. Reaalajas efektid ja filtrid</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Dark Checkerboard with Grid">
-            <div class="caption">High-contrast pixel grid over dark checkerboard pattern.</div>
+            <img src="screenshots/pixel_filters.png" alt="Pikslifiltrid">
+            <div class="caption">Pikslifiltrid: Kõverad (RGB/R/G/B), Posteriseerimine, Küllastuse eemaldamine ja Täpieemaldus eelvaatega.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/no_grid_light_checkerboard.png" alt="Light Checkerboard without Grid">
-            <div class="caption">Clean borderless canvas over light checkerboard pattern.</div>
+            <img src="screenshots/fire_generator.png" alt="Tule / VFX generaator">
+            <div class="caption">Sujuv Tule / VFX generaator eelseadete, puidri, tuule ja tegevuspunktide jälgimisega.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/custom_solid_background.png" alt="Custom Solid Background Color">
-            <div class="caption">Custom solid color background for testing in-game sprite contrast.</div>
+            <img src="screenshots/proc_anim.png" alt="Protseduurilised animatsioonigeneraatorid">
+            <div class="caption">Protseduurilised animatsioonigeneraatorid: Tabamuse sähvatus, Järelkujutis, Automaatne jõudeolek, Värvitsükkel ja Maapinna vari.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/slash_arc.png" alt="Löögi kaare generaator">
+            <div class="caption">Löögi kaare generaator teravate lähivõitlusrelva kaarte loomiseks otse atlasesse.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/offset_wrap.png" alt="Nihe mähkimisega">
+            <div class="caption">Nihe mähkimisega ja reaalajas eelvaatega sujuvate paanitavate tekstuuride jaoks.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/outline_generator.png" alt="Kontuurigeneraator">
+            <div class="caption">Automaatne pikslikontuuri generaator reguleeritava paksuse ja ühendusrežiimidega.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/replace_color.png" alt="Asenda värv dialoog">
+            <div class="caption">Interaktiivne värviasenduse dialoog pipeti ja reaalajas eelvaatega.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/hue_saturation_contrast.png" alt="HSV ja kontrasti korrigeerimine">
+            <div class="caption">Tooni, küllastuse ja kontrasti reguleerimise aken.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/matrix_filter.png" alt="3x3 konvolutsioonimaatriksi filter">
+            <div class="caption">3×3 konvolutsioonimaatriksi filter teravustamise, hägustamise, reljeefi ja servatuvastusega.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 11: Menus & Dialogs -->
+      <!-- 10. 35 Retro Themes -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">12. Menus & Dialogs</h3>
+        <h3 class="showcase-block-title">10. 35 retroteemat</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/file_menu.png" alt="File Menu">
-            <div class="caption">File menu: project management, format imports, and game engine exports.</div>
+            <img src="screenshots/themes.png" alt="Teemade valiku menüü">
+            <div class="caption">Teemade valiku menüü 35 retromängude ja modernsete stuudioteemadega.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/edit_menu.png" alt="Edit Menu">
-            <div class="caption">Edit menu: clipboard operations, undo/redo history, and color transforms.</div>
+            <img src="screenshots/crt_orange_theme.png" alt="CRT merevaigu teema">
+            <div class="caption">Retro CRT merevaigu/oranži fosforterminali teema.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/select_menu.png" alt="Selection Menu">
-            <div class="caption">Selection menu: invert, clear, shrink, and expand selections.</div>
+            <img src="screenshots/psx_theme.png" alt="PSX teema">
+            <div class="caption">Klassikaline 90ndate PlayStation (PSX) konsooli esteetikaga teema.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. Viewports & Backgrounds -->
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">11. Vaateavad ja taustad</h3>
+        <div class="screenshot-gallery">
+          <div class="gallery-item">
+            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Tume malelaud ja ruudustik">
+            <div class="caption">Kõrge kontrastsusega piksliruudustik tumedal malelaual.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/view_menu.png" alt="View Menu">
-            <div class="caption">View menu: rulers, guides, checkerboards, and zoom presets.</div>
-          </div>
-          <div class="gallery-item"><img src="screenshots/filters_menu.png" alt="Filtrid"><div class="caption">Filtrid</div></div>
-          <div class="gallery-item"><img src="screenshots/pen_menu.png" alt="Sulg"><div class="caption">Sulg</div></div>
-          <div class="gallery-item"><img src="screenshots/generate_menu.png" alt="Genereeri"><div class="caption">Genereeri</div></div>
-          <div class="gallery-item"><img src="screenshots/command_palette.png" alt="K&#228;supalett"><div class="caption">K&#228;supalett</div></div>
-          <div class="gallery-item"><img src="screenshots/configure_hotkeys.png" alt="Seadista kiirklahve"><div class="caption">Seadista kiirklahve</div></div>
-          <div class="gallery-item">
-            <img src="screenshots/new_project.png" alt="New Project Modal">
-            <div class="caption">New project modal with standard retro and modern canvas size presets.</div>
+            <img src="screenshots/no_grid_light_checkerboard.png" alt="Hele malelaud ilma ruudustikuta">
+            <div class="caption">Puhas raamideta lõuend heledal malelaual.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/new_project_palettes.png" alt="Built-in Palettes in New Project">
-            <div class="caption">Built-in retro palettes in project creation (PICO-8, Game Boy, NES, Commodore 64).</div>
+            <img src="screenshots/custom_solid_background.png" alt="Kohandatud ühevärviline taust">
+            <div class="caption">Kohandatud ühevärviline taust mängusisese kontrasti kontrollimiseks.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. Menus & Dialogs -->
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">12. Menüüd ja dialoogid</h3>
+        <div class="screenshot-gallery">
+          <div class="gallery-item">
+            <img src="screenshots/file_menu.png" alt="Fail menüü">
+            <div class="caption">Fail menüü: projektihaldus, impordid ja mängumootori ekspordid.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/canvas_size.png" alt="9-Grid Canvas Resize Modal">
-            <div class="caption">9-Grid canvas resize dialog with directional anchor pinning (Ctrl+Alt+C).</div>
+            <img src="screenshots/edit_menu.png" alt="Redigeeri menüü">
+            <div class="caption">Redigeeri menüü: lõikepuhver, ajalugu, Lõuendi suurus, Ruudustiku uuesti määramine ja Automaatne kärpimine.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Animation Inbetweening Modal">
-            <div class="caption">Experimental frame inbetweening modal with 4 motion algorithms and live preview.</div>
+            <img src="screenshots/select_menu.png" alt="Valik menüü">
+            <div class="caption">Valik menüü: pööra ümber, tühjenda, kitsenda ja laienda valikuid.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/help.png" alt="Help and Hotkeys Reference Window">
-            <div class="caption">Interactive Help dialog with full keyboard shortcuts and documentation.</div>
+            <img src="screenshots/filters_menu.png" alt="Filtrid menüü">
+            <div class="caption">Filtrid menüü: Pikslifiltrid, Konvolutsioonimaatriks, Kontuur, Asenda värv ja Üksikute pikslite puhastus.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/pen_menu.png" alt="Sulg menüü (Eksperimentaalne)">
+            <div class="caption">Sulg menüü (Eksperimentaalne): graafikalaua survedünaamika, pintsli stabilisaator ja eelseaded.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/generate_menu.png" alt="Genereeri menüü">
+            <div class="caption">Genereeri menüü: Tuli/VFX, Protseduurilised animatsioonid, Löögi kaar, Vahekaadrid ja Nihe mähkimisega.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/view_menu.png" alt="Vaade menüü">
+            <div class="caption">Vaade menüü: joonlauad, juhikud, paanitud eelvaade, fookusrežiim, täisekraani eelvaade ja teemad.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/command_palette.png" alt="Käsipalett">
+            <div class="caption">Otsitav Käsipalett kiireks ligipääsuks igale käsule või kiirklahvile.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/configure_hotkeys.png" alt="Seadista kiirklahve">
+            <div class="caption">Kiirklahvide seadistamise aken automaatse konfliktide lahendamisega.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project.png" alt="Uus projekt dialoog">
+            <div class="caption">Uue projekti dialoog retro- ja modernsete suuruse eelseadetega.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project_palettes.png" alt="Uue projekti paletid">
+            <div class="caption">Sisseehitatud retropaletid projekti loomisel (PICO-8, Game Boy, NES, C64).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/canvas_size.png" alt="9-punktiline lõuendi suuruse muutmine">
+            <div class="caption">9-punktilise ankruga lõuendi suuruse muutmise dialoog (Ctrl+Alt+C).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Vahekaadrite loomise dialoog">
+            <div class="caption">Eksperimentaalne vahekaadrite loomise dialoog 4 liikumisalgoritmi ja eelvaatega.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/help.png" alt="Abi ja kiirklahvid">
+            <div class="caption">Interaktiivne abiaken kõigi kiirklahvidega.</div>
           </div>
         </div>
       </div>
@@ -882,143 +982,138 @@
   <section id="shortcuts" class="shortcuts-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Kiirklahvid</h2>
-        <p class="section-desc">Optimized for rapid one-handed muscle memory (use <kbd>Command (⌘)</kbd> on macOS in place of <kbd>Ctrl</kbd>).</p>
+        <h2 class="section-title">Kiirklahvide viide</h2>
+        <p class="section-desc">Optimeeritud kiireks ühe käega tööks (kasuta macOS-is <kbd>Command (⌘)</kbd> klahvi <kbd>Ctrl</kbd> asemel).</p>
       </div>
 
       <table class="shortcuts-table">
         <thead>
           <tr>
-            <th>Shortcut</th>
-            <th>Tool / Action</th>
-            <th>Description</th>
+            <th>Kiirklahv</th>
+            <th>Tööriist / Toiming</th>
+            <th>Kirjeldus</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><kbd>P</kbd></td>
-            <td>Pencil</td>
-            <td>1px precision drawing with optional Pixel-Perfect mode</td>
+            <td><kbd>B</kbd></td>
+            <td>Pliiats</td>
+            <td>1 px täppisjoonistamine valikulise Pikslitäpse režiimiga</td>
           </tr>
           <tr>
             <td><kbd>E</kbd></td>
-            <td>Eraser</td>
-            <td>Clear pixels back to transparency on active layer</td>
+            <td>Kustutuskumm</td>
+            <td>Kustuta pikslid aktiivsel kihil läbipaistvaks</td>
           </tr>
           <tr>
             <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
-            <td>Eyedropper</td>
-            <td>Sample color from active canvas or reference sketch</td>
+            <td>Pipett</td>
+            <td>Võta värv lõuendilt või viiteeskiisilt</td>
           </tr>
           <tr>
             <td><kbd>G</kbd></td>
-            <td>Paint Bucket</td>
-            <td>Flood fill contiguous or global color region with tolerance</td>
-          </tr>
-          <tr>
-            <td><kbd>U</kbd></td>
-            <td>Gradient</td>
-            <td>Linear and radial gradients with dithering support</td>
-          </tr>
-          <tr>
-            <td><kbd>V</kbd></td>
-            <td>Line</td>
-            <td>Straight lines with <kbd>Shift</kbd> angle constraint</td>
-          </tr>
-          <tr>
-            <td><kbd>C</kbd></td>
-            <td>Bézier Curve</td>
-            <td>Smooth 3-point quadratic spline curve</td>
-          </tr>
-          <tr>
-            <td><kbd>R</kbd></td>
-            <td>Rectangle</td>
-            <td>Outlined or solid rectangular shapes (<kbd>Shift</kbd> for square)</td>
-          </tr>
-          <tr>
-            <td><kbd>O</kbd></td>
-            <td>Ellipse</td>
-            <td>Outlined or solid ellipses (<kbd>Shift</kbd> for perfect circle)</td>
-          </tr>
-          <tr>
-            <td><kbd>D</kbd></td>
-            <td>Dither Brush</td>
-            <td>Pattern dither drawing with Bayer and checker matrices</td>
-          </tr>
-          <tr>
-            <td><kbd>H</kbd></td>
-            <td>Shading</td>
-            <td>Step lighter or darker through palette color ramps</td>
-          </tr>
-          <tr>
-            <td><kbd>M</kbd></td>
-            <td>Rectangular Select</td>
-            <td>Select rectangular region with marching ants boundary</td>
+            <td>Täiteämber / Värviüleminek</td>
+            <td>Lülitu täitmise ja puidri ülemineku vahel</td>
           </tr>
           <tr>
             <td><kbd>L</kbd></td>
-            <td>Lasso Select</td>
-            <td>Freehand polygonal selection with auto-closing loop</td>
+            <td>Joon</td>
+            <td>Sirgjooned <kbd>Shift</kbd> nurgalukustusega</td>
+          </tr>
+          <tr>
+            <td><kbd>C</kbd></td>
+            <td>Kõver</td>
+            <td>Sujuv 3-punktiline ruut-Bézier' kõver</td>
+          </tr>
+          <tr>
+            <td><kbd>U</kbd></td>
+            <td>Ristkülik</td>
+            <td>Kontuuriga või täidetud ristkülik (<kbd>Shift</kbd>: ruut)</td>
+          </tr>
+          <tr>
+            <td><kbd>O</kbd></td>
+            <td>Ellips</td>
+            <td>Kontuuriga või täidetud ellips (<kbd>Shift</kbd>: ring)</td>
+          </tr>
+          <tr>
+            <td><kbd>D</kbd></td>
+            <td>Puiderpintsel</td>
+            <td>Maali Bayeri ja malelauamustreid</td>
+          </tr>
+          <tr>
+            <td><kbd>S</kbd></td>
+            <td>Varjutustööriist</td>
+            <td>Nihuta värvi paletil heledamaks või tumedamaks</td>
+          </tr>
+          <tr>
+            <td><kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd></td>
+            <td>Pihusti / Määrimine / Hajutus</td>
+            <td>Pikslipihusti, alfadele ohutu määrimine ja templihajutus</td>
+          </tr>
+          <tr>
+            <td><kbd>M</kbd></td>
+            <td>Ristkülikukujuline valik</td>
+            <td>Vali ristkülikukujuline ala liikuvate sipelgatega</td>
+          </tr>
+          <tr>
+            <td><kbd>Q</kbd></td>
+            <td>Lassovalik</td>
+            <td>Vabakäe hulknurkne valik</td>
           </tr>
           <tr>
             <td><kbd>W</kbd></td>
-            <td>Magic Wand</td>
-            <td>Select color-contiguous pixel regions within tolerance</td>
+            <td>Võlusau</td>
+            <td>Vali külgnevad värvipiirkonnad tolerantsiga</td>
           </tr>
           <tr>
-            <td><kbd>Y</kbd></td>
-            <td>Pivot &amp; Sockets</td>
-            <td>Place rotation pivot point and named attachment sockets</td>
+            <td><kbd>P</kbd></td>
+            <td>Pöörde- ja tegevuspunktid</td>
+            <td>Paiguta pöördepunkt ja nimelised mängupunktid</td>
           </tr>
           <tr>
             <td><kbd>X</kbd></td>
-            <td>Swap Swatches</td>
-            <td>Swap Primary and Secondary active color swatches</td>
+            <td>Vaheta värvid</td>
+            <td>Vaheta esiplaani ja taustavärv</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
-            <td>Clipboard</td>
-            <td>Copy, Cut, and Paste selected pixel clusters across frames</td>
+            <td>Lõikepuhver</td>
+            <td>Kopeeri, lõika ja kleebi valitud pikslid kaadrite vahel</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (вЊ)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
-            <td>Canvas Resize</td>
-            <td>Open 9-point directional anchor canvas resize dialog</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
+            <td>Lõuendi suurus</td>
+            <td>Ava 9-punktilise ankruga lõuendi suuruse muutmise dialoog</td>
           </tr>
           <tr>
-            <td><kbd>Space</kbd></td>
-            <td>Play / Pause</td>
-            <td>Toggle real-time animation playback in timeline</td>
+            <td><kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd></td>
+            <td>Esita / Peata</td>
+            <td>Lülita reaalajas animatsiooni taasesitus ajajoonel</td>
           </tr>
           <tr>
-            <td><kbd>A / D</kbd></td>
-            <td>Step Frames</td>
-            <td>Step to Previous or Next animation frame</td>
-          </tr>
-          <tr>
-            <td><kbd>Shift+R</kbd></td>
-            <td>Replace Color</td>
-            <td>Modal to swap colors with live preview and pipette</td>
+            <td><kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Asenda värv</td>
+            <td>Värvi asendamise dialoog eelvaate ja pipetiga</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd></td>
-            <td>Color Adjust</td>
-            <td>HSV hue shift, saturation, and contrast adjustment</td>
+            <td>Värvikorrektsioon</td>
+            <td>HSV tooni, küllastuse ja kontrasti korrigeerimine</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd></td>
-            <td>Free Rotate</td>
-            <td>Arbitrary angle rotation using RotSprite algorithm</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Vaba pööramine</td>
+            <td>Vaba nurgaga pööramine RotSprite algoritmiga</td>
           </tr>
           <tr>
-            <td><kbd>Space+Drag</kbd></td>
-            <td>Pan Canvas</td>
-            <td>Smooth infinite panning across canvas coordinates</td>
+            <td><kbd>Space</kbd> + Lohistamine</td>
+            <td>Panoraami</td>
+            <td>Sujuv lõpmatu panoraamimine lõuendil</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd></td>
-            <td>Zoom</td>
-            <td>Pixel-crisp zoom centered around mouse cursor</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + Ratas</td>
+            <td>Suumi</td>
+            <td>Pikslitäpne suum hiirekursori ümber</td>
           </tr>
         </tbody>
       </table>
@@ -1029,37 +1124,37 @@
   <section id="downloads" class="download-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Allalaadimised</h2>
-        <p class="section-desc">Standalone zero-dependency desktop binaries and web client.</p>
+        <h2 class="section-title">Laadi alla ja loo</h2>
+        <p class="section-desc">Iseseisvad sõltuvusvabad töölauarakendused ja veebiklient.</p>
       </div>
 
       <div class="download-grid">
         <div class="dl-card">
           <div class="dl-icon">🪟</div>
           <h3 class="dl-platform">Windows</h3>
-          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Standalone portable executable</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Iseseisev kaasaskantav pakett</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Laadi alla .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🐧</div>
           <h3 class="dl-platform">Linux</h3>
-          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portable .tar.gz &amp; Debian .deb</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .deb / .tar.gz</a>
+          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Kaasaskantav .tar.gz &amp; Debian .deb</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Laadi alla .deb / .tar.gz</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🍏</div>
           <h3 class="dl-platform">macOS</h3>
-          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur or later</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur või uudem</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Laadi alla .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🌐</div>
-          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Experimental</span></h3>
-          <p class="dl-desc">Run directly in Chrome, Firefox, Safari, Edge<br/>Zero installation required.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Note: Web build is experimental and may contain browser-specific bugs.</span></p>
-          <a href="app/?lang=et" class="btn btn-secondary btn-sm">Open in Browser</a>
+          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Eksperimentaalne</span></h3>
+          <p class="dl-desc">Töötab otse Chrome'is, Firefoxis, Safaris ja Edge'is<br/>Paigaldust pole vaja.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Märkus: Veebiversioon on eksperimentaalne ja võib sisaldada brauseripõhiseid vigu.</span></p>
+          <a href="app/?lang=et" class="btn btn-secondary btn-sm">Ava brauseris</a>
         </div>
       </div>
     </div>
@@ -1068,22 +1163,21 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <p>OniAnvil is an open-source project released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
-      <p style="margin-top: 8px;">Icons provided by <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
-      <p style="margin-top: 8px;">Built with ❤️ in Rust using <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> and <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repository: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
+      <p>OniAnvil on avatud lähtekoodiga projekt, mis on avaldatud <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT litsentsi</a> alusel.</p>
+      <p style="margin-top: 8px;">Ikoonid pärinevad paketist <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>).</p>
+      <p style="margin-top: 8px;">Ehitatud ❤️-ga Rustis, kasutades <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> ja <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repositoorium: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
       <p style="margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.45;">
-        <strong>Disclaimer:</strong> OniAnvil is distributed free of charge on an "AS IS" basis without warranties of any kind. The authors and copyright holders bear no liability for any direct, indirect, or incidental damages or loss of data resulting from the use of this software.
+        <strong>Vastutuse välistamine:</strong> OniAnvil levitatakse tasuta põhimõttel "NAGU ON" ilma igasuguste garantiideta. Autorid ja autoriõiguste omanikud ei vastuta selle tarkvara kasutamisest tulenevate otseste, kaudsete ega juhuslike kahjude või andmekao eest.
       </p>
     </div>
   </footer>
-
 
   <!-- Video Lightbox Modal -->
   <div id="videoModal" class="video-modal-backdrop" onclick="if (event.target === this) closeVideoModal()">
     <div class="video-modal">
       <div class="video-modal-header">
         <span id="videoModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeVideoModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Sulje" onclick="closeVideoModal()">&times;</button>
       </div>
       <video id="videoModalPlayer" class="video-modal-player" controls autoplay loop playsinline></video>
     </div>
@@ -1094,10 +1188,10 @@
     <div class="image-modal">
       <div class="video-modal-header">
         <span id="imageModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeImageModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Sulje" onclick="closeImageModal()">&times;</button>
       </div>
       <div class="image-modal-body">
-        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Click to toggle 1:1 / Fit">
+        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Klõpsa 1:1 / Mahuta vahetamiseks">
       </div>
     </div>
   </div>

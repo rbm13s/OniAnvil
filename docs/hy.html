@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OniAnvil — Փիքսելային արվեստի և անիմացիայի ստուդիա՝ խաղային ատլասների հիման վրա</title>
-  <meta name="description" content="Բարձր արտադրողականությամբ պիքսել-արտի աշխատանքային կայան Rust-ով: Բազմաշերտ թայմլայն, ճկուն կալկա (Onion Skinning), էսքիզների շերտ և արտահանում խաղային շարժիչների համար:">
+  <title>OniAnvil — Փիքսել-սփրայթների և կադրային անիմացիայի ստուդիա</title>
+  <meta name="description" content="Արագ բնական փիքսել-արտի խմբագրիչ և բազմաուղի անիմացիայի ստուդիա Rust-ով՝ սփրայթ-ատլասների համաժամեցմամբ։">
   <link rel="icon" type="image/x-icon" href="assets/icon.ico">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -83,7 +83,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="hy.html" class="brand">
-        <img src="assets/icon_256x256.jpg" alt="OniAnvil Logo">
+        <img src="assets/icon_256x256.jpg" alt="OniAnvil լոգո">
         <span>OniAnvil</span>
         <span class="badge-ver">v1.4.0</span>
       </a>
@@ -91,8 +91,9 @@
       <nav class="main-nav">
         <a href="#features">Հնարավորություններ</a>
         <a href="#tools">Գործիքներ</a>
-        <a href="#showcase">Սքրինշոթեր</a>
-        <a href="#shortcuts">Ստեղնաշարային դյուրանցումներ</a>
+        <a href="#videos">Տեսանյութեր</a>
+        <a href="#showcase">Ցուցադրություն</a>
+        <a href="#shortcuts">Ստեղներ</a>
         <a href="#downloads">Ներբեռնել</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
       </nav>
@@ -139,7 +140,7 @@
             <option value="ko.html">🇰🇷 한국어</option>
           </select>
         </div>
-        <a href="app/?lang=hy" class="btn btn-primary btn-sm">Online</a>
+        <a href="app/?lang=hy" class="btn btn-primary btn-sm">Դիտարկիչում</a>
       </div>
     </div>
   </header>
@@ -149,25 +150,25 @@
     <div class="container">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span>v1.4.0 • Open Source MIT • Native Desktop &amp; WebAssembly</span>
+        <span>Թողարկում v1.4.0 • Open Source MIT • Աշխատասեղան և WebAssembly</span>
       </div>
 
       <h1 class="hero-title">
-        Փիքսելային արվեստի և անիմացիայի ստուդիա՝ խաղային ատլասների հիման վրա
+        Փիքսել-սփրայթների և անիմացիայի ստուդիա<br/>Խաղերի համար պատրաստ ատլասների հիման վրա
       </h1>
 
       <p class="hero-subtitle">
-        Բարձր արտադրողականությամբ պիքսել-արտի աշխատանքային կայան Rust-ով: Բազմաշերտ թայմլայն, ճկուն կալկա (Onion Skinning), էսքիզների շերտ և արտահանում խաղային շարժիչների համար:
+        Արագ և թեթև փիքսել-արտի ու անիմացիայի աշխատանքային կայան Rust-ով։ Դասական ինտերֆեյս, շերտերի խմբեր և 16 խառնման ռեժիմ, կալկա (Onion Skinning) և կադրերի ինտերպոլյացիա, էսքիզի ռաստերիզատոր, ընթացակարգային VFX գեներատորներ, 35 թեմա, 37 լեզու և աշխատասեղանի ու դիտարկիչի տարբերակներ։
       </p>
 
       <div class="hero-cta">
-        <a href="#downloads" class="btn btn-primary">Ներբեռնել</a>
-        <a href="app/?lang=hy" class="btn btn-secondary">🚀 Launch in Browser (WASM, Experimental)</a>
-        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Star on GitHub</a>
+        <a href="#downloads" class="btn btn-primary">Ներբեռնել անվճար</a>
+        <a href="app/?lang=hy" class="btn btn-secondary">🚀 Բացել դիտարկիչում (WASM, Փորձնական)</a>
+        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Աստղ GitHub-ում</a>
       </div>
 
       <div class="hero-preview">
-        <img src="screenshots/main.png" alt="OniAnvil Studio Workspace">
+        <img src="screenshots/main.png" alt="OniAnvil աշխատանքային տարածք">
       </div>
     </div>
   </section>
@@ -176,104 +177,80 @@
   <section id="features" class="features-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Հնարավորություններ</h2>
-        <p class="section-desc">Designed for Indie Game Developers &amp; Pixel Artists</p>
+        <h2 class="section-title">Ստեղծված է ինդի խաղերի մշակողների և փիքսել-արտիստների համար</h2>
+        <p class="section-desc">Ամեն ինչ սկզբնական էսքիզից մինչև պատրաստի սփրայթ-թերթեր, անիմացիոն GIF-եր և խաղային շարժիչի մետատվյալներ։</p>
       </div>
 
       <div class="features-grid">
         <div class="card">
           <div class="card-icon">🎬</div>
-          <h3 class="card-title">Multi-Track Studio Timeline</h3>
+          <h3 class="card-title">Շերտերի խմբեր, 16 ռեժիմ և ժամանակացույց</h3>
           <p class="card-body">
-            Independent layer tracks (V1, V2, V3...), layer visibility/locking, merge down, variable frame duration multipliers, linked frames, and loop tags.
+            Ծալվող շերտերի խմբեր, 16 խառնման ռեժիմ, կտրող դիմակներ, կադրային բջջի թափանցիկություն (Cel Opacity), կապակցված բջիջներ, պահման բազմապատկիչներ և Առաջ / Հետ / Պինգ-պոնգ նվագարկում։
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🧅</div>
-          <h3 class="card-title">Configurable Onion Skinning</h3>
+          <h3 class="card-title">Կալկա և կադրերի ինտերպոլյացիա</h3>
           <p class="card-body">
-            Real-time multi-frame ghosting with independent previous and next frame tinting (red/blue), opacity falloff curves, and loop wrap-around support.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗺️</div>
-          <h3 class="card-title">Dual Atlas-Centric Architecture</h3>
-          <p class="card-body">
-            The game sprite atlas texture is the single source of truth. Edit individual frames or switch seamlessly to the global atlas view while keeping tiles synchronized.
+            Կարգավորվող հարևան կադրերի թափանցիկ ցուցադրում ցիկլային անցումով, գումարած փորձնական կադրերի ինտերպոլյացիա 4 ալգորիթմով (Pixel Flow, Coherent Motion, Dither Morph, Cross Dissolve)։
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📐</div>
-          <h3 class="card-title">Sketch &amp; Reference Layer</h3>
+          <h3 class="card-title">Հենակետային շերտ և էսքիզի թխում</h3>
           <p class="card-body">
-            Load concept art or reference photos (PNG, JPEG, WebP) as an underlay with free pan, zoom, opacity, and smart color sampling with palette snapping.
+            Վերանկարեք PNG/JPEG/WebP հենակետերը մասշտաբով/պտույտով և <code>1:1 փիքսել</code> ռեժիմով կամ փոխակերպեք կոնցեպտ/ԱԲ-արտը փիքսել սփրայթների 7 սեմփլինգի ռեժիմով, 10 դիզերինգի ալգորիթմով և Chroma Key-ով։
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">Ընթացակարգային VFX և անիմացիայի գեներատորներ</h3>
+          <p class="card-body">
+            Անխափան Կրակի / VFX գեներատոր Action Point-ի հետևմամբ, Հարվածի աղեղ, Հարվածի բռնկում, Հետք, Ավտո-դադար, Գույների ցիկլ, Ստվեր և Տեղաշարժ փաթաթմամբ (Wrap) կենդանի դիտմամբ։
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✏️</div>
-          <h3 class="card-title">Precision Pixel Art Toolset</h3>
+          <h3 class="card-title">18 գործիք, համաչափություն և ֆիլտրեր</h3>
           <p class="card-body">
-            Pixel-perfect line mode, custom brush stamping from selection, 3-click quadratic Bézier curves, solid flood-fill lasso, magic wand, and marching ants.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3 class="card-title">Palette Swapping &amp; Skins</h3>
-          <p class="card-body">
-            Create character skin variants (Day/Night, Team colors, Elemental skins) with instant palette swapping. Import and export GPL, PAL, and HEX palette formats.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Live FX &amp; RotSprite</h3>
-          <p class="card-body">
-            Color replacement with canvas/palette eyedropper, HSV adjustments, automatic outline generator, 3x3 convolution filters, and RotSprite free rotation.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">✂️</div>
-          <h3 class="card-title">Sheet Slicer &amp; 9-Grid UI</h3>
-          <p class="card-body">
-            Auto-detect sprite boundaries from raw sheets, configure 9-slice scalable UI margins, and pack textures with power-of-two padding and border extrusion.
+            Ինկրեմենտալ Pixel-Perfect, Սպրեյ/Լղոզում/Ցրում, դրոշմներ, 8-կողմանի և անկյունագծային համաչափություն, փիքսելային ֆիլտրեր (Կորեր/Պոստերիզացիա/Մաքրում), RotSprite, Scale2x և «Գրիչ» ընտրացանկ։
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Game Engine Ready Export</h3>
+          <h3 class="card-title">Ատլաս, .aseprite և արտահանում շարժիչներ</h3>
           <p class="card-body">
-            Export scaled PNGs with extruded borders to eliminate texture bleeding, generate animated GIFs, and produce standard sprite sheet JSON metadata.
+            Երկուական <code>.aseprite</code> ներմուծում և արտահանում, ատլասի խելացի դեդուպլիկացիա, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, փաթեթային <code>.zip</code>, Թերթի կտրիչ և ինտերակտիվ 9-Slice։
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">📺</div>
-          <h3 class="card-title">35 Retro &amp; Modern Themes</h3>
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Ներկապնակի սքիններ և գույներ</h3>
           <p class="card-body">
-            Immerse yourself with authentic vintage hardware aesthetics including CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, Commodore 64, and PSX.
+            Ստեղծեք գունային սքիններ (ցերեկ/գիշեր, տարերքներ) ատլասի ակնթարթային վերաներկմամբ, գունային գրադիենտի գեներատոր, 25+ ռետրո ներկապնակ և GPL/PAL/HEX/ACT/PNG ներմուծում/արտահանում։
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 class="card-title">Pivot &amp; Socket Action Points</h3>
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">Դասական UI, 35 թեմա և 37 լեզու</h3>
           <p class="card-body">
-            Set custom origin rotation pivots and place named game socket points (e.g. muzzle flash, item grip, particle source) per frame with automatic metadata export.
+            Ծանոթ մաքուր դասավորություն, <kbd>Tab</kbd> ֆոկուսի ռեժիմ, որոնելի Հրամանների ներկապնակ, ստեղների կարգավորում, WCAG AA ստուգված 35 թեմա և 37 մայրենի թարգմանություն։
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 class="card-title">Native Desktop &amp; WebAssembly</h3>
+          <h3 class="card-title">Արագ Rust միջուկ, աշխատասեղան և վեբ</h3>
           <p class="card-body">
-            Written in Rust for blistering performance on Windows, Linux, and macOS. A zero-install browser build is also available via WebAssembly (experimental status).
+            Կայծակնային բնական տարբերակներ Windows, Linux և macOS Universal-ի համար (<code>wgpu</code>), առանց տեղադրման WebAssembly հավելված, 45վ ավտոպահպանում վթարային վերականգնմամբ և Տեսողական պատմություն։
           </p>
         </div>
       </div>
@@ -284,9 +261,9 @@
   <section id="tools" class="tools-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Գործիքներ</h2>
+        <h2 class="section-title">Գործիքների ամբողջական տեղեկատու</h2>
         <p class="section-desc">
-          Comprehensive 15-tool precision pixel art suite with 1-column / 2-column dock layouts and instant swatch swapping (<kbd>X</kbd>).
+          Ձախ վահանակը պարունակում է 18 պատկերակային գործիք փիքսել-արտի և սփրայթային անիմացիայի համար։ Անցեք 1-սյունակային և 2-սյունակային տեսքերի միջև <kbd>«</kbd> / <kbd>»</kbd> կոճակով կամ փոխեք ստեղները <strong>Կարգավորել ստեղները</strong> ընտրացանկում։ Փոխեք առաջնապլանի և ետնապլանի գույները <kbd>X</kbd>-ով։
         </p>
       </div>
 
@@ -294,10 +271,10 @@
         <table class="tools-table">
           <thead>
             <tr>
-              <th style="width: 220px;">Tool</th>
-              <th style="width: 100px;">Shortcut</th>
-              <th style="width: 200px;">Settings &amp; Options</th>
-              <th>Description &amp; Workflow</th>
+              <th style="width: 220px;">Գործիք</th>
+              <th style="width: 100px;">Ստեղն</th>
+              <th style="width: 200px;">Կարգավորումներ և ընտրանքներ</th>
+              <th>Նկարագրություն և աշխատանք</th>
             </tr>
           </thead>
           <tbody>
@@ -306,17 +283,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-pencil"></i></span>
                   <div>
-                    <div>Pencil</div>
-                    <small style="color: var(--text-muted);">Pencil Tool</small>
+                    <div>Մատիտ</div>
+                    <small style="color: var(--text-muted);">Pencil</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>P</kbd></td>
+              <td><kbd>B</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
+                <span class="tag-badge">1–32 px</span>
                 <span class="tag-badge">Pixel-Perfect</span>
               </td>
-              <td>The fundamental pixel art instrument. Pixel-Perfect mode algorithmically eliminates staircase corners and double pixels on diagonal strokes.</td>
+              <td>Հիմնական նկարչական գործիք Pixel-Perfect անկյունների մաքրմամբ, ընտրությունից ստեղծված դրոշմներով (<kbd>Ctrl/Cmd+B</kbd>) և դրոշմի պտույտով։</td>
             </tr>
 
             <tr>
@@ -324,17 +301,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eraser"></i></span>
                   <div>
-                    <div>Eraser</div>
-                    <small style="color: var(--text-muted);">Eraser Tool</small>
+                    <div>Ռետին</div>
+                    <small style="color: var(--text-muted);">Eraser</small>
                   </div>
                 </div>
               </td>
               <td><kbd>E</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Alpha Clear</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Ալֆայի մաքրում</span>
               </td>
-              <td>Removes pixel data back to transparency on the active layer without altering adjacent locked or unlocked layers.</td>
+              <td>Մաքրում է փիքսելները մինչև լրիվ թափանցիկություն ակտիվ շերտի վրա, ունի Pixel-Perfect 1px-ում և աջ կոճակով գույնի փոխարինում։</td>
             </tr>
 
             <tr>
@@ -342,17 +319,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eye-dropper"></i></span>
                   <div>
-                    <div>Eyedropper</div>
-                    <small style="color: var(--text-muted);">Pipette</small>
+                    <div>Կաթոցիկ</div>
+                    <small style="color: var(--text-muted);">Eyedropper</small>
                   </div>
                 </div>
               </td>
               <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
               <td>
-                <span class="tag-badge">Canvas / Sketch</span>
-                <span class="tag-badge">Palette Snap</span>
+                <span class="tag-badge">Կտավ / Էսքիզ</span>
+                <span class="tag-badge">Կապում ներկապնակին</span>
               </td>
-              <td>Samples pixel colors directly from the canvas or reference sketch. Left-click assigns Primary swatch; Right-click sets Secondary swatch.</td>
+              <td>Վերցնում է գույնը կտավից, շերտերից կամ էսքիզից։ Ձախ կոճակը սահմանում է առաջնապլանի գույնը, աջը՝ ետնապլանի գույնը։</td>
             </tr>
 
             <tr>
@@ -360,17 +337,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-fill-drip"></i></span>
                   <div>
-                    <div>Paint Bucket</div>
+                    <div>Լցնել</div>
                     <small style="color: var(--text-muted);">Flood Fill</small>
                   </div>
                 </div>
               </td>
               <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Թույլտվություն 0–255</span>
+                <span class="tag-badge">Հարակից / Գլոբալ</span>
               </td>
-              <td>Flood-fills contiguous color regions or replaces all matching color pixels across the frame with adjustable color tolerance.</td>
+              <td>Արագ լցում (BFS) հարակից տիրույթի կամ նույն գույնի փիքսելների համար գույնի թույլտվությամբ և ընտրության սահմաններով։</td>
             </tr>
 
             <tr>
@@ -378,17 +355,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-brush"></i></span>
                   <div>
-                    <div>Gradient</div>
-                    <small style="color: var(--text-muted);">Linear &amp; Radial</small>
+                    <div>Գրադիենտ</div>
+                    <small style="color: var(--text-muted);">Gradient</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>U</kbd></td>
+              <td><kbd>G</kbd> <small>(փոխանջ.)</small></td>
               <td>
-                <span class="tag-badge">Linear / Radial</span>
-                <span class="tag-badge">Dithering</span>
+                <span class="tag-badge">Գծային / Շառավղային / Անկյունային</span>
+                <span class="tag-badge">Դիզերինգ</span>
               </td>
-              <td>Interactive two-point gradient interpolation between Primary and Secondary swatches with optional retro Bayer pattern dithering.</td>
+              <td>Գրադիենտային անցումներ առաջնապլանի և ետնապլանի գույների միջև՝ ներկառուցված նախադրյալներով և Bayer դիզերինգով։</td>
             </tr>
 
             <tr>
@@ -396,17 +373,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-slash"></i></span>
                   <div>
-                    <div>Line</div>
-                    <small style="color: var(--text-muted);">Bresenham Line</small>
+                    <div>Գիծ</div>
+                    <small style="color: var(--text-muted);">Line</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>V</kbd></td>
+              <td><kbd>L</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Shift-Snap</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">Shift ֆիքսում</span>
               </td>
-              <td>Draws straight pixel lines using Bresenham algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 0°, 45°, and 90°.</td>
+              <td>Բրեզենհեմի փիքսելային գծեր կենդանի նախադիտմամբ։ 45° և 90° անկյունները ֆիքսելու համար պահեք <kbd>Shift</kbd>-ը։</td>
             </tr>
 
             <tr>
@@ -414,17 +391,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-bezier-curve"></i></span>
                   <div>
-                    <div>Bézier Curve</div>
-                    <small style="color: var(--text-muted);">Quadratic Spline</small>
+                    <div>Կոր</div>
+                    <small style="color: var(--text-muted);">Bézier Curve</small>
                   </div>
                 </div>
               </td>
               <td><kbd>C</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">3-Point Spline</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">3-կետանոց սփլայն</span>
               </td>
-              <td>Three-point quadratic Bézier curve: click to establish start point, drag to end point, and drag middle control node for silky organic curves.</td>
+              <td>3-սեղմումանոց քառակուսային Բեզյեի կոր՝ սկզբնակետ, վերջնակետ և կառավարող կետով ծռում։ 1px-ում ունի Pixel-Perfect։</td>
             </tr>
 
             <tr>
@@ -432,17 +409,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-square"></i></span>
                   <div>
-                    <div>Rectangle</div>
-                    <small style="color: var(--text-muted);">Geometric Box</small>
+                    <div>Ուղղանկյուն</div>
+                    <small style="color: var(--text-muted);">Rectangle</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>R</kbd></td>
+              <td><kbd>U</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Square</span>
+                <span class="tag-badge">Եզրագիծ / Լցում</span>
+                <span class="tag-badge">Shift-քառակուսի</span>
               </td>
-              <td>Rasterizes boxes and rectangles. Toggle stroke outline, solid color fill, or filled with border. Holding <kbd>Shift</kbd> constrains to a square.</td>
+              <td>Եզրագծված և լցված ուղղանկյուններ։ 1:1 քառակուսու համար պահեք <kbd>Shift</kbd>-ը։</td>
             </tr>
 
             <tr>
@@ -450,17 +427,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle"></i></span>
                   <div>
-                    <div>Ellipse</div>
-                    <small style="color: var(--text-muted);">Midpoint Circle</small>
+                    <div>Էլիպս</div>
+                    <small style="color: var(--text-muted);">Ellipse</small>
                   </div>
                 </div>
               </td>
               <td><kbd>O</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Circle</span>
+                <span class="tag-badge">Եզրագիծ / Լցում</span>
+                <span class="tag-badge">Shift-շրջան</span>
               </td>
-              <td>Midpoint ellipse and circle rasterizer. Toggle outline or solid fill modes. Holding <kbd>Shift</kbd> forces an equidistant circle.</td>
+              <td>Էլիպսների և շրջանագծերի ռաստերիզացիա։ Կատարյալ շրջանագծի համար պահեք <kbd>Shift</kbd>-ը։</td>
             </tr>
 
             <tr>
@@ -468,17 +445,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-chess-board"></i></span>
                   <div>
-                    <div>Dither Brush</div>
-                    <small style="color: var(--text-muted);">Pattern Shader</small>
+                    <div>Դիզերինգի վրձին</div>
+                    <small style="color: var(--text-muted);">Dither Brush</small>
                   </div>
                 </div>
               </td>
               <td><kbd>D</kbd></td>
               <td>
-                <span class="tag-badge">Bayer 2×2 / 4×4 / 8×8</span>
-                <span class="tag-badge">Checker / Diagonal</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Շախմատ / Կաղապարներ</span>
               </td>
-              <td>Authentic retro hardware shading alternating primary and secondary pixels according to classic Bayer and custom matrices.</td>
+              <td>Իսկական ռետրո ստվերագծում. նկարում է տրված դիզերինգի կաղապարով առաջնապլանի և ետնապլանի գույների հերթագայմամբ։</td>
             </tr>
 
             <tr>
@@ -486,17 +463,71 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle-half-stroke"></i></span>
                   <div>
-                    <div>Shading</div>
-                    <small style="color: var(--text-muted);">Ramp Stepper</small>
+                    <div>Ստվերագծման գործիք</div>
+                    <small style="color: var(--text-muted);">Shading</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>H</kbd></td>
+              <td><kbd>S</kbd></td>
               <td>
-                <span class="tag-badge">Lighten / Darken</span>
-                <span class="tag-badge">Palette Ramps</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Ներկապնակի գրադիենտներ</span>
               </td>
-              <td>Steps pixel colors up or down within color ramps defined in the current palette. Ideal for non-destructive highlights and shadows.</td>
+              <td>Աստիճանական բացացում (Dodge) և մգացում (Burn) ակտիվ ներկապնակի գունային գրադիենտների երկայնքով։</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-spray-can"></i></span>
+                  <div>
+                    <div>Սպրեյ</div>
+                    <small style="color: var(--text-muted);">Spray</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>Y</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Սալիկային փաթաթում</span>
+              </td>
+              <td>Պատահական փիքսելային փոշեցիր կարգավորվող խտությամբ/շառավղով և սալիկային ռեժիմում անխափան փաթաթման աջակցությամբ։</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-hand-pointer"></i></span>
+                  <div>
+                    <div>Լղոզում</div>
+                    <small style="color: var(--text-muted);">Smudge</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>K</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Ալֆա-անվտանգ</span>
+              </td>
+              <td>Նախապես բազմապատկված ալֆա-անվտանգ փիքսելների լղոզում, որը սահուն խառնում է գույները առանց մուգ եզրերի։</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-wand-sparkles"></i></span>
+                  <div>
+                    <div>Ցրում</div>
+                    <small style="color: var(--text-muted);">Scatter</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>J</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Դրոշմներ և պտույտ</span>
+              </td>
+              <td>Ցրում է վրձնի դրոշմները գծի երկայնքով պատահական շեղումով և պտույտով։</td>
             </tr>
 
             <tr>
@@ -504,17 +535,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-vector-square"></i></span>
                   <div>
-                    <div>Rect Select</div>
-                    <small style="color: var(--text-muted);">Marquee Selection</small>
+                    <div>Ուղղանկյուն ընտրություն</div>
+                    <small style="color: var(--text-muted);">Rect Select</small>
                   </div>
                 </div>
               </td>
               <td><kbd>M</kbd></td>
               <td>
-                <span class="tag-badge">Marching Ants</span>
-                <span class="tag-badge">Clipboard</span>
+                <span class="tag-badge">Անիմացիոն եզրագիծ</span>
+                <span class="tag-badge">Ավելացնել / Հանել / Հատել</span>
               </td>
-              <td>Defines rectangular pixel bounding boxes with animated marching ants boundary. Supports clipboard copy, cut, paste, and move.</td>
+              <td>Ուղղանկյուն ընտրություն անիմացիոն եզրագծով, բուլյան գործողություններով և տիրույթի տեղաշարժմամբ։</td>
             </tr>
 
             <tr>
@@ -522,17 +553,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-draw-polygon"></i></span>
                   <div>
-                    <div>Lasso Select</div>
-                    <small style="color: var(--text-muted);">Polygonal Lasso</small>
+                    <div>Լասո ընտրություն</div>
+                    <small style="color: var(--text-muted);">Lasso Select</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>L</kbd></td>
+              <td><kbd>Q</kbd></td>
               <td>
-                <span class="tag-badge">Freehand Polygon</span>
-                <span class="tag-badge">Auto-Close</span>
+                <span class="tag-badge">Ազատ բազմանկյուն</span>
+                <span class="tag-badge">Non-zero winding</span>
               </td>
-              <td>Freeform polygonal selection tool. Draw organic boundaries around complex shapes, characters, and props for isolated manipulation.</td>
+              <td>Ազատ բազմանկյուն լասո non-zero winding կանոնով լցմամբ՝ նույնիսկ ինքնահատվող օղակներում։</td>
             </tr>
 
             <tr>
@@ -540,17 +571,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                   <div>
-                    <div>Magic Wand</div>
-                    <small style="color: var(--text-muted);">Color Selector</small>
+                    <div>Կախարդական փայտիկ</div>
+                    <small style="color: var(--text-muted);">Magic Wand</small>
                   </div>
                 </div>
               </td>
               <td><kbd>W</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Թույլտվություն 0–255</span>
+                <span class="tag-badge">Հարակից / Գլոբալ</span>
               </td>
-              <td>Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color within an adjustable RGB tolerance.</td>
+              <td>Ընտրում է հարակից կամ նույն գույնի բոլոր փիքսելները կարգավորելի RGB թույլտվությամբ։</td>
             </tr>
 
             <tr>
@@ -558,319 +589,387 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-crosshairs"></i></span>
                   <div>
-                    <div>Pivot &amp; Sockets</div>
-                    <small style="color: var(--text-muted);">Action Points</small>
+                    <div>Առանցքային կետ (Պիվոտ)</div>
+                    <small style="color: var(--text-muted);">Pivot &amp; Action</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>Y</kbd></td>
+              <td><kbd>P</kbd></td>
               <td>
-                <span class="tag-badge">Rotation Pivot</span>
-                <span class="tag-badge">Named Sockets</span>
+                <span class="tag-badge">Պտտման կենտրոն</span>
+                <span class="tag-badge">Action Points</span>
               </td>
-              <td>Defines frame rotation pivot center and assigns custom named socket points (e.g. <code>muzzle</code>, <code>grip</code>, <code>sparks</code>, <code>mount</code>).</td>
+              <td>Սփրայթի սկզբնակետի (Origin) և անվանված խաղային Action Points-ի (<code>weapon</code>, <code>head</code>, <code>emitter</code> և այլն) ինտերակտիվ տեղադրում։</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
+
   <!-- Video Demos Section -->
   <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
+        <h2 class="section-title">Տեսադեմոներ</h2>
+        <p class="section-desc">Կարճ տեսանյութեր, որոնք ցուցադրում են OniAnvil-ի գործիքները, կալկան, էսքիզի ռաստերիզացիան և ընթացակարգային գեներատորները գործողության մեջ։</p>
       </div>
+
       <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'Աշխատանքային գործընթաց և կալկա')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_workflow.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Աշխատանքային գործընթաց և կալկա</strong> — Pixel-Perfect նկարչություն, Onion Skinning, կենդանի դիտում և ֆոկուսի ռեժիմ։</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Էսքիզը փոխակերպել սփրայթի')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Էսքիզը փոխակերպել սփրայթի</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Թխել էսքիզը սփրայթի մեջ')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Թխել էսքիզը սփրայթի մեջ</strong> — Հենակետի ռաստերիզացիա սեմփլինգով, դիզերինգով և Chroma Key ֆոնի հեռացմամբ։</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Տեղադրել միջանկյալ կադր(եր) (Փորձարարական)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Տեղադրել միջանկյալ կադր(եր) (Փորձարարական)</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Կադրերի ինտերպոլյացիա')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Կադրերի ինտերպոլյացիա</strong> — Միջանկյալ անիմացիայի կադրերի գեներացում հիմնական դիրքերի միջև։</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Կրակի / VFX գեներատոր')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Կրակի / VFX գեներատոր</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Կրակի / VFX գեներատոր</strong> — Անխափան ցիկլային կրակ և ծուխ Action Point հետևմամբ։</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Հարվածի աղեղի գեներատոր')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Հարվածի աղեղի գեներատոր</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Հարվածի աղեղի գեներատոր</strong> — Զենքի հարվածների անիմացիաների գեներացում ուղղակիորեն ատլասում։</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Պրոցեդուրալ անիմացիայի գեներատորներ')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Պրոցեդուրալ անիմացիայի գեներատորներ</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Ընթացակարգային անիմացիաներ')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Ընթացակարգային անիմացիաներ</strong> — Հարվածի բռնկում, Հետք, Ավտո-դադար, Գույների ցիկլ և Հողի ստվեր։</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 ցանց')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 ցանց</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 սալիկավորում և համաչափություն')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>3×3 սալիկավորում և համաչափություն</strong> — Անխափան նկարչություն սալիկների սահմանների վրայով։</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Կոր')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Կոր</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Բեզյեի կոր')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_curve.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Բեզյեի կոր</strong> — 3-սեղմումանոց Pixel-Perfect կոր կենդանի կորության կառավարմամբ։</div>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- Showcase Section -->
-  <!-- Video Demos Section -->
-  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
-      </div>
-      <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Էսքիզը փոխակերպել սփրայթի')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Էսքիզը փոխակերպել սփրայթի</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Տեղադրել միջանկյալ կադր(եր) (Փորձարարական)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Տեղադրել միջանկյալ կադր(եր) (Փորձարարական)</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Կրակի / VFX գեներատոր')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Կրակի / VFX գեներատոր</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Հարվածի աղեղի գեներատոր')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Հարվածի աղեղի գեներատոր</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Պրոցեդուրալ անիմացիայի գեներատորներ')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Պրոցեդուրալ անիմացիայի գեներատորներ</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 ցանց')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 ցանց</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Կոր')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Կոր</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="showcase" class="showcase-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Սքրինշոթեր</h2>
-        <p class="section-desc">A deep dive into the user interface and key creative modules.</p>
+        <h2 class="section-title">Տեսողական ցուցադրություն</h2>
+        <p class="section-desc">Ինտերֆեյսի և հիմնական ստեղծագործական մոդուլների մանրամասն դիտում։</p>
       </div>
 
       <!-- Tab 0: Workspace -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">1. Workspace</h3>
+        <h3 class="showcase-block-title">1. Աշխատանքային տարածք</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/main.png" alt="OniAnvil Main Workspace">
-          <div class="caption">OniAnvil main workspace featuring multi-track studio timeline, viewport canvas with pixel grid, and dock panels.</div>
+          <img src="screenshots/main.png" alt="OniAnvil հիմնական աշխատանքային տարածք (Մուգ թեմա)">
+          <div class="caption">OniAnvil-ի հիմնական ստուդիական աշխատանքային տարածքը (Մուգ թեմա) բազմաուղի ժամանակացույցով, փիքսելային ցանցով կտավով և վահանակներով։</div>
+        </div>
+        <div class="screenshot-showcase" style="margin-top: 24px;">
+          <img src="screenshots/main_light.png" alt="OniAnvil հիմնական աշխատանքային տարածք (Բաց թեմա)">
+          <div class="caption">OniAnvil-ի հիմնական ստուդիական աշխատանքային տարածքը (Բաց թեմա)։</div>
         </div>
       </div>
 
       <!-- Tab 1: Tools & Toolbar -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">2. Tools & Toolbar</h3>
+        <h3 class="showcase-block-title">2. Գործիքներ և կարգավորումների վահանակ</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/tools.png" alt="Expanded 2-column tools panel">
-            <div class="caption">Expanded 2-column tools dock with icons, tool labels, and hotkeys.</div>
+            <img src="screenshots/tools.png" alt="2-սյունակային գործիքների վահանակ">
+            <div class="caption">2-սյունակային գործիքների վահանակ (18 գործիք պատկերակներով, հուշումներով և ստեղներով)։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/toolbar.png" alt="Horizontal context toolbar">
-            <div class="caption">Top toolbar with tool options, brush size, pixel-perfect toggle, and view modes.</div>
+            <img src="screenshots/toolbar.png" alt="Կոնտեքստային վահանակ">
+            <div class="caption">Մաքուր վերին կոնտեքստային վահանակ՝ վրձնի չափ, Pixel-Perfect, ալֆայի կողպում, համաչափություն և դիտման ռեժիմներ։</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 2: Timeline & Layers -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">3. Timeline & Layers</h3>
+        <h3 class="showcase-block-title">3. Ժամանակացույց և շերտեր</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/timeline.png" alt="Studio Multi-Track Timeline">
-          <div class="caption">Studio multi-track timeline with independent layer tracks (V1, V2...), frame duration multipliers, visibility/lock toggles, and playback transport.</div>
+          <img src="screenshots/timeline.png" alt="Բազմաուղի ժամանակացույց">
+          <div class="caption">Բազմաուղի ժամանակացույց շերտերի խմբերով, 16 խառնման ռեժիմով, կտրող դիմակներով, բջջի թափանցիկությամբ, պահման բազմապատկիչներով և կապակցված կադրերով։</div>
         </div>
       </div>
 
       <!-- Tab 3: Live Preview -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">4. Live Preview</h3>
+        <h3 class="showcase-block-title">4. Կենդանի դիտում</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/live_preview.png" alt="Floating Live Animation Preview">
-            <div class="caption">Floating live playback preview window with real-time FPS counter and zoom controls.</div>
+            <img src="screenshots/live_preview.png" alt="Կենդանի դիտման վահանակ">
+            <div class="caption">Կենդանի դիտման վահանակ թեգերի զտմամբ, FPS արագությամբ և մասշտաբավորմամբ։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/live_preview_scroll_test.png" alt="Large Sprite Test in Preview">
-            <div class="caption">Preview window supporting smooth scrolling and zooming for large multi-frame animation sequences.</div>
+            <img src="screenshots/live_preview_scroll_test.png" alt="Մեծ սփրայթ դիտման պատուհանում">
+            <div class="caption">Դիտման պատուհան սահուն ոլորմամբ և զումով մեծ անիմացիոն շարքերի համար։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fullscreen_preview.png" alt="Լիաէկրան սփրայթի դիտում">
+            <div class="caption">Լիաէկրան դիտման պատուհան՝ ուրվագիծն ու ժամանակացույցը ստուգելու համար։</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 4: Palette & Swaps -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">5. Palette & Swaps</h3>
+        <h3 class="showcase-block-title">5. Ներկապնակ և սքիններ</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/palette_and_swaps.png" alt="Palette Editor and Color Swaps">
-            <div class="caption">Palette editor dock with HSV/RGB sliders, color swaps, and GPL/HEX import/export.</div>
+            <img src="screenshots/palette_and_swaps.png" alt="Ներկապնակի խմբագրիչ և սքիններ">
+            <div class="caption">Ներկապնակի վահանակ HSV/RGB սահիչներով, գույների փոխանակմամբ և GPL/HEX ներմուծում/արտահանմամբ։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/remap_to_palette.png" alt="Palette Remapping Dialog">
-            <div class="caption">Global palette remapping dialog for snapping arbitrary sprite colors to index-constrained palettes.</div>
+            <img src="screenshots/remap_to_palette.png" alt="Ներկապնակին կապման պատուհան">
+            <div class="caption">Սփրայթի գույների գլոբալ կապում ընտրված սահմանափակ ներկապնակին։</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 5: Pivot & Action Points -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">6. Pivot & Action Points</h3>
+        <h3 class="showcase-block-title">6. Առանցքային կետ և Action Points</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/pivot_and_action_points.png" alt="Pivot and Socket Action Points">
-          <div class="caption">Interactive rotation pivot point and named socket attachment points (muzzle, hand, mount) with coordinates export.</div>
+          <img src="screenshots/pivot_and_action_points.png" alt="Առանցքային և գործողության կետեր">
+          <div class="caption">Ինտերակտիվ պտտման կենտրոն և անվանված ամրացման կետեր (զենք, ձեռք, ամրակ) կոորդինատների արտահանմամբ։</div>
         </div>
       </div>
 
       <!-- Tab 6: Sketch & Onion Skin -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">7. Sketch & Onion Skin</h3>
+        <h3 class="showcase-block-title">7. Էսքիզ և կալկա (Onion Skin)</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/sketch_and_onion_skin.png" alt="Sketch Underlay and Onion Skinning">
-          <div class="caption">Reference sketch tracing underlay with opacity slider, along with multi-frame onion skin ghosting.</div>
+          <img src="screenshots/sketch_and_onion_skin.png" alt="Էսքիզի տակդիր և կալկա">
+          <div class="caption">Հենակետային էսքիզի գծագրման շերտ թափանցիկության սահիչով և բազմակադր կալկայով։</div>
+        </div>
+        <div class="screenshot-gallery" style="margin-top: 24px;">
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Թխել էսքիզը սփրայթի մեջ պատուհան">
+            <div class="caption">«Թխել էսքիզը սփրայթի մեջ» պատուհան 7 սեմփլինգի ռեժիմով և ներկապնակին կապմամբ։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Թխման կենդանի դիտում">
+            <div class="caption">Իրական ժամանակում թխման դիտում 10 դիզերինգի ալգորիթմով։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Սեմփլինգի ռեժիմներ">
+            <div class="caption">7 սեմփլինգի ռեժիմ՝ Գերիշխող, Մեդիան, Կոնտրաստի առաջնահերթություն, Առավելագույն քրոմա, Գաուս և այլն։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 դիզերինգի ալգորիթմ">
+            <div class="caption">10 դիզերինգի ռեժիմ՝ Bayer 2×2/4×4/8×8, Ֆլոյդ-Սթեյնբերգ, Աթքինսոն, Բերքս, Սիեռա Լայթ, Շտուկի, Կապույտ աղմուկ և Սքանլայներ։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Ֆոնի հեռացում և գույնի կարգավորում">
+            <div class="caption">Chroma Key ֆոնի հեռացում (լցմամբ կամ գլոբալ, փիքսելացված կամ սկզբնական էսքիզի վրա) և գույնի կարգավորում։</div>
+          </div>
         </div>
       </div>
 
       <!-- Tab 7: Slicer & 9-Slice UI -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">8. Slicer & 9-Slice UI</h3>
+        <h3 class="showcase-block-title">8. Թերթի կտրիչ և 9-Slice UI</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/slicer.png" alt="Sheet Slicer Tool">
-            <div class="caption">Automatic sprite boundary detection and interactive sheet slicer.</div>
+            <img src="screenshots/slicer.png" alt="Սփրայթ-թերթի կտրիչ">
+            <div class="caption">Սփրայթների սահմանների ավտոմատ հայտնաբերում և ինտերակտիվ թերթի կտրում։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/3x3.png" alt="9-Slice Scalable UI Margin Editor">
-            <div class="caption">9-slice scalable UI margin editor for buttons, dialog boxes, and HUD components.</div>
+            <img src="screenshots/3x3.png" alt="9-Slice եզրերի խմբագրիչ">
+            <div class="caption">Մասշտաբավորվող 9-slice UI եզրերի խմբագրիչ կոճակների, պատուհանների և HUD-ի համար։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/nine_slice_preview.png" alt="Ինտերակտիվ 9-Slice դիտում">
+            <div class="caption">Ինտերակտիվ 9-Slice դիտման պատուհան չափափոխման բռնակներով և 1-սեղմումով JSON պատճենմամբ։</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 8: Live FX & Filters -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">9. Live FX & Filters</h3>
+        <h3 class="showcase-block-title">9. Կենդանի էֆեկտներ և ֆիլտրեր</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/outline_generator.png" alt="Pixel Outline Generator Modal">
-            <div class="caption">Automatic pixel outline generator modal with customizable thickness and diagonal connection modes.</div>
+            <img src="screenshots/pixel_filters.png" alt="Պիքսելային ֆիլտրեր">
+            <div class="caption">Պիքսելային ֆիլտրեր՝ Կորեր (RGB/R/G/B), Պոստերիզացիա, Գունազրկում և Մաքրում կենդանի դիտմամբ։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/replace_color.png" alt="Interactive Color Replacement Modal">
-            <div class="caption">Interactive color replacement modal with canvas dropper and live preview.</div>
+            <img src="screenshots/fire_generator.png" alt="Կրակի / VFX գեներատոր">
+            <div class="caption">Անխափան Կրակի / VFX գեներատոր նախադրյալներով, դիզերինգով, քամով և Action Point հետևմամբ։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/hue_saturation_contrast.png" alt="HSV and Contrast Adjustment Dialog">
-            <div class="caption">Hue shift, saturation, and contrast adjustment dialog.</div>
+            <img src="screenshots/proc_anim.png" alt="Ընթացակարգային անիմացիայի գեներատորներ">
+            <div class="caption">Ընթացակարգային անիմացիաներ՝ Հարվածի բռնկում, Հետք, Ավտո-դադար, Գույների ցիկլ և Հողի ստվեր։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/matrix_filter.png" alt="3x3 Convolution Matrix Filter Modal">
-            <div class="caption">3x3 convolution matrix filter modal featuring sharpen, blur, emboss, and edge detection presets.</div>
+            <img src="screenshots/slash_arc.png" alt="Հարվածի աղեղի գեներատոր">
+            <div class="caption">Հարվածի աղեղի գեներատոր՝ զենքի հստակ հետքեր ուղղակիորեն ատլասում ստեղծելու համար։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/offset_wrap.png" alt="Տեղաշարժ փաթաթմամբ (Wrap)">
+            <div class="caption">Կտավի տեղաշարժ փաթաթմամբ (Wrap) և կենդանի դիտմամբ անխափան սալիկների համար։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/outline_generator.png" alt="Եզրագծի գեներատոր">
+            <div class="caption">Ավտոմատ փիքսելային եզրագծի գեներատոր հաստության և անկյունների կարգավորմամբ։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/replace_color.png" alt="Գույնի փոխարինում">
+            <div class="caption">Ինտերակտիվ գույնի փոխարինում կտավի կաթոցիկով և կենդանի նախադիտմամբ։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/hue_saturation_contrast.png" alt="Երանգ, հագեցվածություն և կոնտրաստ">
+            <div class="caption">Գույնի երանգի, հագեցվածության և կոնտրաստի կարգավորման պատուհան (HSV)։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/matrix_filter.png" alt="3x3 մատրիցային ֆիլտր">
+            <div class="caption">3×3 կոնվոլյուցիայի մատրիցային ֆիլտր սրության, աղոտացման, ռելիեֆի և եզրերի նախադրյալներով։</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 9: 35 Retro Themes -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">10. 35 Retro Themes</h3>
+        <h3 class="showcase-block-title">10. 35 ռետրո և ստուդիական թեմա</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/themes.png" alt="Theme Selection Menu">
-            <div class="caption">Theme selection menu featuring 35 retro gaming and modern studio themes.</div>
+            <img src="screenshots/themes.png" alt="Թեմաների ընտրացանկ">
+            <div class="caption">35 ռետրո-կոնսոլային և ժամանակակից ստուդիական թեմաների ընտրացանկ։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/crt_orange_theme.png" alt="Retro CRT Amber Phosphor Theme">
-            <div class="caption">Retro CRT Amber/Orange phosphor terminal theme.</div>
+            <img src="screenshots/crt_orange_theme.png" alt="CRT սաթե թեմա">
+            <div class="caption">CRT սաթագույն-նարնջագույն մոնոքրոմ մոնիտորի ռետրո թեմա (CRT Amber)։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Aesthetic Theme">
-            <div class="caption">Classic 90s PlayStation (PSX) console aesthetic theme.</div>
+            <img src="screenshots/psx_theme.png" alt="PlayStation (PSX) թեմա">
+            <div class="caption">1990-ականների դասական PlayStation (PSX) կոնսոլի էսթետիկա։</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 10: Viewports & Backgrounds -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">11. Viewports & Backgrounds</h3>
+        <h3 class="showcase-block-title">11. Կտավի ցանցեր և ֆոներ</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Dark Checkerboard with Grid">
-            <div class="caption">High-contrast pixel grid over dark checkerboard pattern.</div>
+            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Ցանցով մուգ շախմատ">
+            <div class="caption">Կոնտրաստային փիքսելային ցանց մուգ շախմատի վրա։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/no_grid_light_checkerboard.png" alt="Light Checkerboard without Grid">
-            <div class="caption">Clean borderless canvas over light checkerboard pattern.</div>
+            <img src="screenshots/no_grid_light_checkerboard.png" alt="Առանց ցանցի բաց շախմատ">
+            <div class="caption">Մաքուր կտավ առանց ցանցի բաց շախմատի վրա։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/custom_solid_background.png" alt="Custom Solid Background Color">
-            <div class="caption">Custom solid color background for testing in-game sprite contrast.</div>
+            <img src="screenshots/custom_solid_background.png" alt="Միագույն ֆոն">
+            <div class="caption">Միագույն ֆոն խաղային մակարդակների վրա սփրայթի կոնտրաստը ստուգելու համար։</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 11: Menus & Dialogs -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">12. Menus & Dialogs</h3>
+        <h3 class="showcase-block-title">12. Ընտրացանկեր և պատուհաններ</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/file_menu.png" alt="File Menu">
-            <div class="caption">File menu: project management, format imports, and game engine exports.</div>
+            <img src="screenshots/file_menu.png" alt="Ֆայլ ընտրացանկ">
+            <div class="caption">Ֆայլ ընտրացանկ՝ նախագծերի կառավարում, ներմուծում և արտահանում խաղային շարժիչների համար։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/edit_menu.png" alt="Edit Menu">
-            <div class="caption">Edit menu: clipboard operations, undo/redo history, and color transforms.</div>
+            <img src="screenshots/edit_menu.png" alt="Խմբագրել ընտրացանկ">
+            <div class="caption">Խմբագրել ընտրացանկ՝ փոխանակման բուֆեր, հետարկման պատմություն, Կտավի չափ, Ցանցի փոփոխում և Ավտո-կտրում։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/select_menu.png" alt="Selection Menu">
-            <div class="caption">Selection menu: invert, clear, shrink, and expand selections.</div>
+            <img src="screenshots/select_menu.png" alt="Ընտրել ընտրացանկ">
+            <div class="caption">Ընտրել ընտրացանկ՝ շրջել, հանել, սեղմել և ընդլայնել ընտրությունը։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/view_menu.png" alt="View Menu">
-            <div class="caption">View menu: rulers, guides, checkerboards, and zoom presets.</div>
-          </div>
-          <div class="gallery-item"><img src="screenshots/filters_menu.png" alt="Ֆիլտրեր"><div class="caption">Ֆիլտրեր</div></div>
-          <div class="gallery-item"><img src="screenshots/pen_menu.png" alt="Գրիչ"><div class="caption">Գրիչ</div></div>
-          <div class="gallery-item"><img src="screenshots/generate_menu.png" alt="Գեներացում"><div class="caption">Գեներացում</div></div>
-          <div class="gallery-item"><img src="screenshots/command_palette.png" alt="Հրամանների ներկապնակ"><div class="caption">Հրամանների ներկապնակ</div></div>
-          <div class="gallery-item"><img src="screenshots/configure_hotkeys.png" alt="Կարգավորել ստեղները"><div class="caption">Կարգավորել ստեղները</div></div>
-          <div class="gallery-item">
-            <img src="screenshots/new_project.png" alt="New Project Modal">
-            <div class="caption">New project modal with standard retro and modern canvas size presets.</div>
+            <img src="screenshots/filters_menu.png" alt="Ֆիլտրեր ընտրացանկ">
+            <div class="caption">Ֆիլտրեր ընտրացանկ՝ Պիքսելային ֆիլտրեր, Կոնվոլյուցիայի մատրիցա, Եզրագիծ, Գույնի փոխարինում և Միայնակ փիքսելների մաքրում։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/new_project_palettes.png" alt="Built-in Palettes in New Project">
-            <div class="caption">Built-in retro palettes in project creation (PICO-8, Game Boy, NES, Commodore 64).</div>
+            <img src="screenshots/pen_menu.png" alt="Գրիչ ընտրացանկ (Փորձնական)">
+            <div class="caption">Գրիչ ընտրացանկ (Փորձնական)՝ պլանշետի ճնշման դինամիկա, վրձնի կայունացուցիչ և նախադրյալներ։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/canvas_size.png" alt="9-Grid Canvas Resize Modal">
-            <div class="caption">9-Grid canvas resize dialog with directional anchor pinning (Ctrl+Alt+C).</div>
+            <img src="screenshots/generate_menu.png" alt="Գեներացում ընտրացանկ">
+            <div class="caption">Գեներացում ընտրացանկ՝ Կրակ/VFX, Ընթացակարգային անիմացիաներ, Հարվածի աղեղ, Ինտերպոլյացիա և Տեղաշարժ փաթաթմամբ։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Animation Inbetweening Modal">
-            <div class="caption">Experimental frame inbetweening modal with 4 motion algorithms and live preview.</div>
+            <img src="screenshots/view_menu.png" alt="Տեսք ընտրացանկ">
+            <div class="caption">Տեսք ընտրացանկ՝ քանոններ, ուղեցույցներ, սալիկային դիտում, Ֆոկուսի ռեժիմ, Լիաէկրան դիտում և թեմաներ։</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/help.png" alt="Help and Hotkeys Reference Window">
-            <div class="caption">Interactive Help dialog with full keyboard shortcuts and documentation.</div>
+            <img src="screenshots/command_palette.png" alt="Հրամանների ներկապնակ">
+            <div class="caption">Որոնելի Հրամանների ներկապնակ ցանկացած գործողություն կամ ստեղների համադրություն արագ գործարկելու համար։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/configure_hotkeys.png" alt="Կարգավորել ստեղները">
+            <div class="caption">Ստեղների կարգավորման պատուհան կոնֆլիկտների ավտոմատ լուծմամբ։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project.png" alt="Նոր նախագծի պատուհան">
+            <div class="caption">Նոր նախագծի պատուհան ստանդարտ ռետրո և ժամանակակից չափերի նախադրյալներով։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project_palettes.png" alt="Նոր նախագծի ներկապնակներ">
+            <div class="caption">Ներկառուցված ռետրո ներկապնակներ նախագծի ստեղծման ժամանակ (PICO-8, Game Boy, NES, C64)։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/canvas_size.png" alt="9-Grid կտավի չափ">
+            <div class="caption">9-կետանոց կտավի չափափոխման պատուհան (Ctrl+Alt+C)։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Կադրերի ինտերպոլյացիա">
+            <div class="caption">Փորձնական կադրերի ինտերպոլյացիայի պատուհան 4 շարժման ալգորիթմով և կենդանի դիտմամբ։</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/help.png" alt="Ստեղների օգնություն">
+            <div class="caption">Ինտերակտիվ օգնություն բոլոր ստեղների խմբավորված ցանկով։</div>
           </div>
         </div>
       </div>
@@ -882,143 +981,143 @@
   <section id="shortcuts" class="shortcuts-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Ստեղնաշարային դյուրանցումներ</h2>
-        <p class="section-desc">Optimized for rapid one-handed muscle memory (use <kbd>Command (⌘)</kbd> on macOS in place of <kbd>Ctrl</kbd>).</p>
+        <h2 class="section-title">Ստեղնաշարի կարճ ստեղների տեղեկատու</h2>
+        <p class="section-desc">Օպտիմիզացված է մեկ ձեռքով արագ աշխատանքի համար (macOS-ում <kbd>Ctrl</kbd>-ի փոխարեն օգտագործեք <kbd>Command (⌘)</kbd>)։</p>
       </div>
 
       <table class="shortcuts-table">
         <thead>
           <tr>
-            <th>Shortcut</th>
-            <th>Tool / Action</th>
-            <th>Description</th>
+            <th>Ստեղն</th>
+            <th>Գործիք / Գործողություն</th>
+            <th>Նկարագրություն</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><kbd>P</kbd></td>
-            <td>Pencil</td>
-            <td>1px precision drawing with optional Pixel-Perfect mode</td>
+            <td><kbd>B</kbd></td>
+            <td>Մատիտ</td>
+            <td>1px ճշգրտությամբ նկարչություն Pixel-Perfect ռեժիմով</td>
           </tr>
           <tr>
             <td><kbd>E</kbd></td>
-            <td>Eraser</td>
-            <td>Clear pixels back to transparency on active layer</td>
+            <td>Ռետին</td>
+            <td>Փիքսելների մաքրում մինչև թափանցիկություն ակտիվ շերտում</td>
           </tr>
           <tr>
             <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
-            <td>Eyedropper</td>
-            <td>Sample color from active canvas or reference sketch</td>
+            <td>Կաթոցիկ</td>
+            <td>Գույնի վերցնում ակտիվ կտավից կամ էսքիզի շերտից</td>
           </tr>
           <tr>
             <td><kbd>G</kbd></td>
-            <td>Paint Bucket</td>
-            <td>Flood fill contiguous or global color region with tolerance</td>
-          </tr>
-          <tr>
-            <td><kbd>U</kbd></td>
-            <td>Gradient</td>
-            <td>Linear and radial gradients with dithering support</td>
-          </tr>
-          <tr>
-            <td><kbd>V</kbd></td>
-            <td>Line</td>
-            <td>Straight lines with <kbd>Shift</kbd> angle constraint</td>
-          </tr>
-          <tr>
-            <td><kbd>C</kbd></td>
-            <td>Bézier Curve</td>
-            <td>Smooth 3-point quadratic spline curve</td>
-          </tr>
-          <tr>
-            <td><kbd>R</kbd></td>
-            <td>Rectangle</td>
-            <td>Outlined or solid rectangular shapes (<kbd>Shift</kbd> for square)</td>
-          </tr>
-          <tr>
-            <td><kbd>O</kbd></td>
-            <td>Ellipse</td>
-            <td>Outlined or solid ellipses (<kbd>Shift</kbd> for perfect circle)</td>
-          </tr>
-          <tr>
-            <td><kbd>D</kbd></td>
-            <td>Dither Brush</td>
-            <td>Pattern dither drawing with Bayer and checker matrices</td>
-          </tr>
-          <tr>
-            <td><kbd>H</kbd></td>
-            <td>Shading</td>
-            <td>Step lighter or darker through palette color ramps</td>
-          </tr>
-          <tr>
-            <td><kbd>M</kbd></td>
-            <td>Rectangular Select</td>
-            <td>Select rectangular region with marching ants boundary</td>
+            <td>Լցնել / Գրադիենտ</td>
+            <td>Անցում տիրույթի լցման և դիզերինգի գրադիենտի միջև</td>
           </tr>
           <tr>
             <td><kbd>L</kbd></td>
-            <td>Lasso Select</td>
-            <td>Freehand polygonal selection with auto-closing loop</td>
+            <td>Գիծ</td>
+            <td>Ուղիղ գծեր <kbd>Shift</kbd> անկյան ֆիքսմամբ</td>
+          </tr>
+          <tr>
+            <td><kbd>C</kbd></td>
+            <td>Բեզյեի կոր</td>
+            <td>Հարթ քառակուսային կոր 3 սեղմումով</td>
+          </tr>
+          <tr>
+            <td><kbd>U</kbd></td>
+            <td>Ուղղանկյուն</td>
+            <td>Եզրագծված և լցված ուղղանկյուններ (քառակուսու համար՝ <kbd>Shift</kbd>)</td>
+          </tr>
+          <tr>
+            <td><kbd>O</kbd></td>
+            <td>Էլիպս</td>
+            <td>Եզրագծված և լցված էլիպսներ (շրջանագծի համար՝ <kbd>Shift</kbd>)</td>
+          </tr>
+          <tr>
+            <td><kbd>D</kbd></td>
+            <td>Դիզերինգի վրձին</td>
+            <td>Նկարում շախմատաձև կաղապարներով և դիզերինգի մատրիցաներով</td>
+          </tr>
+          <tr>
+            <td><kbd>S</kbd></td>
+            <td>Ստվերագծում</td>
+            <td>Բացացում կամ մգացում ներկապնակի գրադիենտների երկայնքով</td>
+          </tr>
+          <tr>
+            <td><kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd></td>
+            <td>Սպրեյ / Լղոզում / Ցրում</td>
+            <td>Փոշեցիր, ալֆա-անվտանգ լղոզում և դրոշմների ցրում</td>
+          </tr>
+          <tr>
+            <td><kbd>M</kbd></td>
+            <td>Ուղղանկյուն ընտրություն</td>
+            <td>Ուղղանկյուն տիրույթի ընտրություն անիմացիոն եզրագծով</td>
+          </tr>
+          <tr>
+            <td><kbd>Q</kbd></td>
+            <td>Լասո</td>
+            <td>Ազատ բազմանկյուն ընտրություն</td>
           </tr>
           <tr>
             <td><kbd>W</kbd></td>
-            <td>Magic Wand</td>
-            <td>Select color-contiguous pixel regions within tolerance</td>
+            <td>Կախարդական փայտիկ</td>
+            <td>Հարակից գունային տիրույթների ընտրություն թույլտվությամբ</td>
           </tr>
           <tr>
-            <td><kbd>Y</kbd></td>
-            <td>Pivot &amp; Sockets</td>
-            <td>Place rotation pivot point and named attachment sockets</td>
+            <td><kbd>P</kbd></td>
+            <td>Առանցքային կետ (Պիվոտ)</td>
+            <td>Պտտման կենտրոնի և անվանված Action Points-ի տեղադրում</td>
+          </tr>
+          <tr>
+            <td><kbd>Tab</kbd> / <kbd>Alt</kbd>+<kbd>F</kbd></td>
+            <td>Ֆոկուսի ռեժիմ / Արտացոլել</td>
+            <td>Թաքցնել վահանակները (<kbd>Tab</kbd>) կամ արտացոլել տեսքը (<kbd>Alt</kbd>+<kbd>F</kbd>)</td>
           </tr>
           <tr>
             <td><kbd>X</kbd></td>
-            <td>Swap Swatches</td>
-            <td>Swap Primary and Secondary active color swatches</td>
+            <td>Փոխել գույները</td>
+            <td>Փոխել առաջնապլանի և ետնապլանի գույների տեղերը</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
-            <td>Clipboard</td>
-            <td>Copy, Cut, and Paste selected pixel clusters across frames</td>
+            <td>Փոխանակման բուֆեր</td>
+            <td>Ընտրված փիքսելների պատճենում, կտրում և տեղադրում կադրերի միջև</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (вЊ)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
-            <td>Canvas Resize</td>
-            <td>Open 9-point directional anchor canvas resize dialog</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
+            <td>Կտավի չափ</td>
+            <td>Բացել 9-կետանոց կտավի չափափոխման պատուհանը</td>
           </tr>
           <tr>
-            <td><kbd>Space</kbd></td>
-            <td>Play / Pause</td>
-            <td>Toggle real-time animation playback in timeline</td>
+            <td><kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd></td>
+            <td>Նվագարկել / Դադար</td>
+            <td>Անիմացիայի նվագարկում և դադարեցում ժամանակացույցում</td>
           </tr>
           <tr>
-            <td><kbd>A / D</kbd></td>
-            <td>Step Frames</td>
-            <td>Step to Previous or Next animation frame</td>
-          </tr>
-          <tr>
-            <td><kbd>Shift+R</kbd></td>
-            <td>Replace Color</td>
-            <td>Modal to swap colors with live preview and pipette</td>
+            <td><kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Գույնի փոխարինում</td>
+            <td>Գույնի փոխարինման պատուհան կաթոցիկով և կենդանի դիտմամբ</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd></td>
-            <td>Color Adjust</td>
-            <td>HSV hue shift, saturation, and contrast adjustment</td>
+            <td>Գույնի կարգավորում</td>
+            <td>Երանգի, հագեցվածության և կոնտրաստի կարգավորում (HSV)</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd></td>
-            <td>Free Rotate</td>
-            <td>Arbitrary angle rotation using RotSprite algorithm</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Ազատ պտույտ</td>
+            <td>Կամայական անկյան տակ պտույտ RotSprite ալգորիթմով</td>
           </tr>
           <tr>
-            <td><kbd>Space+Drag</kbd></td>
-            <td>Pan Canvas</td>
-            <td>Smooth infinite panning across canvas coordinates</td>
+            <td><kbd>Space</kbd> + <kbd>Քաշել</kbd></td>
+            <td>Տեղաշարժել</td>
+            <td>Կտավի վրայով սահուն տեղաշարժ</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd></td>
-            <td>Zoom</td>
-            <td>Pixel-crisp zoom centered around mouse cursor</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Անիվ</kbd></td>
+            <td>Մասշտաբ</td>
+            <td>Փիքսել-ճշգրիտ զում մկնիկի կուրսորի նկատմամբ</td>
           </tr>
         </tbody>
       </table>
@@ -1029,37 +1128,37 @@
   <section id="downloads" class="download-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Ներբեռնել</h2>
-        <p class="section-desc">Standalone zero-dependency desktop binaries and web client.</p>
+        <h2 class="section-title">Ներբեռնել և գործարկել</h2>
+        <p class="section-desc">Ինքնուրույն բնական գործարկվող ֆայլեր առանց արտաքին կախվածությունների և վեբ-հաճախորդ։</p>
       </div>
 
       <div class="download-grid">
         <div class="dl-card">
           <div class="dl-icon">🪟</div>
           <h3 class="dl-platform">Windows</h3>
-          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Standalone portable executable</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Windows 10 / 11 (64-բիթ)<br/>Դյուրակիր գործարկվող արխիվ</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Ներբեռնել .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🐧</div>
           <h3 class="dl-platform">Linux</h3>
-          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portable .tar.gz &amp; Debian .deb</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .deb / .tar.gz</a>
+          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Դյուրակիր .tar.gz և .deb փաթեթ</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Ներբեռնել .deb / .tar.gz</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🍏</div>
           <h3 class="dl-platform">macOS</h3>
-          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur or later</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur և ավելի նոր</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Ներբեռնել .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🌐</div>
-          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Experimental</span></h3>
-          <p class="dl-desc">Run directly in Chrome, Firefox, Safari, Edge<br/>Zero installation required.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Note: Web build is experimental and may contain browser-specific bugs.</span></p>
-          <a href="app/?lang=hy" class="btn btn-secondary btn-sm">Open in Browser</a>
+          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Փորձնական</span></h3>
+          <p class="dl-desc">Աշխատում է Chrome, Firefox, Safari, Edge դիտարկիչներում<br/>Առանց տեղադրման, ուղիղ դիտարկիչում։<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Ուշադրություն. Վեբ-տարբերակը փորձնական է, հնարավոր են սխալներ։</span></p>
+          <a href="app/?lang=hy" class="btn btn-secondary btn-sm">Բացել դիտարկիչում</a>
         </div>
       </div>
     </div>
@@ -1068,15 +1167,14 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <p>OniAnvil is an open-source project released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
-      <p style="margin-top: 8px;">Icons provided by <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
-      <p style="margin-top: 8px;">Built with ❤️ in Rust using <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> and <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repository: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
+      <p>OniAnvil-ը բաց կոդով նախագիծ է <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a> արտոնագրով։</p>
+      <p style="margin-top: 8px;">Պատկերակները տրամադրված են <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a>-ի կողմից <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a> արտոնագրերով։</p>
+      <p style="margin-top: 8px;">Ստեղծված է ❤️-ով Rust-ով՝ <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a>-ի և <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>-ի օգտագործմամբ։ Պահոց՝ <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
       <p style="margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.45;">
-        <strong>Disclaimer:</strong> OniAnvil is distributed free of charge on an "AS IS" basis without warranties of any kind. The authors and copyright holders bear no liability for any direct, indirect, or incidental damages or loss of data resulting from the use of this software.
+        <strong>Պատասխանատվության մերժում.</strong> OniAnvil ծրագիրը տարածվում է անվճար «ինչպես կա» (as is) սկզբունքով՝ առանց որևէ ուղղակի կամ ենթադրյալ երաշխիքի։ Հեղինակը և մշակողները պատասխանատվություն չեն կրում ծրագրի օգտագործման հետևանքով առաջացած հնարավոր խափանումների, տվյալների կորստի կամ որևէ վնասի համար։
       </p>
     </div>
   </footer>
-
 
   <!-- Video Lightbox Modal -->
   <div id="videoModal" class="video-modal-backdrop" onclick="if (event.target === this) closeVideoModal()">

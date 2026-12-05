@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OniAnvil — Pikseļu mākslas un sīpolu mizas animācijas studija spēļu atlantiem</title>
-  <meta name="description" content="Augstas veiktspējas daudzplatformu pikseļu mākslas darbstacija programmēta Rust. Daudzceliņu laika skala, sīpolu miza (Onion Skinning), skiču slānis un eksports spēļu dzinējiem.">
+  <title>OniAnvil — Pikseļu mākslas un sīpola mizas animācijas studija spēlēm gataviem atlasiem</title>
+  <meta name="description" content="Ātrs, natīvs pikseļu mākslas redaktors un vairākceliņu animācijas studija Rust valodā ar spēlēm gatavu atlass sinhronizāciju.">
   <link rel="icon" type="image/x-icon" href="assets/icon.ico">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -89,11 +89,12 @@
       </a>
 
       <nav class="main-nav">
-        <a href="#features">Iespējas</a>
+        <a href="#features">Funkcijas</a>
         <a href="#tools">Rīki</a>
+        <a href="#videos">Video</a>
         <a href="#showcase">Ekrānuzņēmumi</a>
-        <a href="#shortcuts">Īsinājumtaustiņi</a>
-        <a href="#downloads">Lejupielādes</a>
+        <a href="#shortcuts">Saīsnes</a>
+        <a href="#downloads">Lejupielāde</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
       </nav>
 
@@ -139,7 +140,7 @@
             <option value="ko.html">🇰🇷 한국어</option>
           </select>
         </div>
-        <a href="app/?lang=lv" class="btn btn-primary btn-sm">Online</a>
+        <a href="app/?lang=lv" class="btn btn-primary btn-sm">Izmēģināt tiešsaistē</a>
       </div>
     </div>
   </header>
@@ -149,25 +150,25 @@
     <div class="container">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span>v1.4.0 • Open Source MIT • Native Desktop &amp; WebAssembly</span>
+        <span>v1.4.0 izlaists • Atvērtā koda MIT • Natīvā darbvirsma &amp; WebAssembly</span>
       </div>
 
       <h1 class="hero-title">
-        Pikseļu mākslas un sīpolu mizas animācijas studija spēļu atlantiem
+        Pikseļu mākslas un sīpola mizas animācijas studija<br/>spēlēm gataviem atlasiem
       </h1>
 
       <p class="hero-subtitle">
-        Augstas veiktspējas daudzplatformu pikseļu mākslas darbstacija programmēta Rust. Daudzceliņu laika skala, sīpolu miza (Onion Skinning), skiču slānis un eksports spēļu dzinējiem.
+        Ātra, viegla pikseļu mākslas un animācijas darbstacija Rust valodā. Klasiska saskarne, vairākceliņu slāņi un 16 jaukšanas režīmi, sīpola miza un starpkadru ģenerēšana, skices rasterizēšana, procedurālie VFX ģeneratori, 35 motīvi, 37 valodas un natīvās + pārlūka versijas.
       </p>
 
       <div class="hero-cta">
-        <a href="#downloads" class="btn btn-primary">Lejupielādes</a>
-        <a href="app/?lang=lv" class="btn btn-secondary">🚀 Launch in Browser (WASM, Experimental)</a>
-        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Star on GitHub</a>
+        <a href="#downloads" class="btn btn-primary">Lejupielādēt bez maksas</a>
+        <a href="app/?lang=lv" class="btn btn-secondary">🚀 Izmēģināt pārlūkā (WASM, eksperimentāls)</a>
+        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Zvaigzne GitHub</a>
       </div>
 
       <div class="hero-preview">
-        <img src="screenshots/main.png" alt="OniAnvil Studio Workspace">
+        <img src="screenshots/main.png" alt="OniAnvil studijas darba vieta">
       </div>
     </div>
   </section>
@@ -176,104 +177,80 @@
   <section id="features" class="features-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Iespējas</h2>
-        <p class="section-desc">Designed for Indie Game Developers &amp; Pixel Artists</p>
+        <h2 class="section-title">Radīts neatkarīgajiem spēļu izstrādātājiem un pikseļu māksliniekiem</h2>
+        <p class="section-desc">Viss nepieciešamais no sākotnējās skices līdz ražošanai gatavām spraitu loksnēm, animētiem GIF un dzinēju metadatiem.</p>
       </div>
 
       <div class="features-grid">
         <div class="card">
           <div class="card-icon">🎬</div>
-          <h3 class="card-title">Multi-Track Studio Timeline</h3>
+          <h3 class="card-title">Slāņu grupas, 16 jaukšanas režīmi un laika josla</h3>
           <p class="card-body">
-            Independent layer tracks (V1, V2, V3...), layer visibility/locking, merge down, variable frame duration multipliers, linked frames, and loop tags.
+            Sakļaujamas slāņu grupas, 16 jaukšanas režīmi, izgriešanas maskas, kadra šūnas necaurredzamība, saistītās šūnas, ilguma reizinātāji un Uz priekšu / Atpakaļ / Turp-atpakaļ atskaņošana.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🧅</div>
-          <h3 class="card-title">Configurable Onion Skinning</h3>
+          <h3 class="card-title">Sīpola miza un starpkadru ģenerēšana</h3>
           <p class="card-body">
-            Real-time multi-frame ghosting with independent previous and next frame tinting (red/blue), opacity falloff curves, and loop wrap-around support.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗺️</div>
-          <h3 class="card-title">Dual Atlas-Centric Architecture</h3>
-          <p class="card-body">
-            The game sprite atlas texture is the single source of truth. Edit individual frames or switch seamlessly to the global atlas view while keeping tiles synchronized.
+            Konfigurējams iepriekšējā/nākamā kadra ēnojums ar cikla pārnešanu, kā arī eksperimentāla starpkadru ģenerēšana ar 4 interpolācijas režīmiem (Pikseļu plūsma, Saskaņota kustība, Pustoņu morfings, Pakāpeniska pāreja).
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📐</div>
-          <h3 class="card-title">Sketch &amp; Reference Layer</h3>
+          <h3 class="card-title">Atsauces slānis un skices rasterizētājs</h3>
           <p class="card-body">
-            Load concept art or reference photos (PNG, JPEG, WebP) as an underlay with free pan, zoom, opacity, and smart color sampling with palette snapping.
+            Pārzīmējiet PNG/JPEG/WebP atsauces ar panoramēšanu, mērogu, pagriešanu un <code>1:1 pikseļi</code> režīmu vai pārveidojiet konceptmākslu/MI attēlus pikseļu spraitos ar 7 iztveršanas režīmiem, 10 pustoņu algoritmiem un Chroma Key noņemšanu.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">Procedurālie VFX un animāciju ģeneratori</h3>
+          <p class="card-body">
+            Vienlaidus Uguns / VFX ģenerators ar darbības punktu izsekošanu, Cirtiena loks, Trieciena uzplaiksnījums, Pēctēls, Automātiskā dīkstāve, Krāsu cikls, Zemes ēna un tiešskata Nobīde ar apliekšanu.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✏️</div>
-          <h3 class="card-title">Precision Pixel Art Toolset</h3>
+          <h3 class="card-title">18 rīki, simetrija un pikseļu filtri</h3>
           <p class="card-body">
-            Pixel-perfect line mode, custom brush stamping from selection, 3-click quadratic Bézier curves, solid flood-fill lasso, magic wand, and marching ants.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3 class="card-title">Palette Swapping &amp; Skins</h3>
-          <p class="card-body">
-            Create character skin variants (Day/Night, Team colors, Elemental skins) with instant palette swapping. Import and export GPL, PAL, and HEX palette formats.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Live FX &amp; RotSprite</h3>
-          <p class="card-body">
-            Color replacement with canvas/palette eyedropper, HSV adjustments, automatic outline generator, 3x3 convolution filters, and RotSprite free rotation.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">✂️</div>
-          <h3 class="card-title">Sheet Slicer &amp; 9-Grid UI</h3>
-          <p class="card-body">
-            Auto-detect sprite boundaries from raw sheets, configure 9-slice scalable UI margins, and pack textures with power-of-two padding and border extrusion.
+            Inkrementāla pikseļprecīza zīmēšana, Izsmidzinātājs/Izsmērēšana/Izkliede, pielāgoti zīmogi, 8 virzienu un diagonālā simetrija, Līkņu/Posterizācijas/Traipu tīrīšanas filtri, RotSprite, Scale2x un eksperimentālā Irbuļa izvēlne.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Game Engine Ready Export</h3>
+          <h3 class="card-title">Atlas-pirmā pieeja, .aseprite un eksports</h3>
           <p class="card-body">
-            Export scaled PNGs with extruded borders to eliminate texture bleeding, generate animated GIFs, and produce standard sprite sheet JSON metadata.
+            Binārais <code>.aseprite</code> imports un eksports, viedā atlasa dublikātu dzēšana, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, pakešu eksports <code>.zip</code>, loksnes sadalītājs un interaktīvais 9-Slice priekšskatījums.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">📺</div>
-          <h3 class="card-title">35 Retro &amp; Modern Themes</h3>
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Palešu maiņa un tēlu apvalki</h3>
           <p class="card-body">
-            Immerse yourself with authentic vintage hardware aesthetics including CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, Commodore 64, and PSX.
+            Veidojiet dienas/nakts vai elementāros apvalkus ar tūlītēju atlasa pārkrāsošanu, krāsu pāreju ģeneratoru, 25+ retro paletēm un GPL/PAL/HEX/ACT/PNG importu un eksportu.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 class="card-title">Pivot &amp; Socket Action Points</h3>
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">Klasiskā saskarne, 35 motīvi un 37 valodas</h3>
           <p class="card-body">
-            Set custom origin rotation pivots and place named game socket points (e.g. muzzle flash, item grip, particle source) per frame with automatic metadata export.
+            Pazīstams netraucējošs izkārtojums, <kbd>Tab</kbd> fokusa režīms, meklējama Komandu palete, pielāgojami karstie taustiņi, 35 WCAG AA pārbaudīti motīvi un 37 dzimtie saskarnes tulkojumi.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 class="card-title">Native Desktop &amp; WebAssembly</h3>
+          <h3 class="card-title">Ātrs Rust kodols, darbvirsma un pārlūks</h3>
           <p class="card-body">
-            Written in Rust for blistering performance on Windows, Linux, and macOS. A zero-install browser build is also available via WebAssembly (experimental status).
+            Zibenīgi ātras natīvās versijas Windows, Linux un macOS Universal (<code>wgpu</code>), bezinstalācijas WebAssembly pārlūka lietotne, 45 s fona automātiskā saglabāšana ar avārijas atkopšanu un Vizuālā vēsture.
           </p>
         </div>
       </div>
@@ -284,9 +261,9 @@
   <section id="tools" class="tools-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Rīki</h2>
+        <h2 class="section-title">Visaptverošs rīku ceļvedis</h2>
         <p class="section-desc">
-          Comprehensive 15-tool precision pixel art suite with 1-column / 2-column dock layouts and instant swatch swapping (<kbd>X</kbd>).
+          Kreisajā panelī ir 18 ikonu rīki pikseļu mākslai un spraitu animācijai. Pārslēdzieties starp šauru 1 kolonnas un paplašinātu 2 kolonnu izkārtojumu ar slēdzi <kbd>«</kbd> / <kbd>»</kbd> vai mainiet jebkuru saīsni sadaļā <strong>Konfigurēt karstās taustiņu kombinācijas</strong>. Apmainiet priekšplāna un fona krāsas ar <kbd>X</kbd>.
         </p>
       </div>
 
@@ -294,10 +271,10 @@
         <table class="tools-table">
           <thead>
             <tr>
-              <th style="width: 220px;">Tool</th>
-              <th style="width: 100px;">Shortcut</th>
-              <th style="width: 200px;">Settings &amp; Options</th>
-              <th>Description &amp; Workflow</th>
+              <th style="width: 220px;">Rīks</th>
+              <th style="width: 100px;">Saīsne</th>
+              <th style="width: 200px;">Iestatījumi un opcijas</th>
+              <th>Apraksts un darba plūsma</th>
             </tr>
           </thead>
           <tbody>
@@ -306,17 +283,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-pencil"></i></span>
                   <div>
-                    <div>Pencil</div>
-                    <small style="color: var(--text-muted);">Pencil Tool</small>
+                    <div>Zīmulis</div>
+                    <small style="color: var(--text-muted);">Pencil</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>P</kbd></td>
+              <td><kbd>B</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Pixel-Perfect</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Pikseļprecīzs</span>
               </td>
-              <td>The fundamental pixel art instrument. Pixel-Perfect mode algorithmically eliminates staircase corners and double pixels on diagonal strokes.</td>
+              <td>Galvenais pikseļu mākslas rīks. Pikseļprecīzais režīms algoritmiski novērš pakāpienveida stūrus un dubultos pikseļus diagonālos vilcienos.</td>
             </tr>
 
             <tr>
@@ -324,17 +301,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eraser"></i></span>
                   <div>
-                    <div>Eraser</div>
-                    <small style="color: var(--text-muted);">Eraser Tool</small>
+                    <div>Dzēšgumija</div>
+                    <small style="color: var(--text-muted);">Eraser</small>
                   </div>
                 </div>
               </td>
               <td><kbd>E</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Alpha Clear</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Alfas dzēšana</span>
               </td>
-              <td>Removes pixel data back to transparency on the active layer without altering adjacent locked or unlocked layers.</td>
+              <td>Notīra pikseļus līdz caurspīdīgumam aktīvajā slānī, atbalsta Pikseļprecīzo režīmu pie 1 px un labā klikšķa krāsas aizstāšanu.</td>
             </tr>
 
             <tr>
@@ -342,17 +319,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eye-dropper"></i></span>
                   <div>
-                    <div>Eyedropper</div>
-                    <small style="color: var(--text-muted);">Pipette</small>
+                    <div>Pipete</div>
+                    <small style="color: var(--text-muted);">Eyedropper</small>
                   </div>
                 </div>
               </td>
               <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
               <td>
-                <span class="tag-badge">Canvas / Sketch</span>
-                <span class="tag-badge">Palette Snap</span>
+                <span class="tag-badge">Audekls / Skice</span>
+                <span class="tag-badge">Paletes piesaiste</span>
               </td>
-              <td>Samples pixel colors directly from the canvas or reference sketch. Left-click assigns Primary swatch; Right-click sets Secondary swatch.</td>
+              <td>Paņem krāsu tieši no audekla vai atsauces skices. Kreisais klikšķis iestata priekšplāna krāsu; labais klikšķis — fona krāsu.</td>
             </tr>
 
             <tr>
@@ -360,7 +337,7 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-fill-drip"></i></span>
                   <div>
-                    <div>Paint Bucket</div>
+                    <div>Aizpildījums</div>
                     <small style="color: var(--text-muted);">Flood Fill</small>
                   </div>
                 </div>
@@ -368,9 +345,9 @@
               <td><kbd>G</kbd></td>
               <td>
                 <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Blakus / Globāli</span>
               </td>
-              <td>Flood-fills contiguous color regions or replaces all matching color pixels across the frame with adjustable color tolerance.</td>
+              <td>Aizpilda blakus esošos vienādas krāsas apgabalus vai aizstāj visus atbilstošos pikseļus ar pielāgojamu krāsu toleranci.</td>
             </tr>
 
             <tr>
@@ -378,17 +355,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-brush"></i></span>
                   <div>
-                    <div>Gradient</div>
-                    <small style="color: var(--text-muted);">Linear &amp; Radial</small>
+                    <div>Gradients</div>
+                    <small style="color: var(--text-muted);">Lineārs &amp; radiāls</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>U</kbd></td>
+              <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Linear / Radial</span>
-                <span class="tag-badge">Dithering</span>
+                <span class="tag-badge">Lineārs / Radiāls / Leņķa</span>
+                <span class="tag-badge">Pustoņi</span>
               </td>
-              <td>Interactive two-point gradient interpolation between Primary and Secondary swatches with optional retro Bayer pattern dithering.</td>
+              <td>Interaktīva pāreja starp priekšplāna un fona krāsām ar sagatavēm un Bayer pustoņu iespējām.</td>
             </tr>
 
             <tr>
@@ -396,17 +373,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-slash"></i></span>
                   <div>
-                    <div>Line</div>
-                    <small style="color: var(--text-muted);">Bresenham Line</small>
+                    <div>Līnija</div>
+                    <small style="color: var(--text-muted);">Bresenhama līnija</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>V</kbd></td>
+              <td><kbd>L</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Shift-Snap</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">Shift fiksēšana</span>
               </td>
-              <td>Draws straight pixel lines using Bresenham algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 0°, 45°, and 90°.</td>
+              <td>Zīmē taisnas pikseļu līnijas ar tiešskata priekšskatījumu. Turiet <kbd>Shift</kbd>, lai fiksētu leņķi uz 0°, 45° vai 90°.</td>
             </tr>
 
             <tr>
@@ -414,17 +391,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-bezier-curve"></i></span>
                   <div>
-                    <div>Bézier Curve</div>
-                    <small style="color: var(--text-muted);">Quadratic Spline</small>
+                    <div>Līkne</div>
+                    <small style="color: var(--text-muted);">Bezjē līkne</small>
                   </div>
                 </div>
               </td>
               <td><kbd>C</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">3-Point Spline</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">3 punktu līkne</span>
               </td>
-              <td>Three-point quadratic Bézier curve: click to establish start point, drag to end point, and drag middle control node for silky organic curves.</td>
+              <td>Trīs klikšķu kvadrātiskā Bezjē līkne: sākuma punkts, beigu punkts un vidējais vadības punkts plūstošiem izliekumiem.</td>
             </tr>
 
             <tr>
@@ -432,17 +409,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-square"></i></span>
                   <div>
-                    <div>Rectangle</div>
-                    <small style="color: var(--text-muted);">Geometric Box</small>
+                    <div>Taisnstūris</div>
+                    <small style="color: var(--text-muted);">Rectangle</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>R</kbd></td>
+              <td><kbd>U</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Square</span>
+                <span class="tag-badge">Kontūra / Aizpildīts</span>
+                <span class="tag-badge">Shift kvadrāts</span>
               </td>
-              <td>Rasterizes boxes and rectangles. Toggle stroke outline, solid color fill, or filled with border. Holding <kbd>Shift</kbd> constrains to a square.</td>
+              <td>Zīmē kontūras vai aizpildītus taisnstūrus. Turiet <kbd>Shift</kbd> 1:1 kvadrātam.</td>
             </tr>
 
             <tr>
@@ -450,17 +427,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle"></i></span>
                   <div>
-                    <div>Ellipse</div>
-                    <small style="color: var(--text-muted);">Midpoint Circle</small>
+                    <div>Elipse</div>
+                    <small style="color: var(--text-muted);">Ellipse</small>
                   </div>
                 </div>
               </td>
               <td><kbd>O</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Circle</span>
+                <span class="tag-badge">Kontūra / Aizpildīta</span>
+                <span class="tag-badge">Shift aplis</span>
               </td>
-              <td>Midpoint ellipse and circle rasterizer. Toggle outline or solid fill modes. Holding <kbd>Shift</kbd> forces an equidistant circle.</td>
+              <td>Viduspunkta elipses un apļa rīks. Turiet <kbd>Shift</kbd>, lai uzzīmētu precīzu apli.</td>
             </tr>
 
             <tr>
@@ -468,17 +445,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-chess-board"></i></span>
                   <div>
-                    <div>Dither Brush</div>
-                    <small style="color: var(--text-muted);">Pattern Shader</small>
+                    <div>Pustoņu otiņa</div>
+                    <small style="color: var(--text-muted);">Dither Brush</small>
                   </div>
                 </div>
               </td>
               <td><kbd>D</kbd></td>
               <td>
                 <span class="tag-badge">Bayer 2×2 / 4×4 / 8×8</span>
-                <span class="tag-badge">Checker / Diagonal</span>
+                <span class="tag-badge">Šaha / Diagonāls</span>
               </td>
-              <td>Authentic retro hardware shading alternating primary and secondary pixels according to classic Bayer and custom matrices.</td>
+              <td>Autentisks retro aparatūras ēnojums, kas mij priekšplāna un fona pikseļus pēc Bayer un šaha matricām.</td>
             </tr>
 
             <tr>
@@ -486,17 +463,71 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle-half-stroke"></i></span>
                   <div>
-                    <div>Shading</div>
-                    <small style="color: var(--text-muted);">Ramp Stepper</small>
+                    <div>Ēnošanas rīks</div>
+                    <small style="color: var(--text-muted);">Shading</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>H</kbd></td>
+              <td><kbd>S</kbd></td>
               <td>
-                <span class="tag-badge">Lighten / Darken</span>
-                <span class="tag-badge">Palette Ramps</span>
+                <span class="tag-badge">Izgaismot / Tumšināt</span>
+                <span class="tag-badge">Paletes pārejas</span>
               </td>
-              <td>Steps pixel colors up or down within color ramps defined in the current palette. Ideal for non-destructive highlights and shadows.</td>
+              <td>Pārvieto pikseļa krāsu gaišāk vai tumšāk aktīvās paletes krāsu pārejās.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-spray-can"></i></span>
+                  <div>
+                    <div>Izsmidzinātājs</div>
+                    <small style="color: var(--text-muted);">Spray</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>Y</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Mozaīkas apliekšana</span>
+              </td>
+              <td>Nejaušināts pikseļu izsmidzinātājs ar pielāgojamu blīvumu/rādiusu un vienlaidus apliekšanu mozaīkas režīmā.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-hand-pointer"></i></span>
+                  <div>
+                    <div>Izsmērēšana</div>
+                    <small style="color: var(--text-muted);">Smudge</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>K</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Iepriekš reizināta alfa</span>
+              </td>
+              <td>Iepriekš reizinātai alfai droša pikseļu izsmērēšana, kas plūstoši sajauc krāsas bez tumšiem malu oreoliem.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-wand-sparkles"></i></span>
+                  <div>
+                    <div>Izkliede</div>
+                    <small style="color: var(--text-muted);">Scatter</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>J</kbd></td>
+              <td>
+                <span class="tag-badge">Pielāgoti zīmogi</span>
+                <span class="tag-badge">Pagriešana</span>
+              </td>
+              <td>Izkaisa otas nospiedumus vai no atlases izveidotus zīmogus gar vilcienu ar nobīdi un pagriešanu.</td>
             </tr>
 
             <tr>
@@ -504,17 +535,18 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-vector-square"></i></span>
                   <div>
-                    <div>Rect Select</div>
-                    <small style="color: var(--text-muted);">Marquee Selection</small>
+                    <div>Taisnstūra atlase</div>
+                    <small style="color: var(--text-muted);">Rect Select</small>
                   </div>
                 </div>
               </td>
               <td><kbd>M</kbd></td>
               <td>
-                <span class="tag-badge">Marching Ants</span>
-                <span class="tag-badge">Clipboard</span>
+                <span class="tag-badge">Maršējošās skudras</span>
+                <span class="tag-badge">Starpliktuve</span>
+                <span class="tag-badge">Pārvietošana</span>
               </td>
-              <td>Defines rectangular pixel bounding boxes with animated marching ants boundary. Supports clipboard copy, cut, paste, and move.</td>
+              <td>Nosaka taisnstūra pikseļu atlasi ar animētu robežu. Atbalsta starpliktuvi, Pievienot/Atņemt/Šķērsot režīmus un vilkšanu.</td>
             </tr>
 
             <tr>
@@ -522,17 +554,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-draw-polygon"></i></span>
                   <div>
-                    <div>Lasso Select</div>
-                    <small style="color: var(--text-muted);">Polygonal Lasso</small>
+                    <div>Lazo atlase</div>
+                    <small style="color: var(--text-muted);">Lasso Select</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>L</kbd></td>
+              <td><kbd>Q</kbd></td>
               <td>
-                <span class="tag-badge">Freehand Polygon</span>
-                <span class="tag-badge">Auto-Close</span>
+                <span class="tag-badge">Brīvroku daudzstūris</span>
+                <span class="tag-badge">Non-zero winding</span>
               </td>
-              <td>Freeform polygonal selection tool. Draw organic boundaries around complex shapes, characters, and props for isolated manipulation.</td>
+              <td>Brīvroku daudzstūra lazo ar kadram ierobežotu non-zero winding aizpildījumu arī krustojošās cilpās.</td>
             </tr>
 
             <tr>
@@ -540,17 +572,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                   <div>
-                    <div>Magic Wand</div>
-                    <small style="color: var(--text-muted);">Color Selector</small>
+                    <div>Burvju nūjiņa</div>
+                    <small style="color: var(--text-muted);">Magic Wand</small>
                   </div>
                 </div>
               </td>
               <td><kbd>W</kbd></td>
               <td>
                 <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Blakus / Globāli</span>
               </td>
-              <td>Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color within an adjustable RGB tolerance.</td>
+              <td>Atlasa blakus esošos vai visus vienas krāsas pikseļus ar regulējamu RGB toleranci.</td>
             </tr>
 
             <tr>
@@ -558,319 +590,387 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-crosshairs"></i></span>
                   <div>
-                    <div>Pivot &amp; Sockets</div>
-                    <small style="color: var(--text-muted);">Action Points</small>
+                    <div>Enkura un darbības punkti</div>
+                    <small style="color: var(--text-muted);">Pivot &amp; Action Points</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>Y</kbd></td>
+              <td><kbd>P</kbd></td>
               <td>
-                <span class="tag-badge">Rotation Pivot</span>
-                <span class="tag-badge">Named Sockets</span>
+                <span class="tag-badge">Enkura punkts</span>
+                <span class="tag-badge">Nosauktie punkti</span>
               </td>
-              <td>Defines frame rotation pivot center and assigns custom named socket points (e.g. <code>muzzle</code>, <code>grip</code>, <code>sparks</code>, <code>mount</code>).</td>
+              <td>Iestata kadra rotācijas centru un pievieno nosauktos spēles punktus (piem. <code>ierocis</code>, <code>galva</code>, <code>izstarotājs</code>) atlasa metadatos.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
+
   <!-- Video Demos Section -->
   <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
+        <h2 class="section-title">Video demonstrācijas</h2>
+        <p class="section-desc">Īsi pārskati par OniAnvil rīkiem, sīpola mizu, skices rasterizēšanu un procedurālajiem ģeneratoriem darbībā.</p>
       </div>
+
       <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'Darba plūsma un sīpola miza')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_workflow.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Darba plūsma un sīpola miza</strong> — Zīmēšana ar Pikseļprecīzo režīmu, sīpola mizu, tiešskatu un fokusa režīmu.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Wypal szkic do sprite\'a')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Wypal szkic do sprite&#39;a</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Iecepināt skici spraitā')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Iecepināt skici spraitā</strong> — Atsauces skices rasterizēšana ar iztveršanu, pustoņiem un Chroma Key fona noņemšanu.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Ievietot starpkadru(s) (Eksperimentāls)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Ievietot starpkadru(s) (Eksperimentāls)</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Starpkadru ģenerēšana')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Starpkadru ģenerēšana</strong> — Starpkadru izveide starp galvenajām animācijas pozām.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Uguns / VFX ģenerators')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Uguns / VFX ģenerators</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Uguns / VFX ģenerators</strong> — Vienlaidus cikliska uguns un dūmi ar darbības punktu izsekošanu.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Cirtiena loka ģenerators')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Cirtiena loka ģenerators</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Cirtiena loka ģenerators</strong> — Tuvcīņas ieroča cirtiena animāciju ģenerēšana tieši atlasā.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Procedurālās animācijas ģeneratori')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Procedurālās animācijas ģeneratori</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Procedurālās animācijas')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Procedurālās animācijas</strong> — Trieciena uzplaiksnījums, Pēctēls, Automātiskā dīkstāve, Krāsu cikls un Zemes ēna.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 režģis')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 režģis</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 mozaīka un simetrija')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>3×3 mozaīka un simetrija</strong> — Vienlaidus zīmēšana pāri flīžu robežām.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Līkne')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Līkne</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Kvadrātiskā Bezjē līkne')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_curve.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Kvadrātiskā Bezjē līkne</strong> — 3 klikšķu pikseļprecīza līkņu zīmēšana ar izliekuma kontroli.</div>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- Showcase Section -->
-  <!-- Video Demos Section -->
-  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
-      </div>
-      <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Wypal szkic do sprite\'a')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Wypal szkic do sprite&#39;a</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Ievietot starpkadru(s) (Eksperimentāls)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Ievietot starpkadru(s) (Eksperimentāls)</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Uguns / VFX ģenerators')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Uguns / VFX ģenerators</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Cirtiena loka ģenerators')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Cirtiena loka ģenerators</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Procedurālās animācijas ģeneratori')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Procedurālās animācijas ģeneratori</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 režģis')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 režģis</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Līkne')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Līkne</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="showcase" class="showcase-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Ekrānuzņēmumi</h2>
-        <p class="section-desc">A deep dive into the user interface and key creative modules.</p>
+        <h2 class="section-title">Vizuālā prezentācija</h2>
+        <p class="section-desc">Detalizēts ieskats lietotāja saskarnē un galvenajos radošajos moduļos.</p>
       </div>
 
-      <!-- Tab 0: Workspace -->
+      <!-- 1. Workspace -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">1. Workspace</h3>
+        <h3 class="showcase-block-title">1. Darba vieta</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/main.png" alt="OniAnvil Main Workspace">
-          <div class="caption">OniAnvil main workspace featuring multi-track studio timeline, viewport canvas with pixel grid, and dock panels.</div>
+          <img src="screenshots/main.png" alt="OniAnvil galvenā darba vieta (tumšā)">
+          <div class="caption">OniAnvil galvenā darba vieta (tumšais motīvs) ar vairākceliņu laika joslu, pikseļu režģa audeklu un paneļiem.</div>
+        </div>
+        <div class="screenshot-showcase" style="margin-top: 24px;">
+          <img src="screenshots/main_light.png" alt="OniAnvil galvenā darba vieta (gaišā)">
+          <div class="caption">OniAnvil galvenā darba vieta (gaišais motīvs).</div>
         </div>
       </div>
 
-      <!-- Tab 1: Tools & Toolbar -->
+      <!-- 2. Tools & Toolbar -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">2. Tools & Toolbar</h3>
+        <h3 class="showcase-block-title">2. Rīki un rīkjosla</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/tools.png" alt="Expanded 2-column tools panel">
-            <div class="caption">Expanded 2-column tools dock with icons, tool labels, and hotkeys.</div>
+            <img src="screenshots/tools.png" alt="2 kolonnu rīku panelis">
+            <div class="caption">Ikonu 2 kolonnu rīku panelis (18 rīki ar padomiem un saīsnēm).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/toolbar.png" alt="Horizontal context toolbar">
-            <div class="caption">Top toolbar with tool options, brush size, pixel-perfect toggle, and view modes.</div>
+            <img src="screenshots/toolbar.png" alt="Konteksta rīkjosla">
+            <div class="caption">Tīra augšējā konteksta josla otiņas izmēram, Pikseļprecizitātei, Alfas bloķēšanai, simetrijai un skata režīmiem.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 2: Timeline & Layers -->
+      <!-- 3. Timeline & Layers -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">3. Timeline & Layers</h3>
+        <h3 class="showcase-block-title">3. Laika josla un slāņi</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/timeline.png" alt="Studio Multi-Track Timeline">
-          <div class="caption">Studio multi-track timeline with independent layer tracks (V1, V2...), frame duration multipliers, visibility/lock toggles, and playback transport.</div>
+          <img src="screenshots/timeline.png" alt="Vairākceliņu laika josla">
+          <div class="caption">Studijas vairākceliņu laika josla ar slāņu grupām, 16 jaukšanas režīmiem, izgriešanas maskām, šūnas necaurredzamību, ilguma reizinātājiem, saistītajiem kadriem un atskaņošanas vadību.</div>
         </div>
       </div>
 
-      <!-- Tab 3: Live Preview -->
+      <!-- 4. Live Preview -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">4. Live Preview</h3>
+        <h3 class="showcase-block-title">4. Tiešskats</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/live_preview.png" alt="Floating Live Animation Preview">
-            <div class="caption">Floating live playback preview window with real-time FPS counter and zoom controls.</div>
+            <img src="screenshots/live_preview.png" alt="Tiešskata animācijas logs">
+            <div class="caption">Tiešskata atskaņošanas panelis ar birku filtrēšanu, FPS ātrumu un mēroga vadību.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/live_preview_scroll_test.png" alt="Large Sprite Test in Preview">
-            <div class="caption">Preview window supporting smooth scrolling and zooming for large multi-frame animation sequences.</div>
+            <img src="screenshots/live_preview_scroll_test.png" alt="Liela spraita ritināšana tiešskatā">
+            <div class="caption">Priekšskatījuma logs atbalsta plūstošu ritināšanu un mērogošanu lielām animācijām.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fullscreen_preview.png" alt="Pilnekrāna spraita priekšskatījums">
+            <div class="caption">Pilnekrāna spraita priekšskatījuma logs netraucētai silueta un laika pārbaudei.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 4: Palette & Swaps -->
+      <!-- 5. Palette & Swaps -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">5. Palette & Swaps</h3>
+        <h3 class="showcase-block-title">5. Palete un krāsu maiņa</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/palette_and_swaps.png" alt="Palette Editor and Color Swaps">
-            <div class="caption">Palette editor dock with HSV/RGB sliders, color swaps, and GPL/HEX import/export.</div>
+            <img src="screenshots/palette_and_swaps.png" alt="Paletes redaktors un krāsu maiņa">
+            <div class="caption">Paletes redaktors ar HSV/RGB slīdņiem, krāsu maiņām un GPL/HEX importu/eksportu.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/remap_to_palette.png" alt="Palette Remapping Dialog">
-            <div class="caption">Global palette remapping dialog for snapping arbitrary sprite colors to index-constrained palettes.</div>
+            <img src="screenshots/remap_to_palette.png" alt="Piesaistes paletei logs">
+            <div class="caption">Globālās paletes piesaistes logs spraita krāsu pielāgošanai indeksētām paletēm.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 5: Pivot & Action Points -->
+      <!-- 6. Pivot & Action Points -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">6. Pivot & Action Points</h3>
+        <h3 class="showcase-block-title">6. Enkura un darbības punkti</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/pivot_and_action_points.png" alt="Pivot and Socket Action Points">
-          <div class="caption">Interactive rotation pivot point and named socket attachment points (muzzle, hand, mount) with coordinates export.</div>
+          <img src="screenshots/pivot_and_action_points.png" alt="Enkura un darbības punkti">
+          <div class="caption">Interaktīvs rotācijas enkura punkts un nosauktie spēles punkti (ierocis, roka, stiprinājums) ar koordinātu eksportu.</div>
         </div>
       </div>
 
-      <!-- Tab 6: Sketch & Onion Skin -->
+      <!-- 7. Sketch & Onion Skin -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">7. Sketch & Onion Skin</h3>
+        <h3 class="showcase-block-title">7. Skice un sīpola miza</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/sketch_and_onion_skin.png" alt="Sketch Underlay and Onion Skinning">
-          <div class="caption">Reference sketch tracing underlay with opacity slider, along with multi-frame onion skin ghosting.</div>
+          <img src="screenshots/sketch_and_onion_skin.png" alt="Skices apakšslānis un sīpola miza">
+          <div class="caption">Atsauces skices pārzīmēšanas apakšslānis ar caurspīdīguma slīdni un vairākkadru sīpola mizu.</div>
         </div>
-      </div>
-
-      <!-- Tab 7: Slicer & 9-Slice UI -->
-      <div class="showcase-block">
-        <h3 class="showcase-block-title">8. Slicer & 9-Slice UI</h3>
-        <div class="screenshot-gallery">
+        <div class="screenshot-gallery" style="margin-top: 24px;">
           <div class="gallery-item">
-            <img src="screenshots/slicer.png" alt="Sheet Slicer Tool">
-            <div class="caption">Automatic sprite boundary detection and interactive sheet slicer.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Iecepināt skici spraitā logs">
+            <div class="caption">Iecepināt skici spraitā logs ar 7 iztveršanas režīmiem un piesaisti paletei.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/3x3.png" alt="9-Slice Scalable UI Margin Editor">
-            <div class="caption">9-slice scalable UI margin editor for buttons, dialog boxes, and HUD components.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 8: Live FX & Filters -->
-      <div class="showcase-block">
-        <h3 class="showcase-block-title">9. Live FX & Filters</h3>
-        <div class="screenshot-gallery">
-          <div class="gallery-item">
-            <img src="screenshots/outline_generator.png" alt="Pixel Outline Generator Modal">
-            <div class="caption">Automatic pixel outline generator modal with customizable thickness and diagonal connection modes.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Iecepināt skici tiešskats">
+            <div class="caption">Reāllaika rasterizēšanas priekšskatījums ar 10 pustoņu algoritmiem.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/replace_color.png" alt="Interactive Color Replacement Modal">
-            <div class="caption">Interactive color replacement modal with canvas dropper and live preview.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Iztveršanas režīmi">
+            <div class="caption">7 iztveršanas režīmi: Dominējošais, Mediāna, Kontrasta prioritāte, Maksimālā hroma, Gausa u.c.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/hue_saturation_contrast.png" alt="HSV and Contrast Adjustment Dialog">
-            <div class="caption">Hue shift, saturation, and contrast adjustment dialog.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 pustoņu algoritmi">
+            <div class="caption">10 pustoņu režīmi: Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, Burkes, Sierra Lite, Stucki, Zilais troksnis un Skenēšanas līnijas.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/matrix_filter.png" alt="3x3 Convolution Matrix Filter Modal">
-            <div class="caption">3x3 convolution matrix filter modal featuring sharpen, blur, emboss, and edge detection presets.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Fona noņemšana un krāsu regulēšana">
+            <div class="caption">Chroma Key fona noņemšana (aizpildījums vai globāli, pikseļotajam vai sākotnējam attēlam) un krāsu pielāgošana.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 9: 35 Retro Themes -->
+      <!-- 8. Slicer & 9-Slice UI -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">10. 35 Retro Themes</h3>
+        <h3 class="showcase-block-title">8. Sadalītājs un 9-Slice UI</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/themes.png" alt="Theme Selection Menu">
-            <div class="caption">Theme selection menu featuring 35 retro gaming and modern studio themes.</div>
+            <img src="screenshots/slicer.png" alt="Loksnes sadalītājs">
+            <div class="caption">Automātiska spraitu robežu noteikšana un interaktīvs loksnes sadalītājs.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/crt_orange_theme.png" alt="Retro CRT Amber Phosphor Theme">
-            <div class="caption">Retro CRT Amber/Orange phosphor terminal theme.</div>
+            <img src="screenshots/3x3.png" alt="9-Slice piemaļu redaktors">
+            <div class="caption">9-Slice piemaļu redaktors mērogojamām pogām, logiem un HUD elementiem.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Aesthetic Theme">
-            <div class="caption">Classic 90s PlayStation (PSX) console aesthetic theme.</div>
+            <img src="screenshots/nine_slice_preview.png" alt="Interaktīvais 9-Slice priekšskatījums">
+            <div class="caption">Interaktīvais 9-Slice priekšskatījums ar reāllaika izmēra maiņu un viena klikšķa JSON eksportu.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 10: Viewports & Backgrounds -->
+      <!-- 9. Live FX & Filters -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">11. Viewports & Backgrounds</h3>
+        <h3 class="showcase-block-title">9. Reāllaika efekti un filtri</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Dark Checkerboard with Grid">
-            <div class="caption">High-contrast pixel grid over dark checkerboard pattern.</div>
+            <img src="screenshots/pixel_filters.png" alt="Pikseļu filtri">
+            <div class="caption">Pikseļu filtri: Līknes (RGB/R/G/B), Posterizācija, Atkrāsošana un Traipu tīrīšana ar tiešskatu.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/no_grid_light_checkerboard.png" alt="Light Checkerboard without Grid">
-            <div class="caption">Clean borderless canvas over light checkerboard pattern.</div>
+            <img src="screenshots/fire_generator.png" alt="Uguns / VFX ģenerators">
+            <div class="caption">Vienlaidus Uguns / VFX ģenerators ar sagatavēm, pustoņiem, vēju un darbības punktu izsekošanu.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/custom_solid_background.png" alt="Custom Solid Background Color">
-            <div class="caption">Custom solid color background for testing in-game sprite contrast.</div>
+            <img src="screenshots/proc_anim.png" alt="Procedurālo animāciju ģeneratori">
+            <div class="caption">Procedurālo animāciju ģeneratori: Trieciena uzplaiksnījums, Pēctēls, Automātiskā dīkstāve, Krāsu cikls un Zemes ēna.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/slash_arc.png" alt="Cirtiena loka ģenerators">
+            <div class="caption">Cirtiena loka ģenerators asām tuvcīņas ieroča pēdām tieši atlasā.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/offset_wrap.png" alt="Nobīde ar apliekšanu">
+            <div class="caption">Nobīde ar apliekšanu un tiešskatu vienlaidus mozaīkas tekstūrām.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/outline_generator.png" alt="Kontūru ģenerators">
+            <div class="caption">Automātisks pikseļu kontūru ģenerators ar regulējamu biezumu un savienojuma režīmiem.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/replace_color.png" alt="Aizstāt krāsu logs">
+            <div class="caption">Interaktīvs krāsas aizstāšanas logs ar pipeti un tiešskatu.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/hue_saturation_contrast.png" alt="HSV un kontrasta pielāgošana">
+            <div class="caption">Toņa, piesātinājuma un kontrasta regulēšanas logs.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/matrix_filter.png" alt="3x3 konvolūcijas matricas filtrs">
+            <div class="caption">3×3 konvolūcijas matricas filtrs ar asināšanas, izpludināšanas, reljefa un malu noteikšanas sagatavēm.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 11: Menus & Dialogs -->
+      <!-- 10. 35 Retro Themes -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">12. Menus & Dialogs</h3>
+        <h3 class="showcase-block-title">10. 35 retro motīvi</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/file_menu.png" alt="File Menu">
-            <div class="caption">File menu: project management, format imports, and game engine exports.</div>
+            <img src="screenshots/themes.png" alt="Motīvu izvēlne">
+            <div class="caption">Motīvu izvēlne ar 35 retro spēļu un moderniem studijas motīviem.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/edit_menu.png" alt="Edit Menu">
-            <div class="caption">Edit menu: clipboard operations, undo/redo history, and color transforms.</div>
+            <img src="screenshots/crt_orange_theme.png" alt="CRT dzintara motīvs">
+            <div class="caption">Retro CRT dzintara/oranžā fosfora termināļa motīvs.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/select_menu.png" alt="Selection Menu">
-            <div class="caption">Selection menu: invert, clear, shrink, and expand selections.</div>
+            <img src="screenshots/psx_theme.png" alt="PSX motīvs">
+            <div class="caption">Klasiskās 90. gadu PlayStation (PSX) konsoles estētikas motīvs.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. Viewports & Backgrounds -->
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">11. Skati un foni</h3>
+        <div class="screenshot-gallery">
+          <div class="gallery-item">
+            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Tumšs šaha galdiņš un režģis">
+            <div class="caption">Augsta kontrasta pikseļu režģis virs tumšā šaha galdiņa.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/view_menu.png" alt="View Menu">
-            <div class="caption">View menu: rulers, guides, checkerboards, and zoom presets.</div>
-          </div>
-          <div class="gallery-item"><img src="screenshots/filters_menu.png" alt="Filtri"><div class="caption">Filtri</div></div>
-          <div class="gallery-item"><img src="screenshots/pen_menu.png" alt="Irbulis"><div class="caption">Irbulis</div></div>
-          <div class="gallery-item"><img src="screenshots/generate_menu.png" alt="Ģenerēt"><div class="caption">Ģenerēt</div></div>
-          <div class="gallery-item"><img src="screenshots/command_palette.png" alt="Komandu palete"><div class="caption">Komandu palete</div></div>
-          <div class="gallery-item"><img src="screenshots/configure_hotkeys.png" alt="Karsto taustiņu iestatījumi"><div class="caption">Karsto taustiņu iestatījumi</div></div>
-          <div class="gallery-item">
-            <img src="screenshots/new_project.png" alt="New Project Modal">
-            <div class="caption">New project modal with standard retro and modern canvas size presets.</div>
+            <img src="screenshots/no_grid_light_checkerboard.png" alt="Gaišs šaha galdiņš bez režģa">
+            <div class="caption">Tīrs audekls bez apmalēm virs gaišā šaha galdiņa.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/new_project_palettes.png" alt="Built-in Palettes in New Project">
-            <div class="caption">Built-in retro palettes in project creation (PICO-8, Game Boy, NES, Commodore 64).</div>
+            <img src="screenshots/custom_solid_background.png" alt="Pielāgots vienkrāsains fons">
+            <div class="caption">Pielāgots vienkrāsains fons spraita kontrasta pārbaudei spēlē.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. Menus & Dialogs -->
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">12. Izvēlnes un dialogi</h3>
+        <div class="screenshot-gallery">
+          <div class="gallery-item">
+            <img src="screenshots/file_menu.png" alt="Fails izvēlne">
+            <div class="caption">Fails izvēlne: projektu pārvaldība, imports un eksports spēļu dzinējiem.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/canvas_size.png" alt="9-Grid Canvas Resize Modal">
-            <div class="caption">9-Grid canvas resize dialog with directional anchor pinning (Ctrl+Alt+C).</div>
+            <img src="screenshots/edit_menu.png" alt="Rediģēt izvēlne">
+            <div class="caption">Rediģēt izvēlne: starpliktuve, vēsture, Audekla izmērs, Režģa pārkārtošana un Automātiskā apgriešana.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Animation Inbetweening Modal">
-            <div class="caption">Experimental frame inbetweening modal with 4 motion algorithms and live preview.</div>
+            <img src="screenshots/select_menu.png" alt="Atlase izvēlne">
+            <div class="caption">Atlase izvēlne: invertēt, notīrīt, sašaurināt un paplašināt atlases.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/help.png" alt="Help and Hotkeys Reference Window">
-            <div class="caption">Interactive Help dialog with full keyboard shortcuts and documentation.</div>
+            <img src="screenshots/filters_menu.png" alt="Filtri izvēlne">
+            <div class="caption">Filtri izvēlne: Pikseļu filtri, Konvolūcijas matrica, Kontūra, Aizstāt krāsu un Atsevišķo pikseļu tīrīšana.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/pen_menu.png" alt="Irbulis izvēlne (Eksperimentāls)">
+            <div class="caption">Irbulis izvēlne (Eksperimentāls): planšetes spiediena dinamika, otas stabilizators un sagataves.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/generate_menu.png" alt="Ģenerēt izvēlne">
+            <div class="caption">Ģenerēt izvēlne: Uguns/VFX, Procedurālās animācijas, Cirtiena loks, Starpkadri un Nobīde ar apliekšanu.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/view_menu.png" alt="Skats izvēlne">
+            <div class="caption">Skats izvēlne: lineāli, vadlīnijas, mozaīkas priekšskatījums, fokusa režīms, pilnekrāna priekšskatījums un motīvi.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/command_palette.png" alt="Komandu palete">
+            <div class="caption">Meklējama Komandu palete ātrai piekļuvei jebkurai darbībai vai saīsnei.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/configure_hotkeys.png" alt="Konfigurēt karstās taustiņu kombinācijas">
+            <div class="caption">Karsto taustiņu konfigurācijas logs ar automātisku konfliktu risināšanu.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project.png" alt="Jauns projekts logs">
+            <div class="caption">Jauna projekta logs ar retro un moderniem izmēru paraugiem.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project_palettes.png" alt="Jauna projekta paletes">
+            <div class="caption">Iebūvētās retro paletes projekta izveidē (PICO-8, Game Boy, NES, C64).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/canvas_size.png" alt="9 punktu audekla izmēru maiņa">
+            <div class="caption">9 punktu enkura audekla izmēru maiņas logs (Ctrl+Alt+C).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Starpkadru ģeneratora logs">
+            <div class="caption">Eksperimentālais starpkadru ģeneratora logs ar 4 kustības algoritmiem un tiešskatu.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/help.png" alt="Palīdzība un saīsnes">
+            <div class="caption">Interaktīvs palīdzības logs ar visām tastatūras saīsnēm.</div>
           </div>
         </div>
       </div>
@@ -882,143 +982,138 @@
   <section id="shortcuts" class="shortcuts-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Īsinājumtaustiņi</h2>
-        <p class="section-desc">Optimized for rapid one-handed muscle memory (use <kbd>Command (⌘)</kbd> on macOS in place of <kbd>Ctrl</kbd>).</p>
+        <h2 class="section-title">Tastatūras saīšņu ceļvedis</h2>
+        <p class="section-desc">Optimizēts ātram darbam ar vienu roku (macOS sistēmā <kbd>Ctrl</kbd> vietā izmantojiet <kbd>Command (⌘)</kbd>).</p>
       </div>
 
       <table class="shortcuts-table">
         <thead>
           <tr>
-            <th>Shortcut</th>
-            <th>Tool / Action</th>
-            <th>Description</th>
+            <th>Saīsne</th>
+            <th>Rīks / Darbība</th>
+            <th>Apraksts</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><kbd>P</kbd></td>
-            <td>Pencil</td>
-            <td>1px precision drawing with optional Pixel-Perfect mode</td>
+            <td><kbd>B</kbd></td>
+            <td>Zīmulis</td>
+            <td>1 px precīza zīmēšana ar izvēles Pikseļprecīzo režīmu</td>
           </tr>
           <tr>
             <td><kbd>E</kbd></td>
-            <td>Eraser</td>
-            <td>Clear pixels back to transparency on active layer</td>
+            <td>Dzēšgumija</td>
+            <td>Dzēst pikseļus līdz caurspīdīgumam aktīvajā slānī</td>
           </tr>
           <tr>
             <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
-            <td>Eyedropper</td>
-            <td>Sample color from active canvas or reference sketch</td>
+            <td>Pipete</td>
+            <td>Paņemt krāsu no audekla vai atsauces skices</td>
           </tr>
           <tr>
             <td><kbd>G</kbd></td>
-            <td>Paint Bucket</td>
-            <td>Flood fill contiguous or global color region with tolerance</td>
-          </tr>
-          <tr>
-            <td><kbd>U</kbd></td>
-            <td>Gradient</td>
-            <td>Linear and radial gradients with dithering support</td>
-          </tr>
-          <tr>
-            <td><kbd>V</kbd></td>
-            <td>Line</td>
-            <td>Straight lines with <kbd>Shift</kbd> angle constraint</td>
-          </tr>
-          <tr>
-            <td><kbd>C</kbd></td>
-            <td>Bézier Curve</td>
-            <td>Smooth 3-point quadratic spline curve</td>
-          </tr>
-          <tr>
-            <td><kbd>R</kbd></td>
-            <td>Rectangle</td>
-            <td>Outlined or solid rectangular shapes (<kbd>Shift</kbd> for square)</td>
-          </tr>
-          <tr>
-            <td><kbd>O</kbd></td>
-            <td>Ellipse</td>
-            <td>Outlined or solid ellipses (<kbd>Shift</kbd> for perfect circle)</td>
-          </tr>
-          <tr>
-            <td><kbd>D</kbd></td>
-            <td>Dither Brush</td>
-            <td>Pattern dither drawing with Bayer and checker matrices</td>
-          </tr>
-          <tr>
-            <td><kbd>H</kbd></td>
-            <td>Shading</td>
-            <td>Step lighter or darker through palette color ramps</td>
-          </tr>
-          <tr>
-            <td><kbd>M</kbd></td>
-            <td>Rectangular Select</td>
-            <td>Select rectangular region with marching ants boundary</td>
+            <td>Aizpildījums / Gradients</td>
+            <td>Pārslēgties starp aizpildījumu un rastra gradientu</td>
           </tr>
           <tr>
             <td><kbd>L</kbd></td>
-            <td>Lasso Select</td>
-            <td>Freehand polygonal selection with auto-closing loop</td>
+            <td>Līnija</td>
+            <td>Taisnas līnijas ar <kbd>Shift</kbd> leņķa fiksēšanu</td>
+          </tr>
+          <tr>
+            <td><kbd>C</kbd></td>
+            <td>Līkne</td>
+            <td>Gluda 3 punktu kvadrātiskā Bezjē līkne</td>
+          </tr>
+          <tr>
+            <td><kbd>U</kbd></td>
+            <td>Taisnstūris</td>
+            <td>Kontūras vai aizpildīts taisnstūris (<kbd>Shift</kbd>: kvadrāts)</td>
+          </tr>
+          <tr>
+            <td><kbd>O</kbd></td>
+            <td>Elipse</td>
+            <td>Kontūras vai aizpildīta elipse (<kbd>Shift</kbd>: aplis)</td>
+          </tr>
+          <tr>
+            <td><kbd>D</kbd></td>
+            <td>Pustoņu otiņa</td>
+            <td>Krāsot Bayer un šaha galdiņa rastra rakstus</td>
+          </tr>
+          <tr>
+            <td><kbd>S</kbd></td>
+            <td>Ēnošanas rīks</td>
+            <td>Padarīt gaišāku vai tumšāku paletes krāsu pārejā</td>
+          </tr>
+          <tr>
+            <td><kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd></td>
+            <td>Izsmidzinātājs / Izsmērēšana / Izkliede</td>
+            <td>Pikseļu izsmidzinātājs, alfas droša izsmērēšana un zīmogu izkliede</td>
+          </tr>
+          <tr>
+            <td><kbd>M</kbd></td>
+            <td>Taisnstūra atlase</td>
+            <td>Atlasīt taisnstūra apgabalu ar maršējošām skudrām</td>
+          </tr>
+          <tr>
+            <td><kbd>Q</kbd></td>
+            <td>Lazo atlase</td>
+            <td>Brīvroku daudzstūra atlase</td>
           </tr>
           <tr>
             <td><kbd>W</kbd></td>
-            <td>Magic Wand</td>
-            <td>Select color-contiguous pixel regions within tolerance</td>
+            <td>Burvju nūjiņa</td>
+            <td>Atlasīt blakus esošos krāsas apgabalus ar toleranci</td>
           </tr>
           <tr>
-            <td><kbd>Y</kbd></td>
-            <td>Pivot &amp; Sockets</td>
-            <td>Place rotation pivot point and named attachment sockets</td>
+            <td><kbd>P</kbd></td>
+            <td>Enkura un darbības punkti</td>
+            <td>Izvietot rotācijas centru un nosauktos spēles punktus</td>
           </tr>
           <tr>
             <td><kbd>X</kbd></td>
-            <td>Swap Swatches</td>
-            <td>Swap Primary and Secondary active color swatches</td>
+            <td>Apmainīt krāsas</td>
+            <td>Apmainīt priekšplāna un fona krāsas</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
-            <td>Clipboard</td>
-            <td>Copy, Cut, and Paste selected pixel clusters across frames</td>
+            <td>Starpliktuve</td>
+            <td>Kopēt, izgriezt un ielīmēt atlasītos pikseļus starp kadriem</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (вЊ)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
-            <td>Canvas Resize</td>
-            <td>Open 9-point directional anchor canvas resize dialog</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
+            <td>Audekla izmērs</td>
+            <td>Atvērt 9 punktu enkura audekla izmēru maiņas logu</td>
           </tr>
           <tr>
-            <td><kbd>Space</kbd></td>
-            <td>Play / Pause</td>
-            <td>Toggle real-time animation playback in timeline</td>
+            <td><kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd></td>
+            <td>Atskaņot / Pauze</td>
+            <td>Pārslēgt reāllaika animācijas atskaņošanu laika joslā</td>
           </tr>
           <tr>
-            <td><kbd>A / D</kbd></td>
-            <td>Step Frames</td>
-            <td>Step to Previous or Next animation frame</td>
-          </tr>
-          <tr>
-            <td><kbd>Shift+R</kbd></td>
-            <td>Replace Color</td>
-            <td>Modal to swap colors with live preview and pipette</td>
+            <td><kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Aizstāt krāsu</td>
+            <td>Krāsas aizstāšanas logs ar tiešskatu un pipeti</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd></td>
-            <td>Color Adjust</td>
-            <td>HSV hue shift, saturation, and contrast adjustment</td>
+            <td>Krāsu pielāgošana</td>
+            <td>HSV toņa, piesātinājuma un kontrasta regulēšana</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd></td>
-            <td>Free Rotate</td>
-            <td>Arbitrary angle rotation using RotSprite algorithm</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Brīva pagriešana</td>
+            <td>Brīva leņķa pagriešana ar RotSprite algoritmu</td>
           </tr>
           <tr>
-            <td><kbd>Space+Drag</kbd></td>
-            <td>Pan Canvas</td>
-            <td>Smooth infinite panning across canvas coordinates</td>
+            <td><kbd>Space</kbd> + Vilkšana</td>
+            <td>Panoramēt</td>
+            <td>Gluda bezgalīga panoramēšana pa audeklu</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd></td>
-            <td>Zoom</td>
-            <td>Pixel-crisp zoom centered around mouse cursor</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + Ritenītis</td>
+            <td>Mērogs</td>
+            <td>Pikseļprecīzs mērogs ap peles kursoru</td>
           </tr>
         </tbody>
       </table>
@@ -1029,37 +1124,37 @@
   <section id="downloads" class="download-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Lejupielādes</h2>
-        <p class="section-desc">Standalone zero-dependency desktop binaries and web client.</p>
+        <h2 class="section-title">Lejupielādēt un veidot</h2>
+        <p class="section-desc">Patstāvīgas darbvirsmas pakotnes bez atkarībām un tīmekļa klients.</p>
       </div>
 
       <div class="download-grid">
         <div class="dl-card">
           <div class="dl-icon">🪟</div>
           <h3 class="dl-platform">Windows</h3>
-          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Standalone portable executable</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Patstāvīga pārnēsājama pakotne</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Lejupielādēt .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🐧</div>
           <h3 class="dl-platform">Linux</h3>
-          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portable .tar.gz &amp; Debian .deb</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .deb / .tar.gz</a>
+          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Pārnēsājams .tar.gz &amp; Debian .deb</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Lejupielādēt .deb / .tar.gz</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🍏</div>
           <h3 class="dl-platform">macOS</h3>
-          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur or later</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur vai jaunāka</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Lejupielādēt .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🌐</div>
-          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Experimental</span></h3>
-          <p class="dl-desc">Run directly in Chrome, Firefox, Safari, Edge<br/>Zero installation required.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Note: Web build is experimental and may contain browser-specific bugs.</span></p>
-          <a href="app/?lang=lv" class="btn btn-secondary btn-sm">Open in Browser</a>
+          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Eksperimentāls</span></h3>
+          <p class="dl-desc">Darbojas tieši Chrome, Firefox, Safari un Edge<br/>Nav nepieciešama instalēšana.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Piezīme: Tīmekļa versija ir eksperimentāla un var saturēt pārlūka kļūdas.</span></p>
+          <a href="app/?lang=lv" class="btn btn-secondary btn-sm">Atvērt pārlūkā</a>
         </div>
       </div>
     </div>
@@ -1068,22 +1163,21 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <p>OniAnvil is an open-source project released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
-      <p style="margin-top: 8px;">Icons provided by <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
-      <p style="margin-top: 8px;">Built with ❤️ in Rust using <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> and <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repository: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
+      <p>OniAnvil ir atvērtā koda projekts, kas izlaists saskaņā ar <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT licenci</a>.</p>
+      <p style="margin-top: 8px;">Ikonas nodrošina <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>).</p>
+      <p style="margin-top: 8px;">Veidots ar ❤️ Rust valodā, izmantojot <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> un <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repozitorijs: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
       <p style="margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.45;">
-        <strong>Disclaimer:</strong> OniAnvil is distributed free of charge on an "AS IS" basis without warranties of any kind. The authors and copyright holders bear no liability for any direct, indirect, or incidental damages or loss of data resulting from the use of this software.
+        <strong>Atruna:</strong> OniAnvil tiek izplatīts bez maksas pēc principa "TĀDS, KĀDS IR" bez jebkādām garantijām. Autori un autortiesību īpašnieki neuzņemas atbildību par tiešiem, netiešiem vai nejaušiem zaudējumiem vai datu zudumu šīs programmatūras lietošanas dēļ.
       </p>
     </div>
   </footer>
-
 
   <!-- Video Lightbox Modal -->
   <div id="videoModal" class="video-modal-backdrop" onclick="if (event.target === this) closeVideoModal()">
     <div class="video-modal">
       <div class="video-modal-header">
         <span id="videoModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeVideoModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Aizvērt" onclick="closeVideoModal()">&times;</button>
       </div>
       <video id="videoModalPlayer" class="video-modal-player" controls autoplay loop playsinline></video>
     </div>
@@ -1094,10 +1188,10 @@
     <div class="image-modal">
       <div class="video-modal-header">
         <span id="imageModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeImageModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Aizvērt" onclick="closeImageModal()">&times;</button>
       </div>
       <div class="image-modal-body">
-        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Click to toggle 1:1 / Fit">
+        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Noklikšķiniet, lai pārslēgtu 1:1 / Ietilpināt">
       </div>
     </div>
   </div>

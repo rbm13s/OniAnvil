@@ -4,21 +4,21 @@
 
 # OniAnvil
 
-**Pixel-Art- & Onion-Skin-Animationsstudio für spielfertige Texturatlas-Dateien**
+**Pixel-Sprite- & Onion-Skin-Animationsstudio auf Basis spielbereiter Atlanten**
 
 [![Build & Release](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml/badge.svg)](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml)
 [![Downloads](https://img.shields.io/github/downloads/rbm13s/OniAnvil/total?logo=github&color=blue)](https://github.com/rbm13s/OniAnvil/releases)
 [![Rust](https://img.shields.io/badge/Rust-2021_Edition-orange?logo=rust)](https://www.rust-lang.org/)
-[![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.31-blue)](https://github.com/emilk/egui)
+[![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.37-blue)](https://github.com/emilk/egui)
 [![Renderer](https://img.shields.io/badge/Renderer-wgpu-green)](https://wgpu.rs/)
-[![Languages](https://img.shields.io/badge/Languages-37_Locales-purple)](#localization)
-[![Platform](https://img.shields.io/badge/Platform-Windows_%7C_Linux_%7C_macOS_%7C_Web-0078D6)](#getting-started)
+[![Languages](https://img.shields.io/badge/Languages-37_Locales-purple)](#11-klassische-ergonomie-35-themes-37-sprachen--absturz-wiederherstellung)
+[![Platform](https://img.shields.io/badge/Platform-Windows_%7C_Linux_%7C_macOS_%7C_Web-0078D6)](#erste-schritte)
 [![Web Demo](https://img.shields.io/badge/Online_App-Try_in_Browser_(Experimental)-yellow?logo=webassembly)](https://rbm13s.github.io/OniAnvil/app/?lang=de)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 
 <br/>
 
-👉 **[🚀 Try OniAnvil in Browser (WebAssembly)](https://rbm13s.github.io/OniAnvil/app/?lang=de)** *(⚠️ Experimental build: may contain WebGL/WASM limitations and bugs)* • **[🌐 Official Documentation Website](https://rbm13s.github.io/OniAnvil/de.html)**
+👉 **[🚀 OniAnvil im Browser testen (WebAssembly)](https://rbm13s.github.io/OniAnvil/app/?lang=de)** *(⚠️ Experimentelle Version: WebGL/WASM-Einschränkungen und Fehler möglich)* • **[🌐 Offizielle Dokumentations-Website](https://rbm13s.github.io/OniAnvil/de.html)**
 
 <br/>
 
@@ -65,116 +65,508 @@
 
 ---
 
-## Pixel-Art- & Onion-Skin-Animationsstudio für spielfertige Texturatlas-Dateien
+## Inhaltsverzeichnis
 
-Hochperformante plattformübergreifende Pixel-Art-Workstation in Rust. Mehrspurige Ebenen-Timeline, konfigurierbares Onion Skinning, Skizzen-Pauspause, Farbpaletten-Skins und Spiel-Engine-Export.
-
-### Visual Tour
-
-| Workspace | Timeline & Layers | Palette & Color Swaps |
-|:---:|:---:|:---:|
-| [![Workspace](screenshots/main.png)](screenshots/main.png) | [![Timeline](screenshots/timeline.png)](screenshots/timeline.png) | [![Palette](screenshots/palette_and_swaps.png)](screenshots/palette_and_swaps.png) |
-| **Workspace & Canvas** | **Multi-Track Studio Timeline** | **Palette Editor & Swaps** |
-
-| Sheet Slicer | 3x3 UI Margins | Rotation Pivot & Sockets |
-|:---:|:---:|:---:|
-| [![Slicer](screenshots/slicer.png)](screenshots/slicer.png) | [![3x3](screenshots/3x3.png)](screenshots/3x3.png) | [![Pivot](screenshots/pivot_and_action_points.png)](screenshots/pivot_and_action_points.png) |
-| **Automatic Sheet Slicer** | **9-Slice Scalable UI** | **Origin Pivot & Custom Sockets** |
-
----
-
-## Comprehensive Tools Reference
-
-| Icon | Tool | Shortcut | Options | Description |
-|:---:|:---|:---:|:---|:---|
-| `\u{f303}` | **Pencil** | <kbd>P</kbd> | 1–64 px, Pixel-Perfect | 1px precision raster drawing. Pixel-Perfect algorithm eliminates unwanted staircase corners. |
-| `\u{f12d}` | **Eraser** | <kbd>E</kbd> | 1–64 px | Removes pixel color data back to pure alpha transparency on active layer. |
-| `\u{f1fb}` | **Eyedropper** | <kbd>I</kbd> / <kbd>Alt</kbd> | Canvas / Sketch | Real-time pixel color sampling. Left-click sets Primary color; Right-click sets Secondary color. |
-| `\u{f576}` | **Paint Bucket** | <kbd>G</kbd> | Tolerance 0–255, 4/8-way | Flood fills connected color regions or all matching pixels on the canvas. |
-| `\u{f5c3}` | **Gradient** | <kbd>U</kbd> | Linear / Radial, Dither | Interactive two-point gradient interpolation with optional retro Bayer pattern dithering. |
-| `\u{f715}` | **Line** | <kbd>V</kbd> | 1–64 px, Shift-Snap | Bresenham straight line rasterizer with live rubber-banding preview. |
-| `\u{f55b}` | **Bézier Curve** | <kbd>C</kbd> | 1–64 px, 3-point | Three-point quadratic Bézier curve: start point, end point, and middle control node. |
-| `\u{f0c8}` | **Rectangle** | <kbd>R</kbd> | Outline / Solid / Both | Geometric box tool. Holding <kbd>Shift</kbd> constrains to a 1:1 square. |
-| `\u{f111}` | **Ellipse** | <kbd>O</kbd> | Outline / Solid / Both | Midpoint ellipse and circle rasterizer. Holding <kbd>Shift</kbd> forces an equidistant circle. |
-| `\u{f43c}` | **Dither Brush** | <kbd>D</kbd> | Bayer 2×2 / 4×4 / 8×8 | Authentic retro hardware shading alternating primary and secondary pixels. |
-| `\u{f042}` | **Shading** | <kbd>H</kbd> | Lighten / Darken | Steps pixel colors up or down within color ramps defined in the current palette. |
-| `\u{f5cb}` | **Rect Select** | <kbd>M</kbd> | Marching Ants, Clipboard | Defines rectangular pixel bounding boxes with animated marching ants boundary. |
-| `\u{f5ee}` | **Lasso Select** | <kbd>L</kbd> | Freehand Polygon | Freeform polygonal selection tool to isolate complex silhouettes. |
-| `\u{f0d0}` | **Magic Wand** | <kbd>W</kbd> | Tolerance 0–255 | Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color. |
-| `\u{f05b}` | **Pivot & Sockets** | <kbd>Y</kbd> | Center, Named Sockets | Sets frame rotation pivot center and assigns custom named socket points (`muzzle`, `grip`). |
+- [Einführung](#einführung)
+- [Kernfunktionen auf einen Blick](#kernfunktionen-auf-einen-blick)
+- [Screenshots & Visuelle Tour](#screenshots--visuelle-tour)
+- [Umfassende Werkzeugreferenz (18 Werkzeuge)](#umfassende-werkzeugreferenz-18-werkzeuge)
+- [Funktionale Dokumentation](#funktionale-dokumentation)
+  - [1. Atlas-basierte Architektur & Offene Speicherung](#1-atlas-basierte-architektur--offene-speicherung)
+  - [2. Ebenengruppen, 16 Mischmodi, Schnittmasken & Zeitleiste](#2-ebenengruppen-16-mischmodi-schnittmasken--zeitleiste)
+  - [3. Echtzeit-Live-Vorschau & Vollbildmodus](#3-echtzeit-live-vorschau--vollbildmodus)
+  - [4. Zwiebelschalen (Onion Skinning) & Zwischenbild-Erzeugung](#4-zwiebelschalen-onion-skinning--zwischenbild-erzeugung)
+  - [5. Referenzebene & Skizze in Sprite umwandeln](#5-referenzebene--skizze-in-sprite-umwandeln)
+  - [6. Prozedurale VFX- & Animations-Generatoren](#6-prozedurale-vfx---animations-generatoren)
+  - [7. Präzise Auswahl, RotSprite & Scale2x](#7-präzise-auswahl-rotsprite--scale2x)
+  - [8. Pixelfilter, Live-FX & Experimentelles Stift-Menü](#8-pixelfilter-live-fx--experimentelles-stift-menü)
+  - [9. Palettenverwaltung, Charakter-Skins & Farbverläufe](#9-palettenverwaltung-charakter-skins--farbverläufe)
+  - [10. Intelligentes Atlas-Packing, .aseprite-Austausch & Engine-Export](#10-intelligentes-atlas-packing-aseprite-austausch--engine-export)
+  - [11. Klassische Ergonomie, 35 Themes, 37 Sprachen & Absturz-Wiederherstellung](#11-klassische-ergonomie-35-themes-37-sprachen--absturz-wiederherstellung)
+- [Steuerung & Tastenkürzel](#steuerung--tastenkürzel)
+- [Erste Schritte](#erste-schritte)
+  - [Fertige Binärdateien](#fertige-binärdateien)
+  - [Aus dem Quellcode kompilieren](#aus-dem-quellcode-kompilieren)
+- [Dateiformat & Begleitarchitektur](#dateiformat--begleitarchitektur)
+- [Mitwirken & Danksagungen](#mitwirken--danksagungen)
+- [Lizenz & Haftungsausschluss](#lizenz--haftungsausschluss)
 
 ---
 
-## Key Features
+## Einführung
 
-1. **Dual Atlas-Centric Architecture**: The game sprite atlas texture is the single source of truth.
-2. **Multi-Track Layer Timeline**: Independent tracks (`V1, V2, V3...`), duration multipliers, linked frames, and loop tags.
-3. **Real-Time Live Preview**: Floating preview window with FPS control, playback loop, and zoom.
-4. **Configurable Onion Skinning**: Multi-frame ghosting with independent red/blue tinting and opacity falloff.
-5. **Reference Sketch Underlay**: Load PNG/JPEG/WebP concept art as an underlay with free pan, zoom, and eyedropper sampling.
-6. **Live FX & RotSprite**: HSV adjustment, automatic pixel outline generator, 3x3 convolution filters, and RotSprite rotation.
-7. **Palette Management & Skins**: Day/Night variants, team colors, and GPL/HEX palette import/export.
-8. **Sheet Slicer & 9-Slice UI**: Auto-detect sprite boundaries and configure 9-slice scalable UI margins.
-9. **Game Engine Ready Export**: Scaled PNGs with extruded borders, animated GIFs, and JSON metadata (Godot, Bevy, Raylib).
-10. **35 Retro & Modern Themes**: CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, PSX, and sleek studio dark/light themes with DaisyUI color dot swatches and compact scrollable menu.
-11. **9-Grid Canvas Resize**: Interactive 9-point directional anchor grid (Ctrl+Alt+C) to expand or crop canvas dimensions with pixel content pinned to any quadrant or center.
-12. **Animation Inbetweening (Experimental)**: Synthesize intermediate inbetween frames using 4 motion algorithms (Pixel Flow displacement, Coherent Motion, Dither Morphing, Cross Dissolve) with live playback preview.
-13. **Recent Projects History**: Quick access to recent .cf and .png projects from File -> Open Recent with 1-click clearing.
+**OniAnvil** (*von **Oni**on-Skinning + **Anvil** Sprite Forge*) ist ein schnelles Open-Source-Studio für Pixel-Art und Sprite-Animationen, geschrieben in Rust. Es läuft nativ mit Hardware-Beschleunigung (`wgpu`) auf Windows, Linux und macOS Universal sowie ohne Installation direkt in modernen Browsern über WebAssembly (`glow`).
+
+Die meisten Sprite-Editoren behandeln Animationen als isolierte Ebenen, die vor dem Einsatz in einer Game-Engine erst zusammengeführt, zerschnitten und neu gepackt werden müssen. **OniAnvil arbeitet Atlas-zuerst:** Die Spritesheet-Textur (`atlas_rgba`) ist die primäre Quelle der Wahrheit. Einzelbilder, Ebenengruppen, Mischmodi, Animations-Tags, 9-Slice-Ränder und Gameplay-Aktionspunkte bleiben jederzeit mit dem Atlas synchronisiert.
+
+## Kernfunktionen auf einen Blick
+
+- **Klassische, ablenkungsfreie Oberfläche**: Vertrautes Workspace-Layout (18 Symbol-Werkzeuge links, Leinwand in der Mitte, Live-Vorschau & Palette rechts, Mehrspur-Zeitleiste unten), <kbd>Tab</kbd> Fokus-Modus, durchsuchbare **Befehlspalette** und vollständige Tastenbelegung mit Konflikterkennung.
+- **Schnell, leichtgewichtig & überall**: Sofortiger nativer Rust-Start, inkrementelles Pixel-Perfect-Rendering, **Windows / Linux (`.tar.gz` & `.deb`) / macOS Universal / Browser (WASM)**, **37 native Sprachen** und **35 WCAG-AA-geprüfte Themes**.
+- **Zwiebelschalen (Onion Skinning) & Zwischenbilder**: Mehrbild-Geisterbilder (Vorher-/Nachher-Einfärbung, Deckkraft-Abfall, Schleifenumbruch) kombiniert mit **4 Interpolationsmodi** (*Pixel Flow*, *Coherent Motion*, *Dither Morph*, *Cross Dissolve*).
+- **Referenzebene & Flexibler Skizzen-Rasterizer**: PNG/JPEG/WebP-Vorlagen nachzeichnen (`1:1 Pixel`, Skalierung, Drehung, Deckkraft) oder Konzept-/KI-Grafiken mit **7 Sampling-Modi**, **10 Dithering-Algorithmen** und Chroma-Key-Hintergrundentfernung direkt in scharfe Pixel-Sprites umwandeln.
+- **Prozedurale VFX- & Animations-Generatoren**: Nahtlos schleifender **Feuer- / VFX-Generator** (mit Aktionspunkt-Tracking), **Schlagbogen-Generator**, *Trefferblitz*, *Nachbild*, *Auto-Idle*, *Farbzyklus*, *Bodenschatten* und **Versatz mit Umbruch** mit Live-Vorschau für nahtlose Kacheln.
+- **Profi-Ebenenstapel & `.aseprite`-Austausch**: Verschachtelte **Ebenengruppen**, **16 Mischmodi**, **Schnittmasken**, bildweise **Cel-Deckkraft**, plus binärer `.aseprite` / `.ase` **Import & Export**, intelligentes Atlas-Deduplizieren, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` und Stapel-Export als `.zip`.
+- **Eingebaute Sicherheit**: Nicht-blockierende **45-Sekunden-Hintergrund-Autosave** mit Absturz-Wiederherstellung, atomares Speichern (`.png` + `.onianvil.json`), Multi-Tab-Dokumente und **Verlauf** (Visuelle Historie) für Rückgängig/Wiederholen.
 
 ---
 
-## Keyboard Shortcuts
+## Screenshots & Visuelle Tour
+
+> 🎬 **Video-Demos online ansehen:** Interaktive HTML5-Player für alle 8 Workflow-, Werkzeug- und Generator-Demos sind unter **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** verfügbar (oder direkt im Ordner [`video/`](video)):
+> [Workflow & Zwiebelschalen](video/demo_workflow.mp4) • [Skizze in Sprite umwandeln](video/demo_bake_sketch.mp4) • [Zwischenbilder](video/demo_inbetween.mp4) • [Feuer-VFX](video/demo_vfx_generate_fire.mp4) • [Schlagbogen](video/demo_vfx_generate_arc.mp4) • [Prozedurale Animationen](video/demo_vfx_generate_procedural.mp4) • [3×3 Kacheln & Symmetrie](video/demo_tiled_symmetry.mp4) • [Bézier-Kurve](video/demo_curve.mp4)
+
+<div align="center">
+
+### 1. Hauptleinwand & Studio-Arbeitsbereich
+*Hochleistungsfähiger Pixel-Arbeitsbereich mit hardwarebeschleunigtem Viewport, Mehrspur-Zeitleiste, Echtzeit-Live-Vorschau, Palettenfeldern und präzisen Werkzeugleisten.*
+<img src="screenshots/main.png" alt="OniAnvil Hauptarbeitsbereich Dunkel" width="950" /><br/><br/>
+<img src="screenshots/main_light.png" alt="OniAnvil Hauptarbeitsbereich Hell" width="950" />
+
+<br/><br/>
+
+### 2. Mehrspur-Animationszeitleiste
+*Nichtlineare Mehrspur-Zeitleiste mit gestapelten Ebenenreihen (`V1, V2...`), verknüpften Einzelbild-Cels (`🔗`), Halte-Multiplikatoren und farbcodierten Animations-Tags.*
+<img src="screenshots/timeline.png" alt="OniAnvil Mehrspur-Zeitleiste" width="950" />
+
+<br/><br/>
+
+### 3. Präzisionswerkzeuge & Aktionsleiste
+*Komplettes 18-Werkzeuge-Set mit 1-spaltigem und 2-spaltigem Dock-Modus (`34×28` Icon-Buttons mit Tooltips), ergänzt durch eine aufgeräumte Kontextleiste für Pinselgröße, Pixelgenau, Alpha sperren, Symmetrie (Horiz., Vert., Quad, Diagonal, 8×) und Ansichtsmodi.*
+<p align="center">
+  <img src="screenshots/toolbar.png" alt="OniAnvil Aktionsleiste" /><br/><br/>
+  <img src="screenshots/tools.png" alt="OniAnvil 2-Spalten-Werkzeuge" />
+</p>
+
+<br/><br/>
+
+### 4. Echtzeit-Live-Animation & Vollbild-Vorschau
+*Dediziertes Live-Wiedergabe-Dock mit Tag-Filterung, Rückwärts-/Ping-Pong-Modi, variabler FPS, Zoom-/Scroll-Steuerung und Vollbild-Sprite-Vorschau (`Einpassen` / Zoom).*
+<p align="center">
+  <img src="screenshots/live_preview.png" alt="OniAnvil Live-Vorschau" />
+  &nbsp;&nbsp;
+  <img src="screenshots/live_preview_scroll_test.png" alt="OniAnvil Live-Vorschau Zoom" />
+  &nbsp;&nbsp;
+  <img src="screenshots/fullscreen_preview.png" alt="Vollbild-Sprite-Vorschau" />
+</p>
+
+<br/><br/>
+
+### 5. Palettenverwaltung, Swaps & Farbverläufe
+*Umfassende Farb-Engine mit Vordergrund-/Hintergrund-Farbfeldern, automatischer Zweipunkt-Farbverlaufserstellung und benannten Paletten-Skins.*
+<img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palette und Swaps" />
+
+<br/><br/>
+
+### 6. Referenzskizze nachzeichnen & „Skizze in Sprite umwandeln“
+*Konzeptskizzen oder Fotos als Unter-/Überlagerung laden – mit Transformationssteuerung, intelligentem Farb-Sampling mit Paletten-Einrasten und Mehrbild-Zwiebelschalen.*
+<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Skizze und Zwiebelschalen" />
+
+<br/>
+
+#### Skizze in Sprite umwandeln (Konzept- & KI-Art-Rasterizer)
+*Wandeln Sie Referenzskizzen und KI-Grafiken direkt in scharfe Pixel-Sprites um – mit 7 präzisen Sampling-Algorithmen (Dominant, Median, Kontrastpriorität, Max. Chroma, Gauß, Flächenmittelwert, Mittelpunkt), 10 Dithering-Modi (Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, Burkes, Sierra Lite, Stucki, Blaues Rauschen, Scanlines) mit Konturenschutz und Chroma-Key-Hintergrundentfernung (für pixeliertes Sprite und Originalskizze).*
+
+<p align="center">
+  <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Skizze in Sprite umwandeln Dialog" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Skizze umwandeln Live-Vorschau" />
+</p>
+
+<p align="center">
+  <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Sampling-Modi" />
+  &nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 Dithering-Modi" />
+  &nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Hintergrundentfernung & Farbfeinabstimmung" />
+</p>
+
+<br/><br/>
+
+### 7. Drehpunkte & Aktionspunkte
+*Legen Sie den Sprite-Ursprung und benannte Gameplay-Punkte (Waffenanker, Projektil-Emitter, Kopf, Fußschritt) mit interaktiven Leinwand-Gizmos fest.*
+<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Drehpunkt und Aktionspunkte" />
+
+<br/><br/>
+
+### 8. Spritesheet-Slicer, 9-Grid-Skalierer & Interaktive 9-Slice-Vorschau
+*Automatische Sprite-Grenzerkennung, 9-Slice-UI-Randkonfiguration und interaktive 9-Slice-Größenänderungsvorschau mit Ein-Klick-JSON-Kopie.*
+<p align="center">
+  <img src="screenshots/slicer.png" alt="OniAnvil Spritesheet-Slicer" />
+  &nbsp;&nbsp;
+  <img src="screenshots/3x3.png" alt="OniAnvil 9-Slice-Editor" />
+  &nbsp;&nbsp;
+  <img src="screenshots/nine_slice_preview.png" alt="Interaktive 9-Slice-Vorschau" />
+</p>
+
+<br/><br/>
+
+### 9. Echtzeit-Bild-FX & Pixelfilter (mit Live-Vorschau)
+*Alle Effektdialoge bieten Live-Leinwandvorschau, interaktive Pipetten, Pixelfilter (Kurven/Tontrennung/Entsättigen/Entflecken) und zerstörungsfreies Abbrechen.*
+<p align="center">
+  <img src="screenshots/pixel_filters.png" alt="Pixelfilter" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/outline_generator.png" alt="Umriss-Generator" />
+</p>
+<p align="center">
+  <img src="screenshots/replace_color.png" alt="Farbe ersetzen" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/hue_saturation_contrast.png" alt="Farbton Sättigung Kontrast" />
+</p>
+<p align="center">
+  <img src="screenshots/matrix_filter.png" alt="Matrix-Filter" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/remap_to_palette.png" alt="Auf Palette abbilden" />
+</p>
+
+<br/><br/>
+
+### 10. Prozedurale VFX- & Animations-Generatoren
+*Erzeugen Sie nahtlos schleifendes Feuer/Rauch/Plasma mit Aktionspunkt-Tracking, Trefferblitz / Nachbild / Auto-Idle / Farbzyklus / Bodenschatten, Schlagbögen und Versatz mit Umbruch mit Live-Vorschau.*
+<p align="center">
+  <img src="screenshots/fire_generator.png" alt="Feuer- / VFX-Generator" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/proc_anim.png" alt="Prozedurale Animations-Generatoren" />
+</p>
+<p align="center">
+  <img src="screenshots/slash_arc.png" alt="Schlagbogen-Generator" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/offset_wrap.png" alt="Versatz mit Umbruch" />
+</p>
+
+<br/><br/>
+
+### 11. Leinwandraster & Hintergrundmodi
+*Wechseln Sie nahtlos zwischen Pixelrastern, Kachelrastern, dunklem Schachbrett, hellem Schachbrett und benutzerdefinierten Vollton-Hintergrundfarben.*
+<p align="center">
+  <img src="screenshots/grid_and_dark_checkerboard.png" alt="Raster und dunkles Schachbrett" />
+  &nbsp;&nbsp;
+  <img src="screenshots/no_grid_light_checkerboard.png" alt="Helles Schachbrett" />
+  &nbsp;&nbsp;
+  <img src="screenshots/custom_solid_background.png" alt="Benutzerdefinierter Vollton-Hintergrund" />
+</p>
+
+<br/><br/>
+
+### 12. Projekt-Assistent (Neues Projekt)
+*Konfigurieren Sie Leinwandmaße, Einzelbilder und Spaltenraster beim Start und wählen Sie aus über 20 authentischen Retro-Paletten.*
+<p align="center">
+  <img src="screenshots/new_project.png" alt="Neues Projekt Assistent" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/new_project_palettes.png" alt="Neues Projekt Paletten" />
+</p>
+
+<br/><br/>
+
+### 13. 35 Authentische Retro- & Moderne Themes
+*Enthält visuelle Farbpunkt-Swatches im DaisyUI-Stil, kompaktes scrollbares Dropdown, Studio Dark, Studio Light, CRT Amber/Green/Cyan, klassische Konsolen (PlayStation 1, Game Boy, SNES, Dreamcast, Genesis) und Designer-Themes.*
+<p align="center">
+  <img src="screenshots/themes.png" alt="Themes-Menü" />
+  &nbsp;&nbsp;
+  <img src="screenshots/crt_orange_theme.png" alt="CRT Bernstein Theme" />
+  &nbsp;&nbsp;
+  <img src="screenshots/psx_theme.png" alt="PSX Theme" />
+</p>
+
+<br/><br/>
+
+### 14. Menüsystem, Befehlspalette & Konfigurierbare Tastenkürzel
+*Kompakte, symbolbündige Hauptmenüs (`Datei`, `Bearbeiten`, `Auswahl`, `Filter`, `Stift`, `Generieren`, `Ansicht`, `Sprache`, `Hilfe`), durchsuchbare Befehlspalette, vollständige Hotkey-Anpassung mit Konfliktschutz und gruppierte Übersicht aller Tastenkürzel.*
+<p align="center">
+  <img src="screenshots/file_menu.png" alt="Datei-Menü" />
+  <img src="screenshots/edit_menu.png" alt="Bearbeiten-Menü" />
+  <img src="screenshots/select_menu.png" alt="Auswahl-Menü" />
+  <img src="screenshots/filters_menu.png" alt="Filter-Menü" />
+  <img src="screenshots/pen_menu.png" alt="Stift-Menü (Experimentell)" />
+  <img src="screenshots/generate_menu.png" alt="Generieren-Menü" />
+  <img src="screenshots/view_menu.png" alt="Ansicht-Menü" />
+</p>
+<p align="center">
+  <img src="screenshots/command_palette.png" alt="Befehlspalette" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/configure_hotkeys.png" alt="Tastenkürzel konfigurieren" />
+</p>
+<p align="center">
+  <img src="screenshots/help.png" alt="Tastenkombinationen Hilfe-Fenster" />
+</p>
+
+<br/><br/>
+
+### 15. 9-Grid-Leinwandgröße ändern (Anker-Fixierung)
+*Interaktives 9-Punkt-Richtungsankerraster (<kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>) zum Erweitern oder Zuschneiden der Leinwand, wobei Pixelinhalte an jedem Quadranten oder der Mitte fixiert werden können.*
+<p align="center">
+  <img src="screenshots/canvas_size.png" alt="9-Grid-Leinwandgröße ändern" />
+</p>
+
+<br/><br/>
+
+### 16. Zwischenbilder-Erzeugung & Bewegungssynthese
+*Synthetisieren Sie Zwischenbilder mit 4 spezialisierten Bewegungsalgorithmen (Pixel Flow Vektorverschiebung, Coherent Motion Cluster-Tracking, Dither Morphing, Cross Dissolve) samt Live-Wiedergabevorschau.*
+<p align="center">
+  <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Zwischenbilder-Generator Dialog" />
+</p>
+
+</div>
+
+---
+
+## Umfassende Werkzeugreferenz (18 Werkzeuge)
+
+OniAnvil umfasst 18 präzise Zeichen-, Pinsel-, Form-, Auswahl- und Metadaten-Werkzeuge. Icons werden über das Open-Source-Paket **Font Awesome Free** dargestellt *(Icons: CC BY 4.0, Schriftarten: SIL OFL 1.1)*.
+
+| Werkzeug | Icon | Kürzel | Pinselgröße | Pixelgenau | Beschreibung |
+|:---|:---:|:---:|:---:|:---:|:---|
+| **Bleistift** | ✏️ | <kbd>B</kbd> | 1..32 px | Ja | Primäres Zeichenwerkzeug mit inkrementeller **Pixel-Perfect**-Eckenbereinigung, benutzerdefinierten Auswahl-Stempeln (<kbd>Strg</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>) und Stempeldrehung. |
+| **Radiergummi** | 🧹 | <kbd>E</kbd> | 1..32 px | Ja | Löscht Pixel zurück zu Transparenz (`[0, 0, 0, 0]`), unterstützt Pixel-Perfect bei 1px und Rechtsklick-Farbersatz. |
+| **Pipette** | 💉 | <kbd>I</kbd> / <kbd>Alt</kbd> | 1 px | Nein | Linksklick wählt Primärfarbe; Rechtsklick wählt Sekundärfarbe von Leinwand, Ebenen oder Referenzskizze. |
+| **Füllwerkzeug** | 🪣 | <kbd>G</kbd> | k. A. | Nein | Warteschlangen-basiertes BFS-Füllen mit einstellbarer Farbtoleranz (`0..=255`) und Auswahlbegrenzung. |
+| **Farbverlauf** | 🌈 | <kbd>G</kbd> *(Umschalten)* | k. A. | Nein | Lineare, radiale und winkelförmige Verläufe zwischen Primär- und Sekundärfarbe mit Presets und Bayer-/Dithering-Optionen. |
+| **Linie** | 📏 | <kbd>L</kbd> | 1..16 px | Nein | Bresenham-Linienwerkzeug mit Live-Vorschau und <kbd>Umschalt</kbd>-Achsenrastung (45°/90°). |
+| **Kurve** | 〰️ | <kbd>C</kbd> | 1..16 px | Ja | Quadratische 3-Klick-Bézierkurve (Pixel-Perfect bei 1px unterstützt). |
+| **Rechteck** | ⬜ | <kbd>U</kbd> | 1..16 px | Nein | Umrissene oder gefüllte Rechtecke. <kbd>Umschalt</kbd> gedrückt halten für 1:1-Quadrat. |
+| **Kreis / Ellipse** | ⭕ | <kbd>O</kbd> | 1..16 px | Nein | Mittelpunkt-Ellipsen und -Kreise. <kbd>Umschalt</kbd> gedrückt halten für exakten Kreis. |
+| **Dither-Pinsel** | 🏁 | <kbd>D</kbd> | 1..32 px | Nein | Malt abwechselnde Schachbrett-Dither-Muster zwischen Vorder- und Hintergrundfarbe. |
+| **Schattierung** | 🌓 | <kbd>S</kbd> | 1..32 px | Nein | Inkrementelles Aufhellen (Dodge) und Abdunkeln (Burn) entlang aktiver Palettenverläufe. |
+| **Sprühdose** | 💨 | <kbd>Y</kbd> | 1..32 px | Nein | Zufälliges Pixelsprühen mit einstellbarer Dichte/Radius und Unterstützung für gekachelten Umbruch. |
+| **Wischfinger** | 👆 | <kbd>K</kbd> | 1..32 px | Nein | Prämultipliziertes Alpha-sicheres Pixelverwischen ohne dunkle Randartefakte. |
+| **Streupinsel** | ✨ | <kbd>J</kbd> | 1..32 px | Nein | Streut Pinselabdrücke oder erfasste benutzerdefinierte Stempel mit Jitter und Drehung. |
+| **Rechteckauswahl** | ⬚ | <kbd>M</kbd> | k. A. | Nein | Rechteckiger Auswahlrahmen mit animierten Laufameisen, Hinzufügen/Abziehen/Schneiden-Modi und Drag-Verschieben. |
+| **Lasso-Auswahl** | ➰ | <kbd>Q</kbd> | k. A. | Nein | Freihand-Polygonlasso mit bildbeschnittener Scanline-Füllung über selbstschneidende Schleifen. |
+| **Zauberstab** | 🪄 | <kbd>W</kbd> | k. A. | Nein | Zusammenhängende oder globale Farbauswahl mit einstellbarer RGB-Toleranz. |
+| **Drehpunkt** | 🎯 | <kbd>P</kbd> | k. A. | Nein | Interaktive Platzierung von Sprite-Ursprung (`0..=fw`, `0..=fh`) und benannten Aktionspunkten (`weapon`, `head`, `emitter` usw.). |
+
+---
+
+## Funktionale Dokumentation
+
+### 1. Atlas-basierte Architektur & Offene Speicherung
+
+In OniAnvil repräsentiert der Master-Texturatlas (`atlas_rgba`) die echte Spritesheet-Textur, wie sie von Ihrer Game-Engine geladen wird:
+- **Einzelbild-Modus (`1`)**: Fokussiert auf ein einzelnes aktives Animationsbild und aktualisiert dessen Zelle im Atlas sofort.
+- **Atlas-Modus (`2`)**: Zeigt das gesamte Spritesheet-Raster für Makro-Ausrichtung und Stapelbearbeitungen.
+- **Duale Begleitspeicherung**: Projekte werden als verlustfreie Standard-`.png`-Spritesheets plus eine kompakte `.onianvil.json`-Begleitdatei gespeichert, die Ebenengruppen, Mischmodi, Tags, Halte-Multiplikatoren, Drehpunkte, 9-Slice-Ränder und Paletten-Skins enthält.
+- **9-Grid-Leinwandgröße, Neu anordnen & Auto-Zuschneiden**: Leinwand vergrößern oder zuschneiden mit Verankerung an 9 Quadranten (<kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>), Rastermaße neu aufteilen oder leere Ränder über `Bearbeiten` automatisch zuschneiden.
+
+### 2. Ebenengruppen, 16 Mischmodi, Schnittmasken & Zeitleiste
+
+Die untere Zeitleiste verbindet NLE-Spuren mit professioneller Compositing-Steuerung:
+- **Ebenengruppen & Hierarchie**: Ebenen in einklappbare Ordner mit Ein-/Ausrück-Steuerung organisieren.
+- **16 Mischmodi, Schnittmasken & Cel-Deckkraft**: Mischen mit Normal, Multiplizieren, Negativ multiplizieren, Ineinanderkopieren, Abdunkeln, Aufhellen, Farbig abwedeln, Farbig nachbelichten, Hartes Licht, Weiches Licht, Differenz, Ausschluss, Farbton, Sättigung, Farbe und Luminanz; Ebenen auf die darunterliegende Ebene beschneiden; und bildweise Cel-Deckkraft einstellen, ohne Spuren zu duplizieren.
+- **Spur- & Bildsteuerung**: Sichtbarkeit, Bearbeitungssperre, Nach unten zusammenführen, Halte-Multiplikatoren (`2×`, `3×`), verknüpfte Einzelbilder (`🔗`), farbcodierte Animations-Tags (`idle`, `walk`, `attack`) und Vorwärts-/Rückwärts-/Ping-Pong-Wiedergabe (`1..=120` FPS).
+
+### 3. Echtzeit-Live-Vorschau & Vollbildmodus
+
+- **Live-Vorschau-Dock**: Spielt Animationen unabhängig vom Leinwand-Zoom/Pan ab – mit Tag-Filterung, variabler Geschwindigkeit, Zoom-/Scroll-Steuerung und synchronisierten Hintergründen (Dunkles/Helles Schachbrett, Benutzerdefinierter Vollton oder Magenta `#FF00FF`).
+- **Vollbild-Sprite-Vorschau**: Ablenkungsfreies Modal zur Überprüfung von Silhouette und Animationstiming im Vollbild mit `Einpassen` / Zoom.
+
+### 4. Zwiebelschalen (Onion Skinning) & Zwischenbild-Erzeugung
+
+- **Erweiterte Zwiebelschalen**: Unabhängige Einfärbung vorheriger/nächster Bilder, konfigurierbare Deckkraft-Abfallkurven, Schleifenumbruch zwischen Bild 1 und letztem Bild sowie <kbd>Leertaste</kbd>-Schnellblick.
+- **Zwischenbilder einfügen (Experimentell)**: Synthetisieren Sie Zwischenbilder zwischen zwei Schlüsselposen mit **4 Bewegungsalgorithmen**:
+  - **Pixel Flow** (Vektorverschiebungs-Trajektorien),
+  - **Coherent Motion** (starres Cluster-Tracking zum Erhalt solider Silhouetten),
+  - **Dither Morph** (geordneter Bayer-Übergang),
+  - **Cross Dissolve** (weiche Alpha-Überblendung),
+  mit Bidirektional / Vorwärts / Rückwärts, Aktiv- oder Alle-Ebenen-Bereich und interaktiver Wiedergabevorschau.
+
+### 5. Referenzebene & Skizze in Sprite umwandeln
+
+- **Referenzebene**: PNG-, JPEG- oder WebP-Vorlagen als Unter- oder Überlagerung laden – mit Zoom, Versatz, Drehung, Deckkraft, `1:1 Pixel`-Schalter und Pipetten-Aufnahme mit Paletten-Einrasten.
+- **Skizze in Sprite umwandeln**: Konzept- oder KI-Grafiken in scharfe Pixel-Sprites konvertieren mit **7 Sampling-Modi** (*Dominant*, *Median*, *Kontrastpriorität*, *Max. Chroma*, *Gauß*, *Flächenmittelwert*, *Mittelpunkt*), **10 Dithering-Algorithmen** (*Bayer 2×2/4×4/8×8*, *Floyd-Steinberg*, *Atkinson*, *Burkes*, *Sierra Lite*, *Stucki*, *Blaues Rauschen*, *Scanlines*) mit Konturenschutz, Chroma-Key-Hintergrundentfernung (Füllen oder Global auf Original oder pixelierter Quelle) und Kontrast-/Sättigungsanpassung.
+
+### 6. Prozedurale VFX- & Animations-Generatoren
+
+- **Feuer- / VFX-Generator**: Nahtlos schleifendes Feuer, Rauch und Plasma mit Presets, Dithering, Wind-/Turbulenz-Reglern, `Aktionspunkt`-Emitter-Tracking und Ein-Klick-Übernahme in eine neue Ebene.
+- **Prozedurale Animations-Generatoren**: Erzeugen Sie *Trefferblitz*, *Nachbild*, *Auto-Idle*, *Farbzyklus* und *Bodenschatten* direkt in den Atlas.
+- **Schlagbogen-Generator**: Synthetisieren Sie dynamische Nahkampfwaffen-Schlagbögen mit einstellbarem Schwung, Dicke und Ausblenden.
+- **Versatz mit Umbruch**: Verschieben Sie Leinwandpixel horizontal/vertikal mit Umbruch und Live-Vorschau für nahtlose Kacheln.
+
+### 7. Präzise Auswahl, RotSprite & Scale2x
+
+- **Auswahl-Suite**: Rechteckauswahl, Scanline-Polygonlasso, Zauberstab, Erweitern / Verkleinern / Rahmen (Kreis, Quadrat, Raute), Umkehren, Löschen und bildübergreifendes Kopieren/Ausschneiden/Einfügen.
+- **Pixelsichere Transformationen**: Freie Drehung über **RotSprite** oder Nächster Nachbar (<kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>R</kbd>) sowie **Scale2x**-Hochskalierung ohne Unschärfe.
+- **Leinwand-Ergonomie**: Alpha sperren, temporäre horizontale Ansichtsspiegelung (<kbd>Alt</kbd>+<kbd>F</kbd>), Lineale & Hilfslinien (<kbd>Strg</kbd>+<kbd>R</kbd>) sowie **8-fach- / Diagonalsymmetrie** neben `3×3`, Horizontal- und Vertikal-Kachelumbruch.
+
+### 8. Pixelfilter, Live-FX & Experimentelles Stift-Menü
+
+- **Pixelfilter**: Kurven (RGB + R/G/B-Kanäle), Tontrennung, Entsättigen (Luminanz Rec.709) und Entflecken mit Echtzeit-Leinwandvorschau.
+- **Live-FX**: Farbe ersetzen (<kbd>Umschalt</kbd>+<kbd>R</kbd>) mit Leinwand-/Palettenpipette, HSV-Farbanpassung (<kbd>Strg</kbd>+<kbd>U</kbd>), Auto-Umriss-Generator (Außen/Innen, Kreis/Quadrat/Raute), 3×3-Faltungsmatrizen (Weichzeichnen, Schärfen, Kantenerkennung, Prägen) und Ein-Klick-Bereinigung von Einzelpixeln.
+- **Stift-Menü (Experimentell)**: Sauber getrenntes Hauptmenü für Tablet-Druckdynamik (Größe / Deckkraft), Pinsel-Stabilisator-Regler + Zahleneingabe und Pinsel-Presets.
+
+### 9. Palettenverwaltung, Charakter-Skins & Farbverläufe
+
+- **25+ Integrierte Paletten**: DawnBringer (DB8, DB16, DB32), Windows 95, Game Boy, PICO-8, C64, NES, Endesga 32, Solarized, Sweetie 16 und mehr.
+- **Import & Export**: `.gpl`, `.pal`, `.hex`, Adobe Color Table (`.act`) und `.png`-Farbfelder.
+- **Charakter-Skins (Paletten-Swaps) & Verläufe**: Benannte Skins (Standard, Gold, Schatten usw.) mit sofortiger Atlas-Neufärbung, Auf Palette abbilden mit Dithering und automatische Zweipunkt-Farbverlaufserstellung.
+
+### 10. Intelligentes Atlas-Packing, .aseprite-Austausch & Engine-Export
+
+- **Intelligenter Atlas-Packer**: Leere Ränder beschneiden, Zweierpotenz-Größen (POT), Rand-Extrusion (verhindert Texturbluten), **leere Einzelbilder überspringen** und **identische Bilder nur einmal speichern**, während Tags und Slices exakt neu zugeordnet werden.
+- **Binärer `.aseprite` / `.ase` Import & Export**: Verlustfreier Austausch von Ebenen, Gruppen, verknüpften Cels, Mischmodi, Bilddauern, Tags und Slices (8-Bit indiziert und RGBA).
+- **Engine- & Asset-Exporte**: Godot 4 `SpriteFrames` (`.tres`), Standard-Spritesheet-JSON, animiertes `GIF`, animiertes `APNG`, Windows `.ico` / `.cur` (mit Drehpunkt-Hotspots), PNG-Sequenz `.zip` und **Stapel-Export (.zip)** nach Animations-Tag, Ebene oder 9-Slice-Teilen.
+- **Spritesheet-Slicer & Interaktives 9-Slice**: Bildgrenzen automatisch aus Roh-Sheets erkennen und skalierbare 9-Slice-UI-Boxen mit Ein-Klick-JSON-Export testen.
+
+### 11. Klassische Ergonomie, 35 Themes, 37 Sprachen & Absturz-Wiederherstellung
+
+- **Befehlspalette & Eigene Tastenkürzel**: Jede Aktion über die Befehlspalette suchen, Kürzel mit Konfliktschutz neu belegen und alle Bindungen im gruppierten Tastenkürzel-Modal (<kbd>F1</kbd>) prüfen.
+- **Fokus-Modus & Multi-Tab**: Alle Docks mit <kbd>Tab</kbd> ausblenden, in Tabs an mehreren offenen Projekten arbeiten und über Startbildschirm oder `Datei → Zuletzt geöffnet` auf letzte Dateien zugreifen.
+- **35 Themes & 37 Sprachen**: Studio Dark/Light, System (automatische helle Zeitleiste), CRT-Terminals und Retro-Konsolen-/PC-Themes — alle WCAG-AA-kontrastgeprüft — plus vollständige native UI-Übersetzungen in **37 Sprachen**.
+- **Autosave & Verlauf**: Nicht-blockierende 45-Sekunden-Hintergrund-Autosave mit Absturz-Wiederherstellung, atomarem Begleitdatei-Schreiben und visuellem Verlauf für Rückgängig/Wiederholen.
+
+---
+
+## Steuerung & Tastenkürzel
 
 > [!NOTE]
-> On macOS, use **<kbd>Command (⌘)</kbd>** everywhere **<kbd>Ctrl</kbd>** is indicated below.
+> Verwenden Sie unter macOS überall dort **<kbd>Command (⌘)</kbd>**, wo unten **<kbd>Strg</kbd>** angegeben ist.
 
-| Shortcut | Tool / Action | Description |
-|:---:|:---|:---|
-| <kbd>P</kbd> | Pencil | 1px precision raster drawing |
-| <kbd>E</kbd> | Eraser | Clear pixels back to transparency |
-| <kbd>I</kbd> / <kbd>Alt</kbd> | Eyedropper | Sample color from canvas or sketch |
-| <kbd>G</kbd> | Paint Bucket | Flood fill contiguous color region |
-| <kbd>U</kbd> | Gradient | Linear and radial gradients |
-| <kbd>V</kbd> | Line | Straight lines with angle snapping |
-| <kbd>C</kbd> | Bézier Curve | Smooth 3-point quadratic spline |
-| <kbd>R</kbd> | Rectangle | Outlined or solid rectangular shapes |
-| <kbd>O</kbd> | Ellipse | Outlined or solid circles and ellipses |
-| <kbd>D</kbd> | Dither Brush | Pattern dither drawing |
-| <kbd>H</kbd> | Shading | Step lighter or darker through palette ramps |
-| <kbd>M</kbd> | Rectangular Select | Select region with marching ants |
-| <kbd>L</kbd> | Lasso Select | Freehand polygon selection |
-| <kbd>W</kbd> | Magic Wand | Select color-contiguous pixels |
-| <kbd>Y</kbd> | Pivot & Sockets | Rotation center and socket points |
-| <kbd>X</kbd> | Swap Swatches | Swap Primary and Secondary color swatches |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C / X / V</kbd> | Clipboard | Copy, cut, and paste pixel clusters |
-| <kbd>Space</kbd> | Play / Pause | Toggle animation playback |
-| <kbd>A / D</kbd> | Step Frames | Step to Previous / Next frame |
-| <kbd>Shift+R</kbd> | Replace Color | Interactive color replacement dialog |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd> | Color Adjust | HSV hue shift and contrast adjustment |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd> | Free Rotate | Arbitrary angle rotation via RotSprite |
-| <kbd>Space+Drag</kbd> | Pan Canvas | Smooth infinite panning |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd> | Zoom | Pixel-crisp cursor-centered zoom |
+| Tastenkürzel | Werkzeug / Aktion | Beschreibung |
+|:---|:---|:---|
+| <kbd>B</kbd> | **Bleistift** | 1px Präzisionszeichnen mit optionalem Pixel-Perfect-Modus |
+| <kbd>E</kbd> | **Radiergummi** | Pixel zurück zu Transparenz löschen |
+| <kbd>I</kbd> / <kbd>Alt</kbd> | **Pipette** | Farbe von Leinwandpixeln oder Referenzskizze aufnehmen |
+| <kbd>G</kbd> | **Füllwerkzeug / Farbverlauf** | Zwischen Füllwerkzeug und Dither-Farbverlauf umschalten |
+| <kbd>L</kbd> | **Linie** | Gerade Linien mit Live-Vorschau und Umschalt-Einrasten |
+| <kbd>C</kbd> | **Kurve** | Quadratische 3-Klick-Bézierkurve |
+| <kbd>U</kbd> | **Rechteck** | Geometrisches Rechteck und Quadrat (Umriss/Gefüllt) |
+| <kbd>O</kbd> | **Kreis / Ellipse** | Geometrische Ellipse und Kreis (Umriss/Gefüllt) |
+| <kbd>D</kbd> | **Dither-Pinsel** | Schachbrett-Dithering-Matrixmuster malen |
+| <kbd>S</kbd> | **Schattierung** | Inkrementelles Aufhellen / Abdunkeln entlang der Palette |
+| <kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd> | **Sprühdose / Wischfinger / Streupinsel** | Textur-Spray, Alpha-sicheres Verwischen und Stempel-Streuung |
+| <kbd>M</kbd> | **Rechteckauswahl** | Rechteckige Bereichsauswahl mit Laufameisen |
+| <kbd>Q</kbd> | **Lasso-Auswahl** | Freihand-Polygonauswahl |
+| <kbd>W</kbd> | **Zauberstab** | Zusammenhängende Farbbereiche auswählen |
+| <kbd>P</kbd> | **Drehpunkt** | Sprite-Ursprung und Aktionspunkte platzieren |
+| <kbd>Tab</kbd> / <kbd>Alt</kbd>+<kbd>F</kbd> | **Fokus-Modus / Ansicht spiegeln** | Seitenleisten ausblenden (<kbd>Tab</kbd>) oder Leinwand spiegeln (<kbd>Alt</kbd>+<kbd>F</kbd>) |
+| <kbd>X</kbd> | **Farben tauschen** | Primär- und Sekundärfarbe tauschen |
+| <kbd>[</kbd> / <kbd>]</kbd> | **Pinselgröße** | Pinselgröße verringern / erhöhen (`1..=32`) |
+| <kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> | **Kopieren** | Ausgewählte Pixel in die Zwischenablage kopieren |
+| <kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>X</kbd> | **Ausschneiden** | Ausgewählte Pixel in die Zwischenablage ausschneiden |
+| <kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>V</kbd> | **Einfügen** | Pixel aus Zwischenablage in aktives Bild einfügen |
+| <kbd>Entf</kbd> / <kbd>Rücktaste</kbd> | **Löschen** | Pixel innerhalb der aktiven Auswahl löschen |
+| <kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>A</kbd> | **Alles auswählen** | Alle Pixel im aktiven Bild auswählen |
+| <kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>D</kbd> / <kbd>Esc</kbd> | **Auswahl aufheben** | Aktive Auswahlmaske löschen |
+| <kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Umschalt</kbd> + <kbd>I</kbd> | **Auswahl umkehren** | Aktive Auswahlmaske invertieren |
+| <kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Umschalt</kbd> + <kbd>D</kbd> | **Bild duplizieren** | Aktives Einzelbild in der Zeitleiste duplizieren |
+| <kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd> | **Leinwandgröße** | 9-Grid-Dialog für Leinwandgröße und Anker-Fixierung öffnen |
+| <kbd>Enter</kbd> / <kbd>Strg</kbd>+<kbd>Leertaste</kbd> | **Wiedergabe / Pause** | Animationswiedergabe in der Zeitleiste umschalten |
+| <kbd>Umschalt</kbd> + <kbd>R</kbd> | **Farbe ersetzen** | Dialog „Farbe ersetzen“ mit Live-Vorschau öffnen |
+| <kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd> | **Farbanpassung** | Dialog für HSV Farbton / Sättigung / Kontrast öffnen |
+| <kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Umschalt</kbd> + <kbd>R</kbd> | **Freie Drehung** | Dialog für beliebige Winkeldrehung (RotSprite) öffnen |
+| <kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Z</kbd> | **Rückgängig** | Letzten Leinwandstrich oder Werkzeugaktion rückgängig machen |
+| <kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Y</kbd> / <kbd>Strg</kbd>/<kbd>Command (⌘)</kbd>+<kbd>Umschalt</kbd>+<kbd>Z</kbd> | **Wiederholen** | Zuvor rückgängig gemachte Aktion wiederholen |
+| <kbd>Leertaste</kbd> + Ziehen / MMT | **Leinwand verschieben** | Stufenloses Verschieben über die Leinwand |
+| <kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + Mausrad / <kbd>+</kbd> / <kbd>-</kbd> | **Zoom** | Pixelscharfer Zoom um den Mauszeiger zentriert |
+| <kbd>1</kbd> / <kbd>2</kbd> | **Ansichtsmodus** | Zwischen Einzelbild-Ansicht (<kbd>1</kbd>) und Atlas-Ansicht (<kbd>2</kbd>) wechseln |
+| <kbd>F</kbd> | **Leinwand einpassen** | Aktives Bild automatisch im Arbeitsbereich zentrieren |
+| <kbd>F1</kbd> | **Hilfe** | Tastenkombinationen-Fenster öffnen |
 
 ---
 
-## Getting Started
+## Erste Schritte
 
-### Standalone Binaries
-- **Windows**: Download `OniAnvil-1.4.0-windows-x86_64.zip`, extract, and launch `onianvil.exe`.
-- **Linux**: Download `OniAnvil-1.4.0-linux-x86_64.tar.gz` (portable) or install `onianvil_1.4.0_amd64.deb`.
-- **macOS**: Download `OniAnvil-1.4.0-macos-universal.zip`, extract, and drag `OniAnvil.app` to Applications.
-- **Web**: Run directly in your browser without installing anything: **[Launch WebAssembly App](https://rbm13s.github.io/OniAnvil/app/?lang=de)**.
+### Fertige Binärdateien
+
+Laden Sie vorkompilierte, eigenständige Binärdateien von **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** herunter oder installieren Sie über **[itch.io](https://rbm13s.itch.io/onianvil)**:
+
+- **Windows**: `OniAnvil-1.4.0-windows-x86_64.zip` herunterladen, entpacken und `OniAnvil.exe` starten.
+- **Linux**: `OniAnvil-1.4.0-linux-x86_64.tar.gz` (portabel) herunterladen oder das Debian/Ubuntu-Paket `onianvil_1.4.0_amd64.deb` installieren:
+  ```bash
+  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  ```
+- **macOS**: `OniAnvil-1.4.0-macos-universal.zip` herunterladen, entpacken und `OniAnvil.app` in den Ordner „Programme“ ziehen. Die Universal-Binary läuft nativ auf Apple Silicon (M1/M2/M3/M4) und Intel Macs.
+- **Web**: Direkt ohne Installation im Browser starten: **[WebAssembly-App starten](https://rbm13s.github.io/OniAnvil/app/?lang=de)**.
   > [!WARNING]
-  > The WebAssembly (browser) build has an **Experimental** status. Due to browser sandbox constraints, WebGL/WebGPU differences, and clipboard limitations, you may encounter minor graphical glitches or performance bottlenecks. For production work, native desktop builds are strongly recommended.
+  > Der WebAssembly-Build (Browser) hat den Status **Experimentell**. Aufgrund von Browser-Sandbox-Einschränkungen, WebGL/WebGPU-Unterschieden und Zwischenablage-Limits können im Vergleich zur nativen Desktop-Version kleinere Grafikfehler oder Leistungsengpässe auftreten. Für produktive Arbeit werden native Desktop-Builds dringend empfohlen.
 
 ---
 
-## License & Disclaimer
+### Aus dem Quellcode kompilieren
 
-This project is licensed under the **[MIT License](../LICENSE)**.
+#### Voraussetzungen
+- **Rust-Toolchain**: Rust (1.88+ empfohlen) über [rustup.rs](https://rustup.rs/) installieren:
+  ```bash
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  ```
+- **Linux-Build-Abhängigkeiten** (Debian/Ubuntu):
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y build-essential pkg-config libxcb-render0-dev libxcb-shape0-dev \
+    libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-dev libssl-dev libgtk-3-dev libgl1-mesa-dev
+  ```
 
-### Disclaimer of Warranty & Limitation of Liability
+#### 1. Native Desktop-Version kompilieren & ausführen
+```bash
+# Repository klonen
+git clone https://github.com/rbm13s/OniAnvil.git
+cd OniAnvil
+
+# Testsuite ausführen
+cargo test
+
+# Optimiertes Release-Binary bauen und starten
+cargo run --release
+```
+
+#### 2. WebAssembly-Version kompilieren (über Trunk)
+```bash
+# wasm32-Ziel und Trunk-Builder installieren
+rustup target add wasm32-unknown-unknown
+cargo install --locked trunk
+
+# Lokalen Entwicklungsserver mit Hot-Reload starten
+trunk serve
+
+# Optimierte Release-Dateien nach docs/app/ bauen
+./build_wasm.sh        # Unter Linux/macOS
+./build_wasm.ps1       # Unter Windows PowerShell
+```
+
+---
+
+## Dateiformat & Begleitarchitektur
+
+OniAnvil vermeidet proprietäre Binärformate. Jedes Projekt besteht aus zwei sauberen, versionierbaren Dateien:
+
+```
+my_character/
+├── my_character.png            # Standard-PNG-Spritesheet-Atlas (in jeder Engine zu öffnen)
+└── my_character.onianvil.json  # Begleit-Metadatendatei
+```
+
+Die `.onianvil.json`-Begleitdatei speichert:
+- Leinwandraster-Konfiguration: Einzelbildmaße, Spaltenanzahl, Bildanzahl.
+- Ebenenhierarchien: Spurnamen, Deckkraftstufen, Sichtbarkeits-Flags, Sperrzustände.
+- Animations-Tags: Name, Start-/End-Bildindizes, Wiedergaberichtung (Vorwärts, Rückwärts, Ping-Pong), Bilddauern.
+- Palettendefinitionen: aktive Farbfelder, benannte Skin-Variationen, aktiver Skin-Index.
+- Referenzskizzen-Status: Bildpfad, Skalierung, Versatz, Drehung, Deckkraft, Ebenenmodus.
+- Drehpunkte: benutzerdefinierte Aktionspunkte, Waffenanker und Kollisionszentren.
+
+---
+
+## Mitwirken & Danksagungen
+
+Beiträge, Fehlerberichte und Funktionsvorschläge sind herzlich willkommen!
+1. Repository auf GitHub forken.
+2. Feature-Branch erstellen: `git checkout -b feature/my-new-feature`.
+3. Änderungen committen: `git commit -am 'Add new pixel tool'`.
+4. Branch pushen: `git push origin feature/my-new-feature`.
+5. Pull Request öffnen.
+
+### Danksagungen
+- Starter-Demo-Sprite **"Cat 2D Pixel Art"** erstellt von **xzany** ([itch.io Projektseite](https://xzany.itch.io/cat-2d-pixel-art)).
+- Entwickelt mit der fantastischen GUI-Bibliothek **[egui](https://github.com/emilk/egui)** und dem Grafik-Ökosystem **[wgpu](https://wgpu.rs/)**.
+- UI-Icons bereitgestellt von **[Font Awesome Free](https://fontawesome.com)** von @fontawesome (Icons: CC BY 4.0, Schriftarten: SIL OFL 1.1, Code: MIT-Lizenz).
+- Kuratierte Retro-Paletten umfassen **DB8**, **DB16** und **DB32** von **DawnBringer** (Richard Fhager) ([DawnBringer Palettes](https://github.com/geoffb/dawnbringer-palettes)) sowie die klassische **Windows 95 (256)**-Palette.
+
+---
+
+## Lizenz & Haftungsausschluss
+
+Dieses Projekt steht unter der **[MIT-Lizenz](../LICENSE)**. Sie können OniAnvil frei in kommerziellen und privaten Spielentwicklungs-Pipelines verwenden, modifizieren, verbreiten und integrieren.
+
+### Gewährleistungsausschluss & Haftungsbeschränkung
 > [!IMPORTANT]
-> **OniAnvil** is distributed **free of charge** on an **"AS IS"** and **"AS AVAILABLE"** basis, without warranties or conditions of any kind, either express or implied.
+> **OniAnvil** wird **kostenlos** „**WIE BESEHEN**“ und „**WIE VERFÜGBAR**“ ohne jegliche ausdrückliche oder stillschweigende Gewährleistung oder Bedingung bereitgestellt.
 > 
-> Under no circumstances shall the author(s), copyright holders, or contributors be held liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, loss of data, file corruption, hardware failure, lost profits, or business interruption) arising in any way out of the use of or inability to use this software. You assume all responsibility and risk for using this program.
+> Unter keinen Umständen haften der/die Autor(en), Urheberrechtsinhaber oder Mitwirkenden für direkte, indirekte, zufällige, besondere, exemplarische oder Folgeschäden (einschließlich, aber nicht beschränkt auf Datenverlust, Dateibeschädigung, Hardwareausfall, entgangenen Gewinn oder Betriebsunterbrechung), die sich in irgendeiner Weise aus der Nutzung oder Unmöglichkeit der Nutzung dieser Software ergeben. Sie übernehmen die volle Verantwortung und das volle Risiko für die Nutzung dieses Programms.

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-cn">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OniAnvil — 专为游戏图集打造的像素画与洋葱皮定格动画工作室</title>
-  <meta name="description" content="使用 Rust 编写的高性能跨平台像素艺术工作站。多轨道时间轴、可配置洋葱皮透光、参考草图底图、调色板皮肤切换以及游戏引擎导出。">
+  <title>OniAnvil — 像素精灵与洋葱皮动画工作室</title>
+  <meta name="description" content="使用 Rust 编写的快速、原生像素画编辑器与多层时间轴动画工作室，支持游戏就绪图集实时同步。">
   <link rel="icon" type="image/x-icon" href="assets/icon.ico">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -83,23 +83,24 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="zh-cn.html" class="brand">
-        <img src="assets/icon_256x256.jpg" alt="OniAnvil Logo">
+        <img src="assets/icon_256x256.jpg" alt="OniAnvil 徽标">
         <span>OniAnvil</span>
         <span class="badge-ver">v1.4.0</span>
       </a>
 
       <nav class="main-nav">
-        <a href="#features">功能特性</a>
-        <a href="#tools">工具指南</a>
-        <a href="#showcase">视觉展示</a>
+        <a href="#features">核心特性</a>
+        <a href="#tools">工具参考</a>
+        <a href="#videos">视频演示</a>
+        <a href="#showcase">界面展示</a>
         <a href="#shortcuts">快捷键</a>
-        <a href="#downloads">下载客户端</a>
+        <a href="#downloads">下载</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
       </nav>
 
       <div class="header-actions">
         <div class="lang-selector">
-          <select aria-label="Language" onchange="window.location.href=this.value">
+          <select aria-label="语言" onchange="window.location.href=this.value">
             <option value="index.html">🇬🇧 English</option>
             <option value="ru.html">🇷🇺 Русский</option>
             <option value="uk.html">🇺🇦 Українська</option>
@@ -139,7 +140,7 @@
             <option value="ko.html">🇰🇷 한국어</option>
           </select>
         </div>
-        <a href="app/?lang=zh-cn" class="btn btn-primary btn-sm">Online</a>
+        <a href="app/?lang=zh-cn" class="btn btn-primary btn-sm">在线试用</a>
       </div>
     </div>
   </header>
@@ -149,25 +150,25 @@
     <div class="container">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span>v1.4.0 • Open Source MIT • Native Desktop &amp; WebAssembly</span>
+        <span>v1.4.0 已发布 • MIT 开源 • 原生桌面端 &amp; WebAssembly</span>
       </div>
 
       <h1 class="hero-title">
-        专为游戏图集打造的像素画与洋葱皮定格动画工作室
+        围绕游戏就绪图集构建的<br/>像素精灵与洋葱皮动画工作室
       </h1>
 
       <p class="hero-subtitle">
-        使用 Rust 编写的高性能跨平台像素艺术工作站。多轨道时间轴、可配置洋葱皮透光、参考草图底图、调色板皮肤切换以及游戏引擎导出。
+        基于 Rust 的快速、轻量级像素画与动画工作站。经典界面、多轨图层与 16 种混合模式、洋葱皮与过渡帧插值、参考草图烘焙、程序化特效生成器、35 套主题、37 种语言，以及原生桌面与浏览器版本。
       </p>
 
       <div class="hero-cta">
-        <a href="#downloads" class="btn btn-primary">下载客户端</a>
-        <a href="app/?lang=zh-cn" class="btn btn-secondary">🚀 Launch in Browser (WASM, Experimental)</a>
-        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Star on GitHub</a>
+        <a href="#downloads" class="btn btn-primary">免费下载</a>
+        <a href="app/?lang=zh-cn" class="btn btn-secondary">🚀 在线试用 (WASM, 实验性)</a>
+        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ 在 GitHub 上标星</a>
       </div>
 
       <div class="hero-preview">
-        <img src="screenshots/main.png" alt="OniAnvil Studio Workspace">
+        <img src="screenshots/main.png" alt="OniAnvil 工作室主界面">
       </div>
     </div>
   </section>
@@ -176,104 +177,80 @@
   <section id="features" class="features-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">功能特性</h2>
-        <p class="section-desc">Designed for Indie Game Developers &amp; Pixel Artists</p>
+        <h2 class="section-title">专为独立游戏开发者与像素画师打造</h2>
+        <p class="section-desc">从最初的草图到可直接投入生产的精灵表、动态 GIF 和游戏引擎元数据，一应俱全。</p>
       </div>
 
       <div class="features-grid">
         <div class="card">
           <div class="card-icon">🎬</div>
-          <h3 class="card-title">Multi-Track Studio Timeline</h3>
+          <h3 class="card-title">图层组、16 种混合模式与时间轴</h3>
           <p class="card-body">
-            Independent layer tracks (V1, V2, V3...), layer visibility/locking, merge down, variable frame duration multipliers, linked frames, and loop tags.
+            可折叠图层组、16 种混合模式、剪贴蒙版、逐帧单元格不透明度、链接帧、停留时长倍率，以及正放 / 倒放 / 乒乓播放。
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🧅</div>
-          <h3 class="card-title">Configurable Onion Skinning</h3>
+          <h3 class="card-title">洋葱皮与过渡帧插值（中割）</h3>
           <p class="card-body">
-            Real-time multi-frame ghosting with independent previous and next frame tinting (red/blue), opacity falloff curves, and loop wrap-around support.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗺️</div>
-          <h3 class="card-title">Dual Atlas-Centric Architecture</h3>
-          <p class="card-body">
-            The game sprite atlas texture is the single source of truth. Edit individual frames or switch seamlessly to the global atlas view while keeping tiles synchronized.
+            支持首尾循环的前后帧重影与自定义不透明度衰减，搭配 4 种实验性过渡帧插值模式（像素流、连贯运动、抖动变形、交叉溶解）。
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📐</div>
-          <h3 class="card-title">Sketch &amp; Reference Layer</h3>
+          <h3 class="card-title">参考图层与草图栅格化工具</h3>
           <p class="card-body">
-            Load concept art or reference photos (PNG, JPEG, WebP) as an underlay with free pan, zoom, opacity, and smart color sampling with palette snapping.
+            支持平移/缩放/旋转与 <code>1:1 像素</code> 临摹 PNG/JPEG/WebP 参考图，或使用 7 种采样模式、10 种抖动算法与色度键抠图将概念图/AI 原画烘焙为像素精灵。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">程序化特效与动画生成器</h3>
+          <p class="card-body">
+            支持动作点追踪的无缝火焰 / 特效生成器、斩击弧线、受击闪白、残影、自动待机、色彩循环、地面阴影，以及带实时预览的循环偏移画布。
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✏️</div>
-          <h3 class="card-title">Precision Pixel Art Toolset</h3>
+          <h3 class="card-title">18 个工具、对称与像素滤镜</h3>
           <p class="card-body">
-            Pixel-perfect line mode, custom brush stamping from selection, 3-click quadratic Bézier curves, solid flood-fill lasso, magic wand, and marching ants.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3 class="card-title">Palette Swapping &amp; Skins</h3>
-          <p class="card-body">
-            Create character skin variants (Day/Night, Team colors, Elemental skins) with instant palette swapping. Import and export GPL, PAL, and HEX palette formats.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Live FX &amp; RotSprite</h3>
-          <p class="card-body">
-            Color replacement with canvas/palette eyedropper, HSV adjustments, automatic outline generator, 3x3 convolution filters, and RotSprite free rotation.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">✂️</div>
-          <h3 class="card-title">Sheet Slicer &amp; 9-Grid UI</h3>
-          <p class="card-body">
-            Auto-detect sprite boundaries from raw sheets, configure 9-slice scalable UI margins, and pack textures with power-of-two padding and border extrusion.
+            增量像素完美描边、喷枪/涂抹/散布、自定义选区图章、8 向及对角对称、曲线/色调分离/去斑像素滤镜、RotSprite、Scale2x 以及实验性触控笔菜单。
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Game Engine Ready Export</h3>
+          <h3 class="card-title">图集优先、.aseprite 与引擎导出</h3>
           <p class="card-body">
-            Export scaled PNGs with extruded borders to eliminate texture bleeding, generate animated GIFs, and produce standard sprite sheet JSON metadata.
+            二进制 <code>.aseprite</code> 导入与导出、智能图集去重与跳过空帧、Godot <code>.tres</code>、APNG、GIF、<code>.ico</code>/<code>.cur</code>、批量 <code>.zip</code>、精灵表切片器与交互式九宫格预览。
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">📺</div>
-          <h3 class="card-title">35 Retro &amp; Modern Themes</h3>
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">调色板换肤与角色变体</h3>
           <p class="card-body">
-            Immerse yourself with authentic vintage hardware aesthetics including CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, Commodore 64, and PSX.
+            通过实时图集重映射创建昼夜或元素皮肤变体，支持色阶渐变生成器、25+ 复古调色板以及 GPL/PAL/HEX/ACT/PNG 调色板导入导出。
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 class="card-title">Pivot &amp; Socket Action Points</h3>
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">经典界面、35 套主题与 37 种语言</h3>
           <p class="card-body">
-            Set custom origin rotation pivots and place named game socket points (e.g. muzzle flash, item grip, particle source) per frame with automatic metadata export.
+            熟悉的无干扰布局、<kbd>Tab</kbd> 专注模式、可搜索命令面板、可重绑定快捷键、35 套通过 WCAG AA 校验的主题以及 37 种原生界面翻译。
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 class="card-title">Native Desktop &amp; WebAssembly</h3>
+          <h3 class="card-title">Rust 极速内核、桌面端与浏览器</h3>
           <p class="card-body">
-            Written in Rust for blistering performance on Windows, Linux, and macOS. A zero-install browser build is also available via WebAssembly (experimental status).
+            面向 Windows、Linux 与 macOS Universal 的高性能原生构建（<code>wgpu</code>）、免安装 WebAssembly 浏览器应用、45 秒后台自动保存与崩溃恢复以及可视化历史撤销。
           </p>
         </div>
       </div>
@@ -284,9 +261,9 @@
   <section id="tools" class="tools-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">工具指南</h2>
+        <h2 class="section-title">完整工具参考</h2>
         <p class="section-desc">
-          Comprehensive 15-tool precision pixel art suite with 1-column / 2-column dock layouts and instant swatch swapping (<kbd>X</kbd>).
+          左侧工具栏提供 18 个专为像素画与精灵动画打造的图标优先工具。点击 <kbd>«</kbd> / <kbd>»</kbd> 按钮可在单列与双列布局间切换，或在<strong>配置快捷键</strong>中自定义任意按键。按 <kbd>X</kbd> 即可快速交换前景色与背景色。
         </p>
       </div>
 
@@ -294,10 +271,10 @@
         <table class="tools-table">
           <thead>
             <tr>
-              <th style="width: 220px;">Tool</th>
-              <th style="width: 100px;">Shortcut</th>
-              <th style="width: 200px;">Settings &amp; Options</th>
-              <th>Description &amp; Workflow</th>
+              <th style="width: 220px;">工具</th>
+              <th style="width: 100px;">快捷键</th>
+              <th style="width: 200px;">设置与选项</th>
+              <th>说明与工作流</th>
             </tr>
           </thead>
           <tbody>
@@ -306,17 +283,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-pencil"></i></span>
                   <div>
-                    <div>Pencil</div>
-                    <small style="color: var(--text-muted);">Pencil Tool</small>
+                    <div>铅笔</div>
+                    <small style="color: var(--text-muted);">Pencil</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>P</kbd></td>
+              <td><kbd>B</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Pixel-Perfect</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">像素完美</span>
               </td>
-              <td>The fundamental pixel art instrument. Pixel-Perfect mode algorithmically eliminates staircase corners and double pixels on diagonal strokes.</td>
+              <td>核心像素绘图工具。像素完美模式通过算法自动消除斜线上的锯齿拐角与多余双像素，保持轮廓线条利落清晰。</td>
             </tr>
 
             <tr>
@@ -324,17 +301,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eraser"></i></span>
                   <div>
-                    <div>Eraser</div>
-                    <small style="color: var(--text-muted);">Eraser Tool</small>
+                    <div>橡皮擦</div>
+                    <small style="color: var(--text-muted);">Eraser</small>
                   </div>
                 </div>
               </td>
               <td><kbd>E</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Alpha Clear</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">擦除透明</span>
               </td>
-              <td>Removes pixel data back to transparency on the active layer without altering adjacent locked or unlocked layers.</td>
+              <td>将活动图层上的像素擦除为纯透明，不影响其他图层；支持 1px 像素完美模式与右键颜色替换。</td>
             </tr>
 
             <tr>
@@ -342,17 +319,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eye-dropper"></i></span>
                   <div>
-                    <div>Eyedropper</div>
-                    <small style="color: var(--text-muted);">Pipette</small>
+                    <div>吸管</div>
+                    <small style="color: var(--text-muted);">Eyedropper</small>
                   </div>
                 </div>
               </td>
               <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
               <td>
-                <span class="tag-badge">Canvas / Sketch</span>
-                <span class="tag-badge">Palette Snap</span>
+                <span class="tag-badge">画布 / 草图</span>
+                <span class="tag-badge">吸附调色板</span>
               </td>
-              <td>Samples pixel colors directly from the canvas or reference sketch. Left-click assigns Primary swatch; Right-click sets Secondary swatch.</td>
+              <td>直接从画布或参考草图采样像素颜色。左键设为前景色，右键设为背景色，支持自动吸附到最近的调色板色块。</td>
             </tr>
 
             <tr>
@@ -360,17 +337,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-fill-drip"></i></span>
                   <div>
-                    <div>Paint Bucket</div>
+                    <div>油漆桶</div>
                     <small style="color: var(--text-muted);">Flood Fill</small>
                   </div>
                 </div>
               </td>
               <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">容差 0–255</span>
+                <span class="tag-badge">连续 / 全局</span>
               </td>
-              <td>Flood-fills contiguous color regions or replaces all matching color pixels across the frame with adjustable color tolerance.</td>
+              <td>填充连续的同色区域或替换当前帧中所有匹配颜色的像素。可调容差使带阴影区域的填充更加自然。</td>
             </tr>
 
             <tr>
@@ -378,17 +355,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-brush"></i></span>
                   <div>
-                    <div>Gradient</div>
-                    <small style="color: var(--text-muted);">Linear &amp; Radial</small>
+                    <div>渐变</div>
+                    <small style="color: var(--text-muted);">线性 / 径向 / 角度</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>U</kbd></td>
+              <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Linear / Radial</span>
-                <span class="tag-badge">Dithering</span>
+                <span class="tag-badge">线性 / 径向</span>
+                <span class="tag-badge">抖动</span>
               </td>
-              <td>Interactive two-point gradient interpolation between Primary and Secondary swatches with optional retro Bayer pattern dithering.</td>
+              <td>在前景色与背景色之间进行交互式两点渐变插值，内置丰富预设及可选的 Bayer 图案抖动。</td>
             </tr>
 
             <tr>
@@ -396,17 +373,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-slash"></i></span>
                   <div>
-                    <div>Line</div>
-                    <small style="color: var(--text-muted);">Bresenham Line</small>
+                    <div>直线</div>
+                    <small style="color: var(--text-muted);">Bresenham 直线</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>V</kbd></td>
+              <td><kbd>L</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Shift-Snap</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">Shift 角度锁定</span>
               </td>
-              <td>Draws straight pixel lines using Bresenham algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 0°, 45°, and 90°.</td>
+              <td>使用 Bresenham 算法绘制像素直线，支持实时拖动预览。按住 <kbd>Shift</kbd> 可锁定为 0°、45° 或 90°。</td>
             </tr>
 
             <tr>
@@ -414,17 +391,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-bezier-curve"></i></span>
                   <div>
-                    <div>Bézier Curve</div>
-                    <small style="color: var(--text-muted);">Quadratic Spline</small>
+                    <div>曲线</div>
+                    <small style="color: var(--text-muted);">二次贝塞尔</small>
                   </div>
                 </div>
               </td>
               <td><kbd>C</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">3-Point Spline</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">三点曲线</span>
               </td>
-              <td>Three-point quadratic Bézier curve: click to establish start point, drag to end point, and drag middle control node for silky organic curves.</td>
+              <td>三点二次贝塞尔曲线：点击确定起点与终点，再拖动中间控制点即可生成平滑自然的像素曲线。</td>
             </tr>
 
             <tr>
@@ -432,17 +409,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-square"></i></span>
                   <div>
-                    <div>Rectangle</div>
-                    <small style="color: var(--text-muted);">Geometric Box</small>
+                    <div>矩形</div>
+                    <small style="color: var(--text-muted);">几何矩形</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>R</kbd></td>
+              <td><kbd>U</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Square</span>
+                <span class="tag-badge">描边 / 实心</span>
+                <span class="tag-badge">Shift 正方形</span>
               </td>
-              <td>Rasterizes boxes and rectangles. Toggle stroke outline, solid color fill, or filled with border. Holding <kbd>Shift</kbd> constrains to a square.</td>
+              <td>绘制描边或实心矩形。按住 <kbd>Shift</kbd> 约束为 1:1 正方形。</td>
             </tr>
 
             <tr>
@@ -450,17 +427,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle"></i></span>
                   <div>
-                    <div>Ellipse</div>
-                    <small style="color: var(--text-muted);">Midpoint Circle</small>
+                    <div>椭圆</div>
+                    <small style="color: var(--text-muted);">中点圆算法</small>
                   </div>
                 </div>
               </td>
               <td><kbd>O</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Circle</span>
+                <span class="tag-badge">描边 / 实心</span>
+                <span class="tag-badge">Shift 正圆</span>
               </td>
-              <td>Midpoint ellipse and circle rasterizer. Toggle outline or solid fill modes. Holding <kbd>Shift</kbd> forces an equidistant circle.</td>
+              <td>中点椭圆与圆形光栅化工具。可切换描边或实心模式，按住 <kbd>Shift</kbd> 绘制正圆。</td>
             </tr>
 
             <tr>
@@ -468,17 +445,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-chess-board"></i></span>
                   <div>
-                    <div>Dither Brush</div>
-                    <small style="color: var(--text-muted);">Pattern Shader</small>
+                    <div>抖动笔刷</div>
+                    <small style="color: var(--text-muted);">图案抖动</small>
                   </div>
                 </div>
               </td>
               <td><kbd>D</kbd></td>
               <td>
-                <span class="tag-badge">Bayer 2×2 / 4×4 / 8×8</span>
-                <span class="tag-badge">Checker / Diagonal</span>
+                <span class="tag-badge">Bayer / 棋盘格</span>
+                <span class="tag-badge">斜线 / 25%</span>
               </td>
-              <td>Authentic retro hardware shading alternating primary and secondary pixels according to classic Bayer and custom matrices.</td>
+              <td>经典复古硬件质感着色。在有限调色板下自动交替绘制前景色与背景色像素，形成纹理过渡。</td>
             </tr>
 
             <tr>
@@ -486,17 +463,71 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle-half-stroke"></i></span>
                   <div>
-                    <div>Shading</div>
-                    <small style="color: var(--text-muted);">Ramp Stepper</small>
+                    <div>明暗着色</div>
+                    <small style="color: var(--text-muted);">色阶步进</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>H</kbd></td>
+              <td><kbd>S</kbd></td>
               <td>
-                <span class="tag-badge">Lighten / Darken</span>
-                <span class="tag-badge">Palette Ramps</span>
+                <span class="tag-badge">提亮 / 变暗</span>
+                <span class="tag-badge">调色板色阶</span>
               </td>
-              <td>Steps pixel colors up or down within color ramps defined in the current palette. Ideal for non-destructive highlights and shadows.</td>
+              <td>沿当前调色板定义的色阶向上或向下步进像素颜色，非常适合无损绘制高光与阴影。</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-spray-can"></i></span>
+                  <div>
+                    <div>喷枪</div>
+                    <small style="color: var(--text-muted);">像素喷洒</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>Y</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">平铺环绕</span>
+              </td>
+              <td>可调半径与密度的随机像素喷洒工具，在平铺预览模式下支持无缝跨越边界环绕绘制。</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-hand-pointer"></i></span>
+                  <div>
+                    <div>涂抹</div>
+                    <small style="color: var(--text-muted);">Alpha 安全涂抹</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>K</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">预乘 Alpha</span>
+              </td>
+              <td>采用预乘 Alpha 安全算法的像素涂抹工具，柔和混合颜色且不会产生暗边黑晕。</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-wand-sparkles"></i></span>
+                  <div>
+                    <div>散布</div>
+                    <small style="color: var(--text-muted);">图章散布</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>J</kbd></td>
+              <td>
+                <span class="tag-badge">自定义图章</span>
+                <span class="tag-badge">随机旋转</span>
+              </td>
+              <td>沿笔触随机散布画笔斑点或从选区捕获的自定义图章，支持位置抖动与旋转变化。</td>
             </tr>
 
             <tr>
@@ -504,17 +535,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-vector-square"></i></span>
                   <div>
-                    <div>Rect Select</div>
-                    <small style="color: var(--text-muted);">Marquee Selection</small>
+                    <div>矩形选择</div>
+                    <small style="color: var(--text-muted);">框选工具</small>
                   </div>
                 </div>
               </td>
               <td><kbd>M</kbd></td>
               <td>
-                <span class="tag-badge">Marching Ants</span>
-                <span class="tag-badge">Clipboard</span>
+                <span class="tag-badge">蚂蚁线</span>
+                <span class="tag-badge">剪贴板 / 移动</span>
               </td>
-              <td>Defines rectangular pixel bounding boxes with animated marching ants boundary. Supports clipboard copy, cut, paste, and move.</td>
+              <td>定义带动态蚂蚁线边框的矩形选区，支持剪贴板复制（<kbd>Ctrl/Cmd+C</kbd>）、剪切（<kbd>Ctrl/Cmd+X</kbd>）、粘贴（<kbd>Ctrl/Cmd+V</kbd>）与拖动移动。</td>
             </tr>
 
             <tr>
@@ -522,17 +553,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-draw-polygon"></i></span>
                   <div>
-                    <div>Lasso Select</div>
-                    <small style="color: var(--text-muted);">Polygonal Lasso</small>
+                    <div>套索选择</div>
+                    <small style="color: var(--text-muted);">多边形套索</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>L</kbd></td>
+              <td><kbd>Q</kbd></td>
               <td>
-                <span class="tag-badge">Freehand Polygon</span>
-                <span class="tag-badge">Auto-Close</span>
+                <span class="tag-badge">手绘多边形</span>
+                <span class="tag-badge">自动闭合</span>
               </td>
-              <td>Freeform polygonal selection tool. Draw organic boundaries around complex shapes, characters, and props for isolated manipulation.</td>
+              <td>自由手绘多边形选区工具，围绕复杂形状、角色和道具绘制有机轮廓以进行局部编辑。</td>
             </tr>
 
             <tr>
@@ -540,17 +571,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                   <div>
-                    <div>Magic Wand</div>
-                    <small style="color: var(--text-muted);">Color Selector</small>
+                    <div>魔棒工具</div>
+                    <small style="color: var(--text-muted);">颜色选区</small>
                   </div>
                 </div>
               </td>
               <td><kbd>W</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">容差 0–255</span>
+                <span class="tag-badge">连续 / 全局</span>
               </td>
-              <td>Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color within an adjustable RGB tolerance.</td>
+              <td>在可调 RGB 容差范围内选择与点击像素颜色相匹配的连续或全局像素簇。</td>
             </tr>
 
             <tr>
@@ -558,138 +589,141 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-crosshairs"></i></span>
                   <div>
-                    <div>Pivot &amp; Sockets</div>
+                    <div>轴心与动作点</div>
                     <small style="color: var(--text-muted);">Action Points</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>Y</kbd></td>
+              <td><kbd>P</kbd></td>
               <td>
-                <span class="tag-badge">Rotation Pivot</span>
-                <span class="tag-badge">Named Sockets</span>
+                <span class="tag-badge">旋转轴心</span>
+                <span class="tag-badge">命名挂点</span>
               </td>
-              <td>Defines frame rotation pivot center and assigns custom named socket points (e.g. <code>muzzle</code>, <code>grip</code>, <code>sparks</code>, <code>mount</code>).</td>
+              <td>设置帧旋转中心原点并分配自定义命名游戏动作点（如 <code>muzzle</code>、<code>grip</code>、<code>sparks</code>、<code>mount</code>），实时同步至图集元数据。</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
+
   <!-- Video Demos Section -->
   <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
+        <h2 class="section-title">视频演示</h2>
+        <p class="section-desc">简短直观的功能演示，展示 OniAnvil 的工具、洋葱皮、草图烘焙与程序化生成器实战效果。</p>
       </div>
+
       <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', '工作流与洋葱皮')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_workflow.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>工作流与洋葱皮</strong> — 使用像素完美、洋葱皮、实时预览与专注模式进行绘制。</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', '草图烘焙为精灵像素')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>草图烘焙为精灵像素</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', '草图烘焙为像素画')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>草图烘焙为像素画</strong> — 结合采样算法、抖动与色度键抠图将参考底图栅格化。</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', '插入过渡帧 (中割) (Experimental)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>插入过渡帧 (中割) (Experimental)</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', '过渡帧插值')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>过渡帧插值</strong> — 在两个关键帧姿态之间自动生成中间过渡帧。</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', '火焰 / 特效生成器')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>火焰 / 特效生成器</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>火焰 / 特效生成器</strong> — 支持动作点追踪的无缝循环火焰与烟雾。</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', '斩击弧线生成器')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>斩击弧线生成器</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>斩击弧线生成器</strong> — 直接在图集中生成近战武器挥砍弧线动画。</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', '程序化动画生成器')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>程序化动画生成器</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', '程序化动画')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>程序化动画</strong> — 受击闪白、残影、自动待机、色彩循环与地面阴影。</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 平铺')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 平铺</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 平铺绘制与对称')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>3×3 平铺绘制与对称</strong> — 跨越图块边界的无缝环绕绘制。</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', '曲线')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>曲线</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', '二次贝塞尔曲线')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_curve.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>二次贝塞尔曲线</strong> — 带实时曲率控制的三点像素完美曲线绘制。</div>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- Showcase Section -->
-  <!-- Video Demos Section -->
-  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
-      </div>
-      <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', '草图烘焙为精灵像素')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>草图烘焙为精灵像素</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', '插入过渡帧 (中割) (Experimental)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>插入过渡帧 (中割) (Experimental)</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', '火焰 / 特效生成器')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>火焰 / 特效生成器</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', '斩击弧线生成器')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>斩击弧线生成器</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', '程序化动画生成器')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>程序化动画生成器</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 平铺')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 平铺</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', '曲线')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>曲线</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="showcase" class="showcase-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">视觉展示</h2>
-        <p class="section-desc">A deep dive into the user interface and key creative modules.</p>
+        <h2 class="section-title">界面与功能展示</h2>
+        <p class="section-desc">深入了解 OniAnvil 的用户界面与核心创作模块。</p>
       </div>
 
       <!-- Tab 0: Workspace -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">1. 主工作区</h3>
+        <h3 class="showcase-block-title">1. 工作区</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/main.png" alt="OniAnvil Main Workspace">
-          <div class="caption">OniAnvil main workspace featuring multi-track studio timeline, viewport canvas with pixel grid, and dock panels.</div>
+          <img src="screenshots/main.png" alt="OniAnvil 主工作区深色主题">
+          <div class="caption">OniAnvil 主工作室工作区（深色主题），包含多轨时间轴、带像素网格的视口画布与侧边停靠面板。</div>
+        </div>
+        <div class="screenshot-showcase" style="margin-top: 24px;">
+          <img src="screenshots/main_light.png" alt="OniAnvil 主工作区浅色主题">
+          <div class="caption">OniAnvil 主工作室工作区（浅色主题）。</div>
         </div>
       </div>
 
       <!-- Tab 1: Tools & Toolbar -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">2. 工具与栏目</h3>
+        <h3 class="showcase-block-title">2. 工具与上下文工具栏</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/tools.png" alt="Expanded 2-column tools panel">
-            <div class="caption">Expanded 2-column tools dock with icons, tool labels, and hotkeys.</div>
+            <img src="screenshots/tools.png" alt="双列工具面板">
+            <div class="caption">图标优先的双列工具停靠栏（18 个工具，带悬停提示与快捷键）。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/toolbar.png" alt="Horizontal context toolbar">
-            <div class="caption">Top toolbar with tool options, brush size, pixel-perfect toggle, and view modes.</div>
+            <img src="screenshots/toolbar.png" alt="水平上下文工具栏">
+            <div class="caption">简洁的顶部上下文工具栏，提供画笔尺寸、像素完美、锁定 Alpha、对称与视图模式切换。</div>
           </div>
         </div>
       </div>
@@ -698,179 +732,244 @@
       <div class="showcase-block">
         <h3 class="showcase-block-title">3. 时间轴与图层</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/timeline.png" alt="Studio Multi-Track Timeline">
-          <div class="caption">Studio multi-track timeline with independent layer tracks (V1, V2...), frame duration multipliers, visibility/lock toggles, and playback transport.</div>
+          <img src="screenshots/timeline.png" alt="工作室多轨时间轴">
+          <div class="caption">工作室多轨时间轴，支持图层组、16 种混合模式、剪贴蒙版、单元格不透明度、停留倍率、链接帧与播放控制。</div>
         </div>
       </div>
 
       <!-- Tab 3: Live Preview -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">4. 实时动画预览</h3>
+        <h3 class="showcase-block-title">4. 实时预览</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/live_preview.png" alt="Floating Live Animation Preview">
-            <div class="caption">Floating live playback preview window with real-time FPS counter and zoom controls.</div>
+            <img src="screenshots/live_preview.png" alt="实时动画预览面板">
+            <div class="caption">支持标签过滤、FPS 帧率调节与缩放控制的实时播放预览面板。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/live_preview_scroll_test.png" alt="Large Sprite Test in Preview">
-            <div class="caption">Preview window supporting smooth scrolling and zooming for large multi-frame animation sequences.</div>
+            <img src="screenshots/live_preview_scroll_test.png" alt="大尺寸精灵滚动预览测试">
+            <div class="caption">支持大尺寸多帧动画序列平滑滚动与缩放的预览窗口。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fullscreen_preview.png" alt="全屏精灵预览">
+            <div class="caption">用于无干扰检查剪影与动画节奏的全屏精灵预览弹窗。</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 4: Palette & Swaps -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">5. 调色板与色彩置换</h3>
+        <h3 class="showcase-block-title">5. 调色板与换肤</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/palette_and_swaps.png" alt="Palette Editor and Color Swaps">
-            <div class="caption">Palette editor dock with HSV/RGB sliders, color swaps, and GPL/HEX import/export.</div>
+            <img src="screenshots/palette_and_swaps.png" alt="调色板编辑器与换色">
+            <div class="caption">调色板编辑器面板，提供 HSV/RGB 滑块、皮肤变体以及 GPL/HEX 导入导出。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/remap_to_palette.png" alt="Palette Remapping Dialog">
-            <div class="caption">Global palette remapping dialog for snapping arbitrary sprite colors to index-constrained palettes.</div>
+            <img src="screenshots/remap_to_palette.png" alt="调色板重映射弹窗">
+            <div class="caption">全局调色板重映射弹窗，可将任意精灵颜色吸附到受限索引调色板。</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 5: Pivot & Action Points -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">6. 旋转原点与动作槽</h3>
+        <h3 class="showcase-block-title">6. 轴心点与动作点</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/pivot_and_action_points.png" alt="Pivot and Socket Action Points">
-          <div class="caption">Interactive rotation pivot point and named socket attachment points (muzzle, hand, mount) with coordinates export.</div>
+          <img src="screenshots/pivot_and_action_points.png" alt="轴心点与动作点挂点">
+          <div class="caption">交互式旋转轴心点与命名挂点（枪口、手部、坐骑），支持坐标导出。</div>
         </div>
       </div>
 
       <!-- Tab 6: Sketch & Onion Skin -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">7. 草图底图与洋葱皮</h3>
+        <h3 class="showcase-block-title">7. 参考草图与洋葱皮</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/sketch_and_onion_skin.png" alt="Sketch Underlay and Onion Skinning">
-          <div class="caption">Reference sketch tracing underlay with opacity slider, along with multi-frame onion skin ghosting.</div>
+          <img src="screenshots/sketch_and_onion_skin.png" alt="参考草图垫底与洋葱皮">
+          <div class="caption">带不透明度滑块的参考草图临摹垫底层，结合多帧洋葱皮重影。</div>
+        </div>
+        <div class="screenshot-gallery" style="margin-top: 24px;">
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="草图烘焙为像素画弹窗">
+            <div class="caption">“将参考草图烘焙为像素画”弹窗，支持 7 种采样模式与目标调色板吸附。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="草图烘焙实时预览">
+            <div class="caption">带 10 种高级图案抖动的实时烘焙预览。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="精准采样模式">
+            <div class="caption">7 种采样模式：主色、中位数、对比度优先、最大色度、高斯等。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 种抖动算法">
+            <div class="caption">10 种抖动模式：Bayer 2×2/4×4/8×8、Floyd-Steinberg、Atkinson、Burkes、Sierra Lite、Stucki、蓝噪声与扫描线。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="背景抠除与色彩微调">
+            <div class="caption">色度键背景抠除（泛洪或全局模式，支持像素化结果或原图采样）与色彩微调。</div>
+          </div>
         </div>
       </div>
 
       <!-- Tab 7: Slicer & 9-Slice UI -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">8. 切片器与九宫格UI</h3>
+        <h3 class="showcase-block-title">8. 切片器与九宫格 UI</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/slicer.png" alt="Sheet Slicer Tool">
-            <div class="caption">Automatic sprite boundary detection and interactive sheet slicer.</div>
+            <img src="screenshots/slicer.png" alt="精灵表切片工具">
+            <div class="caption">自动精灵边界检测与交互式精灵表切片器。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/3x3.png" alt="9-Slice Scalable UI Margin Editor">
-            <div class="caption">9-slice scalable UI margin editor for buttons, dialog boxes, and HUD components.</div>
+            <img src="screenshots/3x3.png" alt="九宫格可缩放 UI 边距编辑器">
+            <div class="caption">用于按钮、对话框与 HUD 组件的九宫格可缩放 UI 边距编辑器。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/nine_slice_preview.png" alt="交互式九宫格预览">
+            <div class="caption">带实时缩放手柄与一键 JSON 导出的交互式九宫格预览。</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 8: Live FX & Filters -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">9. 动态滤镜与卷积矩阵</h3>
+        <h3 class="showcase-block-title">9. 实时特效与滤镜</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/outline_generator.png" alt="Pixel Outline Generator Modal">
-            <div class="caption">Automatic pixel outline generator modal with customizable thickness and diagonal connection modes.</div>
+            <img src="screenshots/pixel_filters.png" alt="像素滤镜">
+            <div class="caption">像素滤镜：曲线（RGB/R/G/B）、色调分离、去饱和与去斑，支持实时预览。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/replace_color.png" alt="Interactive Color Replacement Modal">
-            <div class="caption">Interactive color replacement modal with canvas dropper and live preview.</div>
+            <img src="screenshots/fire_generator.png" alt="火焰 / 特效生成器">
+            <div class="caption">带预设、抖动、风力与动作点追踪的无缝火焰 / 特效生成器。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/hue_saturation_contrast.png" alt="HSV and Contrast Adjustment Dialog">
-            <div class="caption">Hue shift, saturation, and contrast adjustment dialog.</div>
+            <img src="screenshots/proc_anim.png" alt="程序化动画生成器">
+            <div class="caption">程序化动画生成器：受击闪白、残影、自动待机、色彩循环与地面阴影。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/matrix_filter.png" alt="3x3 Convolution Matrix Filter Modal">
-            <div class="caption">3x3 convolution matrix filter modal featuring sharpen, blur, emboss, and edge detection presets.</div>
+            <img src="screenshots/slash_arc.png" alt="斩击弧线生成器">
+            <div class="caption">直接烘焙到图集中的利落近战武器挥砍轨迹斩击弧线生成器。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/offset_wrap.png" alt="循环偏移画布">
+            <div class="caption">用于制作无缝平铺纹理的带实时预览循环偏移画布。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/outline_generator.png" alt="像素轮廓描边生成器">
+            <div class="caption">支持自定义粗细与对角连接模式的自动像素轮廓描边生成器弹窗。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/replace_color.png" alt="交互式颜色替换弹窗">
+            <div class="caption">带画布吸管与实时预览的交互式颜色替换弹窗。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/hue_saturation_contrast.png" alt="HSV 与对比度调整弹窗">
+            <div class="caption">色相偏移、饱和度与对比度调整弹窗。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/matrix_filter.png" alt="3x3 卷积矩阵滤镜弹窗">
+            <div class="caption">内置锐化、模糊、浮雕与边缘检测预设的 3x3 卷积矩阵滤镜弹窗。</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 9: 35 Retro Themes -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">10. 35套复古主题</h3>
+        <h3 class="showcase-block-title">10. 35 套复古主题</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/themes.png" alt="Theme Selection Menu">
-            <div class="caption">Theme selection menu featuring 35 retro gaming and modern studio themes.</div>
+            <img src="screenshots/themes.png" alt="主题选择菜单">
+            <div class="caption">包含 35 套复古游戏主机与现代工作室主题的选择菜单。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/crt_orange_theme.png" alt="Retro CRT Amber Phosphor Theme">
-            <div class="caption">Retro CRT Amber/Orange phosphor terminal theme.</div>
+            <img src="screenshots/crt_orange_theme.png" alt="复古 CRT 琥珀荧光主题">
+            <div class="caption">复古 CRT 琥珀/橙色荧光终端主题。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Aesthetic Theme">
-            <div class="caption">Classic 90s PlayStation (PSX) console aesthetic theme.</div>
+            <img src="screenshots/psx_theme.png" alt="PlayStation 复古美学主题">
+            <div class="caption">经典 90 年代 PlayStation (PSX) 主机美学主题。</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 10: Viewports & Backgrounds -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">11. 像素网格与棋盘背景</h3>
+        <h3 class="showcase-block-title">11. 视口与背景</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Dark Checkerboard with Grid">
-            <div class="caption">High-contrast pixel grid over dark checkerboard pattern.</div>
+            <img src="screenshots/grid_and_dark_checkerboard.png" alt="带像素网格的深色棋盘格">
+            <div class="caption">深色棋盘格背景上的高对比度像素网格。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/no_grid_light_checkerboard.png" alt="Light Checkerboard without Grid">
-            <div class="caption">Clean borderless canvas over light checkerboard pattern.</div>
+            <img src="screenshots/no_grid_light_checkerboard.png" alt="无网格浅色棋盘格">
+            <div class="caption">浅色棋盘格背景上的无边框清爽画布。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/custom_solid_background.png" alt="Custom Solid Background Color">
-            <div class="caption">Custom solid color background for testing in-game sprite contrast.</div>
+            <img src="screenshots/custom_solid_background.png" alt="自定义纯色背景">
+            <div class="caption">用于测试游戏内精灵对比度的自定义纯色背景。</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 11: Menus & Dialogs -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">12. 顶部菜单与新建项目</h3>
+        <h3 class="showcase-block-title">12. 菜单与弹窗</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/file_menu.png" alt="File Menu">
-            <div class="caption">File menu: project management, format imports, and game engine exports.</div>
+            <img src="screenshots/file_menu.png" alt="文件菜单">
+            <div class="caption">文件菜单：项目管理、多格式导入与游戏引擎导出。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/edit_menu.png" alt="Edit Menu">
-            <div class="caption">Edit menu: clipboard operations, undo/redo history, and color transforms.</div>
+            <img src="screenshots/edit_menu.png" alt="编辑菜单">
+            <div class="caption">编辑菜单：剪贴板、撤销历史、画布尺寸、重构网格与自动裁剪。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/select_menu.png" alt="Selection Menu">
-            <div class="caption">Selection menu: invert, clear, shrink, and expand selections.</div>
+            <img src="screenshots/select_menu.png" alt="选择菜单">
+            <div class="caption">选择菜单：反选、取消选择、收缩与扩展选区。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/view_menu.png" alt="View Menu">
-            <div class="caption">View menu: rulers, guides, checkerboards, and zoom presets.</div>
-          </div>
-          <div class="gallery-item"><img src="screenshots/filters_menu.png" alt="滤镜"><div class="caption">滤镜</div></div>
-          <div class="gallery-item"><img src="screenshots/pen_menu.png" alt="触控笔"><div class="caption">触控笔</div></div>
-          <div class="gallery-item"><img src="screenshots/generate_menu.png" alt="生成"><div class="caption">生成</div></div>
-          <div class="gallery-item"><img src="screenshots/command_palette.png" alt="命令面板"><div class="caption">命令面板</div></div>
-          <div class="gallery-item"><img src="screenshots/configure_hotkeys.png" alt="配置快捷键"><div class="caption">配置快捷键</div></div>
-          <div class="gallery-item">
-            <img src="screenshots/new_project.png" alt="New Project Modal">
-            <div class="caption">New project modal with standard retro and modern canvas size presets.</div>
+            <img src="screenshots/filters_menu.png" alt="滤镜菜单">
+            <div class="caption">滤镜菜单：像素滤镜、卷积矩阵、描边、替换颜色与清理孤立像素。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/new_project_palettes.png" alt="Built-in Palettes in New Project">
-            <div class="caption">Built-in retro palettes in project creation (PICO-8, Game Boy, NES, Commodore 64).</div>
+            <img src="screenshots/pen_menu.png" alt="触控笔菜单（实验性）">
+            <div class="caption">触控笔菜单（实验性）：数位板压感动态、画笔防抖与画笔预设。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/canvas_size.png" alt="9-Grid Canvas Resize Modal">
-            <div class="caption">9-Grid canvas resize dialog with directional anchor pinning (Ctrl+Alt+C).</div>
+            <img src="screenshots/generate_menu.png" alt="生成菜单">
+            <div class="caption">生成菜单：火焰/特效、程序化动画、斩击弧线、过渡帧与循环偏移。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Animation Inbetweening Modal">
-            <div class="caption">Experimental frame inbetweening modal with 4 motion algorithms and live preview.</div>
+            <img src="screenshots/view_menu.png" alt="视图菜单">
+            <div class="caption">视图菜单：标尺、参考线、平铺预览、专注模式、全屏预览与主题。</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/help.png" alt="Help and Hotkeys Reference Window">
-            <div class="caption">Interactive Help dialog with full keyboard shortcuts and documentation.</div>
+            <img src="screenshots/command_palette.png" alt="命令面板">
+            <div class="caption">可搜索命令面板，快速直达任意操作或快捷键。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/configure_hotkeys.png" alt="配置快捷键">
+            <div class="caption">带自动冲突检测与解决的快捷键配置弹窗。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project.png" alt="新建项目弹窗">
+            <div class="caption">内置标准复古与现代画布尺寸预设的新建项目弹窗。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project_palettes.png" alt="新建项目内置调色板">
+            <div class="caption">新建项目内置复古调色板（PICO-8、Game Boy、NES、Commodore 64）。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/canvas_size.png" alt="九宫格画布尺寸调整弹窗">
+            <div class="caption">带方向锚点锁定的九宫格画布尺寸调整弹窗（Ctrl+Alt+C）。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="动画过渡帧生成弹窗">
+            <div class="caption">支持 4 种运动算法与实时预览的实验性过渡帧生成弹窗。</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/help.png" alt="帮助与快捷键参考窗口">
+            <div class="caption">包含完整快捷键分组与文档的交互式帮助窗口。</div>
           </div>
         </div>
       </div>
@@ -882,143 +981,138 @@
   <section id="shortcuts" class="shortcuts-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">快捷键</h2>
-        <p class="section-desc">Optimized for rapid one-handed muscle memory (use <kbd>Command (⌘)</kbd> on macOS in place of <kbd>Ctrl</kbd>).</p>
+        <h2 class="section-title">键盘快捷键参考</h2>
+        <p class="section-desc">针对单手高效肌肉记忆优化（在 macOS 上请使用 <kbd>Command (⌘)</kbd> 替代 <kbd>Ctrl</kbd>）。</p>
       </div>
 
       <table class="shortcuts-table">
         <thead>
           <tr>
-            <th>Shortcut</th>
-            <th>Tool / Action</th>
-            <th>Description</th>
+            <th>快捷键</th>
+            <th>工具 / 操作</th>
+            <th>说明</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><kbd>P</kbd></td>
-            <td>Pencil</td>
-            <td>1px precision drawing with optional Pixel-Perfect mode</td>
+            <td><kbd>B</kbd></td>
+            <td>铅笔</td>
+            <td>1px 精准绘制，支持像素完美模式</td>
           </tr>
           <tr>
             <td><kbd>E</kbd></td>
-            <td>Eraser</td>
-            <td>Clear pixels back to transparency on active layer</td>
+            <td>橡皮擦</td>
+            <td>将活动图层上的像素擦除为透明</td>
           </tr>
           <tr>
             <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
-            <td>Eyedropper</td>
-            <td>Sample color from active canvas or reference sketch</td>
+            <td>吸管</td>
+            <td>从当前画布或参考草图采样颜色</td>
           </tr>
           <tr>
             <td><kbd>G</kbd></td>
-            <td>Paint Bucket</td>
-            <td>Flood fill contiguous or global color region with tolerance</td>
-          </tr>
-          <tr>
-            <td><kbd>U</kbd></td>
-            <td>Gradient</td>
-            <td>Linear and radial gradients with dithering support</td>
-          </tr>
-          <tr>
-            <td><kbd>V</kbd></td>
-            <td>Line</td>
-            <td>Straight lines with <kbd>Shift</kbd> angle constraint</td>
-          </tr>
-          <tr>
-            <td><kbd>C</kbd></td>
-            <td>Bézier Curve</td>
-            <td>Smooth 3-point quadratic spline curve</td>
-          </tr>
-          <tr>
-            <td><kbd>R</kbd></td>
-            <td>Rectangle</td>
-            <td>Outlined or solid rectangular shapes (<kbd>Shift</kbd> for square)</td>
-          </tr>
-          <tr>
-            <td><kbd>O</kbd></td>
-            <td>Ellipse</td>
-            <td>Outlined or solid ellipses (<kbd>Shift</kbd> for perfect circle)</td>
-          </tr>
-          <tr>
-            <td><kbd>D</kbd></td>
-            <td>Dither Brush</td>
-            <td>Pattern dither drawing with Bayer and checker matrices</td>
-          </tr>
-          <tr>
-            <td><kbd>H</kbd></td>
-            <td>Shading</td>
-            <td>Step lighter or darker through palette color ramps</td>
-          </tr>
-          <tr>
-            <td><kbd>M</kbd></td>
-            <td>Rectangular Select</td>
-            <td>Select rectangular region with marching ants boundary</td>
+            <td>油漆桶 / 渐变</td>
+            <td>在油漆桶填充与抖动渐变之间切换</td>
           </tr>
           <tr>
             <td><kbd>L</kbd></td>
-            <td>Lasso Select</td>
-            <td>Freehand polygonal selection with auto-closing loop</td>
+            <td>直线</td>
+            <td>带 <kbd>Shift</kbd> 角度约束的直线绘制</td>
+          </tr>
+          <tr>
+            <td><kbd>C</kbd></td>
+            <td>曲线</td>
+            <td>平滑的三点二次贝塞尔样条曲线</td>
+          </tr>
+          <tr>
+            <td><kbd>U</kbd></td>
+            <td>矩形</td>
+            <td>描边或实心矩形（按住 <kbd>Shift</kbd> 绘制正方形）</td>
+          </tr>
+          <tr>
+            <td><kbd>O</kbd></td>
+            <td>椭圆</td>
+            <td>描边或实心椭圆（按住 <kbd>Shift</kbd> 绘制正圆）</td>
+          </tr>
+          <tr>
+            <td><kbd>D</kbd></td>
+            <td>抖动笔刷</td>
+            <td>使用 Bayer 与棋盘格矩阵进行图案抖动绘制</td>
+          </tr>
+          <tr>
+            <td><kbd>S</kbd></td>
+            <td>明暗着色</td>
+            <td>沿调色板色阶逐步提亮或变暗</td>
+          </tr>
+          <tr>
+            <td><kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd></td>
+            <td>喷枪 / 涂抹 / 散布</td>
+            <td>纹理喷洒、预乘涂抹与自定义图章散布</td>
+          </tr>
+          <tr>
+            <td><kbd>M</kbd></td>
+            <td>矩形选择</td>
+            <td>带蚂蚁线边界的矩形区域选择</td>
+          </tr>
+          <tr>
+            <td><kbd>Q</kbd></td>
+            <td>套索选择</td>
+            <td>自动闭合回路的手绘多边形选区</td>
           </tr>
           <tr>
             <td><kbd>W</kbd></td>
-            <td>Magic Wand</td>
-            <td>Select color-contiguous pixel regions within tolerance</td>
+            <td>魔棒工具</td>
+            <td>在容差范围内选择连续同色像素区域</td>
           </tr>
           <tr>
-            <td><kbd>Y</kbd></td>
-            <td>Pivot &amp; Sockets</td>
-            <td>Place rotation pivot point and named attachment sockets</td>
+            <td><kbd>P</kbd></td>
+            <td>轴心与动作点</td>
+            <td>放置旋转中心轴心点与命名挂点</td>
           </tr>
           <tr>
             <td><kbd>X</kbd></td>
-            <td>Swap Swatches</td>
-            <td>Swap Primary and Secondary active color swatches</td>
+            <td>交换颜色</td>
+            <td>交换当前前景色与背景色块</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
-            <td>Clipboard</td>
-            <td>Copy, Cut, and Paste selected pixel clusters across frames</td>
+            <td>剪贴板</td>
+            <td>跨帧复制、剪切与粘贴选中的像素簇</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (вЊ)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
-            <td>Canvas Resize</td>
-            <td>Open 9-point directional anchor canvas resize dialog</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
+            <td>画布尺寸</td>
+            <td>打开 9 点方向锚点画布尺寸调整弹窗</td>
           </tr>
           <tr>
-            <td><kbd>Space</kbd></td>
-            <td>Play / Pause</td>
-            <td>Toggle real-time animation playback in timeline</td>
+            <td><kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd></td>
+            <td>播放 / 暂停</td>
+            <td>切换时间轴中的实时动画播放</td>
           </tr>
           <tr>
-            <td><kbd>A / D</kbd></td>
-            <td>Step Frames</td>
-            <td>Step to Previous or Next animation frame</td>
-          </tr>
-          <tr>
-            <td><kbd>Shift+R</kbd></td>
-            <td>Replace Color</td>
-            <td>Modal to swap colors with live preview and pipette</td>
+            <td><kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>替换颜色</td>
+            <td>打开带实时预览与吸管的替换颜色弹窗</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd></td>
-            <td>Color Adjust</td>
-            <td>HSV hue shift, saturation, and contrast adjustment</td>
+            <td>色彩调整</td>
+            <td>HSV 色相偏移、饱和度与对比度调整</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd></td>
-            <td>Free Rotate</td>
-            <td>Arbitrary angle rotation using RotSprite algorithm</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>自由旋转</td>
+            <td>使用 RotSprite 算法进行任意角度旋转</td>
           </tr>
           <tr>
-            <td><kbd>Space+Drag</kbd></td>
-            <td>Pan Canvas</td>
-            <td>Smooth infinite panning across canvas coordinates</td>
+            <td><kbd>Space</kbd> + <kbd>拖动</kbd></td>
+            <td>平移画布</td>
+            <td>在画布坐标系中平滑无限平移</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd></td>
-            <td>Zoom</td>
-            <td>Pixel-crisp zoom centered around mouse cursor</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>滚轮</kbd></td>
+            <td>缩放</td>
+            <td>以鼠标光标为中心的像素级锐利缩放</td>
           </tr>
         </tbody>
       </table>
@@ -1029,37 +1123,37 @@
   <section id="downloads" class="download-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">下载客户端</h2>
-        <p class="section-desc">Standalone zero-dependency desktop binaries and web client.</p>
+        <h2 class="section-title">下载与运行</h2>
+        <p class="section-desc">零外部依赖的独立桌面二进制包与 Web 客户端。</p>
       </div>
 
       <div class="download-grid">
         <div class="dl-card">
           <div class="dl-icon">🪟</div>
           <h3 class="dl-platform">Windows</h3>
-          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Standalone portable executable</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Windows 10 / 11 (64 位)<br/>独立绿色便携可执行文件</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">下载 .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🐧</div>
           <h3 class="dl-platform">Linux</h3>
-          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portable .tar.gz &amp; Debian .deb</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .deb / .tar.gz</a>
+          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>便携版 .tar.gz 与 Debian .deb</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">下载 .deb / .tar.gz</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🍏</div>
           <h3 class="dl-platform">macOS</h3>
-          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur or later</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">通用二进制包 (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur 或更高版本</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">下载 .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🌐</div>
-          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Experimental</span></h3>
-          <p class="dl-desc">Run directly in Chrome, Firefox, Safari, Edge<br/>Zero installation required.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Note: Web build is experimental and may contain browser-specific bugs.</span></p>
-          <a href="app/?lang=zh-cn" class="btn btn-secondary btn-sm">Open in Browser</a>
+          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">实验性</span></h3>
+          <p class="dl-desc">直接在 Chrome、Firefox、Safari、Edge 中运行<br/>无需任何安装。<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ 注意：Web 版本处于实验性阶段，可能存在浏览器特定问题。</span></p>
+          <a href="app/?lang=zh-cn" class="btn btn-secondary btn-sm">在浏览器中打开</a>
         </div>
       </div>
     </div>
@@ -1068,22 +1162,21 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <p>OniAnvil is an open-source project released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
-      <p style="margin-top: 8px;">Icons provided by <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
-      <p style="margin-top: 8px;">Built with ❤️ in Rust using <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> and <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repository: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
+      <p>OniAnvil 是一个基于 <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT 许可证</a> 发布的开源项目。</p>
+      <p style="margin-top: 8px;">图标由 <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> 提供，遵循 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a> 协议。</p>
+      <p style="margin-top: 8px;">使用 Rust 结合 <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> 与 <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a> 用 ❤️ 构建。代码仓库：<a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
       <p style="margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.45;">
-        <strong>Disclaimer:</strong> OniAnvil is distributed free of charge on an "AS IS" basis without warranties of any kind. The authors and copyright holders bear no liability for any direct, indirect, or incidental damages or loss of data resulting from the use of this software.
+        <strong>免责声明：</strong>OniAnvil 按“现状”免费分发，不附带任何形式的担保。作者及版权持有人不对因使用本软件而产生的任何直接、间接、附带损害或数据丢失承担责任。
       </p>
     </div>
   </footer>
-
 
   <!-- Video Lightbox Modal -->
   <div id="videoModal" class="video-modal-backdrop" onclick="if (event.target === this) closeVideoModal()">
     <div class="video-modal">
       <div class="video-modal-header">
         <span id="videoModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeVideoModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="关闭" onclick="closeVideoModal()">&times;</button>
       </div>
       <video id="videoModalPlayer" class="video-modal-player" controls autoplay loop playsinline></video>
     </div>
@@ -1094,10 +1187,10 @@
     <div class="image-modal">
       <div class="video-modal-header">
         <span id="imageModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeImageModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="关闭" onclick="closeImageModal()">&times;</button>
       </div>
       <div class="image-modal-body">
-        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Click to toggle 1:1 / Fit">
+        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="点击切换 1:1 / 适应窗口">
       </div>
     </div>
   </div>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OniAnvil — 게임용 스프라이트 아틀라스를 위한 픽셀 아트 및 어니언 스킨 애니메이션 스튜디오</title>
-  <meta name="description" content="Rust로 작성된 고성능 크로스 플랫폼 픽셀 아트 워크스테이션. 멀티 트랙 레이어 타임라인, 구성 가능한 어니언 스킨, 스케치 트레이싱, 팔레트 스왑 및 게임 엔진 내보내기 지원.">
+  <title>OniAnvil — 픽셀 스프라이트 &amp; 어니언 스킨 애니메이션 스튜디오</title>
+  <meta name="description" content="게임 레디 아틀라스 실시간 동기화를 지원하는 Rust 기반의 빠른 네이티브 픽셀 아트 에디터 및 멀티 레이어 타임라인 애니메이션 스튜디오.">
   <link rel="icon" type="image/x-icon" href="assets/icon.ico">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -83,7 +83,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="ko.html" class="brand">
-        <img src="assets/icon_256x256.jpg" alt="OniAnvil Logo">
+        <img src="assets/icon_256x256.jpg" alt="OniAnvil 로고">
         <span>OniAnvil</span>
         <span class="badge-ver">v1.4.0</span>
       </a>
@@ -91,7 +91,8 @@
       <nav class="main-nav">
         <a href="#features">주요 기능</a>
         <a href="#tools">도구 모음</a>
-        <a href="#showcase">스크린샷</a>
+        <a href="#videos">비디오 데모</a>
+        <a href="#showcase">쇼케이스</a>
         <a href="#shortcuts">단축키</a>
         <a href="#downloads">다운로드</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -99,7 +100,7 @@
 
       <div class="header-actions">
         <div class="lang-selector">
-          <select aria-label="Language" onchange="window.location.href=this.value">
+          <select aria-label="언어" onchange="window.location.href=this.value">
             <option value="index.html">🇬🇧 English</option>
             <option value="ru.html">🇷🇺 Русский</option>
             <option value="uk.html">🇺🇦 Українська</option>
@@ -139,7 +140,7 @@
             <option value="ko.html" selected>🇰🇷 한국어</option>
           </select>
         </div>
-        <a href="app/?lang=ko" class="btn btn-primary btn-sm">Online</a>
+        <a href="app/?lang=ko" class="btn btn-primary btn-sm">웹에서 실행</a>
       </div>
     </div>
   </header>
@@ -149,25 +150,25 @@
     <div class="container">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span>v1.4.0 • Open Source MIT • Native Desktop &amp; WebAssembly</span>
+        <span>v1.4.0 출시 • 오픈 소스 MIT • 네이티브 데스크톱 &amp; WebAssembly</span>
       </div>
 
       <h1 class="hero-title">
-        게임용 스프라이트 아틀라스를 위한 픽셀 아트 및 어니언 스킨 애니메이션 스튜디오
+        게임 레디 아틀라스를 위해 설계된<br/>픽셀 스프라이트 &amp; 어니언 스킨 애니메이션 스튜디오
       </h1>
 
       <p class="hero-subtitle">
-        Rust로 작성된 고성능 크로스 플랫폼 픽셀 아트 워크스테이션. 멀티 트랙 레이어 타임라인, 구성 가능한 어니언 스킨, 스케치 트레이싱, 팔레트 스왑 및 게임 엔진 내보내기 지원.
+        Rust로 제작된 빠르고 가벼운 픽셀 아트 및 애니메이션 워크스테이션. 클래식한 인터페이스, 멀티 트랙 레이어 및 16가지 블렌드 모드, 어니언 스킨 및 중간 프레임 보간, 참조 스케치 래스터화, 절차적 VFX 생성기, 35가지 테마, 37개 언어, 네이티브 및 브라우저 빌드를 제공합니다.
       </p>
 
       <div class="hero-cta">
-        <a href="#downloads" class="btn btn-primary">다운로드</a>
-        <a href="app/?lang=ko" class="btn btn-secondary">🚀 Launch in Browser (WASM, Experimental)</a>
-        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Star on GitHub</a>
+        <a href="#downloads" class="btn btn-primary">무료 다운로드</a>
+        <a href="app/?lang=ko" class="btn btn-secondary">🚀 온라인 체험 (WASM, 실험적)</a>
+        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ GitHub 스타</a>
       </div>
 
       <div class="hero-preview">
-        <img src="screenshots/main.png" alt="OniAnvil Studio Workspace">
+        <img src="screenshots/main.png" alt="OniAnvil 스튜디오 작업 공간">
       </div>
     </div>
   </section>
@@ -176,104 +177,80 @@
   <section id="features" class="features-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">주요 기능</h2>
-        <p class="section-desc">Designed for Indie Game Developers &amp; Pixel Artists</p>
+        <h2 class="section-title">인디 게임 개발자와 픽셀 아티스트를 위한 설계</h2>
+        <p class="section-desc">초기 스케치부터 프로덕션에 바로 사용할 수 있는 스프라이트 시트, 애니메이션 GIF, 게임 엔진 메타데이터까지 필요한 모든 기능을 갖추고 있습니다.</p>
       </div>
 
       <div class="features-grid">
         <div class="card">
           <div class="card-icon">🎬</div>
-          <h3 class="card-title">Multi-Track Studio Timeline</h3>
+          <h3 class="card-title">레이어 그룹, 16가지 블렌드 모드 &amp; 타임라인</h3>
           <p class="card-body">
-            Independent layer tracks (V1, V2, V3...), layer visibility/locking, merge down, variable frame duration multipliers, linked frames, and loop tags.
+            접을 수 있는 레이어 그룹, 16가지 블렌드 모드, 클리핑 마스크, 프레임별 셀 불투명도, 연결된 셀, 프레임 유지 시간 배율 및 정방향 / 역방향 / 핑퐁 재생 지원.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🧅</div>
-          <h3 class="card-title">Configurable Onion Skinning</h3>
+          <h3 class="card-title">어니언 스킨 &amp; 중간 프레임 보간</h3>
           <p class="card-body">
-            Real-time multi-frame ghosting with independent previous and next frame tinting (red/blue), opacity falloff curves, and loop wrap-around support.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗺️</div>
-          <h3 class="card-title">Dual Atlas-Centric Architecture</h3>
-          <p class="card-body">
-            The game sprite atlas texture is the single source of truth. Edit individual frames or switch seamlessly to the global atlas view while keeping tiles synchronized.
+            루프 래핑을 지원하는 설정 가능한 이전/다음 프레임 고스트 표시와 4가지 보간 모드(픽셀 플로우, 일관된 모션, 디더링 모프, 크로스 디졸브)를 갖춘 실험적 중간 프레임 보간.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📐</div>
-          <h3 class="card-title">Sketch &amp; Reference Layer</h3>
+          <h3 class="card-title">참조 레이어 &amp; 스케치 래스터라이저</h3>
           <p class="card-body">
-            Load concept art or reference photos (PNG, JPEG, WebP) as an underlay with free pan, zoom, opacity, and smart color sampling with palette snapping.
+            이동/확대/회전 및 <code>1:1 픽셀</code>로 PNG/JPEG/WebP 참조를 따라 그리거나, 7가지 샘플링 모드, 10가지 디더링 알고리즘, 크로마키 제거로 컨셉/AI 아트를 픽셀 스프라이트로 변환합니다.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">절차적 VFX &amp; 애니메이션 생성기</h3>
+          <p class="card-body">
+            액션 포인트 추적이 가능한 심리스 불꽃 / VFX 생성기, 베기 궤적, 히트 플래시, 잔상, 자동 대기, 컬러 사이클링, 지면 그림자 및 실시간 미리보기 지원 래핑 오프셋.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✏️</div>
-          <h3 class="card-title">Precision Pixel Art Toolset</h3>
+          <h3 class="card-title">18가지 도구, 대칭 &amp; 픽셀 필터</h3>
           <p class="card-body">
-            Pixel-perfect line mode, custom brush stamping from selection, 3-click quadratic Bézier curves, solid flood-fill lasso, magic wand, and marching ants.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3 class="card-title">Palette Swapping &amp; Skins</h3>
-          <p class="card-body">
-            Create character skin variants (Day/Night, Team colors, Elemental skins) with instant palette swapping. Import and export GPL, PAL, and HEX palette formats.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Live FX &amp; RotSprite</h3>
-          <p class="card-body">
-            Color replacement with canvas/palette eyedropper, HSV adjustments, automatic outline generator, 3x3 convolution filters, and RotSprite free rotation.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">✂️</div>
-          <h3 class="card-title">Sheet Slicer &amp; 9-Grid UI</h3>
-          <p class="card-body">
-            Auto-detect sprite boundaries from raw sheets, configure 9-slice scalable UI margins, and pack textures with power-of-two padding and border extrusion.
+            증분 픽셀 퍼펙트 획, 스프레이/문지르기/흩뿌리기, 사용자 지정 선택 스탬프, 8방향 및 대각선 대칭, 곡선/포스터리제이션/잡티 제거 필터, RotSprite, Scale2x 및 실험적 펜 메뉴.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Game Engine Ready Export</h3>
+          <h3 class="card-title">아틀라스 우선, .aseprite &amp; 엔진 내보내기</h3>
           <p class="card-body">
-            Export scaled PNGs with extruded borders to eliminate texture bleeding, generate animated GIFs, and produce standard sprite sheet JSON metadata.
+            바이너리 <code>.aseprite</code> 가져오기 및 내보내기, 스마트 아틀라스 중복 제거/빈 프레임 건너뛰기, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, 일괄 <code>.zip</code>, 시트 슬라이서 및 대화형 9-슬라이스.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">📺</div>
-          <h3 class="card-title">35 Retro &amp; Modern Themes</h3>
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">팔레트 스왑 &amp; 캐릭터 스킨</h3>
           <p class="card-body">
-            Immerse yourself with authentic vintage hardware aesthetics including CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, Commodore 64, and PSX.
+            실시간 아틀라스 재매핑으로 낮/밤 또는 속성 스킨을 생성하고, 컬러 램프 생성기, 25개 이상의 레트로 팔레트, GPL/PAL/HEX/ACT/PNG 팔레트 가져오기 및 내보내기를 지원합니다.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 class="card-title">Pivot &amp; Socket Action Points</h3>
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">클래식 UI, 35가지 테마 &amp; 37개 언어</h3>
           <p class="card-body">
-            Set custom origin rotation pivots and place named game socket points (e.g. muzzle flash, item grip, particle source) per frame with automatic metadata export.
+            익숙하고 방해 없는 레이아웃, <kbd>Tab</kbd> 집중 모드, 검색 가능한 명령 팔레트, 재설정 가능한 단축키, 35가지 WCAG AA 검증 테마 및 37개 네이티브 UI 번역.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 class="card-title">Native Desktop &amp; WebAssembly</h3>
+          <h3 class="card-title">빠른 Rust 코어, 데스크톱 &amp; 브라우저</h3>
           <p class="card-body">
-            Written in Rust for blistering performance on Windows, Linux, and macOS. A zero-install browser build is also available via WebAssembly (experimental status).
+            Windows, Linux, macOS Universal용 초고속 네이티브 빌드(<code>wgpu</code>), 설치 없는 WebAssembly 브라우저 앱, 충돌 복구 기능 포함 45초 백그라운드 자동 저장 및 작업 내역 실행 취소.
           </p>
         </div>
       </div>
@@ -284,9 +261,9 @@
   <section id="tools" class="tools-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">도구 모음</h2>
+        <h2 class="section-title">전체 도구 레퍼런스</h2>
         <p class="section-desc">
-          Comprehensive 15-tool precision pixel art suite with 1-column / 2-column dock layouts and instant swatch swapping (<kbd>X</kbd>).
+          왼쪽 패널에는 픽셀 아트 및 스프라이트 애니메이션에 최적화된 18개의 아이콘 중심 도구가 있습니다. <kbd>«</kbd> / <kbd>»</kbd> 스위치로 슬림한 1열 레이아웃과 확장된 2열 레이아웃을 전환하거나 <strong>단축키 설정</strong>에서 모든 단축키를 변경할 수 있습니다. <kbd>X</kbd> 키로 전경색과 배경색을 즉시 전환하세요.
         </p>
       </div>
 
@@ -294,10 +271,10 @@
         <table class="tools-table">
           <thead>
             <tr>
-              <th style="width: 220px;">Tool</th>
-              <th style="width: 100px;">Shortcut</th>
-              <th style="width: 200px;">Settings &amp; Options</th>
-              <th>Description &amp; Workflow</th>
+              <th style="width: 220px;">도구</th>
+              <th style="width: 100px;">단축키</th>
+              <th style="width: 200px;">설정 및 옵션</th>
+              <th>설명 및 워크플로우</th>
             </tr>
           </thead>
           <tbody>
@@ -306,17 +283,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-pencil"></i></span>
                   <div>
-                    <div>Pencil</div>
-                    <small style="color: var(--text-muted);">Pencil Tool</small>
+                    <div>연필</div>
+                    <small style="color: var(--text-muted);">Pencil</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>P</kbd></td>
+              <td><kbd>B</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Pixel-Perfect</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">픽셀 퍼펙트</span>
               </td>
-              <td>The fundamental pixel art instrument. Pixel-Perfect mode algorithmically eliminates staircase corners and double pixels on diagonal strokes.</td>
+              <td>기본 픽셀 아트 드로잉 도구. 픽셀 퍼펙트 모드는 대각선 획의 계단 모서리와 중복 픽셀을 알고리즘으로 제거하여 선명한 윤곽선을 만듭니다.</td>
             </tr>
 
             <tr>
@@ -324,17 +301,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eraser"></i></span>
                   <div>
-                    <div>Eraser</div>
-                    <small style="color: var(--text-muted);">Eraser Tool</small>
+                    <div>지우개</div>
+                    <small style="color: var(--text-muted);">Eraser</small>
                   </div>
                 </div>
               </td>
               <td><kbd>E</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Alpha Clear</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">투명 지우기</span>
               </td>
-              <td>Removes pixel data back to transparency on the active layer without altering adjacent locked or unlocked layers.</td>
+              <td>활성 레이어의 픽셀을 투명(<code>[0, 0, 0, 0]</code>)으로 지우며, 1px에서 픽셀 퍼펙트 및 우클릭 색상 교체를 지원합니다.</td>
             </tr>
 
             <tr>
@@ -342,17 +319,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eye-dropper"></i></span>
                   <div>
-                    <div>Eyedropper</div>
-                    <small style="color: var(--text-muted);">Pipette</small>
+                    <div>스포이트</div>
+                    <small style="color: var(--text-muted);">Eyedropper</small>
                   </div>
                 </div>
               </td>
               <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
               <td>
-                <span class="tag-badge">Canvas / Sketch</span>
-                <span class="tag-badge">Palette Snap</span>
+                <span class="tag-badge">캔버스 / 스케치</span>
+                <span class="tag-badge">팔레트 스냅</span>
               </td>
-              <td>Samples pixel colors directly from the canvas or reference sketch. Left-click assigns Primary swatch; Right-click sets Secondary swatch.</td>
+              <td>캔버스나 참조 스케치에서 픽셀 색상을 추출합니다. 좌클릭은 전경색, 우클릭은 배경색을 지정하며 가장 가까운 팔레트 색상에 자동 스냅할 수 있습니다.</td>
             </tr>
 
             <tr>
@@ -360,17 +337,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-fill-drip"></i></span>
                   <div>
-                    <div>Paint Bucket</div>
+                    <div>페인트통</div>
                     <small style="color: var(--text-muted);">Flood Fill</small>
                   </div>
                 </div>
               </td>
               <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">허용 오차 0–255</span>
+                <span class="tag-badge">연속 / 전체</span>
               </td>
-              <td>Flood-fills contiguous color regions or replaces all matching color pixels across the frame with adjustable color tolerance.</td>
+              <td>연속된 색상 영역을 채우거나 프레임 전체에서 일치하는 색상의 픽셀을 바꿉니다. 조절 가능한 허용 오차로 음영이 있는 아트워크도 매끄럽게 채웁니다.</td>
             </tr>
 
             <tr>
@@ -378,17 +355,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-brush"></i></span>
                   <div>
-                    <div>Gradient</div>
-                    <small style="color: var(--text-muted);">Linear &amp; Radial</small>
+                    <div>그라디언트</div>
+                    <small style="color: var(--text-muted);">선형 / 방사형 / 각도</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>U</kbd></td>
+              <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Linear / Radial</span>
-                <span class="tag-badge">Dithering</span>
+                <span class="tag-badge">선형 / 방사형</span>
+                <span class="tag-badge">디더링</span>
               </td>
-              <td>Interactive two-point gradient interpolation between Primary and Secondary swatches with optional retro Bayer pattern dithering.</td>
+              <td>프리셋과 선택적 Bayer 패턴 디더링을 사용하여 전경색과 배경색 사이의 대화형 2점 그라디언트 보간을 생성합니다.</td>
             </tr>
 
             <tr>
@@ -396,17 +373,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-slash"></i></span>
                   <div>
-                    <div>Line</div>
-                    <small style="color: var(--text-muted);">Bresenham Line</small>
+                    <div>직선</div>
+                    <small style="color: var(--text-muted);">Bresenham 직선</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>V</kbd></td>
+              <td><kbd>L</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Shift-Snap</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">Shift 각도 고정</span>
               </td>
-              <td>Draws straight pixel lines using Bresenham algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 0°, 45°, and 90°.</td>
+              <td>실시간 드래그 미리보기와 함께 브레젠험 알고리즘으로 직선 픽셀을 그립니다. <kbd>Shift</kbd>를 누르면 0°, 45°, 90°로 각도가 고정됩니다.</td>
             </tr>
 
             <tr>
@@ -414,17 +391,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-bezier-curve"></i></span>
                   <div>
-                    <div>Bézier Curve</div>
-                    <small style="color: var(--text-muted);">Quadratic Spline</small>
+                    <div>곡선</div>
+                    <small style="color: var(--text-muted);">2차 베지어 곡선</small>
                   </div>
                 </div>
               </td>
               <td><kbd>C</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">3-Point Spline</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">3점 스플라인</span>
               </td>
-              <td>Three-point quadratic Bézier curve: click to establish start point, drag to end point, and drag middle control node for silky organic curves.</td>
+              <td>3클릭 2차 베지어 곡선: 시작점과 끝점을 지정한 뒤 중간 제어점을 드래그하여 부드럽고 유기적인 곡선을 그립니다.</td>
             </tr>
 
             <tr>
@@ -432,17 +409,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-square"></i></span>
                   <div>
-                    <div>Rectangle</div>
-                    <small style="color: var(--text-muted);">Geometric Box</small>
+                    <div>직사각형</div>
+                    <small style="color: var(--text-muted);">기하학 사각형</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>R</kbd></td>
+              <td><kbd>U</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Square</span>
+                <span class="tag-badge">외곽선 / 채우기</span>
+                <span class="tag-badge">Shift 정사각형</span>
               </td>
-              <td>Rasterizes boxes and rectangles. Toggle stroke outline, solid color fill, or filled with border. Holding <kbd>Shift</kbd> constrains to a square.</td>
+              <td>외곽선 또는 채워진 직사각형을 그립니다. <kbd>Shift</kbd>를 누르고 있으면 1:1 정사각형으로 제한됩니다.</td>
             </tr>
 
             <tr>
@@ -450,17 +427,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle"></i></span>
                   <div>
-                    <div>Ellipse</div>
-                    <small style="color: var(--text-muted);">Midpoint Circle</small>
+                    <div>타원</div>
+                    <small style="color: var(--text-muted);">중점 원형 알고리즘</small>
                   </div>
                 </div>
               </td>
               <td><kbd>O</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Circle</span>
+                <span class="tag-badge">외곽선 / 채우기</span>
+                <span class="tag-badge">Shift 정원</span>
               </td>
-              <td>Midpoint ellipse and circle rasterizer. Toggle outline or solid fill modes. Holding <kbd>Shift</kbd> forces an equidistant circle.</td>
+              <td>중점 타원 및 원형 래스터라이저. 외곽선 또는 채우기 모드를 전환하며, <kbd>Shift</kbd>를 누르면 완벽한 원형이 됩니다.</td>
             </tr>
 
             <tr>
@@ -468,17 +445,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-chess-board"></i></span>
                   <div>
-                    <div>Dither Brush</div>
-                    <small style="color: var(--text-muted);">Pattern Shader</small>
+                    <div>디더링 브러시</div>
+                    <small style="color: var(--text-muted);">패턴 셰이더</small>
                   </div>
                 </div>
               </td>
               <td><kbd>D</kbd></td>
               <td>
-                <span class="tag-badge">Bayer 2×2 / 4×4 / 8×8</span>
-                <span class="tag-badge">Checker / Diagonal</span>
+                <span class="tag-badge">Bayer / 체크</span>
+                <span class="tag-badge">대각선 / 25%</span>
               </td>
-              <td>Authentic retro hardware shading alternating primary and secondary pixels according to classic Bayer and custom matrices.</td>
+              <td>정통 레트로 하드웨어 음영 기법. 제한된 팔레트 내에서 질감 있는 명암을 만들기 위해 전경색과 배경색 픽셀을 번갈아 배치합니다.</td>
             </tr>
 
             <tr>
@@ -486,17 +463,71 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle-half-stroke"></i></span>
                   <div>
-                    <div>Shading</div>
-                    <small style="color: var(--text-muted);">Ramp Stepper</small>
+                    <div>셰이딩 도구</div>
+                    <small style="color: var(--text-muted);">램프 스테퍼</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>H</kbd></td>
+              <td><kbd>S</kbd></td>
               <td>
-                <span class="tag-badge">Lighten / Darken</span>
-                <span class="tag-badge">Palette Ramps</span>
+                <span class="tag-badge">밝게 / 어둡게</span>
+                <span class="tag-badge">팔레트 램프</span>
               </td>
-              <td>Steps pixel colors up or down within color ramps defined in the current palette. Ideal for non-destructive highlights and shadows.</td>
+              <td>현재 팔레트에 정의된 컬러 램프를 따라 픽셀 색상을 위아래로 단계별 이동합니다. 비파괴 하이라이트 및 그림자 표현에 이상적입니다.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-spray-can"></i></span>
+                  <div>
+                    <div>스프레이</div>
+                    <small style="color: var(--text-muted);">픽셀 스프레이</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>Y</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">바둑판식 래핑</span>
+              </td>
+              <td>반경/밀도 조절이 가능한 무작위 픽셀 스프레이로, 바둑판식 미리보기 모드에서 경계를 넘는 매끄러운 래핑을 지원합니다.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-hand-pointer"></i></span>
+                  <div>
+                    <div>문지르기</div>
+                    <small style="color: var(--text-muted);">알파 안전 문지르기</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>K</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">사전 곱셈 알파</span>
+              </td>
+              <td>어두운 경계 후광을 유발하지 않고 색상을 부드럽게 섞어주는 사전 곱셈 알파 안전 픽셀 문지르기 도구입니다.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-wand-sparkles"></i></span>
+                  <div>
+                    <div>흩뿌리기</div>
+                    <small style="color: var(--text-muted);">스탬프 흩뿌리기</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>J</kbd></td>
+              <td>
+                <span class="tag-badge">사용자 지정 스탬프</span>
+                <span class="tag-badge">회전 지원</span>
+              </td>
+              <td>지터와 회전을 적용하여 획을 따라 브러시 점이나 캡처한 사용자 지정 선택 스탬프를 무작위로 흩뿌립니다.</td>
             </tr>
 
             <tr>
@@ -504,17 +535,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-vector-square"></i></span>
                   <div>
-                    <div>Rect Select</div>
-                    <small style="color: var(--text-muted);">Marquee Selection</small>
+                    <div>사각 선택</div>
+                    <small style="color: var(--text-muted);">마키 선택</small>
                   </div>
                 </div>
               </td>
               <td><kbd>M</kbd></td>
               <td>
-                <span class="tag-badge">Marching Ants</span>
-                <span class="tag-badge">Clipboard</span>
+                <span class="tag-badge">점선 테두리</span>
+                <span class="tag-badge">클립보드 / 이동</span>
               </td>
-              <td>Defines rectangular pixel bounding boxes with animated marching ants boundary. Supports clipboard copy, cut, paste, and move.</td>
+              <td>움직이는 점선 경계로 사각형 픽셀 영역을 정의합니다. 클립보드 복사(<kbd>Ctrl/Cmd+C</kbd>), 잘라내기(<kbd>Ctrl/Cmd+X</kbd>), 붙여넣기(<kbd>Ctrl/Cmd+V</kbd>) 및 이동을 지원합니다.</td>
             </tr>
 
             <tr>
@@ -522,17 +553,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-draw-polygon"></i></span>
                   <div>
-                    <div>Lasso Select</div>
-                    <small style="color: var(--text-muted);">Polygonal Lasso</small>
+                    <div>올가미 선택</div>
+                    <small style="color: var(--text-muted);">다각형 올가미</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>L</kbd></td>
+              <td><kbd>Q</kbd></td>
               <td>
-                <span class="tag-badge">Freehand Polygon</span>
-                <span class="tag-badge">Auto-Close</span>
+                <span class="tag-badge">자유 다각형</span>
+                <span class="tag-badge">자동 닫힘</span>
               </td>
-              <td>Freeform polygonal selection tool. Draw organic boundaries around complex shapes, characters, and props for isolated manipulation.</td>
+              <td>자유형 다각형 선택 도구입니다. 복잡한 모양, 캐릭터 및 소품 주위에 유기적인 경계를 그려 개별적으로 편집할 수 있습니다.</td>
             </tr>
 
             <tr>
@@ -540,17 +571,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                   <div>
-                    <div>Magic Wand</div>
-                    <small style="color: var(--text-muted);">Color Selector</small>
+                    <div>마술봉</div>
+                    <small style="color: var(--text-muted);">색상 선택기</small>
                   </div>
                 </div>
               </td>
               <td><kbd>W</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">허용 오차 0–255</span>
+                <span class="tag-badge">연속 / 전체</span>
               </td>
-              <td>Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color within an adjustable RGB tolerance.</td>
+              <td>조절 가능한 RGB 허용 오차 내에서 클릭한 픽셀 색상과 일치하는 연속 또는 캔버스 전체 픽셀 그룹을 선택합니다.</td>
             </tr>
 
             <tr>
@@ -558,319 +589,387 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-crosshairs"></i></span>
                   <div>
-                    <div>Pivot &amp; Sockets</div>
-                    <small style="color: var(--text-muted);">Action Points</small>
+                    <div>피벗 및 액션</div>
+                    <small style="color: var(--text-muted);">액션 포인트</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>Y</kbd></td>
+              <td><kbd>P</kbd></td>
               <td>
-                <span class="tag-badge">Rotation Pivot</span>
-                <span class="tag-badge">Named Sockets</span>
+                <span class="tag-badge">회전 피벗</span>
+                <span class="tag-badge">이름 지정 소켓</span>
               </td>
-              <td>Defines frame rotation pivot center and assigns custom named socket points (e.g. <code>muzzle</code>, <code>grip</code>, <code>sparks</code>, <code>mount</code>).</td>
+              <td>프레임 회전 중심점과 게임 엔진 아틀라스 메타데이터에 동기화되는 사용자 지정 이름 소켓 포인트(<code>muzzle</code>, <code>grip</code>, <code>sparks</code>, <code>mount</code> 등)를 지정합니다.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
+
   <!-- Video Demos Section -->
   <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
+        <h2 class="section-title">비디오 데모</h2>
+        <p class="section-desc">OniAnvil의 도구, 어니언 스킨, 스케치 래스터화 및 절차적 생성기의 실제 동작을 보여주는 짧은 안내 영상입니다.</p>
       </div>
+
       <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', '워크플로우 및 어니언 스킨')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_workflow.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>워크플로우 및 어니언 스킨</strong> — 픽셀 퍼펙트, 어니언 스킨, 실시간 미리보기 및 집중 모드로 그리기.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', '스케치를 스프라이트로 굽기')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>스케치를 스프라이트로 굽기</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>스케치를 스프라이트로 굽기</strong> — 샘플링, 디더링 및 크로마키 제거를 통한 참조 밑그림 래스터화.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', '중간 프레임(인비트윈) 삽입 (Experimental)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>중간 프레임(인비트윈) 삽입 (Experimental)</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', '중간 프레임 보간')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>중간 프레임 보간</strong> — 키 포즈 사이의 중간 애니메이션 프레임 자동 생성.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', '불꽃 / VFX 생성기')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>불꽃 / VFX 생성기</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>불꽃 / VFX 생성기</strong> — 액션 포인트 추적이 포함된 매끄러운 루프 불꽃 및 연기.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', '베기 궤적 생성기')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>베기 궤적 생성기</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>베기 궤적 생성기</strong> — 아틀라스에 바로 근접 무기 궤적 애니메이션 생성.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', '절차적 애니메이션 생성기')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>절차적 애니메이션 생성기</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', '절차적 애니메이션')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>절차적 애니메이션</strong> — 히트 플래시, 잔상, 자동 대기, 컬러 사이클링 및 지면 그림자.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 격자')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 격자</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 타일 페인팅 및 대칭')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>3×3 타일 페인팅 및 대칭</strong> — 타일 경계를 넘는 매끄러운 래핑 드로잉.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', '곡선')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>곡선</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', '2차 베지어 곡선')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_curve.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>2차 베지어 곡선</strong> — 실시간 곡률 제어가 가능한 3클릭 픽셀 퍼펙트 곡선 그리기.</div>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- Showcase Section -->
-  <!-- Video Demos Section -->
-  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
-      </div>
-      <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', '스케치를 스프라이트로 굽기')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>스케치를 스프라이트로 굽기</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', '중간 프레임(인비트윈) 삽입 (Experimental)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>중간 프레임(인비트윈) 삽입 (Experimental)</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', '불꽃 / VFX 생성기')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>불꽃 / VFX 생성기</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', '베기 궤적 생성기')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>베기 궤적 생성기</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', '절차적 애니메이션 생성기')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>절차적 애니메이션 생성기</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 격자')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 격자</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', '곡선')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>곡선</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="showcase" class="showcase-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">스크린샷</h2>
-        <p class="section-desc">A deep dive into the user interface and key creative modules.</p>
+        <h2 class="section-title">비주얼 쇼케이스</h2>
+        <p class="section-desc">사용자 인터페이스와 주요 크리에이티브 모듈을 자세히 살펴보세요.</p>
       </div>
 
       <!-- Tab 0: Workspace -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">1. Workspace</h3>
+        <h3 class="showcase-block-title">1. 작업 공간</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/main.png" alt="OniAnvil Main Workspace">
-          <div class="caption">OniAnvil main workspace featuring multi-track studio timeline, viewport canvas with pixel grid, and dock panels.</div>
+          <img src="screenshots/main.png" alt="OniAnvil 메인 작업 공간 다크 테마">
+          <div class="caption">멀티 트랙 스튜디오 타임라인, 픽셀 격자가 있는 뷰포트 캔버스 및 도킹 패널을 갖춘 OniAnvil 메인 작업 공간(다크 테마).</div>
+        </div>
+        <div class="screenshot-showcase" style="margin-top: 24px;">
+          <img src="screenshots/main_light.png" alt="OniAnvil 메인 작업 공간 라이트 테마">
+          <div class="caption">OniAnvil 메인 스튜디오 작업 공간(라이트 테마).</div>
         </div>
       </div>
 
       <!-- Tab 1: Tools & Toolbar -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">2. Tools & Toolbar</h3>
+        <h3 class="showcase-block-title">2. 도구 및 툴바</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/tools.png" alt="Expanded 2-column tools panel">
-            <div class="caption">Expanded 2-column tools dock with icons, tool labels, and hotkeys.</div>
+            <img src="screenshots/tools.png" alt="2열 도구 패널">
+            <div class="caption">아이콘 중심의 2열 도구 도크(툴팁 및 단축키가 포함된 18개 도구).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/toolbar.png" alt="Horizontal context toolbar">
-            <div class="caption">Top toolbar with tool options, brush size, pixel-perfect toggle, and view modes.</div>
+            <img src="screenshots/toolbar.png" alt="가로 컨텍스트 툴바">
+            <div class="caption">브러시 크기, 픽셀 퍼펙트, 알파 잠금, 대칭 및 보기 모드가 있는 깔끔한 상단 컨텍스트 툴바.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 2: Timeline & Layers -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">3. Timeline & Layers</h3>
+        <h3 class="showcase-block-title">3. 타임라인 및 레이어</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/timeline.png" alt="Studio Multi-Track Timeline">
-          <div class="caption">Studio multi-track timeline with independent layer tracks (V1, V2...), frame duration multipliers, visibility/lock toggles, and playback transport.</div>
+          <img src="screenshots/timeline.png" alt="스튜디오 멀티 트랙 타임라인">
+          <div class="caption">레이어 그룹, 16가지 블렌드 모드, 클리핑 마스크, 셀 불투명도, 유지 시간 배율, 연결된 프레임 및 재생 컨트롤이 있는 스튜디오 멀티 트랙 타임라인.</div>
         </div>
       </div>
 
       <!-- Tab 3: Live Preview -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">4. Live Preview</h3>
+        <h3 class="showcase-block-title">4. 실시간 미리보기</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/live_preview.png" alt="Floating Live Animation Preview">
-            <div class="caption">Floating live playback preview window with real-time FPS counter and zoom controls.</div>
+            <img src="screenshots/live_preview.png" alt="실시간 애니메이션 미리보기">
+            <div class="caption">태그 필터링, FPS 속도 및 확대/축소 제어가 가능한 실시간 재생 미리보기 도크.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/live_preview_scroll_test.png" alt="Large Sprite Test in Preview">
-            <div class="caption">Preview window supporting smooth scrolling and zooming for large multi-frame animation sequences.</div>
+            <img src="screenshots/live_preview_scroll_test.png" alt="대형 스프라이트 미리보기 테스트">
+            <div class="caption">대형 다중 프레임 애니메이션 시퀀스의 부드러운 스크롤 및 확대를 지원하는 미리보기 창.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fullscreen_preview.png" alt="전체 화면 스프라이트 미리보기">
+            <div class="caption">방해 없이 실루엣과 타이밍을 확인할 수 있는 전체 화면 스프라이트 미리보기 모달.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 4: Palette & Swaps -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">5. Palette & Swaps</h3>
+        <h3 class="showcase-block-title">5. 팔레트 및 스킨 교체</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/palette_and_swaps.png" alt="Palette Editor and Color Swaps">
-            <div class="caption">Palette editor dock with HSV/RGB sliders, color swaps, and GPL/HEX import/export.</div>
+            <img src="screenshots/palette_and_swaps.png" alt="팔레트 편집기 및 색상 교체">
+            <div class="caption">HSV/RGB 슬라이더, 색상 스왑 및 GPL/HEX 가져오기/내보내기가 있는 팔레트 편집기 도크.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/remap_to_palette.png" alt="Palette Remapping Dialog">
-            <div class="caption">Global palette remapping dialog for snapping arbitrary sprite colors to index-constrained palettes.</div>
+            <img src="screenshots/remap_to_palette.png" alt="팔레트 재매핑 대화 상자">
+            <div class="caption">임의의 스프라이트 색상을 인덱스 제한 팔레트에 스냅하는 전역 팔레트 재매핑 대화 상자.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 5: Pivot & Action Points -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">6. Pivot & Action Points</h3>
+        <h3 class="showcase-block-title">6. 피벗 및 액션 포인트</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/pivot_and_action_points.png" alt="Pivot and Socket Action Points">
-          <div class="caption">Interactive rotation pivot point and named socket attachment points (muzzle, hand, mount) with coordinates export.</div>
+          <img src="screenshots/pivot_and_action_points.png" alt="피벗 및 소켓 액션 포인트">
+          <div class="caption">좌표 내보내기를 지원하는 대화형 회전 피벗 포인트 및 이름 지정 소켓 연결 포인트(총구, 손, 탈것).</div>
         </div>
       </div>
 
       <!-- Tab 6: Sketch & Onion Skin -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">7. Sketch & Onion Skin</h3>
+        <h3 class="showcase-block-title">7. 스케치 및 어니언 스킨</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/sketch_and_onion_skin.png" alt="Sketch Underlay and Onion Skinning">
-          <div class="caption">Reference sketch tracing underlay with opacity slider, along with multi-frame onion skin ghosting.</div>
+          <img src="screenshots/sketch_and_onion_skin.png" alt="스케치 밑그림 및 어니언 스킨">
+          <div class="caption">불투명도 슬라이더가 있는 참조 스케치 트레이싱 밑그림과 다중 프레임 어니언 스킨 고스트.</div>
+        </div>
+        <div class="screenshot-gallery" style="margin-top: 24px;">
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="스케치를 스프라이트로 굽기 모달">
+            <div class="caption">7가지 샘플링 모드와 대상 팔레트 스냅을 지원하는 '스케치를 스프라이트로 굽기' 대화 상자.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="스케치 굽기 실시간 미리보기">
+            <div class="caption">고급 10패턴 디더링을 적용한 실시간 굽기 미리보기.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="정밀 샘플링 모드">
+            <div class="caption">7가지 샘플링 모드: 우세 색상, 중앙값, 대비 우선, 최대 채도, 가우시안 등.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10가지 디더링 알고리즘">
+            <div class="caption">10가지 디더링 모드: Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, Burkes, Sierra Lite, Stucki, 블루 노이즈, 스캔라인.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="배경 제거 및 색상 튜닝">
+            <div class="caption">크로마키 배경 제거(픽셀화 또는 원본 스케치 대상 채우기/전역 제거) 및 색상 튜닝.</div>
+          </div>
         </div>
       </div>
 
       <!-- Tab 7: Slicer & 9-Slice UI -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">8. Slicer & 9-Slice UI</h3>
+        <h3 class="showcase-block-title">8. 슬라이서 및 9-슬라이스 UI</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/slicer.png" alt="Sheet Slicer Tool">
-            <div class="caption">Automatic sprite boundary detection and interactive sheet slicer.</div>
+            <img src="screenshots/slicer.png" alt="시트 슬라이서 도구">
+            <div class="caption">자동 스프라이트 경계 감지 및 대화형 시트 슬라이서.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/3x3.png" alt="9-Slice Scalable UI Margin Editor">
-            <div class="caption">9-slice scalable UI margin editor for buttons, dialog boxes, and HUD components.</div>
+            <img src="screenshots/3x3.png" alt="9-슬라이스 확장형 UI 여백 편집기">
+            <div class="caption">버튼, 대화 상자 및 HUD 구성 요소를 위한 9-슬라이스 확장형 UI 여백 편집기.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/nine_slice_preview.png" alt="대화형 9-슬라이스 미리보기">
+            <div class="caption">실시간 크기 조정 핸들과 원클릭 JSON 내보내기를 지원하는 대화형 9-슬라이스 미리보기.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 8: Live FX & Filters -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">9. Live FX & Filters</h3>
+        <h3 class="showcase-block-title">9. 라이브 FX 및 필터</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/outline_generator.png" alt="Pixel Outline Generator Modal">
-            <div class="caption">Automatic pixel outline generator modal with customizable thickness and diagonal connection modes.</div>
+            <img src="screenshots/pixel_filters.png" alt="픽셀 필터">
+            <div class="caption">픽셀 필터: 실시간 미리보기를 지원하는 곡선(RGB/R/G/B), 포스터리제이션, 채도 감소, 잡티 제거.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/replace_color.png" alt="Interactive Color Replacement Modal">
-            <div class="caption">Interactive color replacement modal with canvas dropper and live preview.</div>
+            <img src="screenshots/fire_generator.png" alt="불꽃 / VFX 생성기">
+            <div class="caption">프리셋, 디더링, 바람 및 액션 포인트 추적을 지원하는 심리스 불꽃 / VFX 생성기.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/hue_saturation_contrast.png" alt="HSV and Contrast Adjustment Dialog">
-            <div class="caption">Hue shift, saturation, and contrast adjustment dialog.</div>
+            <img src="screenshots/proc_anim.png" alt="절차적 애니메이션 생성기">
+            <div class="caption">절차적 애니메이션 생성기: 히트 플래시, 잔상, 자동 대기, 컬러 사이클링 및 지면 그림자.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/matrix_filter.png" alt="3x3 Convolution Matrix Filter Modal">
-            <div class="caption">3x3 convolution matrix filter modal featuring sharpen, blur, emboss, and edge detection presets.</div>
+            <img src="screenshots/slash_arc.png" alt="베기 궤적 생성기">
+            <div class="caption">아틀라스에 직접 구워지는 선명한 근접 무기 궤적을 위한 베기 궤적 생성기.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/offset_wrap.png" alt="래핑 오프셋">
+            <div class="caption">심리스 타일 텍스처를 위한 실시간 미리보기 지원 래핑 오프셋.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/outline_generator.png" alt="픽셀 외곽선 생성기 모달">
+            <div class="caption">두께 및 대각선 연결 모드를 사용자 지정할 수 있는 자동 픽셀 외곽선 생성기 모달.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/replace_color.png" alt="대화형 색상 바꾸기 모달">
+            <div class="caption">캔버스 스포이트와 실시간 미리보기가 포함된 대화형 색상 바꾸기 모달.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/hue_saturation_contrast.png" alt="HSV 및 대비 조정 대화 상자">
+            <div class="caption">색조 이동, 채도 및 대비 조정 대화 상자.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/matrix_filter.png" alt="3x3 컨볼루션 행렬 필터 모달">
+            <div class="caption">선명하게, 흐림, 엠보싱 및 경계선 검출 프리셋이 포함된 3x3 컨볼루션 행렬 필터 모달.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 9: 35 Retro Themes -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">10. 35 Retro Themes</h3>
+        <h3 class="showcase-block-title">10. 35가지 레트로 테마</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/themes.png" alt="Theme Selection Menu">
-            <div class="caption">Theme selection menu featuring 35 retro gaming and modern studio themes.</div>
+            <img src="screenshots/themes.png" alt="테마 선택 메뉴">
+            <div class="caption">35가지 레트로 게이밍 및 모던 스튜디오 테마가 포함된 테마 선택 메뉴.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/crt_orange_theme.png" alt="Retro CRT Amber Phosphor Theme">
-            <div class="caption">Retro CRT Amber/Orange phosphor terminal theme.</div>
+            <img src="screenshots/crt_orange_theme.png" alt="레트로 CRT 호박색 형광 테마">
+            <div class="caption">레트로 CRT 호박색/오렌지 형광 터미널 테마.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Aesthetic Theme">
-            <div class="caption">Classic 90s PlayStation (PSX) console aesthetic theme.</div>
+            <img src="screenshots/psx_theme.png" alt="PlayStation 레트로 감성 테마">
+            <div class="caption">클래식 90년대 PlayStation (PSX) 콘솔 감성 테마.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 10: Viewports & Backgrounds -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">11. Viewports & Backgrounds</h3>
+        <h3 class="showcase-block-title">11. 뷰포트 및 배경</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Dark Checkerboard with Grid">
-            <div class="caption">High-contrast pixel grid over dark checkerboard pattern.</div>
+            <img src="screenshots/grid_and_dark_checkerboard.png" alt="격자가 있는 어두운 체크무늬">
+            <div class="caption">어두운 체크무늬 패턴 위의 고대비 픽셀 격자.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/no_grid_light_checkerboard.png" alt="Light Checkerboard without Grid">
-            <div class="caption">Clean borderless canvas over light checkerboard pattern.</div>
+            <img src="screenshots/no_grid_light_checkerboard.png" alt="격자가 없는 밝은 체크무늬">
+            <div class="caption">밝은 체크무늬 패턴 위의 깔끔하고 경계 없는 캔버스.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/custom_solid_background.png" alt="Custom Solid Background Color">
-            <div class="caption">Custom solid color background for testing in-game sprite contrast.</div>
+            <img src="screenshots/custom_solid_background.png" alt="사용자 지정 단색 배경">
+            <div class="caption">인게임 스프라이트 대비를 테스트하기 위한 사용자 지정 단색 배경.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 11: Menus & Dialogs -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">12. Menus & Dialogs</h3>
+        <h3 class="showcase-block-title">12. 메뉴 및 대화 상자</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/file_menu.png" alt="File Menu">
-            <div class="caption">File menu: project management, format imports, and game engine exports.</div>
+            <img src="screenshots/file_menu.png" alt="파일 메뉴">
+            <div class="caption">파일 메뉴: 프로젝트 관리, 포맷 가져오기 및 게임 엔진 내보내기.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/edit_menu.png" alt="Edit Menu">
-            <div class="caption">Edit menu: clipboard operations, undo/redo history, and color transforms.</div>
+            <img src="screenshots/edit_menu.png" alt="편집 메뉴">
+            <div class="caption">편집 메뉴: 클립보드, 실행 취소 기록, 캔버스 크기, 격자 재배치 및 자동 잘라내기.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/select_menu.png" alt="Selection Menu">
-            <div class="caption">Selection menu: invert, clear, shrink, and expand selections.</div>
+            <img src="screenshots/select_menu.png" alt="선택 메뉴">
+            <div class="caption">선택 메뉴: 선택 반전, 해제, 축소 및 확장.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/view_menu.png" alt="View Menu">
-            <div class="caption">View menu: rulers, guides, checkerboards, and zoom presets.</div>
-          </div>
-          <div class="gallery-item"><img src="screenshots/filters_menu.png" alt="필터"><div class="caption">필터</div></div>
-          <div class="gallery-item"><img src="screenshots/pen_menu.png" alt="펜"><div class="caption">펜</div></div>
-          <div class="gallery-item"><img src="screenshots/generate_menu.png" alt="생성"><div class="caption">생성</div></div>
-          <div class="gallery-item"><img src="screenshots/command_palette.png" alt="명령 팔레트"><div class="caption">명령 팔레트</div></div>
-          <div class="gallery-item"><img src="screenshots/configure_hotkeys.png" alt="단축키 설정"><div class="caption">단축키 설정</div></div>
-          <div class="gallery-item">
-            <img src="screenshots/new_project.png" alt="New Project Modal">
-            <div class="caption">New project modal with standard retro and modern canvas size presets.</div>
+            <img src="screenshots/filters_menu.png" alt="필터 메뉴">
+            <div class="caption">필터 메뉴: 픽셀 필터, 컨볼루션 행렬, 외곽선, 색상 바꾸기 및 고립 픽셀 정리.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/new_project_palettes.png" alt="Built-in Palettes in New Project">
-            <div class="caption">Built-in retro palettes in project creation (PICO-8, Game Boy, NES, Commodore 64).</div>
+            <img src="screenshots/pen_menu.png" alt="펜 메뉴 (실험적)">
+            <div class="caption">펜 메뉴(실험적): 태블릿 필압 역학, 브러시 안정화 및 프리셋.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/canvas_size.png" alt="9-Grid Canvas Resize Modal">
-            <div class="caption">9-Grid canvas resize dialog with directional anchor pinning (Ctrl+Alt+C).</div>
+            <img src="screenshots/generate_menu.png" alt="생성 메뉴">
+            <div class="caption">생성 메뉴: 불꽃/VFX, 절차적 애니메이션, 베기 궤적, 중간 프레임 및 래핑 오프셋.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Animation Inbetweening Modal">
-            <div class="caption">Experimental frame inbetweening modal with 4 motion algorithms and live preview.</div>
+            <img src="screenshots/view_menu.png" alt="보기 메뉴">
+            <div class="caption">보기 메뉴: 눈금자, 가이드선, 바둑판식 미리보기, 집중 모드, 전체 화면 미리보기 및 테마.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/help.png" alt="Help and Hotkeys Reference Window">
-            <div class="caption">Interactive Help dialog with full keyboard shortcuts and documentation.</div>
+            <img src="screenshots/command_palette.png" alt="명령 팔레트">
+            <div class="caption">모든 작업이나 단축키에 빠르게 접근할 수 있는 검색 가능한 명령 팔레트.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/configure_hotkeys.png" alt="단축키 설정">
+            <div class="caption">자동 충돌 해결 기능이 포함된 단축키 설정 모달.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project.png" alt="새 프로젝트 모달">
+            <div class="caption">표준 레트로 및 모던 캔버스 크기 프리셋이 포함된 새 프로젝트 모달.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project_palettes.png" alt="새 프로젝트의 내장 팔레트">
+            <div class="caption">프로젝트 생성 시 내장된 레트로 팔레트(PICO-8, Game Boy, NES, Commodore 64).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/canvas_size.png" alt="9-그리드 캔버스 크기 조정 모달">
+            <div class="caption">방향 앵커 고정이 가능한 9-그리드 캔버스 크기 조정 대화 상자(Ctrl+Alt+C).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="애니메이션 중간 프레임 모달">
+            <div class="caption">4가지 모션 알고리즘과 실시간 미리보기가 포함된 실험적 중간 프레임 보간 모달.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/help.png" alt="도움말 및 단축키 참조 창">
+            <div class="caption">전체 키보드 단축키 및 문서가 포함된 대화형 도움말 대화 상자.</div>
           </div>
         </div>
       </div>
@@ -882,143 +981,138 @@
   <section id="shortcuts" class="shortcuts-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">단축키</h2>
-        <p class="section-desc">Optimized for rapid one-handed muscle memory (use <kbd>Command (⌘)</kbd> on macOS in place of <kbd>Ctrl</kbd>).</p>
+        <h2 class="section-title">키보드 단축키 레퍼런스</h2>
+        <p class="section-desc">빠른 한 손 근육 기억에 최적화되어 있습니다(macOS에서는 <kbd>Ctrl</kbd> 대신 <kbd>Command (⌘)</kbd>를 사용하세요).</p>
       </div>
 
       <table class="shortcuts-table">
         <thead>
           <tr>
-            <th>Shortcut</th>
-            <th>Tool / Action</th>
-            <th>Description</th>
+            <th>단축키</th>
+            <th>도구 / 동작</th>
+            <th>설명</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><kbd>P</kbd></td>
-            <td>Pencil</td>
-            <td>1px precision drawing with optional Pixel-Perfect mode</td>
+            <td><kbd>B</kbd></td>
+            <td>연필</td>
+            <td>선택적 픽셀 퍼펙트 모드가 포함된 1px 정밀 드로잉</td>
           </tr>
           <tr>
             <td><kbd>E</kbd></td>
-            <td>Eraser</td>
-            <td>Clear pixels back to transparency on active layer</td>
+            <td>지우개</td>
+            <td>활성 레이어의 픽셀을 투명하게 지우기</td>
           </tr>
           <tr>
             <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
-            <td>Eyedropper</td>
-            <td>Sample color from active canvas or reference sketch</td>
+            <td>스포이트</td>
+            <td>활성 캔버스 또는 참조 스케치에서 색상 추출</td>
           </tr>
           <tr>
             <td><kbd>G</kbd></td>
-            <td>Paint Bucket</td>
-            <td>Flood fill contiguous or global color region with tolerance</td>
-          </tr>
-          <tr>
-            <td><kbd>U</kbd></td>
-            <td>Gradient</td>
-            <td>Linear and radial gradients with dithering support</td>
-          </tr>
-          <tr>
-            <td><kbd>V</kbd></td>
-            <td>Line</td>
-            <td>Straight lines with <kbd>Shift</kbd> angle constraint</td>
-          </tr>
-          <tr>
-            <td><kbd>C</kbd></td>
-            <td>Bézier Curve</td>
-            <td>Smooth 3-point quadratic spline curve</td>
-          </tr>
-          <tr>
-            <td><kbd>R</kbd></td>
-            <td>Rectangle</td>
-            <td>Outlined or solid rectangular shapes (<kbd>Shift</kbd> for square)</td>
-          </tr>
-          <tr>
-            <td><kbd>O</kbd></td>
-            <td>Ellipse</td>
-            <td>Outlined or solid ellipses (<kbd>Shift</kbd> for perfect circle)</td>
-          </tr>
-          <tr>
-            <td><kbd>D</kbd></td>
-            <td>Dither Brush</td>
-            <td>Pattern dither drawing with Bayer and checker matrices</td>
-          </tr>
-          <tr>
-            <td><kbd>H</kbd></td>
-            <td>Shading</td>
-            <td>Step lighter or darker through palette color ramps</td>
-          </tr>
-          <tr>
-            <td><kbd>M</kbd></td>
-            <td>Rectangular Select</td>
-            <td>Select rectangular region with marching ants boundary</td>
+            <td>페인트통 / 그라디언트</td>
+            <td>페인트통 채우기와 디더 그라디언트 간 전환</td>
           </tr>
           <tr>
             <td><kbd>L</kbd></td>
-            <td>Lasso Select</td>
-            <td>Freehand polygonal selection with auto-closing loop</td>
+            <td>직선</td>
+            <td><kbd>Shift</kbd> 각도 제한이 적용된 직선 그리기</td>
+          </tr>
+          <tr>
+            <td><kbd>C</kbd></td>
+            <td>곡선</td>
+            <td>부드러운 3점 2차 베지어 스플라인 곡선</td>
+          </tr>
+          <tr>
+            <td><kbd>U</kbd></td>
+            <td>직사각형</td>
+            <td>외곽선 또는 채워진 직사각형 (<kbd>Shift</kbd>로 정사각형)</td>
+          </tr>
+          <tr>
+            <td><kbd>O</kbd></td>
+            <td>타원</td>
+            <td>외곽선 또는 채워진 타원 (<kbd>Shift</kbd>로 정원)</td>
+          </tr>
+          <tr>
+            <td><kbd>D</kbd></td>
+            <td>디더링 브러시</td>
+            <td>Bayer 및 체크 행렬을 이용한 패턴 디더링 그리기</td>
+          </tr>
+          <tr>
+            <td><kbd>S</kbd></td>
+            <td>셰이딩 도구</td>
+            <td>팔레트 컬러 램프를 따라 밝게 또는 어둡게 단계 이동</td>
+          </tr>
+          <tr>
+            <td><kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd></td>
+            <td>스프레이 / 문지르기 / 흩뿌리기</td>
+            <td>텍스처 스프레이, 사전 곱셈 문지르기 및 스탬프 흩뿌리기</td>
+          </tr>
+          <tr>
+            <td><kbd>M</kbd></td>
+            <td>사각 선택</td>
+            <td>움직이는 점선 경계가 있는 사각형 영역 선택</td>
+          </tr>
+          <tr>
+            <td><kbd>Q</kbd></td>
+            <td>올가미 선택</td>
+            <td>자동 닫힘 루프가 있는 자유 다각형 선택</td>
           </tr>
           <tr>
             <td><kbd>W</kbd></td>
-            <td>Magic Wand</td>
-            <td>Select color-contiguous pixel regions within tolerance</td>
+            <td>마술봉</td>
+            <td>허용 오차 내에서 연속된 동일 색상 픽셀 영역 선택</td>
           </tr>
           <tr>
-            <td><kbd>Y</kbd></td>
-            <td>Pivot &amp; Sockets</td>
-            <td>Place rotation pivot point and named attachment sockets</td>
+            <td><kbd>P</kbd></td>
+            <td>피벗 및 소켓</td>
+            <td>회전 피벗 포인트 및 이름 지정 연결 소켓 배치</td>
           </tr>
           <tr>
             <td><kbd>X</kbd></td>
-            <td>Swap Swatches</td>
-            <td>Swap Primary and Secondary active color swatches</td>
+            <td>색상 전환</td>
+            <td>활성 전경색과 배경색 견본 교체</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
-            <td>Clipboard</td>
-            <td>Copy, Cut, and Paste selected pixel clusters across frames</td>
+            <td>클립보드</td>
+            <td>프레임 간 선택된 픽셀 클러스터 복사, 잘라내기, 붙여넣기</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (вЊ)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
-            <td>Canvas Resize</td>
-            <td>Open 9-point directional anchor canvas resize dialog</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
+            <td>캔버스 크기</td>
+            <td>9점 방향 앵커 캔버스 크기 조정 대화 상자 열기</td>
           </tr>
           <tr>
-            <td><kbd>Space</kbd></td>
-            <td>Play / Pause</td>
-            <td>Toggle real-time animation playback in timeline</td>
+            <td><kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd></td>
+            <td>재생 / 일시 정지</td>
+            <td>타임라인에서 실시간 애니메이션 재생 전환</td>
           </tr>
           <tr>
-            <td><kbd>A / D</kbd></td>
-            <td>Step Frames</td>
-            <td>Step to Previous or Next animation frame</td>
-          </tr>
-          <tr>
-            <td><kbd>Shift+R</kbd></td>
-            <td>Replace Color</td>
-            <td>Modal to swap colors with live preview and pipette</td>
+            <td><kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>색상 바꾸기</td>
+            <td>실시간 미리보기와 스포이트가 포함된 색상 교체 모달</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd></td>
-            <td>Color Adjust</td>
-            <td>HSV hue shift, saturation, and contrast adjustment</td>
+            <td>색상 조정</td>
+            <td>HSV 색조 이동, 채도 및 대비 조정</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd></td>
-            <td>Free Rotate</td>
-            <td>Arbitrary angle rotation using RotSprite algorithm</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>임의 각도 회전</td>
+            <td>RotSprite 알고리즘을 사용한 임의 각도 회전</td>
           </tr>
           <tr>
-            <td><kbd>Space+Drag</kbd></td>
-            <td>Pan Canvas</td>
-            <td>Smooth infinite panning across canvas coordinates</td>
+            <td><kbd>Space</kbd> + <kbd>드래그</kbd></td>
+            <td>캔버스 이동</td>
+            <td>캔버스 좌표를 따라 부드러운 무한 패닝</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd></td>
-            <td>Zoom</td>
-            <td>Pixel-crisp zoom centered around mouse cursor</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>휠</kbd></td>
+            <td>확대/축소</td>
+            <td>마우스 커서 중심의 선명한 픽셀 줌</td>
           </tr>
         </tbody>
       </table>
@@ -1029,37 +1123,37 @@
   <section id="downloads" class="download-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">다운로드</h2>
-        <p class="section-desc">Standalone zero-dependency desktop binaries and web client.</p>
+        <h2 class="section-title">다운로드 및 실행</h2>
+        <p class="section-desc">외부 종속성이 없는 독립 실행형 데스크톱 바이너리 및 웹 클라이언트.</p>
       </div>
 
       <div class="download-grid">
         <div class="dl-card">
           <div class="dl-icon">🪟</div>
           <h3 class="dl-platform">Windows</h3>
-          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Standalone portable executable</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Windows 10 / 11 (64비트)<br/>독립 실행형 포터블 실행 파일</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">.zip 다운로드</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🐧</div>
           <h3 class="dl-platform">Linux</h3>
-          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portable .tar.gz &amp; Debian .deb</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .deb / .tar.gz</a>
+          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>포터블 .tar.gz 및 Debian .deb</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">.deb / .tar.gz 다운로드</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🍏</div>
           <h3 class="dl-platform">macOS</h3>
-          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur or later</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">유니버설 바이너리 (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur 이상</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">.zip 다운로드</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🌐</div>
-          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Experimental</span></h3>
-          <p class="dl-desc">Run directly in Chrome, Firefox, Safari, Edge<br/>Zero installation required.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Note: Web build is experimental and may contain browser-specific bugs.</span></p>
-          <a href="app/?lang=ko" class="btn btn-secondary btn-sm">Open in Browser</a>
+          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">실험적</span></h3>
+          <p class="dl-desc">Chrome, Firefox, Safari, Edge에서 바로 실행<br/>설치가 전혀 필요 없습니다.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ 참고: 웹 빌드는 실험적이며 브라우저별 버그가 있을 수 있습니다.</span></p>
+          <a href="app/?lang=ko" class="btn btn-secondary btn-sm">브라우저에서 열기</a>
         </div>
       </div>
     </div>
@@ -1068,22 +1162,21 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <p>OniAnvil is an open-source project released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
-      <p style="margin-top: 8px;">Icons provided by <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
-      <p style="margin-top: 8px;">Built with ❤️ in Rust using <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> and <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repository: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
+      <p>OniAnvil은 <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT 라이선스</a>에 따라 배포되는 오픈 소스 프로젝트입니다.</p>
+      <p style="margin-top: 8px;">아이콘은 <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a>에서 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a> 라이선스로 제공됩니다.</p>
+      <p style="margin-top: 8px;">Rust에서 <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a>와 <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>를 사용하여 ❤️로 제작되었습니다. 저장소: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
       <p style="margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.45;">
-        <strong>Disclaimer:</strong> OniAnvil is distributed free of charge on an "AS IS" basis without warranties of any kind. The authors and copyright holders bear no liability for any direct, indirect, or incidental damages or loss of data resulting from the use of this software.
+        <strong>면책 조항:</strong> OniAnvil은 어떠한 보증도 없이 "있는 그대로" 무료로 배포됩니다. 저작자와 저작권 소유자는 본 소프트웨어의 사용으로 인해 발생하는 어떠한 직접적, 간접적 또는 부수적 손해나 데이터 손실에 대해서도 책임을 지지 않습니다.
       </p>
     </div>
   </footer>
-
 
   <!-- Video Lightbox Modal -->
   <div id="videoModal" class="video-modal-backdrop" onclick="if (event.target === this) closeVideoModal()">
     <div class="video-modal">
       <div class="video-modal-header">
         <span id="videoModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeVideoModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="닫기" onclick="closeVideoModal()">&times;</button>
       </div>
       <video id="videoModalPlayer" class="video-modal-player" controls autoplay loop playsinline></video>
     </div>
@@ -1094,10 +1187,10 @@
     <div class="image-modal">
       <div class="video-modal-header">
         <span id="imageModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeImageModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="닫기" onclick="closeImageModal()">&times;</button>
       </div>
       <div class="image-modal-body">
-        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Click to toggle 1:1 / Fit">
+        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="클릭하여 1:1 / 창에 맞추기 전환">
       </div>
     </div>
   </div>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OniAnvil — Studio de animație pixel art și foi de ceapă (Onion Skin) pentru atlase de jocuri</title>
-  <meta name="description" content="Stație de lucru pixel art multiplatformă de înaltă performanță scrisă în Rust. Cronologie multipistă, foi de ceapă configurabile (Onion Skinning), strat de schiță și export pentru motoare de joc.">
+  <title>OniAnvil — Studio de Pixel Art și Animație Onion-Skin pentru Atlase gata de Joc</title>
+  <meta name="description" content="Editor nativ și rapid de pixel art și studio de animație cu cronologie multistrat în Rust cu sincronizare de atlas gata de joc.">
   <link rel="icon" type="image/x-icon" href="assets/icon.ico">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -91,8 +91,9 @@
       <nav class="main-nav">
         <a href="#features">Funcționalități</a>
         <a href="#tools">Instrumente</a>
+        <a href="#videos">Video</a>
         <a href="#showcase">Capturi</a>
-        <a href="#shortcuts">Comenzi rapide</a>
+        <a href="#shortcuts">Scurtături</a>
         <a href="#downloads">Descărcări</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
       </nav>
@@ -139,7 +140,7 @@
             <option value="ko.html">🇰🇷 한국어</option>
           </select>
         </div>
-        <a href="app/?lang=ro" class="btn btn-primary btn-sm">Online</a>
+        <a href="app/?lang=ro" class="btn btn-primary btn-sm">Încearcă online</a>
       </div>
     </div>
   </header>
@@ -149,25 +150,25 @@
     <div class="container">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span>v1.4.0 • Open Source MIT • Native Desktop &amp; WebAssembly</span>
+        <span>v1.4.0 lansat • Open Source MIT • Desktop Nativ &amp; WebAssembly</span>
       </div>
 
       <h1 class="hero-title">
-        Studio de animație pixel art și foi de ceapă (Onion Skin) pentru atlase de jocuri
+        Studio de Pixel Art și Animație Onion-Skin<br/>Construit pentru Atlase gata de Joc
       </h1>
 
       <p class="hero-subtitle">
-        Stație de lucru pixel art multiplatformă de înaltă performanță scrisă în Rust. Cronologie multipistă, foi de ceapă configurabile (Onion Skinning), strat de schiță și export pentru motoare de joc.
+        Stație de lucru rapidă și ușoară pentru pixel art și animație în Rust. Interfață clasică, straturi multipistă și 16 moduri de amestecare, onion skinning și cadre intermediare, rasterizare schiță de referință, generatoare procedurale VFX, 35 teme, 37 limbi și versiuni native + browser.
       </p>
 
       <div class="hero-cta">
-        <a href="#downloads" class="btn btn-primary">Descărcări</a>
-        <a href="app/?lang=ro" class="btn btn-secondary">🚀 Launch in Browser (WASM, Experimental)</a>
-        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Star on GitHub</a>
+        <a href="#downloads" class="btn btn-primary">Descarcă gratuit</a>
+        <a href="app/?lang=ro" class="btn btn-secondary">🚀 Încearcă în browser (WASM, experimental)</a>
+        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Stea pe GitHub</a>
       </div>
 
       <div class="hero-preview">
-        <img src="screenshots/main.png" alt="OniAnvil Studio Workspace">
+        <img src="screenshots/main.png" alt="Spațiu de lucru OniAnvil Studio">
       </div>
     </div>
   </section>
@@ -176,104 +177,80 @@
   <section id="features" class="features-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Funcționalități</h2>
-        <p class="section-desc">Designed for Indie Game Developers &amp; Pixel Artists</p>
+        <h2 class="section-title">Conceput pentru dezvoltatori indie și artiști pixel art</h2>
+        <p class="section-desc">Tot ce ai nevoie, de la schița inițială până la foi de sprite-uri gata de producție, GIF-uri animate și metadate pentru motoare de joc.</p>
       </div>
 
       <div class="features-grid">
         <div class="card">
           <div class="card-icon">🎬</div>
-          <h3 class="card-title">Multi-Track Studio Timeline</h3>
+          <h3 class="card-title">Grupuri de straturi, 16 moduri de amestecare și cronologie</h3>
           <p class="card-body">
-            Independent layer tracks (V1, V2, V3...), layer visibility/locking, merge down, variable frame duration multipliers, linked frames, and loop tags.
+            Grupuri de straturi pliabile, 16 moduri de amestecare, măști de decupare, opacitate per celulă, celule legate, multiplicatori de durată și redare Înainte / Înapoi / Ping-Pong.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🧅</div>
-          <h3 class="card-title">Configurable Onion Skinning</h3>
+          <h3 class="card-title">Onion Skinning și cadre intermediare</h3>
           <p class="card-body">
-            Real-time multi-frame ghosting with independent previous and next frame tinting (red/blue), opacity falloff curves, and loop wrap-around support.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗺️</div>
-          <h3 class="card-title">Dual Atlas-Centric Architecture</h3>
-          <p class="card-body">
-            The game sprite atlas texture is the single source of truth. Edit individual frames or switch seamlessly to the global atlas view while keeping tiles synchronized.
+            Fantome configurabile pentru cadrele anterioare/următoare cu buclă continuă, plus generare experimentală de cadre intermediare cu 4 moduri de interpolare (Flux de pixeli, Mișcare coerentă, Morfing cu tramare, Dizolvare încrucișată).
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📐</div>
-          <h3 class="card-title">Sketch &amp; Reference Layer</h3>
+          <h3 class="card-title">Strat de referință și rasterizator de schițe</h3>
           <p class="card-body">
-            Load concept art or reference photos (PNG, JPEG, WebP) as an underlay with free pan, zoom, opacity, and smart color sampling with palette snapping.
+            Trasează referințe PNG/JPEG/WebP cu panoramare, zoom, rotire și <code>Pixeli 1:1</code>, sau convertește arta conceptuală/AI în sprite-uri cu 7 moduri de eșantionare, 10 algoritmi de dithering și eliminare Chroma Key.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">Generatoare procedurale VFX și de animație</h3>
+          <p class="card-body">
+            Generator Foc / VFX fără îmbinări cu urmărire Punct de acțiune, Arc de lovitură, Flash de impact, Imagine remanentă, Inactivitate automată, Ciclu de culori, Umbră la sol și Decalare cu împachetare cu previzualizare live.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✏️</div>
-          <h3 class="card-title">Precision Pixel Art Toolset</h3>
+          <h3 class="card-title">18 instrumente, simetrie și filtre pixel</h3>
           <p class="card-body">
-            Pixel-perfect line mode, custom brush stamping from selection, 3-click quadratic Bézier curves, solid flood-fill lasso, magic wand, and marching ants.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3 class="card-title">Palette Swapping &amp; Skins</h3>
-          <p class="card-body">
-            Create character skin variants (Day/Night, Team colors, Elemental skins) with instant palette swapping. Import and export GPL, PAL, and HEX palette formats.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Live FX &amp; RotSprite</h3>
-          <p class="card-body">
-            Color replacement with canvas/palette eyedropper, HSV adjustments, automatic outline generator, 3x3 convolution filters, and RotSprite free rotation.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">✂️</div>
-          <h3 class="card-title">Sheet Slicer &amp; 9-Grid UI</h3>
-          <p class="card-body">
-            Auto-detect sprite boundaries from raw sheets, configure 9-slice scalable UI margins, and pack textures with power-of-two padding and border extrusion.
+            Trăsături incrementale Pixel-Perfect, Spray/Întindere/Împrăștiere, ștampile din selecție, simetrie în 8 direcții și diagonală, Filtre pixel (Curbe/Posterizare/Eliminare pete), RotSprite, Scale2x și meniul experimental Stilou.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Game Engine Ready Export</h3>
+          <h3 class="card-title">Atlas pe primul loc, .aseprite și export motoare</h3>
           <p class="card-body">
-            Export scaled PNGs with extruded borders to eliminate texture bleeding, generate animated GIFs, and produce standard sprite sheet JSON metadata.
+            Import și export binar <code>.aseprite</code>, deduplicare inteligentă a atlasului, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, export în lot <code>.zip</code>, Decupator foaie și previzualizare interactivă 9-Slice.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">📺</div>
-          <h3 class="card-title">35 Retro &amp; Modern Themes</h3>
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Schimb de paletă și skin-uri de personaje</h3>
           <p class="card-body">
-            Immerse yourself with authentic vintage hardware aesthetics including CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, Commodore 64, and PSX.
+            Creează variante zi/noapte sau elementare cu recolorare instantanee a atlasului, generator de degradeuri, 25+ palete retro și import/export GPL/PAL/HEX/ACT/PNG.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 class="card-title">Pivot &amp; Socket Action Points</h3>
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">UI clasic, 35 teme și 37 limbi</h3>
           <p class="card-body">
-            Set custom origin rotation pivots and place named game socket points (e.g. muzzle flash, item grip, particle source) per frame with automatic metadata export.
+            Aspect familiar fără distrageri, mod focalizare <kbd>Tab</kbd>, Paletă de comenzi cu căutare, taste rapide personalizabile, 35 teme verificate WCAG AA și 37 traduceri native.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 class="card-title">Native Desktop &amp; WebAssembly</h3>
+          <h3 class="card-title">Nucleu rapid Rust, Desktop și Browser</h3>
           <p class="card-body">
-            Written in Rust for blistering performance on Windows, Linux, and macOS. A zero-install browser build is also available via WebAssembly (experimental status).
+            Versiuni native ultra-rapide pentru Windows, Linux și macOS Universal (<code>wgpu</code>), aplicație WebAssembly fără instalare, salvare automată la 45 s cu recuperare și Istoric vizual.
           </p>
         </div>
       </div>
@@ -284,9 +261,9 @@
   <section id="tools" class="tools-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Instrumente</h2>
+        <h2 class="section-title">Referință completă a instrumentelor</h2>
         <p class="section-desc">
-          Comprehensive 15-tool precision pixel art suite with 1-column / 2-column dock layouts and instant swatch swapping (<kbd>X</kbd>).
+          Panoul din stânga oferă 18 instrumente cu pictograme pentru pixel art și animație. Comută între aspectul îngust pe 1 coloană și cel extins pe 2 coloane cu <kbd>«</kbd> / <kbd>»</kbd> sau personalizează orice scurtătură în <strong>Configurare taste rapide</strong>. Inversează culorile instantaneu cu <kbd>X</kbd>.
         </p>
       </div>
 
@@ -294,10 +271,10 @@
         <table class="tools-table">
           <thead>
             <tr>
-              <th style="width: 220px;">Tool</th>
-              <th style="width: 100px;">Shortcut</th>
-              <th style="width: 200px;">Settings &amp; Options</th>
-              <th>Description &amp; Workflow</th>
+              <th style="width: 220px;">Instrument</th>
+              <th style="width: 100px;">Scurtătură</th>
+              <th style="width: 200px;">Setări și opțiuni</th>
+              <th>Descriere și flux de lucru</th>
             </tr>
           </thead>
           <tbody>
@@ -306,17 +283,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-pencil"></i></span>
                   <div>
-                    <div>Pencil</div>
-                    <small style="color: var(--text-muted);">Pencil Tool</small>
+                    <div>Creion</div>
+                    <small style="color: var(--text-muted);">Pencil</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>P</kbd></td>
+              <td><kbd>B</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
+                <span class="tag-badge">1–32 px</span>
                 <span class="tag-badge">Pixel-Perfect</span>
               </td>
-              <td>The fundamental pixel art instrument. Pixel-Perfect mode algorithmically eliminates staircase corners and double pixels on diagonal strokes.</td>
+              <td>Instrumentul principal de pixel art. Modul Pixel-Perfect elimină algoritmic colțurile în scară și pixelii dubli pe trăsăturile diagonale.</td>
             </tr>
 
             <tr>
@@ -324,17 +301,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eraser"></i></span>
                   <div>
-                    <div>Eraser</div>
-                    <small style="color: var(--text-muted);">Eraser Tool</small>
+                    <div>Radieră</div>
+                    <small style="color: var(--text-muted);">Eraser</small>
                   </div>
                 </div>
               </td>
               <td><kbd>E</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Alpha Clear</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Ștergere alfa</span>
               </td>
-              <td>Removes pixel data back to transparency on the active layer without altering adjacent locked or unlocked layers.</td>
+              <td>Șterge pixelii până la transparență pe stratul activ, suportă modul Pixel-Perfect la 1 px și înlocuirea culorii cu click dreapta.</td>
             </tr>
 
             <tr>
@@ -342,17 +319,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eye-dropper"></i></span>
                   <div>
-                    <div>Eyedropper</div>
-                    <small style="color: var(--text-muted);">Pipette</small>
+                    <div>Pipetă</div>
+                    <small style="color: var(--text-muted);">Eyedropper</small>
                   </div>
                 </div>
               </td>
               <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
               <td>
-                <span class="tag-badge">Canvas / Sketch</span>
-                <span class="tag-badge">Palette Snap</span>
+                <span class="tag-badge">Pânză / Schiță</span>
+                <span class="tag-badge">Aliniere paletă</span>
               </td>
-              <td>Samples pixel colors directly from the canvas or reference sketch. Left-click assigns Primary swatch; Right-click sets Secondary swatch.</td>
+              <td>Preia culori direct de pe pânză sau schița de referință. Click stânga setează culoarea de prim-plan; click dreapta pe cea de fundal.</td>
             </tr>
 
             <tr>
@@ -360,17 +337,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-fill-drip"></i></span>
                   <div>
-                    <div>Paint Bucket</div>
+                    <div>Umplere cu vopsea</div>
                     <small style="color: var(--text-muted);">Flood Fill</small>
                   </div>
                 </div>
               </td>
               <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Toleranță 0–255</span>
+                <span class="tag-badge">Contiguu / Global</span>
               </td>
-              <td>Flood-fills contiguous color regions or replaces all matching color pixels across the frame with adjustable color tolerance.</td>
+              <td>Umple regiunile contigue de aceeași culoare sau înlocuiește toți pixelii potriviți cu toleranță reglabilă.</td>
             </tr>
 
             <tr>
@@ -379,16 +356,16 @@
                   <span class="tool-icon-badge"><i class="fa-solid fa-brush"></i></span>
                   <div>
                     <div>Gradient</div>
-                    <small style="color: var(--text-muted);">Linear &amp; Radial</small>
+                    <small style="color: var(--text-muted);">Liniar &amp; radial</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>U</kbd></td>
+              <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Linear / Radial</span>
+                <span class="tag-badge">Liniar / Radial / Unghiular</span>
                 <span class="tag-badge">Dithering</span>
               </td>
-              <td>Interactive two-point gradient interpolation between Primary and Secondary swatches with optional retro Bayer pattern dithering.</td>
+              <td>Degradeu interactiv între culorile de prim-plan și fundal cu presetări și opțiuni de dithering Bayer.</td>
             </tr>
 
             <tr>
@@ -396,17 +373,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-slash"></i></span>
                   <div>
-                    <div>Line</div>
-                    <small style="color: var(--text-muted);">Bresenham Line</small>
+                    <div>Linie</div>
+                    <small style="color: var(--text-muted);">Linie Bresenham</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>V</kbd></td>
+              <td><kbd>L</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Shift-Snap</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">Fixare Shift</span>
               </td>
-              <td>Draws straight pixel lines using Bresenham algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 0°, 45°, and 90°.</td>
+              <td>Trasează linii drepte de pixeli cu previzualizare live. Țineți <kbd>Shift</kbd> pentru a fixa unghiurile la 0°, 45° sau 90°.</td>
             </tr>
 
             <tr>
@@ -414,17 +391,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-bezier-curve"></i></span>
                   <div>
-                    <div>Bézier Curve</div>
-                    <small style="color: var(--text-muted);">Quadratic Spline</small>
+                    <div>Curbă</div>
+                    <small style="color: var(--text-muted);">Curbă Bézier</small>
                   </div>
                 </div>
               </td>
               <td><kbd>C</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">3-Point Spline</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">Curbă în 3 puncte</span>
               </td>
-              <td>Three-point quadratic Bézier curve: click to establish start point, drag to end point, and drag middle control node for silky organic curves.</td>
+              <td>Curbă Bézier pătratică în 3 clicuri: punct de start, punct final și punct de control central pentru curbe organice.</td>
             </tr>
 
             <tr>
@@ -432,17 +409,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-square"></i></span>
                   <div>
-                    <div>Rectangle</div>
-                    <small style="color: var(--text-muted);">Geometric Box</small>
+                    <div>Dreptunghi</div>
+                    <small style="color: var(--text-muted);">Rectangle</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>R</kbd></td>
+              <td><kbd>U</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Square</span>
+                <span class="tag-badge">Contur / Plin</span>
+                <span class="tag-badge">Shift pătrat</span>
               </td>
-              <td>Rasterizes boxes and rectangles. Toggle stroke outline, solid color fill, or filled with border. Holding <kbd>Shift</kbd> constrains to a square.</td>
+              <td>Desenează dreptunghiuri conturate sau pline. Țineți <kbd>Shift</kbd> pentru un pătrat 1:1.</td>
             </tr>
 
             <tr>
@@ -450,17 +427,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle"></i></span>
                   <div>
-                    <div>Ellipse</div>
-                    <small style="color: var(--text-muted);">Midpoint Circle</small>
+                    <div>Elipsă</div>
+                    <small style="color: var(--text-muted);">Ellipse</small>
                   </div>
                 </div>
               </td>
               <td><kbd>O</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Circle</span>
+                <span class="tag-badge">Contur / Plină</span>
+                <span class="tag-badge">Shift cerc</span>
               </td>
-              <td>Midpoint ellipse and circle rasterizer. Toggle outline or solid fill modes. Holding <kbd>Shift</kbd> forces an equidistant circle.</td>
+              <td>Instrument de elipse și cercuri de punct mediu. Țineți <kbd>Shift</kbd> pentru un cerc perfect.</td>
             </tr>
 
             <tr>
@@ -468,17 +445,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-chess-board"></i></span>
                   <div>
-                    <div>Dither Brush</div>
-                    <small style="color: var(--text-muted);">Pattern Shader</small>
+                    <div>Pensulă dither</div>
+                    <small style="color: var(--text-muted);">Dither Brush</small>
                   </div>
                 </div>
               </td>
               <td><kbd>D</kbd></td>
               <td>
                 <span class="tag-badge">Bayer 2×2 / 4×4 / 8×8</span>
-                <span class="tag-badge">Checker / Diagonal</span>
+                <span class="tag-badge">Tablă / Diagonal</span>
               </td>
-              <td>Authentic retro hardware shading alternating primary and secondary pixels according to classic Bayer and custom matrices.</td>
+              <td>Umbrire retro autentică ce alternează pixelii de prim-plan și fundal conform matricelor Bayer și de tip tablă de șah.</td>
             </tr>
 
             <tr>
@@ -486,17 +463,71 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle-half-stroke"></i></span>
                   <div>
-                    <div>Shading</div>
-                    <small style="color: var(--text-muted);">Ramp Stepper</small>
+                    <div>Instrument de umbrire</div>
+                    <small style="color: var(--text-muted);">Shading</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>H</kbd></td>
+              <td><kbd>S</kbd></td>
               <td>
-                <span class="tag-badge">Lighten / Darken</span>
-                <span class="tag-badge">Palette Ramps</span>
+                <span class="tag-badge">Deschide / Închide</span>
+                <span class="tag-badge">Rampe paletă</span>
               </td>
-              <td>Steps pixel colors up or down within color ramps defined in the current palette. Ideal for non-destructive highlights and shadows.</td>
+              <td>Deplasează culoarea pixelilor mai deschis sau mai închis de-a lungul rampelor definite în paleta activă.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-spray-can"></i></span>
+                  <div>
+                    <div>Spray</div>
+                    <small style="color: var(--text-muted);">Pulverizator</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>Y</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Împachetare mozaic</span>
+              </td>
+              <td>Pulverizator aleatoriu de pixeli cu densitate/rază reglabilă și suport pentru împachetare fără îmbinări în modurile mozaic.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-hand-pointer"></i></span>
+                  <div>
+                    <div>Întindere</div>
+                    <small style="color: var(--text-muted);">Smudge</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>K</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Alfa premultiplicat</span>
+              </td>
+              <td>Întindere a pixelilor sigură pentru alfa premultiplicat, care amestecă culorile lin fără halouri întunecate pe margini.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-wand-sparkles"></i></span>
+                  <div>
+                    <div>Împrăștiere</div>
+                    <small style="color: var(--text-muted);">Scatter</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>J</kbd></td>
+              <td>
+                <span class="tag-badge">Ștampile personalizate</span>
+                <span class="tag-badge">Rotire</span>
+              </td>
+              <td>Împrăștie urme de pensulă sau ștampile capturate din selecție de-a lungul trăsăturii cu variație și rotire.</td>
             </tr>
 
             <tr>
@@ -504,17 +535,18 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-vector-square"></i></span>
                   <div>
-                    <div>Rect Select</div>
-                    <small style="color: var(--text-muted);">Marquee Selection</small>
+                    <div>Selecție dreptunghiulară</div>
+                    <small style="color: var(--text-muted);">Rect Select</small>
                   </div>
                 </div>
               </td>
               <td><kbd>M</kbd></td>
               <td>
-                <span class="tag-badge">Marching Ants</span>
+                <span class="tag-badge">Contur animat</span>
                 <span class="tag-badge">Clipboard</span>
+                <span class="tag-badge">Mutare</span>
               </td>
-              <td>Defines rectangular pixel bounding boxes with animated marching ants boundary. Supports clipboard copy, cut, paste, and move.</td>
+              <td>Definește selecții dreptunghiulare cu contur animat. Suportă clipboard, moduri Adaugă/Scade/Intersectează și mutare.</td>
             </tr>
 
             <tr>
@@ -522,17 +554,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-draw-polygon"></i></span>
                   <div>
-                    <div>Lasso Select</div>
-                    <small style="color: var(--text-muted);">Polygonal Lasso</small>
+                    <div>Selecție laț</div>
+                    <small style="color: var(--text-muted);">Lasso Select</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>L</kbd></td>
+              <td><kbd>Q</kbd></td>
               <td>
-                <span class="tag-badge">Freehand Polygon</span>
-                <span class="tag-badge">Auto-Close</span>
+                <span class="tag-badge">Poligon liber</span>
+                <span class="tag-badge">Non-zero winding</span>
               </td>
-              <td>Freeform polygonal selection tool. Draw organic boundaries around complex shapes, characters, and props for isolated manipulation.</td>
+              <td>Laț poligonal liber cu umplere non-zero winding limitată la cadru chiar și pe bucle auto-intersectate.</td>
             </tr>
 
             <tr>
@@ -540,17 +572,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                   <div>
-                    <div>Magic Wand</div>
-                    <small style="color: var(--text-muted);">Color Selector</small>
+                    <div>Baghetă magică</div>
+                    <small style="color: var(--text-muted);">Magic Wand</small>
                   </div>
                 </div>
               </td>
               <td><kbd>W</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Toleranță 0–255</span>
+                <span class="tag-badge">Contiguu / Global</span>
               </td>
-              <td>Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color within an adjustable RGB tolerance.</td>
+              <td>Selectează grupuri de pixeli contigui sau globali de aceeași culoare cu toleranță RGB reglabilă.</td>
             </tr>
 
             <tr>
@@ -558,319 +590,387 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-crosshairs"></i></span>
                   <div>
-                    <div>Pivot &amp; Sockets</div>
-                    <small style="color: var(--text-muted);">Action Points</small>
+                    <div>Punct de pivot și acțiune</div>
+                    <small style="color: var(--text-muted);">Pivot &amp; Action Points</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>Y</kbd></td>
+              <td><kbd>P</kbd></td>
               <td>
-                <span class="tag-badge">Rotation Pivot</span>
-                <span class="tag-badge">Named Sockets</span>
+                <span class="tag-badge">Pivot rotire</span>
+                <span class="tag-badge">Puncte cu nume</span>
               </td>
-              <td>Defines frame rotation pivot center and assigns custom named socket points (e.g. <code>muzzle</code>, <code>grip</code>, <code>sparks</code>, <code>mount</code>).</td>
+              <td>Definește centrul de rotire al cadrului și atribuie puncte de acțiune cu nume (ex. <code>armă</code>, <code>cap</code>, <code>emițător</code>) în metadatele atlasului.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
+
   <!-- Video Demos Section -->
   <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
+        <h2 class="section-title">Demonstrații video</h2>
+        <p class="section-desc">Scurte prezentări ale instrumentelor OniAnvil, onion skinning, rasterizării schițelor și generatoarelor procedurale în acțiune.</p>
       </div>
+
       <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'Flux de lucru și Onion Skinning')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_workflow.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Flux de lucru și Onion Skinning</strong> — Desenare cu Pixel-Perfect, Onion Skinning, Previzualizare live și Mod focalizare.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Transformă schița în sprite')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Transformă schița &#238;n sprite</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Coace schița în sprite')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Coace schița în sprite</strong> — Rasterizarea stratului de referință cu eșantionare, dithering și eliminare Chroma Key.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Inserare cadru/cadre intermediare (Experimental)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Inserare cadru/cadre intermediare (Experimental)</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Cadre intermediare')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Cadre intermediare</strong> — Generarea cadrelor intermediare de animație între pozițiile cheie.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Generator Foc / VFX')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Generator Foc / VFX</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Generator Foc / VFX</strong> — Foc și fum în buclă continuă cu urmărirea punctelor de acțiune.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Generator de arc de tăiere')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Generator de arc de tăiere</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Generator arc de lovitură')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Generator arc de lovitură</strong> — Generarea animațiilor de lovitură cu arma direct în atlas.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Generatoare de animație procedurală')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Generatoare de animație procedurală</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Animații procedurale')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Animații procedurale</strong> — Flash de impact, Imagine remanentă, Inactivitate automată, Ciclu de culori și Umbră la sol.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', 'Grilă 3×3')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Grilă 3&#215;3</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', 'Mozaic 3×3 și simetrie')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Mozaic 3×3 și simetrie</strong> — Desenare continuă peste limitele dalelor.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Curbă')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Curbă</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Curbă Bézier pătratică')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_curve.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Curbă Bézier pătratică</strong> — Desenare pixel-perfect în 3 clicuri cu control live al curburii.</div>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- Showcase Section -->
-  <!-- Video Demos Section -->
-  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
-      </div>
-      <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Transformă schița în sprite')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Transformă schița &#238;n sprite</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Inserare cadru/cadre intermediare (Experimental)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Inserare cadru/cadre intermediare (Experimental)</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Generator Foc / VFX')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Generator Foc / VFX</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Generator de arc de tăiere')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Generator de arc de tăiere</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Generatoare de animație procedurală')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Generatoare de animație procedurală</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', 'Grilă 3×3')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Grilă 3&#215;3</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Curbă')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Curbă</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="showcase" class="showcase-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Capturi</h2>
-        <p class="section-desc">A deep dive into the user interface and key creative modules.</p>
+        <h2 class="section-title">Prezentare vizuală</h2>
+        <p class="section-desc">O privire detaliată asupra interfeței și modulelor creative principale.</p>
       </div>
 
-      <!-- Tab 0: Workspace -->
+      <!-- 1. Workspace -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">1. Workspace</h3>
+        <h3 class="showcase-block-title">1. Spațiu de lucru</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/main.png" alt="OniAnvil Main Workspace">
-          <div class="caption">OniAnvil main workspace featuring multi-track studio timeline, viewport canvas with pixel grid, and dock panels.</div>
+          <img src="screenshots/main.png" alt="Spațiu de lucru OniAnvil (Întunecat)">
+          <div class="caption">Spațiul de lucru principal OniAnvil (temă întunecată) cu cronologie multipistă, pânză cu grilă de pixeli și panouri andocabile.</div>
+        </div>
+        <div class="screenshot-showcase" style="margin-top: 24px;">
+          <img src="screenshots/main_light.png" alt="Spațiu de lucru OniAnvil (Luminos)">
+          <div class="caption">Spațiul de lucru principal OniAnvil (temă luminoasă).</div>
         </div>
       </div>
 
-      <!-- Tab 1: Tools & Toolbar -->
+      <!-- 2. Tools & Toolbar -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">2. Tools & Toolbar</h3>
+        <h3 class="showcase-block-title">2. Instrumente și bară de acțiuni</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/tools.png" alt="Expanded 2-column tools panel">
-            <div class="caption">Expanded 2-column tools dock with icons, tool labels, and hotkeys.</div>
+            <img src="screenshots/tools.png" alt="Panou instrumente pe 2 coloane">
+            <div class="caption">Panou de instrumente pe 2 coloane (18 instrumente cu indicii și taste rapide).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/toolbar.png" alt="Horizontal context toolbar">
-            <div class="caption">Top toolbar with tool options, brush size, pixel-perfect toggle, and view modes.</div>
+            <img src="screenshots/toolbar.png" alt="Bară contextuală orizontală">
+            <div class="caption">Bară contextuală superioară curată pentru dimensiunea pensulei, Pixel-Perfect, Blocare alfa, simetrie și moduri de vizualizare.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 2: Timeline & Layers -->
+      <!-- 3. Timeline & Layers -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">3. Timeline & Layers</h3>
+        <h3 class="showcase-block-title">3. Cronologie și straturi</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/timeline.png" alt="Studio Multi-Track Timeline">
-          <div class="caption">Studio multi-track timeline with independent layer tracks (V1, V2...), frame duration multipliers, visibility/lock toggles, and playback transport.</div>
+          <img src="screenshots/timeline.png" alt="Cronologie multipistă">
+          <div class="caption">Cronologie multipistă cu grupuri de straturi, 16 moduri de amestecare, măști de decupare, opacitate per celulă, multiplicatori de durată, cadre legate și controale de redare.</div>
         </div>
       </div>
 
-      <!-- Tab 3: Live Preview -->
+      <!-- 4. Live Preview -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">4. Live Preview</h3>
+        <h3 class="showcase-block-title">4. Previzualizare live</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/live_preview.png" alt="Floating Live Animation Preview">
-            <div class="caption">Floating live playback preview window with real-time FPS counter and zoom controls.</div>
+            <img src="screenshots/live_preview.png" alt="Previzualizare live animație">
+            <div class="caption">Panou de previzualizare live cu filtrare după etichete, viteză FPS și controale de zoom.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/live_preview_scroll_test.png" alt="Large Sprite Test in Preview">
-            <div class="caption">Preview window supporting smooth scrolling and zooming for large multi-frame animation sequences.</div>
+            <img src="screenshots/live_preview_scroll_test.png" alt="Derulare sprite mare în previzualizare">
+            <div class="caption">Fereastră de previzualizare cu derulare și zoom lin pentru secvențe mari de animație.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fullscreen_preview.png" alt="Previzualizare sprite ecran complet">
+            <div class="caption">Fereastră de previzualizare pe ecran complet pentru verificarea siluetei și a sincronizării.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 4: Palette & Swaps -->
+      <!-- 5. Palette & Swaps -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">5. Palette & Swaps</h3>
+        <h3 class="showcase-block-title">5. Paletă și schimburi de culori</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/palette_and_swaps.png" alt="Palette Editor and Color Swaps">
-            <div class="caption">Palette editor dock with HSV/RGB sliders, color swaps, and GPL/HEX import/export.</div>
+            <img src="screenshots/palette_and_swaps.png" alt="Editor de paletă și schimburi">
+            <div class="caption">Editor de paletă cu glisoare HSV/RGB, schimburi de culori și import/export GPL/HEX.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/remap_to_palette.png" alt="Palette Remapping Dialog">
-            <div class="caption">Global palette remapping dialog for snapping arbitrary sprite colors to index-constrained palettes.</div>
+            <img src="screenshots/remap_to_palette.png" alt="Dialog reasociere la paletă">
+            <div class="caption">Dialog global de reasociere la paletă pentru alinierea culorilor sprite-ului la palete indexate.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 5: Pivot & Action Points -->
+      <!-- 6. Pivot & Action Points -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">6. Pivot & Action Points</h3>
+        <h3 class="showcase-block-title">6. Puncte de pivot și acțiune</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/pivot_and_action_points.png" alt="Pivot and Socket Action Points">
-          <div class="caption">Interactive rotation pivot point and named socket attachment points (muzzle, hand, mount) with coordinates export.</div>
+          <img src="screenshots/pivot_and_action_points.png" alt="Puncte de pivot și acțiune">
+          <div class="caption">Punct interactiv de pivot de rotire și puncte de acțiune cu nume (armă, mână, montură) cu export de coordonate.</div>
         </div>
       </div>
 
-      <!-- Tab 6: Sketch & Onion Skin -->
+      <!-- 7. Sketch & Onion Skin -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">7. Sketch & Onion Skin</h3>
+        <h3 class="showcase-block-title">7. Schiță și Onion Skin</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/sketch_and_onion_skin.png" alt="Sketch Underlay and Onion Skinning">
-          <div class="caption">Reference sketch tracing underlay with opacity slider, along with multi-frame onion skin ghosting.</div>
+          <img src="screenshots/sketch_and_onion_skin.png" alt="Schiță de bază și Onion Skinning">
+          <div class="caption">Strat de bază pentru trasarea schiței cu glisor de opacitate și onion skinning multi-cadru.</div>
         </div>
-      </div>
-
-      <!-- Tab 7: Slicer & 9-Slice UI -->
-      <div class="showcase-block">
-        <h3 class="showcase-block-title">8. Slicer & 9-Slice UI</h3>
-        <div class="screenshot-gallery">
+        <div class="screenshot-gallery" style="margin-top: 24px;">
           <div class="gallery-item">
-            <img src="screenshots/slicer.png" alt="Sheet Slicer Tool">
-            <div class="caption">Automatic sprite boundary detection and interactive sheet slicer.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Dialog Coace schița în sprite">
+            <div class="caption">Dialog Coace schița în sprite cu 7 moduri de eșantionare și aliniere la paletă.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/3x3.png" alt="9-Slice Scalable UI Margin Editor">
-            <div class="caption">9-slice scalable UI margin editor for buttons, dialog boxes, and HUD components.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 8: Live FX & Filters -->
-      <div class="showcase-block">
-        <h3 class="showcase-block-title">9. Live FX & Filters</h3>
-        <div class="screenshot-gallery">
-          <div class="gallery-item">
-            <img src="screenshots/outline_generator.png" alt="Pixel Outline Generator Modal">
-            <div class="caption">Automatic pixel outline generator modal with customizable thickness and diagonal connection modes.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Previzualizare live Coace schița">
+            <div class="caption">Previzualizare în timp real cu 10 algoritmi de dithering.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/replace_color.png" alt="Interactive Color Replacement Modal">
-            <div class="caption">Interactive color replacement modal with canvas dropper and live preview.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Moduri de eșantionare">
+            <div class="caption">7 moduri de eșantionare: Dominant, Median, Prioritate contrast, Cromă maximă, Gaussian etc.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/hue_saturation_contrast.png" alt="HSV and Contrast Adjustment Dialog">
-            <div class="caption">Hue shift, saturation, and contrast adjustment dialog.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 algoritmi de dithering">
+            <div class="caption">10 moduri de dithering: Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, Burkes, Sierra Lite, Stucki, Zgomot albastru și Linii de scanare.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/matrix_filter.png" alt="3x3 Convolution Matrix Filter Modal">
-            <div class="caption">3x3 convolution matrix filter modal featuring sharpen, blur, emboss, and edge detection presets.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Eliminare fundal și ajustare culori">
+            <div class="caption">Eliminare fundal Chroma Key (umplere sau global, pe sprite-ul pixelat sau schița originală) și ajustare culori.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 9: 35 Retro Themes -->
+      <!-- 8. Slicer & 9-Slice UI -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">10. 35 Retro Themes</h3>
+        <h3 class="showcase-block-title">8. Decupator și 9-Slice UI</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/themes.png" alt="Theme Selection Menu">
-            <div class="caption">Theme selection menu featuring 35 retro gaming and modern studio themes.</div>
+            <img src="screenshots/slicer.png" alt="Decupator foaie">
+            <div class="caption">Detectare automată a limitelor sprite-urilor și decupator interactiv de foaie.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/crt_orange_theme.png" alt="Retro CRT Amber Phosphor Theme">
-            <div class="caption">Retro CRT Amber/Orange phosphor terminal theme.</div>
+            <img src="screenshots/3x3.png" alt="Editor margini 9-Slice">
+            <div class="caption">Editor de margini 9-Slice pentru butoane, dialoguri și componente HUD scalabile.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Aesthetic Theme">
-            <div class="caption">Classic 90s PlayStation (PSX) console aesthetic theme.</div>
+            <img src="screenshots/nine_slice_preview.png" alt="Previzualizare interactivă 9-Slice">
+            <div class="caption">Previzualizare interactivă 9-Slice cu redimensionare live și export JSON într-un singur clic.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 10: Viewports & Backgrounds -->
+      <!-- 9. Live FX & Filters -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">11. Viewports & Backgrounds</h3>
+        <h3 class="showcase-block-title">9. Efecte live și filtre</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Dark Checkerboard with Grid">
-            <div class="caption">High-contrast pixel grid over dark checkerboard pattern.</div>
+            <img src="screenshots/pixel_filters.png" alt="Filtre pixel">
+            <div class="caption">Filtre pixel: Curbe (RGB/R/G/B), Posterizare, Desaturare și Eliminare pete cu previzualizare live.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/no_grid_light_checkerboard.png" alt="Light Checkerboard without Grid">
-            <div class="caption">Clean borderless canvas over light checkerboard pattern.</div>
+            <img src="screenshots/fire_generator.png" alt="Generator Foc / VFX">
+            <div class="caption">Generator Foc / VFX fără îmbinări cu presetări, dithering, vânt și urmărire Punct de acțiune.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/custom_solid_background.png" alt="Custom Solid Background Color">
-            <div class="caption">Custom solid color background for testing in-game sprite contrast.</div>
+            <img src="screenshots/proc_anim.png" alt="Generatoare de animații procedurale">
+            <div class="caption">Generatoare de animații procedurale: Flash de impact, Imagine remanentă, Inactivitate automată, Ciclu de culori și Umbră la sol.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/slash_arc.png" alt="Generator arc de lovitură">
+            <div class="caption">Generator arc de lovitură pentru urme clare de arme albe direct în atlas.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/offset_wrap.png" alt="Decalare cu împachetare">
+            <div class="caption">Decalare cu împachetare și previzualizare live pentru texturi repetabile fără îmbinări.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/outline_generator.png" alt="Generator de contur">
+            <div class="caption">Generator automat de contur pixel cu grosime și moduri de îmbinare personalizabile.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/replace_color.png" alt="Dialog înlocuire culoare">
+            <div class="caption">Dialog interactiv de înlocuire a culorii cu pipetă și previzualizare live.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/hue_saturation_contrast.png" alt="Ajustare HSV și contrast">
+            <div class="caption">Dialog de ajustare a nuanței, saturației și contrastului.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/matrix_filter.png" alt="Filtru matrice de convoluție 3x3">
+            <div class="caption">Filtru matrice de convoluție 3×3 cu presetări pentru ascuțire, estompare, relief și detectare margini.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 11: Menus & Dialogs -->
+      <!-- 10. 35 Retro Themes -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">12. Menus & Dialogs</h3>
+        <h3 class="showcase-block-title">10. 35 teme retro</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/file_menu.png" alt="File Menu">
-            <div class="caption">File menu: project management, format imports, and game engine exports.</div>
+            <img src="screenshots/themes.png" alt="Meniu selecție teme">
+            <div class="caption">Meniu de selecție a temelor cu 35 teme de jocuri retro și de studio moderne.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/edit_menu.png" alt="Edit Menu">
-            <div class="caption">Edit menu: clipboard operations, undo/redo history, and color transforms.</div>
+            <img src="screenshots/crt_orange_theme.png" alt="Temă CRT Chihlimbar">
+            <div class="caption">Temă retro de terminal CRT cu fosfor chihlimbar/portocaliu.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/select_menu.png" alt="Selection Menu">
-            <div class="caption">Selection menu: invert, clear, shrink, and expand selections.</div>
+            <img src="screenshots/psx_theme.png" alt="Temă PSX">
+            <div class="caption">Temă clasică cu estetica consolei PlayStation (PSX) din anii '90.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. Viewports & Backgrounds -->
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">11. Zone de vizualizare și fundaluri</h3>
+        <div class="screenshot-gallery">
+          <div class="gallery-item">
+            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Tablă de șah întunecată cu grilă">
+            <div class="caption">Grilă de pixeli cu contrast ridicat peste modelul de tablă de șah întunecată.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/view_menu.png" alt="View Menu">
-            <div class="caption">View menu: rulers, guides, checkerboards, and zoom presets.</div>
-          </div>
-          <div class="gallery-item"><img src="screenshots/filters_menu.png" alt="Filtre"><div class="caption">Filtre</div></div>
-          <div class="gallery-item"><img src="screenshots/pen_menu.png" alt="Stilou"><div class="caption">Stilou</div></div>
-          <div class="gallery-item"><img src="screenshots/generate_menu.png" alt="Generează"><div class="caption">Generează</div></div>
-          <div class="gallery-item"><img src="screenshots/command_palette.png" alt="Paletă de comenzi"><div class="caption">Paletă de comenzi</div></div>
-          <div class="gallery-item"><img src="screenshots/configure_hotkeys.png" alt="Configurare taste rapide"><div class="caption">Configurare taste rapide</div></div>
-          <div class="gallery-item">
-            <img src="screenshots/new_project.png" alt="New Project Modal">
-            <div class="caption">New project modal with standard retro and modern canvas size presets.</div>
+            <img src="screenshots/no_grid_light_checkerboard.png" alt="Tablă de șah deschisă fără grilă">
+            <div class="caption">Pânză curată fără margini peste modelul de tablă de șah deschisă.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/new_project_palettes.png" alt="Built-in Palettes in New Project">
-            <div class="caption">Built-in retro palettes in project creation (PICO-8, Game Boy, NES, Commodore 64).</div>
+            <img src="screenshots/custom_solid_background.png" alt="Fundal personalizat opac">
+            <div class="caption">Fundal personalizat opac pentru testarea contrastului sprite-ului în joc.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. Menus & Dialogs -->
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">12. Meniuri și dialoguri</h3>
+        <div class="screenshot-gallery">
+          <div class="gallery-item">
+            <img src="screenshots/file_menu.png" alt="Meniu Fișier">
+            <div class="caption">Meniu Fișier: gestionare proiecte, importuri și exporturi pentru motoare de joc.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/canvas_size.png" alt="9-Grid Canvas Resize Modal">
-            <div class="caption">9-Grid canvas resize dialog with directional anchor pinning (Ctrl+Alt+C).</div>
+            <img src="screenshots/edit_menu.png" alt="Meniu Editare">
+            <div class="caption">Meniu Editare: clipboard, istoric, Dimensiune pânză, Re-grilare și Decupare automată.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Animation Inbetweening Modal">
-            <div class="caption">Experimental frame inbetweening modal with 4 motion algorithms and live preview.</div>
+            <img src="screenshots/select_menu.png" alt="Meniu Selecție">
+            <div class="caption">Meniu Selecție: inversează, șterge, restrânge și extinde selecțiile.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/help.png" alt="Help and Hotkeys Reference Window">
-            <div class="caption">Interactive Help dialog with full keyboard shortcuts and documentation.</div>
+            <img src="screenshots/filters_menu.png" alt="Meniu Filtre">
+            <div class="caption">Meniu Filtre: Filtre pixel, Matrice de convoluție, Contur, Înlocuire culoare și Curățare pixeli izolați.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/pen_menu.png" alt="Meniu Stilou (Experimental)">
+            <div class="caption">Meniu Stilou (Experimental): dinamica presiunii tabletei, stabilizator de pensulă și presetări.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/generate_menu.png" alt="Meniu Generează">
+            <div class="caption">Meniu Generează: Foc/VFX, Animații procedurale, Arc de lovitură, Cadre intermediare și Decalare cu împachetare.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/view_menu.png" alt="Meniu Vizualizare">
+            <div class="caption">Meniu Vizualizare: rigle, ghidaje, previzualizare repetată, Mod focalizare, ecran complet și teme.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/command_palette.png" alt="Paletă de comenzi">
+            <div class="caption">Paletă de comenzi cu căutare pentru acces rapid la orice acțiune sau scurtătură.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/configure_hotkeys.png" alt="Configurare taste rapide">
+            <div class="caption">Fereastră Configurare taste rapide cu rezolvare automată a conflictelor.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project.png" alt="Dialog Proiect nou">
+            <div class="caption">Dialog Proiect nou cu presetări standard retro și moderne de dimensiune.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project_palettes.png" alt="Palete în Proiect nou">
+            <div class="caption">Palete retro integrate la crearea proiectului (PICO-8, Game Boy, NES, C64).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/canvas_size.png" alt="Redimensionare pânză în 9 puncte">
+            <div class="caption">Dialog de redimensionare a pânzei cu ancorare direcțională în 9 puncte (Ctrl+Alt+C).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Dialog Cadre intermediare">
+            <div class="caption">Dialog experimental pentru cadre intermediare cu 4 algoritmi de mișcare și previzualizare live.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/help.png" alt="Ajutor și scurtături">
+            <div class="caption">Dialog interactiv de ajutor cu toate scurtăturile de tastatură.</div>
           </div>
         </div>
       </div>
@@ -882,143 +982,138 @@
   <section id="shortcuts" class="shortcuts-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Comenzi rapide</h2>
-        <p class="section-desc">Optimized for rapid one-handed muscle memory (use <kbd>Command (⌘)</kbd> on macOS in place of <kbd>Ctrl</kbd>).</p>
+        <h2 class="section-title">Referință scurtături de tastatură</h2>
+        <p class="section-desc">Optimizat pentru memorie musculară rapidă cu o singură mână (pe macOS folosiți <kbd>Command (⌘)</kbd> în loc de <kbd>Ctrl</kbd>).</p>
       </div>
 
       <table class="shortcuts-table">
         <thead>
           <tr>
-            <th>Shortcut</th>
-            <th>Tool / Action</th>
-            <th>Description</th>
+            <th>Scurtătură</th>
+            <th>Instrument / Acțiune</th>
+            <th>Descriere</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><kbd>P</kbd></td>
-            <td>Pencil</td>
-            <td>1px precision drawing with optional Pixel-Perfect mode</td>
+            <td><kbd>B</kbd></td>
+            <td>Creion</td>
+            <td>Desen de precizie 1 px cu mod opțional Pixel-Perfect</td>
           </tr>
           <tr>
             <td><kbd>E</kbd></td>
-            <td>Eraser</td>
-            <td>Clear pixels back to transparency on active layer</td>
+            <td>Radieră</td>
+            <td>Șterge pixelii până la transparență pe stratul activ</td>
           </tr>
           <tr>
             <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
-            <td>Eyedropper</td>
-            <td>Sample color from active canvas or reference sketch</td>
+            <td>Pipetă</td>
+            <td>Preia culoarea de pe pânză sau schița de referință</td>
           </tr>
           <tr>
             <td><kbd>G</kbd></td>
-            <td>Paint Bucket</td>
-            <td>Flood fill contiguous or global color region with tolerance</td>
-          </tr>
-          <tr>
-            <td><kbd>U</kbd></td>
-            <td>Gradient</td>
-            <td>Linear and radial gradients with dithering support</td>
-          </tr>
-          <tr>
-            <td><kbd>V</kbd></td>
-            <td>Line</td>
-            <td>Straight lines with <kbd>Shift</kbd> angle constraint</td>
-          </tr>
-          <tr>
-            <td><kbd>C</kbd></td>
-            <td>Bézier Curve</td>
-            <td>Smooth 3-point quadratic spline curve</td>
-          </tr>
-          <tr>
-            <td><kbd>R</kbd></td>
-            <td>Rectangle</td>
-            <td>Outlined or solid rectangular shapes (<kbd>Shift</kbd> for square)</td>
-          </tr>
-          <tr>
-            <td><kbd>O</kbd></td>
-            <td>Ellipse</td>
-            <td>Outlined or solid ellipses (<kbd>Shift</kbd> for perfect circle)</td>
-          </tr>
-          <tr>
-            <td><kbd>D</kbd></td>
-            <td>Dither Brush</td>
-            <td>Pattern dither drawing with Bayer and checker matrices</td>
-          </tr>
-          <tr>
-            <td><kbd>H</kbd></td>
-            <td>Shading</td>
-            <td>Step lighter or darker through palette color ramps</td>
-          </tr>
-          <tr>
-            <td><kbd>M</kbd></td>
-            <td>Rectangular Select</td>
-            <td>Select rectangular region with marching ants boundary</td>
+            <td>Umplere / Gradient</td>
+            <td>Comută între Umplere cu vopsea și Gradient cu tramare</td>
           </tr>
           <tr>
             <td><kbd>L</kbd></td>
-            <td>Lasso Select</td>
-            <td>Freehand polygonal selection with auto-closing loop</td>
+            <td>Linie</td>
+            <td>Linii drepte cu fixare de unghi <kbd>Shift</kbd></td>
+          </tr>
+          <tr>
+            <td><kbd>C</kbd></td>
+            <td>Curbă</td>
+            <td>Curbă Bézier pătratică lină în 3 clicuri</td>
+          </tr>
+          <tr>
+            <td><kbd>U</kbd></td>
+            <td>Dreptunghi</td>
+            <td>Dreptunghiuri conturate sau pline (<kbd>Shift</kbd>: pătrat)</td>
+          </tr>
+          <tr>
+            <td><kbd>O</kbd></td>
+            <td>Elipsă</td>
+            <td>Elipse conturate sau pline (<kbd>Shift</kbd>: cerc perfect)</td>
+          </tr>
+          <tr>
+            <td><kbd>D</kbd></td>
+            <td>Pensulă dither</td>
+            <td>Pictează modele matriceale Bayer și tablă de șah</td>
+          </tr>
+          <tr>
+            <td><kbd>S</kbd></td>
+            <td>Instrument de umbrire</td>
+            <td>Deschide sau închide culorile pe rampa paletei</td>
+          </tr>
+          <tr>
+            <td><kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd></td>
+            <td>Spray / Întindere / Împrăștiere</td>
+            <td>Pulverizator de textură, întindere sigură pentru alfa și împrăștiere ștampile</td>
+          </tr>
+          <tr>
+            <td><kbd>M</kbd></td>
+            <td>Selecție dreptunghiulară</td>
+            <td>Selectează o zonă dreptunghiulară cu contur animat</td>
+          </tr>
+          <tr>
+            <td><kbd>Q</kbd></td>
+            <td>Selecție laț</td>
+            <td>Selecție poligonală liberă</td>
           </tr>
           <tr>
             <td><kbd>W</kbd></td>
-            <td>Magic Wand</td>
-            <td>Select color-contiguous pixel regions within tolerance</td>
+            <td>Baghetă magică</td>
+            <td>Selectează regiuni contigui de culoare cu toleranță</td>
           </tr>
           <tr>
-            <td><kbd>Y</kbd></td>
-            <td>Pivot &amp; Sockets</td>
-            <td>Place rotation pivot point and named attachment sockets</td>
+            <td><kbd>P</kbd></td>
+            <td>Puncte de pivot și acțiune</td>
+            <td>Plasează centrul de rotire și punctele de acțiune cu nume</td>
           </tr>
           <tr>
             <td><kbd>X</kbd></td>
-            <td>Swap Swatches</td>
-            <td>Swap Primary and Secondary active color swatches</td>
+            <td>Inversare culori</td>
+            <td>Inversează culorile de prim-plan și fundal</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
             <td>Clipboard</td>
-            <td>Copy, Cut, and Paste selected pixel clusters across frames</td>
+            <td>Copiază, taie și lipește pixelii selectați între cadre</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (вЊ)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
-            <td>Canvas Resize</td>
-            <td>Open 9-point directional anchor canvas resize dialog</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
+            <td>Dimensiune pânză</td>
+            <td>Deschide dialogul de redimensionare în 9 puncte</td>
           </tr>
           <tr>
-            <td><kbd>Space</kbd></td>
-            <td>Play / Pause</td>
-            <td>Toggle real-time animation playback in timeline</td>
+            <td><kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd></td>
+            <td>Redare / Pauză</td>
+            <td>Comută redarea animației în timp real în cronologie</td>
           </tr>
           <tr>
-            <td><kbd>A / D</kbd></td>
-            <td>Step Frames</td>
-            <td>Step to Previous or Next animation frame</td>
-          </tr>
-          <tr>
-            <td><kbd>Shift+R</kbd></td>
-            <td>Replace Color</td>
-            <td>Modal to swap colors with live preview and pipette</td>
+            <td><kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Înlocuire culoare</td>
+            <td>Dialog de înlocuire a culorilor cu previzualizare live și pipetă</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd></td>
-            <td>Color Adjust</td>
-            <td>HSV hue shift, saturation, and contrast adjustment</td>
+            <td>Ajustare culori</td>
+            <td>Ajustare HSV de nuanță, saturație și contrast</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd></td>
-            <td>Free Rotate</td>
-            <td>Arbitrary angle rotation using RotSprite algorithm</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Rotire liberă</td>
+            <td>Rotire la unghi arbitrar folosind algoritmul RotSprite</td>
           </tr>
           <tr>
-            <td><kbd>Space+Drag</kbd></td>
-            <td>Pan Canvas</td>
-            <td>Smooth infinite panning across canvas coordinates</td>
+            <td><kbd>Space</kbd> + Tragere</td>
+            <td>Panoramare pânză</td>
+            <td>Panoramare infinită lină pe pânză</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd></td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + Rotiță</td>
             <td>Zoom</td>
-            <td>Pixel-crisp zoom centered around mouse cursor</td>
+            <td>Zoom precis centrat pe cursorul mouse-ului</td>
           </tr>
         </tbody>
       </table>
@@ -1029,37 +1124,37 @@
   <section id="downloads" class="download-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Descărcări</h2>
-        <p class="section-desc">Standalone zero-dependency desktop binaries and web client.</p>
+        <h2 class="section-title">Descarcă și creează</h2>
+        <p class="section-desc">Binare desktop autonome fără dependențe și client web.</p>
       </div>
 
       <div class="download-grid">
         <div class="dl-card">
           <div class="dl-icon">🪟</div>
           <h3 class="dl-platform">Windows</h3>
-          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Standalone portable executable</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Executabil portabil autonom</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Descarcă .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🐧</div>
           <h3 class="dl-platform">Linux</h3>
-          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portable .tar.gz &amp; Debian .deb</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .deb / .tar.gz</a>
+          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portabil .tar.gz &amp; Debian .deb</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Descarcă .deb / .tar.gz</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🍏</div>
           <h3 class="dl-platform">macOS</h3>
-          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur or later</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur sau ulterior</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Descarcă .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🌐</div>
           <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Experimental</span></h3>
-          <p class="dl-desc">Run directly in Chrome, Firefox, Safari, Edge<br/>Zero installation required.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Note: Web build is experimental and may contain browser-specific bugs.</span></p>
-          <a href="app/?lang=ro" class="btn btn-secondary btn-sm">Open in Browser</a>
+          <p class="dl-desc">Rulează direct în Chrome, Firefox, Safari și Edge<br/>Nu necesită instalare.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Notă: Versiunea web este experimentală și poate conține erori specifice browserului.</span></p>
+          <a href="app/?lang=ro" class="btn btn-secondary btn-sm">Deschide în browser</a>
         </div>
       </div>
     </div>
@@ -1068,22 +1163,21 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <p>OniAnvil is an open-source project released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
-      <p style="margin-top: 8px;">Icons provided by <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
-      <p style="margin-top: 8px;">Built with ❤️ in Rust using <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> and <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repository: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
+      <p>OniAnvil este un proiect open-source lansat sub <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">Licența MIT</a>.</p>
+      <p style="margin-top: 8px;">Pictogramele sunt oferite de <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>).</p>
+      <p style="margin-top: 8px;">Construit cu ❤️ în Rust folosind <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> și <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Depozit: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
       <p style="margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.45;">
-        <strong>Disclaimer:</strong> OniAnvil is distributed free of charge on an "AS IS" basis without warranties of any kind. The authors and copyright holders bear no liability for any direct, indirect, or incidental damages or loss of data resulting from the use of this software.
+        <strong>Declinarea responsabilității:</strong> OniAnvil este distribuit gratuit „CA ATARE”, fără garanții de niciun fel. Autorii și deținătorii drepturilor de autor nu poartă nicio răspundere pentru eventualele daune directe, indirecte sau incidentale ori pierderi de date rezultate din utilizarea acestui software.
       </p>
     </div>
   </footer>
-
 
   <!-- Video Lightbox Modal -->
   <div id="videoModal" class="video-modal-backdrop" onclick="if (event.target === this) closeVideoModal()">
     <div class="video-modal">
       <div class="video-modal-header">
         <span id="videoModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeVideoModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Închide" onclick="closeVideoModal()">&times;</button>
       </div>
       <video id="videoModalPlayer" class="video-modal-player" controls autoplay loop playsinline></video>
     </div>
@@ -1094,10 +1188,10 @@
     <div class="image-modal">
       <div class="video-modal-header">
         <span id="imageModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeImageModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Închide" onclick="closeImageModal()">&times;</button>
       </div>
       <div class="image-modal-body">
-        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Click to toggle 1:1 / Fit">
+        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Clic pentru a comuta 1:1 / Potrivire">
       </div>
     </div>
   </div>

@@ -1,24 +1,24 @@
 <div align="center">
 
-<img src="assets/icon_256x256.jpg" alt="OniAnvil Logo" width="128" height="128" style="border-radius: 24px;" />
+<img src="assets/icon_256x256.jpg" alt="Λογότυπο OniAnvil" width="128" height="128" style="border-radius: 24px;" />
 
 # OniAnvil
 
-**Στούντιο pixel art και διαδοχικής κινούμενης εικόνας για άτλαντες παιχνιδιών**
+**Στούντιο Pixel Art & Κινούμενων Σχεδίων Onion-Skin Σχεδιασμένο γύρω από Έτοιμους Άτλαντες Παιχνιδιών**
 
 [![Build & Release](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml/badge.svg)](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml)
 [![Downloads](https://img.shields.io/github/downloads/rbm13s/OniAnvil/total?logo=github&color=blue)](https://github.com/rbm13s/OniAnvil/releases)
 [![Rust](https://img.shields.io/badge/Rust-2021_Edition-orange?logo=rust)](https://www.rust-lang.org/)
-[![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.31-blue)](https://github.com/emilk/egui)
+[![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.37-blue)](https://github.com/emilk/egui)
 [![Renderer](https://img.shields.io/badge/Renderer-wgpu-green)](https://wgpu.rs/)
-[![Languages](https://img.shields.io/badge/Languages-37_Locales-purple)](#localization)
-[![Platform](https://img.shields.io/badge/Platform-Windows_%7C_Linux_%7C_macOS_%7C_Web-0078D6)](#getting-started)
+[![Languages](https://img.shields.io/badge/Languages-37_Locales-purple)](#11-κλασική-εργονομία-35-θέματα-37-γλώσσες--ανάκτηση-από-σφάλμα)
+[![Platform](https://img.shields.io/badge/Platform-Windows_%7C_Linux_%7C_macOS_%7C_Web-0078D6)](#ξεκινώντας)
 [![Web Demo](https://img.shields.io/badge/Online_App-Try_in_Browser_(Experimental)-yellow?logo=webassembly)](https://rbm13s.github.io/OniAnvil/app/?lang=el)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 
 <br/>
 
-👉 **[🚀 Try OniAnvil in Browser (WebAssembly)](https://rbm13s.github.io/OniAnvil/app/?lang=el)** *(⚠️ Experimental build: may contain WebGL/WASM limitations and bugs)* • **[🌐 Official Documentation Website](https://rbm13s.github.io/OniAnvil/el.html)**
+👉 **[🚀 Δοκιμάστε το OniAnvil στον Περιηγητή (WebAssembly)](https://rbm13s.github.io/OniAnvil/app/?lang=el)** *(⚠️ Πειραματική έκδοση: ενδέχεται να περιέχει περιορισμούς WebGL/WASM και σφάλματα)* • **[🌐 Επίσημος Ιστότοπος Τεκμηρίωσης](https://rbm13s.github.io/OniAnvil/el.html)**
 
 <br/>
 
@@ -65,116 +65,508 @@
 
 ---
 
-## Στούντιο pixel art και διαδοχικής κινούμενης εικόνας για άτλαντες παιχνιδιών
+## Πίνακας Περιεχομένων
 
-Υψηλής απόδοσης διαπλατφορμικός σταθμός εργασίας pixel art γραμμένος σε Rust. Χρονοδιάγραμμα πολλαπλών κομματιών, διαφάνεια onion skinning, στρώμα σχεδίου και εξαγωγή για μηχανές παιχνιδιών.
-
-### Visual Tour
-
-| Workspace | Timeline & Layers | Palette & Color Swaps |
-|:---:|:---:|:---:|
-| [![Workspace](screenshots/main.png)](screenshots/main.png) | [![Timeline](screenshots/timeline.png)](screenshots/timeline.png) | [![Palette](screenshots/palette_and_swaps.png)](screenshots/palette_and_swaps.png) |
-| **Workspace & Canvas** | **Multi-Track Studio Timeline** | **Palette Editor & Swaps** |
-
-| Sheet Slicer | 3x3 UI Margins | Rotation Pivot & Sockets |
-|:---:|:---:|:---:|
-| [![Slicer](screenshots/slicer.png)](screenshots/slicer.png) | [![3x3](screenshots/3x3.png)](screenshots/3x3.png) | [![Pivot](screenshots/pivot_and_action_points.png)](screenshots/pivot_and_action_points.png) |
-| **Automatic Sheet Slicer** | **9-Slice Scalable UI** | **Origin Pivot & Custom Sockets** |
-
----
-
-## Comprehensive Tools Reference
-
-| Icon | Tool | Shortcut | Options | Description |
-|:---:|:---|:---:|:---|:---|
-| `\u{f303}` | **Pencil** | <kbd>P</kbd> | 1–64 px, Pixel-Perfect | 1px precision raster drawing. Pixel-Perfect algorithm eliminates unwanted staircase corners. |
-| `\u{f12d}` | **Eraser** | <kbd>E</kbd> | 1–64 px | Removes pixel color data back to pure alpha transparency on active layer. |
-| `\u{f1fb}` | **Eyedropper** | <kbd>I</kbd> / <kbd>Alt</kbd> | Canvas / Sketch | Real-time pixel color sampling. Left-click sets Primary color; Right-click sets Secondary color. |
-| `\u{f576}` | **Paint Bucket** | <kbd>G</kbd> | Tolerance 0–255, 4/8-way | Flood fills connected color regions or all matching pixels on the canvas. |
-| `\u{f5c3}` | **Gradient** | <kbd>U</kbd> | Linear / Radial, Dither | Interactive two-point gradient interpolation with optional retro Bayer pattern dithering. |
-| `\u{f715}` | **Line** | <kbd>V</kbd> | 1–64 px, Shift-Snap | Bresenham straight line rasterizer with live rubber-banding preview. |
-| `\u{f55b}` | **Bézier Curve** | <kbd>C</kbd> | 1–64 px, 3-point | Three-point quadratic Bézier curve: start point, end point, and middle control node. |
-| `\u{f0c8}` | **Rectangle** | <kbd>R</kbd> | Outline / Solid / Both | Geometric box tool. Holding <kbd>Shift</kbd> constrains to a 1:1 square. |
-| `\u{f111}` | **Ellipse** | <kbd>O</kbd> | Outline / Solid / Both | Midpoint ellipse and circle rasterizer. Holding <kbd>Shift</kbd> forces an equidistant circle. |
-| `\u{f43c}` | **Dither Brush** | <kbd>D</kbd> | Bayer 2×2 / 4×4 / 8×8 | Authentic retro hardware shading alternating primary and secondary pixels. |
-| `\u{f042}` | **Shading** | <kbd>H</kbd> | Lighten / Darken | Steps pixel colors up or down within color ramps defined in the current palette. |
-| `\u{f5cb}` | **Rect Select** | <kbd>M</kbd> | Marching Ants, Clipboard | Defines rectangular pixel bounding boxes with animated marching ants boundary. |
-| `\u{f5ee}` | **Lasso Select** | <kbd>L</kbd> | Freehand Polygon | Freeform polygonal selection tool to isolate complex silhouettes. |
-| `\u{f0d0}` | **Magic Wand** | <kbd>W</kbd> | Tolerance 0–255 | Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color. |
-| `\u{f05b}` | **Pivot & Sockets** | <kbd>Y</kbd> | Center, Named Sockets | Sets frame rotation pivot center and assigns custom named socket points (`muzzle`, `grip`). |
+- [Εισαγωγή](#εισαγωγή)
+- [Βασικοί Πυλώνες με μια Ματιά](#βασικοί-πυλώνες-με-μια-ματιά)
+- [Στιγμιότυπα Οθόνης & Οπτική Περιήγηση](#στιγμιότυπα-οθόνης--οπτική-περιήγηση)
+- [Πλήρης Αναφορά Εργαλείων (18 Εργαλεία)](#πλήρης-αναφορά-εργαλείων-18-εργαλεία)
+- [Λειτουργική Τεκμηρίωση](#λειτουργική-τεκμηρίωση)
+  - [1. Αρχιτεκτονική Προτεραιότητας Άτλαντα & Αποθήκευση Χωρίς Δέσμευση](#1-αρχιτεκτονική-προτεραιότητας-άτλαντα--αποθήκευση-χωρίς-δέσμευση)
+  - [2. Ομάδες Επιπέδων, 16 Λειτουργίες Ανάμειξης, Μάσκες Περικοπής & Χρονολόγιο](#2-ομάδες-επιπέδων-16-λειτουργίες-ανάμειξης-μάσκες-περικοπής--χρονολόγιο)
+  - [3. Ζωντανή Προεπισκόπηση Κίνησης σε Πραγματικό Χρόνο & Πλήρης Οθόνη](#3-ζωντανή-προεπισκόπηση-κίνησης-σε-πραγματικό-χρόνο--πλήρης-οθόνη)
+  - [4. Onion Skinning & Παρεμβολή Καρέ (Inbetweening)](#4-onion-skinning--παρεμβολή-καρέ-inbetweening)
+  - [5. Υπόστρωμα Αναφοράς & Μετατροπή Σχεδίου σε Sprite](#5-υπόστρωμα-αναφοράς--μετατροπή-σχεδίου-σε-sprite)
+  - [6. Διαδικαστικά VFX & Γεννήτριες Κίνησης](#6-διαδικαστικά-vfx--γεννήτριες-κίνησης)
+  - [7. Επιλογή Ακριβείας, RotSprite & Scale2x](#7-επιλογή-ακριβείας-rotsprite--scale2x)
+  - [8. Φίλτρα Pixel, Ζωντανά Εφέ & Πειραματικό Μενού Πένας](#8-φίλτρα-pixel-ζωντανά-εφέ--πειραματικό-μενού-πένας)
+  - [9. Διαχείριση Παλέτας, Εμφανίσεις Χαρακτήρων & Διαβαθμίσεις Χρωμάτων](#9-διαχείριση-παλέτας-εμφανίσεις-χαρακτήρων--διαβαθμίσεις-χρωμάτων)
+  - [10. Έξυπνη Συσκευασία Άτλαντα, Αμφίδρομη Υποστήριξη .aseprite & Εξαγωγή για Μηχανές Παιχνιδιών](#10-έξυπνη-συσκευασία-άτλαντα-αμφίδρομη-υποστήριξη-aseprite--εξαγωγή-για-μηχανές-παιχνιδιών)
+  - [11. Κλασική Εργονομία, 35 Θέματα, 37 Γλώσσες & Ανάκτηση από Σφάλμα](#11-κλασική-εργονομία-35-θέματα-37-γλώσσες--ανάκτηση-από-σφάλμα)
+- [Έλεγχοι & Συντομεύσεις Πληκτρολογίου](#έλεγχοι--συντομεύσεις-πληκτρολογίου)
+- [Ξεκινώντας](#ξεκινώντας)
+  - [Αυτόνομα Εκτελέσιμα Αρχεία](#αυτόνομα-εκτελέσιμα-αρχεία)
+  - [Μεταγλώττιση από τον Πηγαίο Κώδικα](#μεταγλώττιση-από-τον-πηγαίο-κώδικα)
+- [Μορφή Αρχείου & Συνοδευτική Αρχιτεκτονική](#μορφή-αρχείου--συνοδευτική-αρχιτεκτονική)
+- [Συνεισφορά & Ευχαριστίες](#συνεισφορά--ευχαριστίες)
+- [Άδεια Χρήσης](#άδεια-χρήσης--αποποίηση-ευθύνης)
 
 ---
 
-## Key Features
+## Εισαγωγή
 
-1. **Dual Atlas-Centric Architecture**: The game sprite atlas texture is the single source of truth.
-2. **Multi-Track Layer Timeline**: Independent tracks (`V1, V2, V3...`), duration multipliers, linked frames, and loop tags.
-3. **Real-Time Live Preview**: Floating preview window with FPS control, playback loop, and zoom.
-4. **Configurable Onion Skinning**: Multi-frame ghosting with independent red/blue tinting and opacity falloff.
-5. **Reference Sketch Underlay**: Load PNG/JPEG/WebP concept art as an underlay with free pan, zoom, and eyedropper sampling.
-6. **Live FX & RotSprite**: HSV adjustment, automatic pixel outline generator, 3x3 convolution filters, and RotSprite rotation.
-7. **Palette Management & Skins**: Day/Night variants, team colors, and GPL/HEX palette import/export.
-8. **Sheet Slicer & 9-Slice UI**: Auto-detect sprite boundaries and configure 9-slice scalable UI margins.
-9. **Game Engine Ready Export**: Scaled PNGs with extruded borders, animated GIFs, and JSON metadata (Godot, Bevy, Raylib).
-10. **35 Retro & Modern Themes**: CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, PSX, and sleek studio dark/light themes with DaisyUI color dot swatches and compact scrollable menu.
-11. **9-Grid Canvas Resize**: Interactive 9-point directional anchor grid (Ctrl+Alt+C) to expand or crop canvas dimensions with pixel content pinned to any quadrant or center.
-12. **Animation Inbetweening (Experimental)**: Synthesize intermediate inbetween frames using 4 motion algorithms (Pixel Flow displacement, Coherent Motion, Dither Morphing, Cross Dissolve) with live playback preview.
-13. **Recent Projects History**: Quick access to recent .cf and .png projects from File -> Open Recent with 1-click clearing.
+Το **OniAnvil** (*από τα **Oni**on-Skinning + **Anvil** Sprite Forge*) είναι ένα γρήγορο, ανοιχτού κώδικα στούντιο pixel art και κινούμενων σχεδίων sprite γραμμένο σε Rust. Εκτελείται εγγενώς με επιτάχυνση υλικού (`wgpu`) σε Windows, Linux και macOS Universal, καθώς και χωρίς εγκατάσταση μέσα σε σύγχρονους περιηγητές μέσω WebAssembly (`glow`).
+
+Οι περισσότεροι επεξεργαστές sprite αντιμετωπίζουν την κίνηση ως απομονωμένα επίπεδα που πρέπει να συγχωνεύσετε, να τεμαχίσετε και να συσκευάσετε ξανά πριν φτάσουν σε μια μηχανή παιχνιδιών. **Το OniAnvil λειτουργεί με προτεραιότητα στον άτλαντα:** η υφή του sprite sheet (`atlas_rgba`) είναι η κύρια πηγή αλήθειας. Καρέ, ομάδες επιπέδων, λειτουργίες ανάμειξης, ετικέτες κίνησης, περιθώρια 9-slice και σημεία δράσης παιχνιδιού παραμένουν συνεχώς συγχρονισμένα με τον άτλαντα.
+
+## Βασικοί Πυλώνες με μια Ματιά
+
+- **Κλασική, Απερίσπαστη Διεπαφή**: Οικεία διάταξη χώρου εργασίας (18 εργαλεία με προτεραιότητα εικονιδίου αριστερά, καμβάς στο κέντρο, ζωντανή προεπισκόπηση & παλέτα δεξιά, χρονολόγιο πολλαπλών καναλιών κάτω), Λειτουργία Εστίασης <kbd>Tab</kbd>, αναζητήσιμη **Παλέτα Εντολών** και πλήρης επαναπροσδιορισμός συντομεύσεων με εντοπισμό συγκρούσεων.
+- **Γρήγορο, Ελαφρύ & Παντού**: Άμεση εγγενής εκκίνηση Rust, αυξητική σχεδίαση Pixel-Perfect, **Windows / Linux (`.tar.gz` & `.deb`) / macOS Universal / Περιηγητής (WASM)**, **37 εγγενείς γλώσσες** και **35 θέματα ελεγμένα για WCAG AA**.
+- **Onion Skinning & Παρεμβολή Καρέ**: Διαφάνεια πολλαπλών καρέ (χρωματισμός προηγούμενων/επόμενων, πτώση αδιαφάνειας, αναδίπλωση βρόχου) σε συνδυασμό με **4 λειτουργίες παρεμβολής καρέ** (*Ροή Pixel*, *Συνεκτική Κίνηση*, *Μορφοποίηση Dither*, *Ομαλή Διάλυση*).
+- **Υπόστρωμα Αναφοράς & Ευέλικτος Μετατροπέας Σχεδίων**: Σχεδιάστε πάνω από αναφορές PNG/JPEG/WebP (`1:1 Pixel`, κλίμακα, περιστροφή, αδιαφάνεια) ή μετατρέψτε concept/AI art απευθείας σε καθαρά pixel sprites χρησιμοποιώντας **7 λειτουργίες δειγματοληψίας**, **10 αλγόριθμους dithering** και αφαίρεση φόντου Chroma Key.
+- **Διαδικαστικά VFX & Γεννήτριες Κίνησης**: Απρόσκοπτα κυκλική **Γεννήτρια Φωτιάς / VFX** (με παρακολούθηση Σημείων Δράσης), **Τόξο Χτυπήματος**, *Λάμψη Χτυπήματος*, *Μετείκασμα*, *Αυτόματη Αδράνεια*, *Κύκλος Χρωμάτων*, *Σκιά Εδάφους* και **Μετατόπιση Καμβά με Αναδίπλωση** με ζωντανή προεπισκόπηση για απρόσκοπτα πλακίδια.
+- **Επαγγελματική Στοίβα Επιπέδων & `.aseprite`**: Ένθετες **ομάδες επιπέδων**, **16 λειτουργίες ανάμειξης**, **μάσκες περικοπής**, **αδιαφάνεια κελιού** ανά καρέ, συν δυαδική **εισαγωγή & εξαγωγή** `.aseprite` / `.ase` μαζί με έξυπνη αποδιπλοποίηση άτλαντα, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` και Μαζική εξαγωγή `.zip`.
+- **Ενσωματωμένη Ασφάλεια**: Μη παρεμβατική **αυτόματη αποθήκευση στο παρασκήνιο κάθε 45 δευτερόλεπτα** με ανάκτηση από σφάλμα, ατομικές εγγραφές `.png` + `.onianvil.json`, έγγραφα πολλαπλών καρτελών και **Οπτικό Ιστορικό** Αναίρεσης/Επανάληψης.
 
 ---
 
-## Keyboard Shortcuts
+## Στιγμιότυπα Οθόνης & Οπτική Περιήγηση
+
+> 🎬 **Παρακολουθήστε Βίντεο Επίδειξης Online:** Διαδραστικοί αναπαραγωγείς HTML5 για και τα 8 βίντεο ροής εργασίας, εργαλείων & γεννητριών είναι διαθέσιμοι στο **[rbm13s.github.io/OniAnvil/el.html#videos](https://rbm13s.github.io/OniAnvil/el.html#videos)** (ή απευθείας στον φάκελο [`video/`](video)):
+> [Ροή Εργασίας & Onion Skin](video/demo_workflow.mp4) • [Μετατροπή Σχεδίου σε Sprite](video/demo_bake_sketch.mp4) • [Παρεμβολή Καρέ](video/demo_inbetween.mp4) • [Φωτιά VFX](video/demo_vfx_generate_fire.mp4) • [Τόξο Χτυπήματος](video/demo_vfx_generate_arc.mp4) • [Διαδικαστικές Κινήσεις](video/demo_vfx_generate_procedural.mp4) • [Πλακίδια 3×3 & Συμμετρία](video/demo_tiled_symmetry.mp4) • [Καμπύλη Bézier](video/demo_curve.mp4)
+
+<div align="center">
+
+### 1. Κύριος Καμβάς & Χώρος Εργασίας Στούντιο
+*Χώρος εργασίας pixel υψηλής απόδοσης με παράθυρο προβολής επιταχυνόμενο από υλικό, χρονολόγιο πολλαπλών καναλιών, ζωντανή προεπισκόπηση σε πραγματικό χρόνο, δείγματα παλέτας και γραμμές εργαλείων ακριβείας.*
+<img src="screenshots/main.png" alt="Κύριος Χώρος Εργασίας OniAnvil Σκούρο" width="950" /><br/><br/>
+<img src="screenshots/main_light.png" alt="Κύριος Χώρος Εργασίας OniAnvil Ανοιχτό" width="950" />
+
+<br/><br/>
+
+### 2. Χρονολόγιο Κίνησης Πολλαπλών Καναλιών
+*Μη γραμμικό χρονολόγιο πολλαπλών καναλιών με στοιβαγμένες γραμμές επιπέδων (`V1, V2...`), συνδεδεμένες παρουσίες κελιών καρέ (`🔗`), πολλαπλασιαστές διάρκειας και επώνυμες χρωματικά κωδικοποιημένες ετικέτες κίνησης.*
+<img src="screenshots/timeline.png" alt="Χρονολόγιο Πολλαπλών Καναλιών OniAnvil" width="950" />
+
+<br/><br/>
+
+### 3. Εργαλεία Ακριβείας & Γραμμή Εργαλείων Ενεργειών
+*Πλήρης σουίτα σχεδίασης 18 εργαλείων με λειτουργίες 1 και 2 στηλών (`34×28` κουμπιά εικονιδίων με επεξηγήσεις), σε συνδυασμό με μια καθαρή γραμμή πλαισίου για μέγεθος πινέλου, pixel-perfect, κλείδωμα alpha, συμμετρία (Οριζόντια, Κάθετη, Τετραπλή, Διαγώνια, 8×) και εναλλαγές προβολής.*
+<p align="center">
+  <img src="screenshots/toolbar.png" alt="Γραμμή Εργαλείων Ενεργειών OniAnvil" width="750" /><br/><br/>
+  <img src="screenshots/tools.png" alt="Εργαλεία OniAnvil 2 Στηλών" />
+</p>
+
+<br/><br/>
+
+### 4. Ζωντανή Προεπισκόπηση Κίνησης & Πλήρης Οθόνη
+*Αποκλειστικό πάνελ ζωντανής αναπαραγωγής με φιλτράρισμα ετικετών, λειτουργίες Αντίστροφα/Ping-Pong, μεταβλητά FPS, ελέγχους ζουμ/κύλισης και παράθυρο Προεπισκόπησης Sprite Πλήρους Οθόνης (`Προσαρμογή` / ζουμ).*
+<p align="center">
+  <img src="screenshots/live_preview.png" alt="Ζωντανή Προεπισκόπηση OniAnvil" />
+  &nbsp;&nbsp;
+  <img src="screenshots/live_preview_scroll_test.png" alt="Ζουμ Ζωντανής Προεπισκόπησης OniAnvil" />
+  &nbsp;&nbsp;
+  <img src="screenshots/fullscreen_preview.png" alt="Προεπισκόπηση Πλήρους Οθόνης" />
+</p>
+
+<br/><br/>
+
+### 5. Διαχείριση Παλέτας, Εναλλαγές & Διαβαθμίσεις Χρωμάτων
+*Ολοκληρωμένη μηχανή χρωμάτων με πλαίσια δειγμάτων Προσκηνίου/Φόντου, αυτόματη δημιουργία διαβάθμισης δύο σημείων και επώνυμες εναλλαγές εμφανίσεων παλέτας.*
+<img src="screenshots/palette_and_swaps.png" alt="Παλέτα και Εμφανίσεις OniAnvil" />
+
+<br/><br/>
+
+### 6. Ιχνηλάτηση Σχεδίου Αναφοράς & Προηγμένη «Μετατροπή Σχεδίου σε Sprite»
+*Φορτώστε σχέδια concept ή φωτογραφίες ως υπόστρωμα/επικάλυψη με ελέγχους μετασχηματισμού, έξυπνη δειγματοληψία χρωμάτων με προσκόλληση παλέτας και διαφάνεια onion skin πολλαπλών καρέ.*
+<img src="screenshots/sketch_and_onion_skin.png" alt="Σχέδιο και Onion Skin OniAnvil" />
+
+<br/>
+
+#### Μετατροπή Σχεδίου σε Sprite (Μετατροπέας Concept & AI Art)
+*Μετατρέψτε σχέδια αναφοράς και AI art απευθείας σε καθαρά pixel sprites με 7 αλγόριθμους δειγματοληψίας ακριβείας (Κυρίαρχο, Διάμεσο, Προτεραιότητα Αντίθεσης, Μέγιστο Chroma, Γκαουσιανό, Μέσος Όρος Περιοχής, Κεντρικό Σημείο), 10 λειτουργίες dithering (Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, Burkes, Sierra Lite, Stucki, Μπλε Θόρυβος, Γραμμές Σάρωσης) με προστασία περιγράμματος και αφαίρεση φόντου Chroma Key (με υποστήριξη τόσο για pixelized sprite όσο και για αρχικό σχέδιο).*
+
+<p align="center">
+  <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Παράθυρο Μετατροπής Σχεδίου σε Sprite" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Ζωντανή Προεπισκόπηση Μετατροπής Σχεδίου" />
+</p>
+
+<p align="center">
+  <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Λειτουργίες Δειγματοληψίας" />
+  &nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 Λειτουργίες Dithering" />
+  &nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Αφαίρεση Φόντου & Ρύθμιση Χρωμάτων" />
+</p>
+
+<br/><br/>
+
+### 7. Σημεία Περιστροφής & Σημεία Δράσης Σύγκρουσης
+*Ορίστε το κέντρο προέλευσης sprite και προσαρμοσμένα επώνυμα σημεία παιχνιδιού (άγκυρες όπλων, εκπομπούς βλημάτων, κεφάλι, βήματα) με διαδραστικά gizmos καμβά.*
+<img src="screenshots/pivot_and_action_points.png" alt="Σημεία Περιστροφής και Δράσης OniAnvil" />
+
+<br/><br/>
+
+### 8. Τεμαχιστής Φύλλων Sprite, Κλιμάκωση 9-Πλέγματος & Διαδραστική Προεπισκόπηση 9-Slice
+*Αυτόματος εντοπισμός ορίων sprite, διαμόρφωση περιθωρίων 9-slice UI και διαδραστική προεπισκόπηση αλλαγής μεγέθους 9-Slice με αντιγραφή JSON με ένα κλικ.*
+<p align="center">
+  <img src="screenshots/slicer.png" alt="Τεμαχιστής Φύλλων OniAnvil" />
+  &nbsp;&nbsp;
+  <img src="screenshots/3x3.png" alt="Ρυθμιστής 9-Slice OniAnvil" />
+  &nbsp;&nbsp;
+  <img src="screenshots/nine_slice_preview.png" alt="Διαδραστική Προεπισκόπηση 9-Slice" />
+</p>
+
+<br/><br/>
+
+### 9. Εφέ Εικόνας σε Πραγματικό Χρόνο & Φίλτρα Pixel (με Ζωντανή Προεπισκόπηση)
+*Όλα τα παράθυρα εφέ διαθέτουν ζωντανή προεπισκόπηση καμβά, διαδραστικά σταγονόμετρα, Φίλτρα Pixel Καμπύλες/Ποστεροποίηση/Αποκορεσμός/Αποθορυβοποίηση και μη καταστρεπτική ακύρωση.*
+<p align="center">
+  <img src="screenshots/pixel_filters.png" alt="Φίλτρα Pixel" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/outline_generator.png" alt="Γεννήτρια Περιγράμματος" />
+</p>
+<p align="center">
+  <img src="screenshots/replace_color.png" alt="Αντικατάσταση Χρώματος" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/hue_saturation_contrast.png" alt="Απόχρωση Κορεσμός Αντίθεση" />
+</p>
+<p align="center">
+  <img src="screenshots/matrix_filter.png" alt="Φίλτρο Πίνακα" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/remap_to_palette.png" alt="Επαναχαρτογράφηση στην Παλέτα" />
+</p>
+
+<br/><br/>
+
+### 10. Διαδικαστικά VFX & Γεννήτριες Κίνησης
+*Δημιουργήστε απρόσκοπτα κυκλική φωτιά/καπνό/πλάσμα με παρακολούθηση Σημείου Δράσης, Λάμψη Χτυπήματος / Μετείκασμα / Αυτόματη Αδράνεια / Κύκλο Χρωμάτων / Σκιά Εδάφους, Τόξα Χτυπήματος και Μετατόπιση Καμβά με Αναδίπλωση.*
+<p align="center">
+  <img src="screenshots/fire_generator.png" alt="Γεννήτρια Φωτιάς / VFX" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/proc_anim.png" alt="Διαδικαστικές Γεννήτριες Κίνησης" />
+</p>
+<p align="center">
+  <img src="screenshots/slash_arc.png" alt="Γεννήτρια Τόξου Χτυπήματος" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/offset_wrap.png" alt="Μετατόπιση Καμβά με Αναδίπλωση" />
+</p>
+
+<br/><br/>
+
+### 11. Πλέγμα Καμβά & Λειτουργίες Φόντου
+*Εναλλαγή απρόσκοπτα μεταξύ πλεγμάτων pixel, πλεγμάτων πλακιδίων, σκούρας σκακιέρας, ανοιχτής σκακιέρας και προσαρμοσμένων συμπαγών χρωμάτων φόντου.*
+<p align="center">
+  <img src="screenshots/grid_and_dark_checkerboard.png" alt="Πλέγμα και Σκούρα Σκακιέρα" />
+  &nbsp;&nbsp;
+  <img src="screenshots/no_grid_light_checkerboard.png" alt="Ανοιχτή Σκακιέρα" />
+  &nbsp;&nbsp;
+  <img src="screenshots/custom_solid_background.png" alt="Προσαρμοσμένο Συμπαγές Φόντο" />
+</p>
+
+<br/><br/>
+
+### 12. Οδηγός Δημιουργίας Νέου Έργου
+*Ρυθμίστε τις διαστάσεις καμβά έργου, τα καρέ, τη διάταξη πλέγματος στηλών και επιλέξτε από πάνω από 20 αυθεντικές ρετρό παλέτες κατά την εκκίνηση του έργου.*
+<p align="center">
+  <img src="screenshots/new_project.png" alt="Οδηγός Νέου Έργου" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/new_project_palettes.png" alt="Παλέτες Νέου Έργου" />
+</p>
+
+<br/><br/>
+
+### 13. 35 Αυθεντικά Ρετρό & Σύγχρονα Θέματα
+*Περιλαμβάνει οπτικά δείγματα χρωματικών κουκκίδων στυλ DaisyUI, συμπαγές κυλιόμενο αναπτυσσόμενο μενού, Σκούρο Στούντιο, Ανοιχτό Στούντιο, φωσφόρους CRT Κεχριμπάρι/Πράσινο/Κυανό, κλασικές κονσόλες (PlayStation 1, Game Boy, SNES, Dreamcast, Genesis) και θέματα σχεδιαστών.*
+<p align="center">
+  <img src="screenshots/themes.png" alt="Μενού Θεμάτων" />
+  &nbsp;&nbsp;
+  <img src="screenshots/crt_orange_theme.png" alt="Θέμα CRT Κεχριμπάρι" />
+  &nbsp;&nbsp;
+  <img src="screenshots/psx_theme.png" alt="Θέμα PSX" />
+</p>
+
+<br/><br/>
+
+### 14. Σύστημα Μενού, Παλέτα Εντολών & Ρυθμιζόμενες Συντομεύσεις
+*Συμπαγή μενού κορυφής με ευθυγραμμισμένα εικονίδια (`Αρχείο`, `Επεξεργασία`, `Επιλογή`, `Φίλτρα`, `Πένα`, `Δημιουργία`, `Προβολή`, `Γλώσσα`, `Βοήθεια`), αναζητήσιμη Παλέτα Εντολών, πλήρης προσαρμογή συντομεύσεων με προστασία από συγκρούσεις και ομαδοποιημένο φύλλο Συντομεύσεων μίας οθόνης.*
+<p align="center">
+  <img src="screenshots/file_menu.png" alt="Μενού Αρχείο" />
+  <img src="screenshots/edit_menu.png" alt="Μενού Επεξεργασία" />
+  <img src="screenshots/select_menu.png" alt="Μενού Επιλογή" />
+  <img src="screenshots/filters_menu.png" alt="Μενού Φίλτρα" />
+  <img src="screenshots/pen_menu.png" alt="Μενού Πένα (Πειραματικό)" />
+  <img src="screenshots/generate_menu.png" alt="Μενού Δημιουργία" />
+  <img src="screenshots/view_menu.png" alt="Μενού Προβολή" />
+</p>
+<p align="center">
+  <img src="screenshots/command_palette.png" alt="Παλέτα Εντολών" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/configure_hotkeys.png" alt="Ρύθμιση Συντομεύσεων" />
+</p>
+<p align="center">
+  <img src="screenshots/help.png" alt="Παράθυρο Βοήθειας Συντομεύσεων Πληκτρολογίου" />
+</p>
+
+<br/><br/>
+
+### 15. Αλλαγή Μεγέθους Καμβά 9-Πλέγματος (Καρφίτσωμα Άγκυρας)
+*Διαδραστικό πλέγμα κατευθυντικής άγκυρας 9 σημείων (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>) για επέκταση ή περικοπή των διαστάσεων του καμβά με το περιεχόμενο pixel καρφιτσωμένο σε οποιοδήποτε τεταρτημόριο ή στο κέντρο.*
+<p align="center">
+  <img src="screenshots/canvas_size.png" alt="Παράθυρο Αλλαγής Μεγέθους Καμβά 9-Πλέγματος" />
+</p>
+
+<br/><br/>
+
+### 16. Παρεμβολή Κίνησης & Σύνθεση Ενδιάμεσων Καρέ
+*Συνθέστε ενδιάμεσα καρέ χρησιμοποιώντας 4 εξειδικευμένους αλγόριθμους κίνησης (μετατόπιση διανυσμάτων Ροής Pixel, παρακολούθηση συστάδων Συνεκτικής Κίνησης, Μορφοποίηση Dither, Ομαλή Διάλυση) με ζωντανή προεπισκόπηση αναπαραγωγής.*
+<p align="center">
+  <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Παράθυρο Γεννήτριας Ενδιάμεσων Καρέ" />
+</p>
+
+</div>
+
+---
+
+## Πλήρης Αναφορά Εργαλείων (18 Εργαλεία)
+
+Το OniAnvil περιλαμβάνει 18 εργαλεία ακριβείας σχεδίασης, πινέλου, σχημάτων, επιλογής και μεταδεδομένων. Τα εικονίδια αποδίδονται με τη χρήση της ανοιχτού κώδικα σουίτας εικονιδίων **Font Awesome Free** *(Εικονίδια: CC BY 4.0, Γραμματοσειρές: SIL OFL 1.1)*.
+
+| Εργαλείο | Εικονίδιο | Συντόμευση | Μέγεθος Πινέλου | Pixel Perfect | Περιγραφή |
+|:---|:---:|:---:|:---:|:---:|:---|
+| **Μολύβι** | ✏️ | <kbd>B</kbd> | 1..32 px | Ναι | Κύριο εργαλείο σχεδίασης με αυξητικό καθαρισμό γωνιών **Pixel-Perfect**, προσαρμοσμένες σφραγίδες επιλογής (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>) και περιστροφή σφραγίδας. |
+| **Γόμα** | 🧹 | <kbd>E</kbd> | 1..32 px | Ναι | Διαγράφει εικονοστοιχεία σε διαφάνεια (`[0, 0, 0, 0]`), υποστηρίζει Pixel-Perfect στο 1px και αντικατάσταση χρώματος με δεξί κλικ. |
+| **Σταγονόμετρο** | 💉 | <kbd>I</kbd> / <kbd>Alt</kbd> | 1 px | Όχι | Το αριστερό κλικ δειγματοληπτεί το Κύριο χρώμα· το δεξί κλικ το Δευτερεύον χρώμα από τον καμβά, τα επίπεδα ή το σχέδιο αναφοράς. |
+| **Κουβάς Βαφής** | 🪣 | <kbd>G</kbd> | Δ/Υ | Όχι | Γέμισμα BFS βάσει ουράς με ρυθμιζόμενη Ανοχή Χρώματος (`0..=255`) και όρια επιλογής. |
+| **Διαβάθμιση** | 🌈 | <kbd>G</kbd> *(εναλλαγή)* | Δ/Υ | Όχι | Γραμμικές, Ακτινικές και Γωνιακές διαβαθμίσεις μεταξύ Κύριου και Δευτερεύοντος χρώματος με προεπιλογές και επιλογές Bayer/dither. |
+| **Γραμμή** | 📏 | <kbd>L</kbd> | 1..16 px | Όχι | Εργαλείο γραμμής Bresenham με ζωντανή προεπισκόπηση συρσίματος και κλείδωμα άξονα 45°/90° με <kbd>Shift</kbd>. |
+| **Καμπύλη** | 〰️ | <kbd>C</kbd> | 1..16 px | Ναι | Τετραγωνική καμπύλη Bézier 3 κλικ (υποστηρίζεται Pixel-Perfect στο 1px). |
+| **Ορθογώνιο** | ⬜ | <kbd>U</kbd> | 1..16 px | Όχι | Ορθογώνια με περίγραμμα ή γεμάτα. Κρατήστε <kbd>Shift</kbd> για τετράγωνο 1:1. |
+| **Έλλειψη** | ⭕ | <kbd>O</kbd> | 1..16 px | Όχι | Ελλείψεις και κύκλοι μέσου σημείου. Κρατήστε <kbd>Shift</kbd> για τέλειο κύκλο. |
+| **Πινέλο Dither** | 🏁 | <kbd>D</kbd> | 1..32 px | Όχι | Ζωγραφίζει εναλλασσόμενα μοτίβα σκακιέρας dithering μεταξύ χρωμάτων Προσκηνίου και Φόντου. |
+| **Εργαλείο Σκίασης** | 🌓 | <kbd>S</kbd> | 1..32 px | Όχι | Αυξητική σκίαση Φωτισμού (Dodge) και Σκουρασίματος (Burn) κατά μήκος των ενεργών διαβαθμίσεων παλέτας. |
+| **Σπρέι** | 💨 | <kbd>Y</kbd> | 1..32 px | Όχι | Τυχαίος ψεκασμός pixel με ρυθμιζόμενη πυκνότητα/ακτίνα και υποστήριξη αναδίπλωσης πλακιδίων. |
+| **Μουτζούρα** | 👆 | <kbd>K</kbd> | 1..32 px | Όχι | Ασφαλής για alpha προ-πολλαπλασιασμένη μουτζούρα pixel χωρίς σκούρα φωτοστέφανα στις άκρες. |
+| **Διασπορά** | ✨ | <kbd>J</kbd> | 1..32 px | Όχι | Διασκορπίζει πινελιές ή αποθηκευμένες προσαρμοσμένες σφραγίδες με τρέμουλο και περιστροφή. |
+| **Ορθογώνια Επιλογή** | ⬚ | <kbd>M</kbd> | Δ/Υ | Όχι | Ορθογώνιο πλαίσιο επιλογής με κινούμενα όρια, τροποποιητές Προσθήκης/Αφαίρεσης/Τομής και μετακίνηση με σύρσιμο. |
+| **Επιλογή Λάσο** | ➰ | <kbd>Q</kbd> | Δ/Υ | Όχι | Ελεύθερο πολυγωνικό λάσο με γέμισμα γραμμής σάρωσης μη μηδενικής περιέλιξης σε αυτο-τεμνόμενους βρόχους. |
+| **Μαγικό Ραβδί** | 🪄 | <kbd>W</kbd> | Δ/Υ | Όχι | Συνεχής ή καθολική επιλογή αντίστοιχου χρώματος με ρυθμιζόμενη ανοχή RGB. |
+| **Άξονας & Δράση** | 🎯 | <kbd>P</kbd> | Δ/Υ | Όχι | Διαδραστική τοποθέτηση Προέλευσης Sprite (`0..=fw`, `0..=fh`) και επώνυμων Σημείων Δράσης παιχνιδιού (`weapon`, `head`, `emitter` κ.λπ.). |
+
+---
+
+## Λειτουργική Τεκμηρίωση
+
+### 1. Αρχιτεκτονική Προτεραιότητας Άτλαντα & Αποθήκευση Χωρίς Δέσμευση
+
+Στο OniAnvil, ο κύριος άτλαντας υφής (`atlas_rgba`) αντιπροσωπεύει την πραγματική υφή του sprite sheet όπως φορτώνεται από τη μηχανή παιχνιδιού σας:
+- **Λειτουργία Καρέ (`1`)**: Εστιάζει σε ένα μόνο ενεργό καρέ κίνησης ενώ ενημερώνει αμέσως το κελί του στον άτλαντα.
+- **Λειτουργία Άτλαντα (`2`)**: Εμφανίζει ολόκληρο το πλέγμα του sprite sheet για ελέγχους μακρο-ευθυγράμμισης και μαζικές επεξεργασίες.
+- **Διπλή Συνοδευτική Αποθήκευση**: Τα έργα αποθηκεύονται ως τυπικό μη απωλεστικό sprite sheet `.png` συν ένα ελαφρύ συνοδευτικό αρχείο `.onianvil.json` που αποθηκεύει ομάδες επιπέδων, λειτουργίες ανάμειξης, ετικέτες, πολλαπλασιαστές διάρκειας, σημεία περιστροφής, περιθώρια 9-slice και εμφανίσεις παλέτας.
+- **Αλλαγή Μεγέθους Καμβά 9-Πλέγματος, Αναδιάταξη Πλέγματος & Αυτόματη Περικοπή**: Επεκτείνετε ή περικόψτε τις διαστάσεις του καμβά αγκυρωμένες σε οποιοδήποτε από τα 9 τεταρτημόρια (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>), αναδιατάξτε τις διαστάσεις πλέγματος ή περικόψτε αυτόματα τα κενά περιγράμματα από το μενού `Επεξεργασία`.
+
+### 2. Ομάδες Επιπέδων, 16 Λειτουργίες Ανάμειξης, Μάσκες Περικοπής & Χρονολόγιο
+
+Το κάτω χρονολόγιο συνδυάζει γραμμές καρέ στυλ NLE με επαγγελματικά εργαλεία σύνθεσης:
+- **Ομάδες Επιπέδων & Ιεραρχία**: Οργανώστε τα επίπεδα σε πτυσσόμενους φακέλους με ελέγχους εσοχής/προεξοχής.
+- **16 Λειτουργίες Ανάμειξης, Μάσκες Περικοπής & Αδιαφάνεια Κελιού**: Συνθέστε με Κανονικό, Πολλαπλασιασμός, Οθόνη, Επικάλυψη, Σκούραινε, Άνοιγμα, Ξάνοιγμα χρώματος, Κάψιμο χρώματος, Σκληρό φως, Απαλό φως, Διαφορά, Αποκλεισμός, Απόχρωση, Κορεσμός, Χρώμα και Φωτεινότητα· περικόψτε επίπεδα στο παρακάτω επίπεδο· και ρυθμίστε την Αδιαφάνεια Κελιού ανά καρέ χωρίς διπλασιασμό γραμμών.
+- **Έλεγχοι Γραμμής & Καρέ**: Ορατότητα, κλείδωμα επεξεργασίας, συγχώνευση προς τα κάτω, πολλαπλασιαστές διάρκειας (`2×`, `3×`), συνδεδεμένα κελιά καρέ (`🔗`), χρωματικά κωδικοποιημένες ετικέτες κίνησης (`idle`, `walk`, `attack`) και αναπαραγωγή Μπροστά / Αντίστροφα / Ping-Pong (`1..=120` FPS).
+
+### 3. Ζωντανή Προεπισκόπηση Κίνησης σε Πραγματικό Χρόνο & Πλήρης Οθόνη
+
+- **Πάνελ Ζωντανής Προεπισκόπησης**: Αναπαράγει κινήσεις ανεξάρτητα από το ζουμ/μετατόπιση του καμβά, με φιλτράρισμα ετικετών, μεταβλητές ταχύτητες, ελέγχους Ζουμ/Κύλισης και συγχρονισμένα φόντα προβολής (Σκούρα/Ανοιχτή Σκακιέρα, Προσαρμοσμένο Συμπαγές Χρώμα ή Ματζέντα `#FF00FF`).
+- **Προεπισκόπηση Sprite Πλήρους Οθόνης**: Αποκλειστικό παράθυρο χωρίς περισπασμούς για έλεγχο σιλουέτας και χρονισμού κίνησης σε πλήρη οθόνη με κλιμάκωση `Προσαρμογή` / ζουμ.
+
+### 4. Onion Skinning & Παρεμβολή Καρέ (Inbetweening)
+
+- **Προηγμένο Onion Skinning**: Ανεξάρτητος χρωματισμός προηγούμενων/επόμενων καρέ, ρυθμιζόμενες καμπύλες πτώσης αδιαφάνειας, αναδίπλωση βρόχου μεταξύ του καρέ 1 και του τελευταίου καρέ, και γρήγορη ματιά με <kbd>Space</kbd>.
+- **Παρεμβολή Καρέ (Πειραματικό)**: Συνθέστε ενδιάμεσα καρέ μεταξύ δύο βασικών στάσεων χρησιμοποιώντας **4 αλγόριθμους κίνησης**:
+  - **Ροή Pixel** (τροχιές διανυσματικής μετατόπισης),
+  - **Συνεκτική Κίνηση** (άκαμπτη παρακολούθηση συστάδων που διατηρεί τις συμπαγείς σιλουέτες),
+  - **Μορφοποίηση Dither** (διατεταγμένη μετάβαση Bayer),
+  - **Ομαλή Διάλυση** (ομαλή ανάμειξη alpha),
+  με λειτουργίες κατεύθυνσης Αμφίδρομη / Μπροστά / Αντίστροφα, εύρος ενεργού επιπέδου ή όλων των επιπέδων και διαδραστική προεπισκόπηση αναπαραγωγής.
+
+### 5. Υπόστρωμα Αναφοράς & Μετατροπή Σχεδίου σε Sprite
+
+- **Επίπεδο Αναφοράς**: Φορτώστε αναφορές PNG, JPEG ή WebP ως Υπόστρωμα ή Επικάλυψη με ζουμ, μετατόπιση, περιστροφή, αδιαφάνεια, εναλλαγή `1:1 Pixel` και δειγματοληψία σταγονόμετρου με προσκόλληση στην παλέτα.
+- **Μετατροπή Σχεδίου σε Sprite**: Μετατρέψτε concept art ή εικόνες AI σε καθαρά pixel sprites χρησιμοποιώντας **7 λειτουργίες δειγματοληψίας** (*Κυρίαρχο*, *Διάμεσο*, *Προτεραιότητα Αντίθεσης*, *Μέγιστο Chroma*, *Γκαουσιανό*, *Μέσος Όρος Περιοχής*, *Κεντρικό Σημείο*), **10 αλγόριθμους dithering** (*Bayer 2×2/4×4/8×8*, *Floyd-Steinberg*, *Atkinson*, *Burkes*, *Sierra Lite*, *Stucki*, *Μπλε Θόρυβος*, *Γραμμές Σάρωσης*) με προστασία περιγράμματος, αφαίρεση φόντου Chroma Key (γέμισμα ροής ή καθολικό στην αρχική ή pixelized πηγή) και ρύθμιση Αντίθεσης/Κορεσμού.
+
+### 6. Διαδικαστικά VFX & Γεννήτριες Κίνησης
+
+- **Γεννήτρια Φωτιάς / VFX**: Απρόσκοπτα κυκλική φωτιά, καπνός και πλάσμα με προεπιλογές, dithering, ρυθμιστές ανέμου/αναταράξεων, παρακολούθηση εκπομπού `Σημείου Δράσης` και ενσωμάτωση με ένα κλικ σε νέο επίπεδο.
+- **Διαδικαστικές Γεννήτριες Κίνησης**: Δημιουργήστε κινήσεις *Λάμψη Χτυπήματος*, *Μετείκασμα*, *Αυτόματη Αδράνεια*, *Κύκλος Χρωμάτων* και *Σκιά Εδάφους* απευθείας στον άτλαντα.
+- **Γεννήτρια Τόξου Χτυπήματος**: Συνθέστε τόξα όπλων μάχης σώμα με σώμα με προσαρμόσιμο εύρος, πάχος και ξεθώριασμα.
+- **Μετατόπιση Καμβά με Αναδίπλωση**: Μετατοπίστε τα pixel του καμβά οριζόντια/κάθετα με αναδίπλωση και ζωντανή προεπισκόπηση για να δημιουργήσετε απρόσκοπτα πλακίδια.
+
+### 7. Επιλογή Ακριβείας, RotSprite & Scale2x
+
+- **Σουίτα Επιλογής**: Ορθογώνιο πλαίσιο επιλογής, Πολυγωνικό Λάσο γραμμής σάρωσης μη μηδενικής περιέλιξης, Μαγικό Ραβδί, Διαστολή / Συστολή / Περίγραμμα (Κύκλος, Τετράγωνο, Ρόμβος), Αντιστροφή, Διαγραφή και Αντιγραφή/Αποκοπή/Επικόλληση Προχείρου μεταξύ καρέ.
+- **Μετασχηματισμοί Ασφαλείς για Pixel**: Περιστροφή αυθαίρετης γωνίας μέσω **RotSprite** ή Πλησιέστερου Γείτονα (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>) συν κλιμάκωση **Scale2x** χωρίς θόλωμα.
+- **Εργονομία Καμβά**: Κλείδωμα Alpha, προσωρινή οριζόντια αναστροφή προβολής (<kbd>Alt</kbd>+<kbd>F</kbd>), χάρακες & οδηγοί (<kbd>Ctrl</kbd>+<kbd>R</kbd>) και **συμμετρία 8 κατευθύνσεων / διαγώνια** μαζί με πλακιδωτή ζωγραφική αναδίπλωσης `3×3`, Οριζόντια και Κάθετη.
+
+### 8. Φίλτρα Pixel, Ζωντανά Εφέ & Πειραματικό Μενού Πένας
+
+- **Φίλτρα Pixel**: Καμπύλες (κανάλια RGB + R/G/B), Ποστεροποίηση, Αποκορεσμός (Φωτεινότητα Rec.709) και Αποθορυβοποίηση με ζωντανή προεπισκόπηση καμβά.
+- **Ζωντανά Εφέ**: Αντικατάσταση Χρώματος (<kbd>Shift</kbd>+<kbd>R</kbd>) με σταγονόμετρα καμβά/παλέτας, Ρύθμιση Χρώματος HSV (<kbd>Ctrl</kbd>+<kbd>U</kbd>), Αυτόματη Γεννήτρια Περιγράμματος (Εξωτερικό/Εσωτερικό, συνδέσεις Κύκλος/Τετράγωνο/Ρόμβος), Πυρήνες Συνέλιξης 3×3 (Θόλωμα, Όξυνση, Ανίχνευση Ακμών, Ανάγλυφο) και Καθαρισμός Μεμονωμένων Pixel με 1 κλικ.
+- **Μενού Πένας (Πειραματικό)**: Καθαρά διαχωρισμένο επάνω μενού για δυναμική πίεσης γραφίδας (Μέγεθος / Αδιαφάνεια), ρυθμιστή σταθεροποιητή πινέλου + αριθμητική εισαγωγή και προεπιλογές πινέλου.
+
+### 9. Διαχείριση Παλέτας, Εμφανίσεις Χαρακτήρων & Διαβαθμίσεις Χρωμάτων
+
+- **25+ Ενσωματωμένες Παλέτες**: DawnBringer (DB8, DB16, DB32), Windows 95, Game Boy, PICO-8, C64, NES, Endesga 32, Solarized, Sweetie 16 και άλλες.
+- **Εισαγωγή & Εξαγωγή**: `.gpl`, `.pal`, `.hex`, Adobe Color Table (`.act`) και δείγματα `.png`.
+- **Εμφανίσεις Χαρακτήρων (Εναλλαγές Παλέτας) & Διαβαθμίσεις**: Ορίστε επώνυμες εμφανίσεις (Προεπιλογή, Χρυσό, Σκιά κ.λπ.) με άμεση επαναχαρτογράφηση σε όλο τον άτλαντα, Επαναχαρτογράφηση στην Παλέτα με dithering και αυτόματη δημιουργία Διαβάθμισης Χρωμάτων 2 σημείων.
+
+### 10. Έξυπνη Συσκευασία Άτλαντα, Αμφίδρομη Υποστήριξη .aseprite & Εξαγωγή για Μηχανές Παιχνιδιών
+
+- **Έξυπνος Συσκευαστής Άτλαντα**: Περικοπή κενών περιθωρίων, μέγεθος Δύναμης του Δύο (POT), εξώθηση περιγράμματος (εξάλειψη διαρροής υφής), **παράλειψη κενών καρέ** και **αποθήκευση πανομοιότυπων καρέ μία φορά** με ακριβή επαναχαρτογράφηση ετικετών και τεμαχίων.
+- **Δυαδική Εισαγωγή & Εξαγωγή `.aseprite` / `.ase`**: Πλήρης συμβατότητα επιπέδων, ομάδων, συνδεδεμένων κελιών, λειτουργιών ανάμειξης, διάρκειας καρέ, ετικετών και τεμαχίων (8-bit indexed και RGBA).
+- **Εξαγωγές Μηχανών & Στοιχείων**: Godot 4 `SpriteFrames` (`.tres`), τυπικό Sprite Sheet JSON, κινούμενο `GIF`, κινούμενο `APNG`, Windows `.ico` / `.cur` (με hotspots Σημείου Περιστροφής), ακολουθία PNG `.zip` και **Μαζική Εξαγωγή (.zip)** ανά ετικέτα κίνησης, επίπεδο ή τμήματα 9-slice.
+- **Τεμαχιστής Φύλλων & Διαδραστικό 9-Slice**: Αυτόματος εντοπισμός ορίων καρέ από ακατέργαστα φύλλα και δοκιμή κλιμακούμενων πλαισίων UI 9-slice με εξαγωγή JSON με 1 κλικ.
+
+### 11. Κλασική Εργονομία, 35 Θέματα, 37 Γλώσσες & Ανάκτηση από Σφάλμα
+
+- **Παλέτα Εντολών & Προσαρμοσμένες Συντομεύσεις**: Αναζητήστε οποιαδήποτε ενέργεια μέσω της Παλέτας Εντολών, επαναπροσδιορίστε συντομεύσεις με προστασία από συγκρούσεις και ελέγξτε όλες τις αντιστοιχίσεις στο ομαδοποιημένο παράθυρο Συντομεύσεων μίας οθόνης (<kbd>F1</kbd>).
+- **Λειτουργία Εστίασης & Πολλαπλές Καρτέλες**: Αποκρύψτε όλα τα πάνελ με <kbd>Tab</kbd>, εργαστείτε σε πολλά ανοιχτά έργα σε καρτέλες και αποκτήστε πρόσβαση σε πρόσφατα αρχεία από την Αρχική Οθόνη ή το `Αρχείο → Άνοιγμα πρόσφατων`.
+- **35 Θέματα & 37 Γλώσσες**: Σκούρο/Ανοιχτό Στούντιο, Σύστημα (αυτόματος συγχρονισμός Ανοιχτού χρονολογίου), τερματικά CRT και θέματα ρετρό κονσολών/PC — όλα ελεγμένα για αντίθεση WCAG AA — συν πλήρεις εγγενείς μεταφράσεις διεπαφής σε **37 γλώσσες**.
+- **Αυτόματη Αποθήκευση & Οπτικό Ιστορικό**: Μη παρεμβατική αυτόματη αποθήκευση στο παρασκήνιο κάθε 45 δευτερόλεπτα με ανάκτηση από σφάλμα, ατομικές συνοδευτικές εγγραφές και Οπτικό Ιστορικό Αναίρεσης/Επανάληψης.
+
+---
+
+## Έλεγχοι & Συντομεύσεις Πληκτρολογίου
 
 > [!NOTE]
-> On macOS, use **<kbd>Command (⌘)</kbd>** everywhere **<kbd>Ctrl</kbd>** is indicated below.
+> Στο macOS, χρησιμοποιήστε **<kbd>Command (⌘)</kbd>** παντού όπου αναφέρεται **<kbd>Ctrl</kbd>** παρακάτω.
 
-| Shortcut | Tool / Action | Description |
-|:---:|:---|:---|
-| <kbd>P</kbd> | Pencil | 1px precision raster drawing |
-| <kbd>E</kbd> | Eraser | Clear pixels back to transparency |
-| <kbd>I</kbd> / <kbd>Alt</kbd> | Eyedropper | Sample color from canvas or sketch |
-| <kbd>G</kbd> | Paint Bucket | Flood fill contiguous color region |
-| <kbd>U</kbd> | Gradient | Linear and radial gradients |
-| <kbd>V</kbd> | Line | Straight lines with angle snapping |
-| <kbd>C</kbd> | Bézier Curve | Smooth 3-point quadratic spline |
-| <kbd>R</kbd> | Rectangle | Outlined or solid rectangular shapes |
-| <kbd>O</kbd> | Ellipse | Outlined or solid circles and ellipses |
-| <kbd>D</kbd> | Dither Brush | Pattern dither drawing |
-| <kbd>H</kbd> | Shading | Step lighter or darker through palette ramps |
-| <kbd>M</kbd> | Rectangular Select | Select region with marching ants |
-| <kbd>L</kbd> | Lasso Select | Freehand polygon selection |
-| <kbd>W</kbd> | Magic Wand | Select color-contiguous pixels |
-| <kbd>Y</kbd> | Pivot & Sockets | Rotation center and socket points |
-| <kbd>X</kbd> | Swap Swatches | Swap Primary and Secondary color swatches |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C / X / V</kbd> | Clipboard | Copy, cut, and paste pixel clusters |
-| <kbd>Space</kbd> | Play / Pause | Toggle animation playback |
-| <kbd>A / D</kbd> | Step Frames | Step to Previous / Next frame |
-| <kbd>Shift+R</kbd> | Replace Color | Interactive color replacement dialog |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd> | Color Adjust | HSV hue shift and contrast adjustment |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd> | Free Rotate | Arbitrary angle rotation via RotSprite |
-| <kbd>Space+Drag</kbd> | Pan Canvas | Smooth infinite panning |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd> | Zoom | Pixel-crisp cursor-centered zoom |
+| Συντόμευση | Εργαλείο / Ενέργεια | Περιγραφή |
+|:---|:---|:---|
+| <kbd>B</kbd> | **Μολύβι** | Σχεδίαση ακριβείας 1px με προαιρετική λειτουργία Pixel-Perfect |
+| <kbd>E</kbd> | **Γόμα** | Διαγραφή εικονοστοιχείων σε διαφάνεια |
+| <kbd>I</kbd> / <kbd>Alt</kbd> | **Σταγονόμετρο** | Δειγματοληψία χρώματος από pixel καμβά ή σχέδιο αναφοράς |
+| <kbd>G</kbd> | **Κουβάς Βαφής / Διαβάθμιση** | Εναλλαγή μεταξύ Κουβά Βαφής και Διαβάθμισης Dither |
+| <kbd>L</kbd> | **Γραμμή** | Σχεδίαση ευθειών γραμμών με ζωντανή προεπισκόπηση και κλείδωμα Shift |
+| <kbd>C</kbd> | **Καμπύλη** | Εργαλείο τετραγωνικής καμπύλης Bézier 3 κλικ |
+| <kbd>U</kbd> | **Ορθογώνιο** | Γεωμετρικό περίγραμμα/γέμισμα ορθογωνίου και τετραγώνου |
+| <kbd>O</kbd> | **Έλλειψη** | Γεωμετρικό περίγραμμα/γέμισμα έλλειψης και κύκλου |
+| <kbd>D</kbd> | **Πινέλο Dither** | Ζωγραφική μοτίβων μήτρας σκακιέρας dithering |
+| <kbd>S</kbd> | **Εργαλείο Σκίασης** | Αυξητική σκίαση Dodge / Burn κατά μήκος της παλέτας |
+| <kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd> | **Σπρέι / Μουτζούρα / Διασπορά** | Ψεκασμός υφής, προ-πολλαπλασιασμένη μουτζούρα και διασπορά σφραγίδας |
+| <kbd>M</kbd> | **Ορθογώνια Επιλογή** | Επιλογή ορθογώνιας περιοχής με κινούμενα όρια |
+| <kbd>Q</kbd> | **Επιλογή Λάσο** | Ελεύθερη συμπαγής πολυγωνική επιλογή |
+| <kbd>W</kbd> | **Μαγικό Ραβδί** | Επιλογή συνεχόμενων περιοχών χρώματος |
+| <kbd>P</kbd> | **Σημεία Περιστροφής** | Τοποθέτηση προέλευσης sprite και σημείων δράσης |
+| <kbd>Tab</kbd> / <kbd>Alt</kbd>+<kbd>F</kbd> | **Λειτουργία Εστίασης / Αναστροφή Προβολής** | Απόκρυψη πλευρικών πάνελ (<kbd>Tab</kbd>) ή κατοπτρισμός καμβά (<kbd>Alt</kbd>+<kbd>F</kbd>) |
+| <kbd>X</kbd> | **Εναλλαγή Χρωμάτων** | Εναλλαγή Κύριου και Δευτερεύοντος χρώματος |
+| <kbd>[</kbd> / <kbd>]</kbd> | **Μέγεθος Πινέλου** | Μείωση / Αύξηση μεγέθους πινέλου (`1..=32`) |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> | **Αντιγραφή** | Αντιγραφή επιλεγμένων pixel στο πρόχειρο συστήματος |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>X</kbd> | **Αποκοπή** | Αποκοπή επιλεγμένων pixel στο πρόχειρο συστήματος |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>V</kbd> | **Επικόλληση** | Επικόλληση pixel προχείρου στο ενεργό καρέ |
+| <kbd>Delete</kbd> / <kbd>Backspace</kbd> | **Διαγραφή** | Εκκαθάριση pixel εντός της ενεργής επιλογής |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>A</kbd> | **Επιλογή Όλων** | Επιλογή όλων των pixel στο ενεργό καρέ |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>D</kbd> / <kbd>Esc</kbd> | **Αποεπιλογή** | Εκκαθάριση ενεργής μάσκας επιλογής |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> | **Αντιστροφή Επιλογής** | Αντιστροφή ενεργής μάσκας επιλογής |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> | **Διπλασιασμός Καρέ** | Διπλασιασμός ενεργού καρέ στο χρονολόγιο |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd> | **Μέγεθος Καμβά** | Άνοιγμα παραθύρου αλλαγής μεγέθους καμβά 9-Πλέγματος |
+| <kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd> | **Αναπαραγωγή / Παύση** | Εναλλαγή αναπαραγωγής κίνησης στο χρονολόγιο |
+| <kbd>Shift</kbd> + <kbd>R</kbd> | **Αντικατάσταση Χρώματος** | Άνοιγμα παραθύρου Αντικατάστασης Χρώματος με ζωντανή προεπισκόπηση |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd> | **Ρύθμιση Χρώματος** | Άνοιγμα παραθύρου HSV Απόχρωσης / Κορεσμού / Αντίθεσης |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> | **Ελεύθερη Περιστροφή** | Άνοιγμα παραθύρου περιστροφής αυθαίρετης γωνίας (RotSprite) |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Z</kbd> | **Αναίρεση** | Αναίρεση τελευταίας πινελιάς ή ενέργειας εργαλείου |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Y</kbd> / <kbd>Ctrl</kbd>/<kbd>Command (⌘)</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | **Επανάληψη** | Επανάληψη προηγουμένως αναιρεθείσας ενέργειας |
+| <kbd>Space</kbd> + Σύρσιμο / Μεσαίο Κουμπί | **Μετατόπιση Καμβά** | Ομαλή άπειρη μετατόπιση στις συντεταγμένες του καμβά |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + Τροχός / <kbd>+</kbd> / <kbd>-</kbd> | **Ζουμ** | Καθαρό ζουμ pixel με κέντρο τον δρομέα του ποντικιού |
+| <kbd>1</kbd> / <kbd>2</kbd> | **Λειτουργία Προβολής** | Εναλλαγή μεταξύ Προβολής Καρέ (<kbd>1</kbd>) και Προβολής Άτλαντα (<kbd>2</kbd>) |
+| <kbd>F</kbd> | **Προσαρμογή Καμβά** | Αυτόματη προσαρμογή ενεργού καρέ στο κέντρο του χώρου εργασίας |
+| <kbd>F1</kbd> | **Βοήθεια** | Άνοιγμα παραθύρου Συντομεύσεων Πληκτρολογίου |
 
 ---
 
-## Getting Started
+## Ξεκινώντας
 
-### Standalone Binaries
-- **Windows**: Download `OniAnvil-1.4.0-windows-x86_64.zip`, extract, and launch `onianvil.exe`.
-- **Linux**: Download `OniAnvil-1.4.0-linux-x86_64.tar.gz` (portable) or install `onianvil_1.4.0_amd64.deb`.
-- **macOS**: Download `OniAnvil-1.4.0-macos-universal.zip`, extract, and drag `OniAnvil.app` to Applications.
-- **Web**: Run directly in your browser without installing anything: **[Launch WebAssembly App](https://rbm13s.github.io/OniAnvil/app/?lang=el)**.
+### Αυτόνομα Εκτελέσιμα Αρχεία
+
+Κατεβάστε προ-μεταγλωττισμένα, αυτόνομα εκτελέσιμα αρχεία από το **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** ή εγκαταστήστε μέσω **[itch.io](https://rbm13s.itch.io/onianvil)**:
+
+- **Windows**: Κατεβάστε το `OniAnvil-1.4.0-windows-x86_64.zip`, αποσυμπιέστε και κάντε διπλό κλικ στο `OniAnvil.exe`.
+- **Linux**: Κατεβάστε το `OniAnvil-1.4.0-linux-x86_64.tar.gz` (φορητό) ή εγκαταστήστε το πακέτο Debian/Ubuntu `onianvil_1.4.0_amd64.deb`:
+  ```bash
+  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  ```
+- **macOS**: Κατεβάστε το `OniAnvil-1.4.0-macos-universal.zip`, αποσυμπιέστε και σύρετε το `OniAnvil.app` στον φάκελο Εφαρμογές. Το καθολικό εκτελέσιμο εκτελείται εγγενώς τόσο σε Apple Silicon (M1/M2/M3/M4) όσο και σε Intel Mac.
+- **Web**: Εκτελέστε απευθείας στον περιηγητή σας χωρίς εγκατάσταση: **[Εκκίνηση Εφαρμογής WebAssembly](https://rbm13s.github.io/OniAnvil/app/?lang=el)**.
   > [!WARNING]
-  > The WebAssembly (browser) build has an **Experimental** status. Due to browser sandbox constraints, WebGL/WebGPU differences, and clipboard limitations, you may encounter minor graphical glitches or performance bottlenecks. For production work, native desktop builds are strongly recommended.
+  > Η έκδοση WebAssembly (περιηγητή) έχει **Πειραματική** κατάσταση. Λόγω περιορισμών sandbox του περιηγητή, διαφορών WebGL/WebGPU και περιορισμών προχείρου, ενδέχεται να συναντήσετε μικρές γραφικές ανωμαλίες ή μειωμένη απόδοση σε σύγκριση με την εγγενή έκδοση επιφάνειας εργασίας. Για παραγωγική εργασία, συνιστώνται ανεπιφύλακτα οι εγγενείς εκδόσεις επιφάνειας εργασίας.
 
 ---
 
-## License & Disclaimer
+### Μεταγλώττιση από τον Πηγαίο Κώδικα
 
-This project is licensed under the **[MIT License](../LICENSE)**.
+#### Προαπαιτούμενα
+- **Εργαλειοθήκη Rust**: Εγκαταστήστε το Rust (συνιστάται 1.88+) μέσω του [rustup.rs](https://rustup.rs/):
+  ```bash
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  ```
+- **Εξαρτήσεις Μεταγλώττισης Linux** (Debian/Ubuntu):
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y build-essential pkg-config libxcb-render0-dev libxcb-shape0-dev \
+    libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-dev libssl-dev libgtk-3-dev libgl1-mesa-dev
+  ```
 
-### Disclaimer of Warranty & Limitation of Liability
+#### 1. Μεταγλώττιση & Εκτέλεση Εγγενούς Έκδοσης Επιφάνειας Εργασίας
+```bash
+# Κλωνοποίηση του αποθετηρίου
+git clone https://github.com/rbm13s/OniAnvil.git
+cd OniAnvil
+
+# Εκτέλεση σουίτας δοκιμών
+cargo test
+
+# Μεταγλώττιση και εκτέλεση βελτιστοποιημένης έκδοσης
+cargo run --release
+```
+
+#### 2. Μεταγλώττιση Έκδοσης WebAssembly (μέσω Trunk)
+```bash
+# Εγκατάσταση στόχου μεταγλώττισης wasm32 και εργαλείου Trunk
+rustup target add wasm32-unknown-unknown
+cargo install --locked trunk
+
+# Εκτέλεση τοπικού διακομιστή ανάπτυξης με hot-reload
+trunk serve
+
+# Μεταγλώττιση βελτιστοποιημένων αρχείων έκδοσης στον φάκελο docs/app/
+./build_wasm.sh        # Σε Linux/macOS
+./build_wasm.ps1       # Σε Windows PowerShell
+```
+
+---
+
+## Μορφή Αρχείου & Συνοδευτική Αρχιτεκτονική
+
+Το OniAnvil αποφεύγει τις ιδιόκτητες δυαδικές μορφές. Κάθε έργο αποτελείται από δύο καθαρά αρχεία φιλικά προς τον έλεγχο εκδόσεων:
+
+```
+my_character/
+├── my_character.png            # Τυπικός άτλαντας sprite sheet PNG (ανοίγει σε οποιαδήποτε μηχανή ή πρόγραμμα προβολής)
+└── my_character.onianvil.json   # Συνοδευτικό αρχείο μεταδεδομένων
+```
+
+Το συνοδευτικό αρχείο `.onianvil.json` αποθηκεύει:
+- Διαμόρφωση πλέγματος καμβά: διαστάσεις καρέ, αριθμός στηλών, αριθμός καρέ.
+- Ιεραρχίες επιπέδων: ονόματα γραμμών, επίπεδα αδιαφάνειας, σημαίες ορατότητας, καταστάσεις κλειδώματος.
+- Ετικέτες κίνησης: όνομα, δείκτες αρχικού/τελικού καρέ, κατεύθυνση αναπαραγωγής (Μπροστά, Αντίστροφα, Ping-Pong), διάρκειες καρέ.
+- Ορισμοί παλέτας: ενεργά δείγματα χρωμάτων, επώνυμες παραλλαγές εμφάνισης, ενεργός δείκτης εμφάνισης.
+- Κατάσταση σχεδίου αναφοράς: διαδρομή εικόνας, κλίμακα, μετατόπιση, περιστροφή, αδιαφάνεια, λειτουργία επιπέδου.
+- Σημεία περιστροφής: προσαρμοσμένα σημεία δράσης, άγκυρες όπλων και κέντρα σύγκρουσης.
+
+---
+
+## Συνεισφορά & Ευχαριστίες
+
+Συνεισφορές, αναφορές σφαλμάτων και προτάσεις δυνατοτήτων είναι θερμά ευπρόσδεκτες!
+1. Κάντε Fork το αποθετήριο στο GitHub.
+2. Δημιουργήστε ένα branch δυνατότητας: `git checkout -b feature/my-new-feature`.
+3. Κάντε commit τις αλλαγές σας: `git commit -am 'Add new pixel tool'`.
+4. Κάντε push στο branch: `git push origin feature/my-new-feature`.
+5. Ανοίξτε ένα Pull Request.
+
+### Ευχαριστίες
+- Το αρχικό demo sprite **"Cat 2D Pixel Art"** δημιουργήθηκε από τον **xzany** ([σελίδα έργου itch.io](https://xzany.itch.io/cat-2d-pixel-art)).
+- Κατασκευασμένο με τη φανταστική βιβλιοθήκη GUI **[egui](https://github.com/emilk/egui)** και το οικοσύστημα γραφικών **[wgpu](https://wgpu.rs/)**.
+- Η εικονογραφία διεπαφής παρέχεται από το **[Font Awesome Free](https://fontawesome.com)** από @fontawesome (Εικονίδια: CC BY 4.0, Γραμματοσειρές: SIL OFL 1.1, Κώδικας: Άδεια MIT).
+- Οι επιλεγμένες ρετρό παλέτες περιλαμβάνουν τις **DB8**, **DB16** και **DB32** που δημιουργήθηκαν από τον **DawnBringer** (Richard Fhager) ([DawnBringer Palettes](https://github.com/geoffb/dawnbringer-palettes)), καθώς και την κλασική παλέτα **Windows 95 (256)**.
+
+---
+
+## Άδεια Χρήσης & Αποποίηση Ευθύνης
+
+Αυτό το έργο διατίθεται υπό την **[Άδεια MIT](../LICENSE)**. Είστε ελεύθεροι να χρησιμοποιείτε, να τροποποιείτε, να διανέμετε και να ενσωματώνετε το OniAnvil σε εμπορικές και προσωπικές ροές ανάπτυξης παιχνιδιών.
+
+### Αποποίηση Εγγύησης & Περιορισμός Ευθύνης
 > [!IMPORTANT]
-> **OniAnvil** is distributed **free of charge** on an **"AS IS"** and **"AS AVAILABLE"** basis, without warranties or conditions of any kind, either express or implied.
+> Το **OniAnvil** διανέμεται **δωρεάν** **"ΩΣ ΕΧΕΙ"** και **"ΩΣ ΔΙΑΤΙΘΕΤΑΙ"**, χωρίς εγγυήσεις ή όρους οποιουδήποτε είδους, ρητούς ή σιωπηρούς.
 > 
-> Under no circumstances shall the author(s), copyright holders, or contributors be held liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, loss of data, file corruption, hardware failure, lost profits, or business interruption) arising in any way out of the use of or inability to use this software. You assume all responsibility and risk for using this program.
+> Σε καμία περίπτωση ο(οι) δημιουργός(-οί), οι κάτοχοι πνευματικών δικαιωμάτων ή οι συνεισφέροντες δεν ευθύνονται για οποιεσδήποτε άμεσες, έμμεσες, παρεπόμενες, ειδικές, παραδειγματικές ή επακόλουθες ζημίες (συμπεριλαμβανομένων, ενδεικτικά, απώλειας δεδομένων, αλλοίωσης αρχείων, βλάβης υλικού, διαφυγόντων κερδών ή διακοπής εργασιών) που προκύπτουν με οποιονδήποτε τρόπο από τη χρήση ή την αδυναμία χρήσης αυτού του λογισμικού. Αναλαμβάνετε όλη την ευθύνη και τον κίνδυνο για τη χρήση αυτού του προγράμματος.

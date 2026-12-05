@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OniAnvil — Pikselių meno ir svogūno lukšto animacijos studija žaidimų atlasams</title>
-  <meta name="description" content="Didelio našumo kelių platformų pikselių meno darbo stotis Rust kalba. Kelių takelių laiko juosta, svogūno lukštas (Onion Skinning), eskizų sluoksnis ir eksportas žaidimų varikliams.">
+  <title>OniAnvil — Pikselių meno ir svogūno lukšto animacijos studija žaidimams paruoštiems atlasams</title>
+  <meta name="description" content="Greitas, natyvus pikselių meno redaktorius ir kelių takelių animacijos studija Rust kalba su žaidimams paruoštu atlaso sinchronizavimu.">
   <link rel="icon" type="image/x-icon" href="assets/icon.ico">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -89,9 +89,10 @@
       </a>
 
       <nav class="main-nav">
-        <a href="#features">Ypatybės</a>
+        <a href="#features">Funkcijos</a>
         <a href="#tools">Įrankiai</a>
-        <a href="#showcase">Ekrano kopijos</a>
+        <a href="#videos">Vaizdo įrašai</a>
+        <a href="#showcase">Ekrano nuotraukos</a>
         <a href="#shortcuts">Spartieji klavišai</a>
         <a href="#downloads">Atsisiuntimai</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -139,7 +140,7 @@
             <option value="ko.html">🇰🇷 한국어</option>
           </select>
         </div>
-        <a href="app/?lang=lt" class="btn btn-primary btn-sm">Online</a>
+        <a href="app/?lang=lt" class="btn btn-primary btn-sm">Bandyti internete</a>
       </div>
     </div>
   </header>
@@ -149,25 +150,25 @@
     <div class="container">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span>v1.4.0 • Open Source MIT • Native Desktop &amp; WebAssembly</span>
+        <span>v1.4.0 išleista • Atvirasis kodas MIT • Natyvus darbalaukis &amp; WebAssembly</span>
       </div>
 
       <h1 class="hero-title">
-        Pikselių meno ir svogūno lukšto animacijos studija žaidimų atlasams
+        Pikselių meno ir svogūno lukšto animacijos studija<br/>sukurta žaidimams paruoštiems atlasams
       </h1>
 
       <p class="hero-subtitle">
-        Didelio našumo kelių platformų pikselių meno darbo stotis Rust kalba. Kelių takelių laiko juosta, svogūno lukštas (Onion Skinning), eskizų sluoksnis ir eksportas žaidimų varikliams.
+        Greita, lengva pikselių meno ir animacijos darbo stotis Rust kalba. Klasikinė sąsaja, kelių takelių sluoksniai ir 16 maišymo veiksenų, svogūno lukštas ir tarpinių kadrų kūrimas, eskizo rastravimas, procedūriniai VFX generatoriai, 35 temos, 37 kalbos ir natyvieji + naršyklės leidimai.
       </p>
 
       <div class="hero-cta">
-        <a href="#downloads" class="btn btn-primary">Atsisiuntimai</a>
-        <a href="app/?lang=lt" class="btn btn-secondary">🚀 Launch in Browser (WASM, Experimental)</a>
-        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Star on GitHub</a>
+        <a href="#downloads" class="btn btn-primary">Atsisiųsti nemokamai</a>
+        <a href="app/?lang=lt" class="btn btn-secondary">🚀 Bandyti naršyklėje (WASM, eksperimentinis)</a>
+        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Žvaigždutė GitHub</a>
       </div>
 
       <div class="hero-preview">
-        <img src="screenshots/main.png" alt="OniAnvil Studio Workspace">
+        <img src="screenshots/main.png" alt="OniAnvil studijos darbo sritis">
       </div>
     </div>
   </section>
@@ -176,104 +177,80 @@
   <section id="features" class="features-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Ypatybės</h2>
-        <p class="section-desc">Designed for Indie Game Developers &amp; Pixel Artists</p>
+        <h2 class="section-title">Sukurta nepriklausomiems žaidimų kūrėjams ir pikselių menininkams</h2>
+        <p class="section-desc">Viskas, ko reikia nuo pirmojo eskizo iki gamybai paruoštų spraitų lakštų, animuotų GIF ir žaidimų variklio metaduomenų.</p>
       </div>
 
       <div class="features-grid">
         <div class="card">
           <div class="card-icon">🎬</div>
-          <h3 class="card-title">Multi-Track Studio Timeline</h3>
+          <h3 class="card-title">Sluoksnių grupės, 16 maišymo veiksenų ir laiko juosta</h3>
           <p class="card-body">
-            Independent layer tracks (V1, V2, V3...), layer visibility/locking, merge down, variable frame duration multipliers, linked frames, and loop tags.
+            Sutraukiamos sluoksnių grupės, 16 maišymo veiksenų, apkirpimo kaukės, kadro langelio nepermatomumas, susieti langeliai, trukmės daugikliai ir Pirmyn / Atgal / Pirmyn-atgal atkūrimas.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🧅</div>
-          <h3 class="card-title">Configurable Onion Skinning</h3>
+          <h3 class="card-title">Svogūno lukštas ir tarpiniai kadrai</h3>
           <p class="card-body">
-            Real-time multi-frame ghosting with independent previous and next frame tinting (red/blue), opacity falloff curves, and loop wrap-around support.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗺️</div>
-          <h3 class="card-title">Dual Atlas-Centric Architecture</h3>
-          <p class="card-body">
-            The game sprite atlas texture is the single source of truth. Edit individual frames or switch seamlessly to the global atlas view while keeping tiles synchronized.
+            Konfigūruojamas ankstesnio/kito kadro šešėliavimas su ciklo apvyniojimu ir eksperimentinis tarpinių kadrų kūrimas su 4 interpoliacijos režimais (Pikselių srautas, Darnus judėjimas, Rastrinis morfas, Kryžminis tirpdymas).
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📐</div>
-          <h3 class="card-title">Sketch &amp; Reference Layer</h3>
+          <h3 class="card-title">Pavyzdinis sluoksnis ir eskizo rastruotojas</h3>
           <p class="card-body">
-            Load concept art or reference photos (PNG, JPEG, WebP) as an underlay with free pan, zoom, opacity, and smart color sampling with palette snapping.
+            Pieškite ant PNG/JPEG/WebP pavyzdžių su stumdymu, masteliu, pasukimu ir <code>1:1 pikseliai</code> režimu arba paverskite koncepcinį/DI meną pikselių spraitais su 7 atrankos režimais, 10 rastravimo algoritmų ir Chroma Key šalinimu.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">Procedūriniai VFX ir animacijos generatoriai</h3>
+          <p class="card-body">
+            Besiūlis Ugnies / VFX generatorius su veiksmo taškų sekimu, Kirčio lankas, Smūgio blyksnis, Povaizdis, Automatinis stovėjimas, Spalvų ciklas, Žemės šešėlis ir tiesioginės peržiūros Postūmis su apvyniojimu.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✏️</div>
-          <h3 class="card-title">Precision Pixel Art Toolset</h3>
+          <h3 class="card-title">18 įrankių, simetrija ir pikselių filtrai</h3>
           <p class="card-body">
-            Pixel-perfect line mode, custom brush stamping from selection, 3-click quadratic Bézier curves, solid flood-fill lasso, magic wand, and marching ants.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3 class="card-title">Palette Swapping &amp; Skins</h3>
-          <p class="card-body">
-            Create character skin variants (Day/Night, Team colors, Elemental skins) with instant palette swapping. Import and export GPL, PAL, and HEX palette formats.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Live FX &amp; RotSprite</h3>
-          <p class="card-body">
-            Color replacement with canvas/palette eyedropper, HSV adjustments, automatic outline generator, 3x3 convolution filters, and RotSprite free rotation.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">✂️</div>
-          <h3 class="card-title">Sheet Slicer &amp; 9-Grid UI</h3>
-          <p class="card-body">
-            Auto-detect sprite boundaries from raw sheets, configure 9-slice scalable UI margins, and pack textures with power-of-two padding and border extrusion.
+            Laipsniškas pikselinio tikslumo piešimas, Purkštuvas/Tepimas/Sklaida, pasirinktiniai antspaudai, 8 krypčių ir įstrižinė simetrija, Kreivių/Posterizavimo/Dėmių šalinimo filtrai, RotSprite, Scale2x ir eksperimentinis Plunksnos meniu.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Game Engine Ready Export</h3>
+          <h3 class="card-title">Atlaso principas, .aseprite ir eksportas</h3>
           <p class="card-body">
-            Export scaled PNGs with extruded borders to eliminate texture bleeding, generate animated GIFs, and produce standard sprite sheet JSON metadata.
+            Dvejetainis <code>.aseprite</code> importas ir eksportas, išmanusis atlaso dublikatų šalinimas, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, paketinis eksportas <code>.zip</code>, lakšto pjaustyklė ir interaktyvi 9-Slice peržiūra.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">📺</div>
-          <h3 class="card-title">35 Retro &amp; Modern Themes</h3>
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Palečių keitimas ir veikėjų išvaizdos</h3>
           <p class="card-body">
-            Immerse yourself with authentic vintage hardware aesthetics including CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, Commodore 64, and PSX.
+            Kurkite dienos/nakties ar stichijų išvaizdas su momentiniu atlaso perdažymu, spalvų perėjimų generatoriumi, 25+ retro paletėmis ir GPL/PAL/HEX/ACT/PNG importu ir eksportu.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 class="card-title">Pivot &amp; Socket Action Points</h3>
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">Klasikinė sąsaja, 35 temos ir 37 kalbos</h3>
           <p class="card-body">
-            Set custom origin rotation pivots and place named game socket points (e.g. muzzle flash, item grip, particle source) per frame with automatic metadata export.
+            Pažįstamas dėmesio neblaškantis išdėstymas, <kbd>Tab</kbd> fokusavimo režimas, ieškoma Komandų paletė, keičiami spartieji klavišai, 35 WCAG AA patikrintos temos ir 37 gimtieji vertimai.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 class="card-title">Native Desktop &amp; WebAssembly</h3>
+          <h3 class="card-title">Greitas Rust branduolys, darbalaukis ir naršyklė</h3>
           <p class="card-body">
-            Written in Rust for blistering performance on Windows, Linux, and macOS. A zero-install browser build is also available via WebAssembly (experimental status).
+            Žaibiški natyvieji leidimai Windows, Linux ir macOS Universal (<code>wgpu</code>), be diegimo veikianti WebAssembly naršyklės programa, 45 s foninis automatinis saugojimas su atkūrimu ir Vaizdinė istorija.
           </p>
         </div>
       </div>
@@ -284,9 +261,9 @@
   <section id="tools" class="tools-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Įrankiai</h2>
+        <h2 class="section-title">Išsamus įrankių žinynas</h2>
         <p class="section-desc">
-          Comprehensive 15-tool precision pixel art suite with 1-column / 2-column dock layouts and instant swatch swapping (<kbd>X</kbd>).
+          Kairiajame skydelyje yra 18 piktogramų įrankių pikselių menui ir spraitų animacijai. Perjunkite tarp siauro 1 stulpelio ir išplėsto 2 stulpelių išdėstymo mygtuku <kbd>«</kbd> / <kbd>»</kbd> arba pakeiskite bet kurį klavišą skiltyje <strong>Konfigūruoti sparčiuosius klavišus</strong>. Sukeiskite priekinę ir fono spalvas klavišu <kbd>X</kbd>.
         </p>
       </div>
 
@@ -294,10 +271,10 @@
         <table class="tools-table">
           <thead>
             <tr>
-              <th style="width: 220px;">Tool</th>
-              <th style="width: 100px;">Shortcut</th>
-              <th style="width: 200px;">Settings &amp; Options</th>
-              <th>Description &amp; Workflow</th>
+              <th style="width: 220px;">Įrankis</th>
+              <th style="width: 100px;">Spartusis klavišas</th>
+              <th style="width: 200px;">Nustatymai ir parinktys</th>
+              <th>Aprašymas ir darbo eiga</th>
             </tr>
           </thead>
           <tbody>
@@ -306,17 +283,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-pencil"></i></span>
                   <div>
-                    <div>Pencil</div>
-                    <small style="color: var(--text-muted);">Pencil Tool</small>
+                    <div>Pieštukas</div>
+                    <small style="color: var(--text-muted);">Pencil</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>P</kbd></td>
+              <td><kbd>B</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Pixel-Perfect</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Pikselinis tikslumas</span>
               </td>
-              <td>The fundamental pixel art instrument. Pixel-Perfect mode algorithmically eliminates staircase corners and double pixels on diagonal strokes.</td>
+              <td>Pagrindinis pikselių meno įrankis. Pikselinio tikslumo režimas algoritmiškai pašalina laiptuotus kampus ir dvigubus pikselius įstrižuose potėpiuose.</td>
             </tr>
 
             <tr>
@@ -324,17 +301,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eraser"></i></span>
                   <div>
-                    <div>Eraser</div>
-                    <small style="color: var(--text-muted);">Eraser Tool</small>
+                    <div>Trintukas</div>
+                    <small style="color: var(--text-muted);">Eraser</small>
                   </div>
                 </div>
               </td>
               <td><kbd>E</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Alpha Clear</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Alfos valymas</span>
               </td>
-              <td>Removes pixel data back to transparency on the active layer without altering adjacent locked or unlocked layers.</td>
+              <td>Ištrina pikselių duomenis iki skaidrumo aktyviame sluoksnyje, palaiko Pikselinį tikslumą ties 1 px ir spalvos keitimą dešiniuoju mygtuku.</td>
             </tr>
 
             <tr>
@@ -342,17 +319,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eye-dropper"></i></span>
                   <div>
-                    <div>Eyedropper</div>
-                    <small style="color: var(--text-muted);">Pipette</small>
+                    <div>Pipetė</div>
+                    <small style="color: var(--text-muted);">Eyedropper</small>
                   </div>
                 </div>
               </td>
               <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
               <td>
-                <span class="tag-badge">Canvas / Sketch</span>
-                <span class="tag-badge">Palette Snap</span>
+                <span class="tag-badge">Drobė / Eskizas</span>
+                <span class="tag-badge">Paletės pririšimas</span>
               </td>
-              <td>Samples pixel colors directly from the canvas or reference sketch. Left-click assigns Primary swatch; Right-click sets Secondary swatch.</td>
+              <td>Paima pikselių spalvas tiesiai iš drobės ar pavyzdinio eskizo. Kairysis paspaudimas nustato priekinę spalvą; dešinysis — fono spalvą.</td>
             </tr>
 
             <tr>
@@ -360,17 +337,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-fill-drip"></i></span>
                   <div>
-                    <div>Paint Bucket</div>
+                    <div>Užpildas</div>
                     <small style="color: var(--text-muted);">Flood Fill</small>
                   </div>
                 </div>
               </td>
               <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Tolerancija 0–255</span>
+                <span class="tag-badge">Gretimas / Globalus</span>
               </td>
-              <td>Flood-fills contiguous color regions or replaces all matching color pixels across the frame with adjustable color tolerance.</td>
+              <td>Užpildo gretimas tos pačios spalvos sritis arba pakeičia visus atitinkančius pikselius kadre su reguliuojama spalvos tolerancija.</td>
             </tr>
 
             <tr>
@@ -378,17 +355,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-brush"></i></span>
                   <div>
-                    <div>Gradient</div>
-                    <small style="color: var(--text-muted);">Linear &amp; Radial</small>
+                    <div>Gradientas</div>
+                    <small style="color: var(--text-muted);">Tiesinis &amp; radialinis</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>U</kbd></td>
+              <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Linear / Radial</span>
-                <span class="tag-badge">Dithering</span>
+                <span class="tag-badge">Tiesinis / Radialinis / Kampinis</span>
+                <span class="tag-badge">Rastravimas</span>
               </td>
-              <td>Interactive two-point gradient interpolation between Primary and Secondary swatches with optional retro Bayer pattern dithering.</td>
+              <td>Interaktyvus perėjimas tarp priekinės ir fono spalvų su šablonais ir Bayer rastravimo parinktimis.</td>
             </tr>
 
             <tr>
@@ -396,17 +373,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-slash"></i></span>
                   <div>
-                    <div>Line</div>
-                    <small style="color: var(--text-muted);">Bresenham Line</small>
+                    <div>Linija</div>
+                    <small style="color: var(--text-muted);">Bresenhamo linija</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>V</kbd></td>
+              <td><kbd>L</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Shift-Snap</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">Shift fiksavimas</span>
               </td>
-              <td>Draws straight pixel lines using Bresenham algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 0°, 45°, and 90°.</td>
+              <td>Brėžia tiesias pikselių linijas su tiesiogine peržiūra. Laikykite <kbd>Shift</kbd>, kad užfiksuotumėte 0°, 45° arba 90° kampą.</td>
             </tr>
 
             <tr>
@@ -414,17 +391,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-bezier-curve"></i></span>
                   <div>
-                    <div>Bézier Curve</div>
-                    <small style="color: var(--text-muted);">Quadratic Spline</small>
+                    <div>Kreivė</div>
+                    <small style="color: var(--text-muted);">Bezjė kreivė</small>
                   </div>
                 </div>
               </td>
               <td><kbd>C</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">3-Point Spline</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">3 taškų kreivė</span>
               </td>
-              <td>Three-point quadratic Bézier curve: click to establish start point, drag to end point, and drag middle control node for silky organic curves.</td>
+              <td>Trijų paspaudimų kvadratinė Bezjė kreivė: pradžios taškas, pabaigos taškas ir vidurinis valdymo taškas sklandiems linkiams.</td>
             </tr>
 
             <tr>
@@ -432,17 +409,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-square"></i></span>
                   <div>
-                    <div>Rectangle</div>
-                    <small style="color: var(--text-muted);">Geometric Box</small>
+                    <div>Stačiakampis</div>
+                    <small style="color: var(--text-muted);">Rectangle</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>R</kbd></td>
+              <td><kbd>U</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Square</span>
+                <span class="tag-badge">Kontūras / Užpildas</span>
+                <span class="tag-badge">Shift kvadratas</span>
               </td>
-              <td>Rasterizes boxes and rectangles. Toggle stroke outline, solid color fill, or filled with border. Holding <kbd>Shift</kbd> constrains to a square.</td>
+              <td>Brėžia kontūrinius arba užpildytus stačiakampius. Laikykite <kbd>Shift</kbd> 1:1 kvadratui.</td>
             </tr>
 
             <tr>
@@ -450,17 +427,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle"></i></span>
                   <div>
-                    <div>Ellipse</div>
-                    <small style="color: var(--text-muted);">Midpoint Circle</small>
+                    <div>Elipsė</div>
+                    <small style="color: var(--text-muted);">Ellipse</small>
                   </div>
                 </div>
               </td>
               <td><kbd>O</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Circle</span>
+                <span class="tag-badge">Kontūras / Užpildas</span>
+                <span class="tag-badge">Shift apskritimas</span>
               </td>
-              <td>Midpoint ellipse and circle rasterizer. Toggle outline or solid fill modes. Holding <kbd>Shift</kbd> forces an equidistant circle.</td>
+              <td>Vidurio taško elipsės ir apskritimo įrankis. Laikykite <kbd>Shift</kbd>, kad nubrėžtumėte tikslų apskritimą.</td>
             </tr>
 
             <tr>
@@ -468,17 +445,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-chess-board"></i></span>
                   <div>
-                    <div>Dither Brush</div>
-                    <small style="color: var(--text-muted);">Pattern Shader</small>
+                    <div>Rastravimo teptukas</div>
+                    <small style="color: var(--text-muted);">Dither Brush</small>
                   </div>
                 </div>
               </td>
               <td><kbd>D</kbd></td>
               <td>
                 <span class="tag-badge">Bayer 2×2 / 4×4 / 8×8</span>
-                <span class="tag-badge">Checker / Diagonal</span>
+                <span class="tag-badge">Šachmatinis / Įstrižas</span>
               </td>
-              <td>Authentic retro hardware shading alternating primary and secondary pixels according to classic Bayer and custom matrices.</td>
+              <td>Autentiškas retro aparatūros šešėliavimas, kaitaliojantis priekinės ir fono spalvos pikselius pagal Bayer ir šachmatines matricas.</td>
             </tr>
 
             <tr>
@@ -486,17 +463,71 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle-half-stroke"></i></span>
                   <div>
-                    <div>Shading</div>
-                    <small style="color: var(--text-muted);">Ramp Stepper</small>
+                    <div>Šešėliavimo įrankis</div>
+                    <small style="color: var(--text-muted);">Shading</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>H</kbd></td>
+              <td><kbd>S</kbd></td>
               <td>
-                <span class="tag-badge">Lighten / Darken</span>
-                <span class="tag-badge">Palette Ramps</span>
+                <span class="tag-badge">Šviesinti / Tamsinti</span>
+                <span class="tag-badge">Paletės perėjimai</span>
               </td>
-              <td>Steps pixel colors up or down within color ramps defined in the current palette. Ideal for non-destructive highlights and shadows.</td>
+              <td>Pastumia pikselio spalvą šviesyn arba tamsyn aktyvios paletės spalvų perėjimuose.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-spray-can"></i></span>
+                  <div>
+                    <div>Purkštuvas</div>
+                    <small style="color: var(--text-muted);">Spray</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>Y</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Mozaikos apvyniojimas</span>
+              </td>
+              <td>Atsitiktinis pikselių purkštuvas su reguliuojamu tankiu/spinduliu ir besiūliu apvyniojimu mozaikos režimu.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-hand-pointer"></i></span>
+                  <div>
+                    <div>Tepimas</div>
+                    <small style="color: var(--text-muted);">Smudge</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>K</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Iš anksto padauginta alfa</span>
+              </td>
+              <td>Iš anksto padaugintai alfai saugus pikselių tepimas, kuris sklandžiai maišo spalvas be tamsių kraštų aureolių.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-wand-sparkles"></i></span>
+                  <div>
+                    <div>Sklaida</div>
+                    <small style="color: var(--text-muted);">Scatter</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>J</kbd></td>
+              <td>
+                <span class="tag-badge">Pasirinktiniai antspaudai</span>
+                <span class="tag-badge">Pasukimas</span>
+              </td>
+              <td>Sklaido teptuko potėpius arba iš atrankos sukurtus antspaudus su poslinkiu ir pasukimu.</td>
             </tr>
 
             <tr>
@@ -504,17 +535,18 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-vector-square"></i></span>
                   <div>
-                    <div>Rect Select</div>
-                    <small style="color: var(--text-muted);">Marquee Selection</small>
+                    <div>Stačiakampė atranka</div>
+                    <small style="color: var(--text-muted);">Rect Select</small>
                   </div>
                 </div>
               </td>
               <td><kbd>M</kbd></td>
               <td>
-                <span class="tag-badge">Marching Ants</span>
-                <span class="tag-badge">Clipboard</span>
+                <span class="tag-badge">Bėgančios skruzdėlės</span>
+                <span class="tag-badge">Iškarpinė</span>
+                <span class="tag-badge">Vilkimas</span>
               </td>
-              <td>Defines rectangular pixel bounding boxes with animated marching ants boundary. Supports clipboard copy, cut, paste, and move.</td>
+              <td>Apibrėžia stačiakampę pikselių atranką su animuota riba. Palaiko iškarpinę, Pridėti/Atimti/Sukirsti režimus ir perkėlimą.</td>
             </tr>
 
             <tr>
@@ -522,17 +554,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-draw-polygon"></i></span>
                   <div>
-                    <div>Lasso Select</div>
-                    <small style="color: var(--text-muted);">Polygonal Lasso</small>
+                    <div>Laso atranka</div>
+                    <small style="color: var(--text-muted);">Lasso Select</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>L</kbd></td>
+              <td><kbd>Q</kbd></td>
               <td>
-                <span class="tag-badge">Freehand Polygon</span>
-                <span class="tag-badge">Auto-Close</span>
+                <span class="tag-badge">Laisvas daugiakampis</span>
+                <span class="tag-badge">Non-zero winding</span>
               </td>
-              <td>Freeform polygonal selection tool. Draw organic boundaries around complex shapes, characters, and props for isolated manipulation.</td>
+              <td>Laisvos formos daugiakampis lasas su kadrui pritaikytu non-zero winding užpildu net ir susikertančiose kilpose.</td>
             </tr>
 
             <tr>
@@ -540,17 +572,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                   <div>
-                    <div>Magic Wand</div>
-                    <small style="color: var(--text-muted);">Color Selector</small>
+                    <div>Burtų lazdelė</div>
+                    <small style="color: var(--text-muted);">Magic Wand</small>
                   </div>
                 </div>
               </td>
               <td><kbd>W</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Tolerancija 0–255</span>
+                <span class="tag-badge">Gretimas / Globalus</span>
               </td>
-              <td>Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color within an adjustable RGB tolerance.</td>
+              <td>Pasirenka gretimas arba visame kadre esančias tos pačios spalvos pikselių grupes su reguliuojama RGB tolerancija.</td>
             </tr>
 
             <tr>
@@ -558,319 +590,387 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-crosshairs"></i></span>
                   <div>
-                    <div>Pivot &amp; Sockets</div>
-                    <small style="color: var(--text-muted);">Action Points</small>
+                    <div>Atramos ir veiksmo taškai</div>
+                    <small style="color: var(--text-muted);">Pivot &amp; Action Points</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>Y</kbd></td>
+              <td><kbd>P</kbd></td>
               <td>
-                <span class="tag-badge">Rotation Pivot</span>
-                <span class="tag-badge">Named Sockets</span>
+                <span class="tag-badge">Atramos taškas</span>
+                <span class="tag-badge">Įvardyti taškai</span>
               </td>
-              <td>Defines frame rotation pivot center and assigns custom named socket points (e.g. <code>muzzle</code>, <code>grip</code>, <code>sparks</code>, <code>mount</code>).</td>
+              <td>Nustato kadro sukimosi centrą ir priskiria įvardytus žaidimo taškus (pvz., <code>ginklas</code>, <code>galva</code>, <code>šaltinis</code>) atlaso metaduomenyse.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
+
   <!-- Video Demos Section -->
   <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
+        <h2 class="section-title">Vaizdo demonstracijos</h2>
+        <p class="section-desc">Trumpos apžvalgos, rodančios OniAnvil įrankius, svogūno lukštą, eskizo rastravimą ir procedūrinius generatorius veiksme.</p>
       </div>
+
       <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'Darbo eiga ir svogūno lukštas')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_workflow.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Darbo eiga ir svogūno lukštas</strong> — Piešimas su Pikseliniu tikslumu, svogūno lukštu, tiesiogine peržiūra ir fokusavimo režimu.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Wypal szkic do sprite\'a')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Wypal szkic do sprite&#39;a</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Iškepti eskizą į spraitą')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Iškepti eskizą į spraitą</strong> — Pavyzdinio eskizo rastravimas su atranka, rastravimu ir Chroma Key fono šalinimu.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Įterpti tarpinį(-ius) kadrą(-us) (Eksperimentinis)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Įterpti tarpinį(-ius) kadrą(-us) (Eksperimentinis)</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Tarpinių kadrų kūrimas')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Tarpinių kadrų kūrimas</strong> — Tarpinių animacijos kadrų generavimas tarp pagrindinių pozų.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Ugnies / VFX generatorius')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Ugnies / VFX generatorius</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Ugnies / VFX generatorius</strong> — Besiūlė ciklinė ugnis ir dūmai su veiksmo taškų sekimu.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Kirčio lanko generatorius')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Kirčio lanko generatorius</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Kirčio lanko generatorius</strong> — Artimos kovos ginklo kirčio lanko animacijų generavimas tiesiai į atlasą.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Procedūrinės animacijos generatoriai')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Procedūrinės animacijos generatoriai</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Procedūrinės animacijos')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Procedūrinės animacijos</strong> — Smūgio blyksnis, Povaizdis, Automatinis stovėjimas, Spalvų ciklas ir Žemės šešėlis.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 tinklelis')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 tinklelis</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 mozaika ir simetrija')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>3×3 mozaika ir simetrija</strong> — Besiūlis piešimas per plytelių ribas.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Kreivė')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Kreivė</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Kvadratinė Bezjė kreivė')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_curve.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Kvadratinė Bezjė kreivė</strong> — 3 paspaudimų pikselinio tikslumo kreivių piešimas su tiesioginiu lenkimu.</div>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- Showcase Section -->
-  <!-- Video Demos Section -->
-  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
-      </div>
-      <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Wypal szkic do sprite\'a')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Wypal szkic do sprite&#39;a</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Įterpti tarpinį(-ius) kadrą(-us) (Eksperimentinis)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Įterpti tarpinį(-ius) kadrą(-us) (Eksperimentinis)</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Ugnies / VFX generatorius')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Ugnies / VFX generatorius</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Kirčio lanko generatorius')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Kirčio lanko generatorius</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Procedūrinės animacijos generatoriai')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Procedūrinės animacijos generatoriai</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 tinklelis')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 tinklelis</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Kreivė')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Kreivė</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="showcase" class="showcase-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Ekrano kopijos</h2>
-        <p class="section-desc">A deep dive into the user interface and key creative modules.</p>
+        <h2 class="section-title">Vizualinė apžvalga</h2>
+        <p class="section-desc">Išsamus žvilgsnis į naudotojo sąsają ir pagrindinius kūrybinius modulius.</p>
       </div>
 
-      <!-- Tab 0: Workspace -->
+      <!-- 1. Workspace -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">1. Workspace</h3>
+        <h3 class="showcase-block-title">1. Darbo sritis</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/main.png" alt="OniAnvil Main Workspace">
-          <div class="caption">OniAnvil main workspace featuring multi-track studio timeline, viewport canvas with pixel grid, and dock panels.</div>
+          <img src="screenshots/main.png" alt="OniAnvil pagrindinė darbo sritis (tamsi)">
+          <div class="caption">OniAnvil pagrindinė darbo sritis (tamsi tema) su kelių takelių laiko juosta, pikselių tinklelio drobe ir skydeliais.</div>
+        </div>
+        <div class="screenshot-showcase" style="margin-top: 24px;">
+          <img src="screenshots/main_light.png" alt="OniAnvil pagrindinė darbo sritis (šviesi)">
+          <div class="caption">OniAnvil pagrindinė darbo sritis (šviesi tema).</div>
         </div>
       </div>
 
-      <!-- Tab 1: Tools & Toolbar -->
+      <!-- 2. Tools & Toolbar -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">2. Tools & Toolbar</h3>
+        <h3 class="showcase-block-title">2. Įrankiai ir veiksmų juosta</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/tools.png" alt="Expanded 2-column tools panel">
-            <div class="caption">Expanded 2-column tools dock with icons, tool labels, and hotkeys.</div>
+            <img src="screenshots/tools.png" alt="2 stulpelių įrankių skydelis">
+            <div class="caption">Piktogramų 2 stulpelių įrankių skydelis (18 įrankių su paaiškinimais ir sparčiaisiais klavišais).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/toolbar.png" alt="Horizontal context toolbar">
-            <div class="caption">Top toolbar with tool options, brush size, pixel-perfect toggle, and view modes.</div>
+            <img src="screenshots/toolbar.png" alt="Kontekstinė įrankių juosta">
+            <div class="caption">Švari viršutinė kontekstinė juosta teptuko dydžiui, Pikseliniam tikslumui, Alfos užraktui, simetrijai ir rodymo režimams.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 2: Timeline & Layers -->
+      <!-- 3. Timeline & Layers -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">3. Timeline & Layers</h3>
+        <h3 class="showcase-block-title">3. Laiko juosta ir sluoksniai</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/timeline.png" alt="Studio Multi-Track Timeline">
-          <div class="caption">Studio multi-track timeline with independent layer tracks (V1, V2...), frame duration multipliers, visibility/lock toggles, and playback transport.</div>
+          <img src="screenshots/timeline.png" alt="Kelių takelių laiko juosta">
+          <div class="caption">Studijos kelių takelių laiko juosta su sluoksnių grupėmis, 16 maišymo veiksenų, apkirpimo kaukėmis, langelio nepermatomumu, trukmės daugikliais, susietais kadrais ir atkūrimo valdikliais.</div>
         </div>
       </div>
 
-      <!-- Tab 3: Live Preview -->
+      <!-- 4. Live Preview -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">4. Live Preview</h3>
+        <h3 class="showcase-block-title">4. Tiesioginė peržiūra</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/live_preview.png" alt="Floating Live Animation Preview">
-            <div class="caption">Floating live playback preview window with real-time FPS counter and zoom controls.</div>
+            <img src="screenshots/live_preview.png" alt="Tiesioginė animacijos peržiūra">
+            <div class="caption">Tiesioginės peržiūros skydelis su žymų filtravimu, FPS greičiu ir mastelio valdikliais.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/live_preview_scroll_test.png" alt="Large Sprite Test in Preview">
-            <div class="caption">Preview window supporting smooth scrolling and zooming for large multi-frame animation sequences.</div>
+            <img src="screenshots/live_preview_scroll_test.png" alt="Didelio spraito slinktis peržiūroje">
+            <div class="caption">Peržiūros langas palaiko sklandų slinkimą ir mastelio keitimą didelėms animacijoms.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fullscreen_preview.png" alt="Spraito peržiūra per visą ekraną">
+            <div class="caption">Spraito peržiūra per visą ekraną silueto ir laiko tikrinimui be jokių trukdžių.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 4: Palette & Swaps -->
+      <!-- 5. Palette & Swaps -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">5. Palette & Swaps</h3>
+        <h3 class="showcase-block-title">5. Paletė ir spalvų keitimas</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/palette_and_swaps.png" alt="Palette Editor and Color Swaps">
-            <div class="caption">Palette editor dock with HSV/RGB sliders, color swaps, and GPL/HEX import/export.</div>
+            <img src="screenshots/palette_and_swaps.png" alt="Paletės redaktorius ir spalvų keitimas">
+            <div class="caption">Paletės redaktorius su HSV/RGB slankikliais, spalvų keitimais ir GPL/HEX importu/eksportu.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/remap_to_palette.png" alt="Palette Remapping Dialog">
-            <div class="caption">Global palette remapping dialog for snapping arbitrary sprite colors to index-constrained palettes.</div>
+            <img src="screenshots/remap_to_palette.png" alt="Susiejimo su palete dialogas">
+            <div class="caption">Globalus susiejimo su palete dialogas spraito spalvoms pritaikyti prie indeksuotų palečių.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 5: Pivot & Action Points -->
+      <!-- 6. Pivot & Action Points -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">6. Pivot & Action Points</h3>
+        <h3 class="showcase-block-title">6. Atramos ir veiksmo taškai</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/pivot_and_action_points.png" alt="Pivot and Socket Action Points">
-          <div class="caption">Interactive rotation pivot point and named socket attachment points (muzzle, hand, mount) with coordinates export.</div>
+          <img src="screenshots/pivot_and_action_points.png" alt="Atramos ir veiksmo taškai">
+          <div class="caption">Interaktyvus sukimosi atramos taškas ir įvardyti žaidimo taškai (ginklas, ranka, tvirtinimas) su koordinačių eksportu.</div>
         </div>
       </div>
 
-      <!-- Tab 6: Sketch & Onion Skin -->
+      <!-- 7. Sketch & Onion Skin -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">7. Sketch & Onion Skin</h3>
+        <h3 class="showcase-block-title">7. Eskizas ir svogūno lukštas</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/sketch_and_onion_skin.png" alt="Sketch Underlay and Onion Skinning">
-          <div class="caption">Reference sketch tracing underlay with opacity slider, along with multi-frame onion skin ghosting.</div>
+          <img src="screenshots/sketch_and_onion_skin.png" alt="Eskizo pagrindas ir svogūno lukštas">
+          <div class="caption">Pavyzdinio eskizo perpiešimo pagrindas su skaidrumo slankikliu ir kelių kadrų svogūno lukštu.</div>
         </div>
-      </div>
-
-      <!-- Tab 7: Slicer & 9-Slice UI -->
-      <div class="showcase-block">
-        <h3 class="showcase-block-title">8. Slicer & 9-Slice UI</h3>
-        <div class="screenshot-gallery">
+        <div class="screenshot-gallery" style="margin-top: 24px;">
           <div class="gallery-item">
-            <img src="screenshots/slicer.png" alt="Sheet Slicer Tool">
-            <div class="caption">Automatic sprite boundary detection and interactive sheet slicer.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Iškepti eskizą į spraitą dialogas">
+            <div class="caption">Iškepti eskizą į spraitą dialogas su 7 atrankos režimais ir pririšimu prie paletės.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/3x3.png" alt="9-Slice Scalable UI Margin Editor">
-            <div class="caption">9-slice scalable UI margin editor for buttons, dialog boxes, and HUD components.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 8: Live FX & Filters -->
-      <div class="showcase-block">
-        <h3 class="showcase-block-title">9. Live FX & Filters</h3>
-        <div class="screenshot-gallery">
-          <div class="gallery-item">
-            <img src="screenshots/outline_generator.png" alt="Pixel Outline Generator Modal">
-            <div class="caption">Automatic pixel outline generator modal with customizable thickness and diagonal connection modes.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Iškepti eskizą tiesioginė peržiūra">
+            <div class="caption">Realaus laiko kepimo peržiūra su 10 rastravimo algoritmų.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/replace_color.png" alt="Interactive Color Replacement Modal">
-            <div class="caption">Interactive color replacement modal with canvas dropper and live preview.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Atrankos režimai">
+            <div class="caption">7 atrankos režimai: Vyraujantis, Mediana, Kontrasto prioritetas, Maksimali chroma, Gauso ir kt.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/hue_saturation_contrast.png" alt="HSV and Contrast Adjustment Dialog">
-            <div class="caption">Hue shift, saturation, and contrast adjustment dialog.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 rastravimo algoritmų">
+            <div class="caption">10 rastravimo režimų: Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, Burkes, Sierra Lite, Stucki, Mėlynasis triukšmas ir Skenavimo linijos.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/matrix_filter.png" alt="3x3 Convolution Matrix Filter Modal">
-            <div class="caption">3x3 convolution matrix filter modal featuring sharpen, blur, emboss, and edge detection presets.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Fono šalinimas ir spalvų derinimas">
+            <div class="caption">Chroma Key fono šalinimas (užpildymas arba globalus, pikselizuotam arba pradiniam eskizui) ir spalvų derinimas.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 9: 35 Retro Themes -->
+      <!-- 8. Slicer & 9-Slice UI -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">10. 35 Retro Themes</h3>
+        <h3 class="showcase-block-title">8. Pjaustyklė ir 9-Slice UI</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/themes.png" alt="Theme Selection Menu">
-            <div class="caption">Theme selection menu featuring 35 retro gaming and modern studio themes.</div>
+            <img src="screenshots/slicer.png" alt="Lakšto pjaustyklė">
+            <div class="caption">Automatinis spraitų ribų aptikimas ir interaktyvi lakšto pjaustyklė.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/crt_orange_theme.png" alt="Retro CRT Amber Phosphor Theme">
-            <div class="caption">Retro CRT Amber/Orange phosphor terminal theme.</div>
+            <img src="screenshots/3x3.png" alt="9-Slice paraščių redaktorius">
+            <div class="caption">9-Slice paraščių redaktorius keičiamo dydžio mygtukams, langams ir HUD elementams.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Aesthetic Theme">
-            <div class="caption">Classic 90s PlayStation (PSX) console aesthetic theme.</div>
+            <img src="screenshots/nine_slice_preview.png" alt="Interaktyvi 9-Slice peržiūra">
+            <div class="caption">Interaktyvi 9-Slice peržiūra su tiesioginiu dydžio keitimu ir vieno paspaudimo JSON eksportu.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 10: Viewports & Backgrounds -->
+      <!-- 9. Live FX & Filters -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">11. Viewports & Backgrounds</h3>
+        <h3 class="showcase-block-title">9. Tiesioginiai efektai ir filtrai</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Dark Checkerboard with Grid">
-            <div class="caption">High-contrast pixel grid over dark checkerboard pattern.</div>
+            <img src="screenshots/pixel_filters.png" alt="Pikselių filtrai">
+            <div class="caption">Pikselių filtrai: Kreivės (RGB/R/G/B), Posterizavimas, Nuspalvinimas ir Dėmių šalinimas su tiesiogine peržiūra.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/no_grid_light_checkerboard.png" alt="Light Checkerboard without Grid">
-            <div class="caption">Clean borderless canvas over light checkerboard pattern.</div>
+            <img src="screenshots/fire_generator.png" alt="Ugnies / VFX generatorius">
+            <div class="caption">Besiūlis Ugnies / VFX generatorius su šablonais, rastravimu, vėju ir veiksmo taškų sekimu.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/custom_solid_background.png" alt="Custom Solid Background Color">
-            <div class="caption">Custom solid color background for testing in-game sprite contrast.</div>
+            <img src="screenshots/proc_anim.png" alt="Procedūrinių animacijų generatoriai">
+            <div class="caption">Procedūrinių animacijų generatoriai: Smūgio blyksnis, Povaizdis, Automatinis stovėjimas, Spalvų ciklas ir Žemės šešėlis.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/slash_arc.png" alt="Kirčio lanko generatorius">
+            <div class="caption">Kirčio lanko generatorius ryškiems artimos kovos ginklo pėdsakams tiesiai į atlasą.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/offset_wrap.png" alt="Postūmis su apvyniojimu">
+            <div class="caption">Postūmis su apvyniojimu ir tiesiogine peržiūra besiūlėms mozaikos tekstūroms.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/outline_generator.png" alt="Kontūrų generatorius">
+            <div class="caption">Automatinis pikselių kontūrų generatorius su reguliuojamu storiu ir sujungimo režimais.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/replace_color.png" alt="Spalvos keitimo dialogas">
+            <div class="caption">Interaktyvus spalvos keitimo dialogas su pipete ir tiesiogine peržiūra.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/hue_saturation_contrast.png" alt="HSV ir kontrasto reguliavimas">
+            <div class="caption">Atspalvio, sodrumo ir kontrasto reguliavimo dialogas.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/matrix_filter.png" alt="3x3 konvoliucinės matricos filtras">
+            <div class="caption">3×3 konvoliucinės matricos filtras su paryškinimo, suliejimo, reljefo ir kraštų aptikimo šablonais.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 11: Menus & Dialogs -->
+      <!-- 10. 35 Retro Themes -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">12. Menus & Dialogs</h3>
+        <h3 class="showcase-block-title">10. 35 retro temos</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/file_menu.png" alt="File Menu">
-            <div class="caption">File menu: project management, format imports, and game engine exports.</div>
+            <img src="screenshots/themes.png" alt="Temų pasirinkimo meniu">
+            <div class="caption">Temų pasirinkimo meniu su 35 retro žaidimų ir moderniomis studijos temomis.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/edit_menu.png" alt="Edit Menu">
-            <div class="caption">Edit menu: clipboard operations, undo/redo history, and color transforms.</div>
+            <img src="screenshots/crt_orange_theme.png" alt="CRT gintarinė tema">
+            <div class="caption">Retro CRT gintarinio/oranžinio fosforo terminalo tema.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/select_menu.png" alt="Selection Menu">
-            <div class="caption">Selection menu: invert, clear, shrink, and expand selections.</div>
+            <img src="screenshots/psx_theme.png" alt="PSX tema">
+            <div class="caption">Klasikinė 90-ųjų PlayStation (PSX) konsolės estetikos tema.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. Viewports & Backgrounds -->
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">11. Rodiniai ir fonai</h3>
+        <div class="screenshot-gallery">
+          <div class="gallery-item">
+            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Tamsus šachmatinis fonas su tinkleliu">
+            <div class="caption">Didelio kontrasto pikselių tinklelis virš tamsaus šachmatinio fono.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/view_menu.png" alt="View Menu">
-            <div class="caption">View menu: rulers, guides, checkerboards, and zoom presets.</div>
-          </div>
-          <div class="gallery-item"><img src="screenshots/filters_menu.png" alt="Filtrai"><div class="caption">Filtrai</div></div>
-          <div class="gallery-item"><img src="screenshots/pen_menu.png" alt="Plunksna"><div class="caption">Plunksna</div></div>
-          <div class="gallery-item"><img src="screenshots/generate_menu.png" alt="Generuoti"><div class="caption">Generuoti</div></div>
-          <div class="gallery-item"><img src="screenshots/command_palette.png" alt="Komandų paletė"><div class="caption">Komandų paletė</div></div>
-          <div class="gallery-item"><img src="screenshots/configure_hotkeys.png" alt="Sparčiųjų klavišų nustatymai"><div class="caption">Sparčiųjų klavišų nustatymai</div></div>
-          <div class="gallery-item">
-            <img src="screenshots/new_project.png" alt="New Project Modal">
-            <div class="caption">New project modal with standard retro and modern canvas size presets.</div>
+            <img src="screenshots/no_grid_light_checkerboard.png" alt="Šviesus šachmatinis fonas be tinklelio">
+            <div class="caption">Švari drobė be rėmelių virš šviesaus šachmatinio fono.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/new_project_palettes.png" alt="Built-in Palettes in New Project">
-            <div class="caption">Built-in retro palettes in project creation (PICO-8, Game Boy, NES, Commodore 64).</div>
+            <img src="screenshots/custom_solid_background.png" alt="Vientisa pasirinkta fono spalva">
+            <div class="caption">Pasirinktinė vientisa fono spalva spraito kontrastui tikrinti.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. Menus & Dialogs -->
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">12. Meniu ir dialogai</h3>
+        <div class="screenshot-gallery">
+          <div class="gallery-item">
+            <img src="screenshots/file_menu.png" alt="Failas meniu">
+            <div class="caption">Failas meniu: projektų valdymas, importas ir eksportas žaidimų varikliams.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/canvas_size.png" alt="9-Grid Canvas Resize Modal">
-            <div class="caption">9-Grid canvas resize dialog with directional anchor pinning (Ctrl+Alt+C).</div>
+            <img src="screenshots/edit_menu.png" alt="Taisa meniu">
+            <div class="caption">Taisa meniu: iškarpinė, istorija, Drobės dydis, Tinklelio pertvarkymas ir Automatinis apkarpymas.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Animation Inbetweening Modal">
-            <div class="caption">Experimental frame inbetweening modal with 4 motion algorithms and live preview.</div>
+            <img src="screenshots/select_menu.png" alt="Atranka meniu">
+            <div class="caption">Atranka meniu: invertuoti, išvalyti, susiaurinti ir išplėsti atrankas.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/help.png" alt="Help and Hotkeys Reference Window">
-            <div class="caption">Interactive Help dialog with full keyboard shortcuts and documentation.</div>
+            <img src="screenshots/filters_menu.png" alt="Filtrai meniu">
+            <div class="caption">Filtrai meniu: Pikselių filtrai, Konvoliucinė matrica, Kontūras, Pakeisti spalvą ir Pavienių pikselių valymas.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/pen_menu.png" alt="Plunksna meniu (Eksperimentinis)">
+            <div class="caption">Plunksna meniu (Eksperimentinis): planšetės spaudimo dinamika, teptuko stabilizatorius ir šablonai.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/generate_menu.png" alt="Generuoti meniu">
+            <div class="caption">Generuoti meniu: Ugnis/VFX, Procedūrinės animacijos, Kirčio lankas, Tarpiniai kadrai ir Postūmis su apvyniojimu.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/view_menu.png" alt="Rodymas meniu">
+            <div class="caption">Rodymas meniu: liniuotės, kreipiamosios, mozaikinė peržiūra, fokusavimo režimas, peržiūra per visą ekraną ir temos.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/command_palette.png" alt="Komandų paletė">
+            <div class="caption">Ieškoma Komandų paletė greitai prieigai prie bet kokio veiksmo ar spartaus klavišo.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/configure_hotkeys.png" alt="Konfigūruoti sparčiuosius klavišus">
+            <div class="caption">Sparčiųjų klavišų konfigūravimo langas su automatiniu konfliktų sprendimu.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project.png" alt="Naujas projektas dialogas">
+            <div class="caption">Naujo projekto dialogas su retro ir modernių dydžių šablonais.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project_palettes.png" alt="Naujo projekto paletės">
+            <div class="caption">Integruotos retro paletės kuriant projektą (PICO-8, Game Boy, NES, C64).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/canvas_size.png" alt="9 taškų drobės dydžio keitimas">
+            <div class="caption">9 taškų inkaro drobės dydžio keitimo dialogas (Ctrl+Alt+C).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Tarpinių kadrų generatorius">
+            <div class="caption">Eksperimentinis tarpinių kadrų generatoriaus dialogas su 4 judesio algoritmais ir tiesiogine peržiūra.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/help.png" alt="Žinynas ir spartieji klavišai">
+            <div class="caption">Interaktyvus žinyno langas su visais sparčiaisiais klavišais.</div>
           </div>
         </div>
       </div>
@@ -882,143 +982,138 @@
   <section id="shortcuts" class="shortcuts-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Spartieji klavišai</h2>
-        <p class="section-desc">Optimized for rapid one-handed muscle memory (use <kbd>Command (⌘)</kbd> on macOS in place of <kbd>Ctrl</kbd>).</p>
+        <h2 class="section-title">Sparčiųjų klavišų žinynas</h2>
+        <p class="section-desc">Optimizuota greitam darbui viena ranka (macOS sistemoje vietoj <kbd>Ctrl</kbd> naudokite <kbd>Command (⌘)</kbd>).</p>
       </div>
 
       <table class="shortcuts-table">
         <thead>
           <tr>
-            <th>Shortcut</th>
-            <th>Tool / Action</th>
-            <th>Description</th>
+            <th>Spartusis klavišas</th>
+            <th>Įrankis / Veiksmas</th>
+            <th>Aprašymas</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><kbd>P</kbd></td>
-            <td>Pencil</td>
-            <td>1px precision drawing with optional Pixel-Perfect mode</td>
+            <td><kbd>B</kbd></td>
+            <td>Pieštukas</td>
+            <td>1 px tikslus piešimas su pasirenkamu Pikselinio tikslumo režimu</td>
           </tr>
           <tr>
             <td><kbd>E</kbd></td>
-            <td>Eraser</td>
-            <td>Clear pixels back to transparency on active layer</td>
+            <td>Trintukas</td>
+            <td>Ištrinti pikselius iki skaidrumo aktyviame sluoksnyje</td>
           </tr>
           <tr>
             <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
-            <td>Eyedropper</td>
-            <td>Sample color from active canvas or reference sketch</td>
+            <td>Pipetė</td>
+            <td>Paimti spalvą iš drobės ar pavyzdinio eskizo</td>
           </tr>
           <tr>
             <td><kbd>G</kbd></td>
-            <td>Paint Bucket</td>
-            <td>Flood fill contiguous or global color region with tolerance</td>
-          </tr>
-          <tr>
-            <td><kbd>U</kbd></td>
-            <td>Gradient</td>
-            <td>Linear and radial gradients with dithering support</td>
-          </tr>
-          <tr>
-            <td><kbd>V</kbd></td>
-            <td>Line</td>
-            <td>Straight lines with <kbd>Shift</kbd> angle constraint</td>
-          </tr>
-          <tr>
-            <td><kbd>C</kbd></td>
-            <td>Bézier Curve</td>
-            <td>Smooth 3-point quadratic spline curve</td>
-          </tr>
-          <tr>
-            <td><kbd>R</kbd></td>
-            <td>Rectangle</td>
-            <td>Outlined or solid rectangular shapes (<kbd>Shift</kbd> for square)</td>
-          </tr>
-          <tr>
-            <td><kbd>O</kbd></td>
-            <td>Ellipse</td>
-            <td>Outlined or solid ellipses (<kbd>Shift</kbd> for perfect circle)</td>
-          </tr>
-          <tr>
-            <td><kbd>D</kbd></td>
-            <td>Dither Brush</td>
-            <td>Pattern dither drawing with Bayer and checker matrices</td>
-          </tr>
-          <tr>
-            <td><kbd>H</kbd></td>
-            <td>Shading</td>
-            <td>Step lighter or darker through palette color ramps</td>
-          </tr>
-          <tr>
-            <td><kbd>M</kbd></td>
-            <td>Rectangular Select</td>
-            <td>Select rectangular region with marching ants boundary</td>
+            <td>Užpildas / Gradientas</td>
+            <td>Perjungti tarp užpildo ir rastrinio gradiento</td>
           </tr>
           <tr>
             <td><kbd>L</kbd></td>
-            <td>Lasso Select</td>
-            <td>Freehand polygonal selection with auto-closing loop</td>
+            <td>Linija</td>
+            <td>Tiesios linijos su <kbd>Shift</kbd> kampo fiksavimu</td>
+          </tr>
+          <tr>
+            <td><kbd>C</kbd></td>
+            <td>Kreivė</td>
+            <td>Sklandi 3 taškų kvadratinė Bezjė kreivė</td>
+          </tr>
+          <tr>
+            <td><kbd>U</kbd></td>
+            <td>Stačiakampis</td>
+            <td>Kontūrinis arba užpildytas stačiakampis (<kbd>Shift</kbd>: kvadratas)</td>
+          </tr>
+          <tr>
+            <td><kbd>O</kbd></td>
+            <td>Elipsė</td>
+            <td>Kontūrinė arba užpildyta elipsė (<kbd>Shift</kbd>: apskritimas)</td>
+          </tr>
+          <tr>
+            <td><kbd>D</kbd></td>
+            <td>Rastravimo teptukas</td>
+            <td>Tapykite Bayer ir šachmatinius rastravimo raštus</td>
+          </tr>
+          <tr>
+            <td><kbd>S</kbd></td>
+            <td>Šešėliavimo įrankis</td>
+            <td>Šviesinti arba tamsinti pagal paletės spalvų perėjimus</td>
+          </tr>
+          <tr>
+            <td><kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd></td>
+            <td>Purkštuvas / Tepimas / Sklaida</td>
+            <td>Pikselių purkštuvas, alfai saugus tepimas ir antspaudų sklaida</td>
+          </tr>
+          <tr>
+            <td><kbd>M</kbd></td>
+            <td>Stačiakampė atranka</td>
+            <td>Pasirinkti stačiakampę sritį su bėgančiomis skruzdėlėmis</td>
+          </tr>
+          <tr>
+            <td><kbd>Q</kbd></td>
+            <td>Laso atranka</td>
+            <td>Laisva daugiakampė atranka</td>
           </tr>
           <tr>
             <td><kbd>W</kbd></td>
-            <td>Magic Wand</td>
-            <td>Select color-contiguous pixel regions within tolerance</td>
+            <td>Burtų lazdelė</td>
+            <td>Pasirinkti gretimas tos pačios spalvos sritis su tolerancija</td>
           </tr>
           <tr>
-            <td><kbd>Y</kbd></td>
-            <td>Pivot &amp; Sockets</td>
-            <td>Place rotation pivot point and named attachment sockets</td>
+            <td><kbd>P</kbd></td>
+            <td>Atramos ir veiksmo taškai</td>
+            <td>Nustatyti sukimosi centrą ir įvardytus žaidimo taškus</td>
           </tr>
           <tr>
             <td><kbd>X</kbd></td>
-            <td>Swap Swatches</td>
-            <td>Swap Primary and Secondary active color swatches</td>
+            <td>Sukeisti spalvas</td>
+            <td>Sukeisti priekinę ir fono spalvas vietomis</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
-            <td>Clipboard</td>
-            <td>Copy, Cut, and Paste selected pixel clusters across frames</td>
+            <td>Iškarpinė</td>
+            <td>Kopijuoti, iškirpti ir įklijuoti pažymėtus pikselius tarp kadrų</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (вЊ)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
-            <td>Canvas Resize</td>
-            <td>Open 9-point directional anchor canvas resize dialog</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
+            <td>Drobės dydis</td>
+            <td>Atverti 9 taškų inkaro drobės dydžio keitimo dialogą</td>
           </tr>
           <tr>
-            <td><kbd>Space</kbd></td>
-            <td>Play / Pause</td>
-            <td>Toggle real-time animation playback in timeline</td>
+            <td><kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd></td>
+            <td>Leisti / Pauzė</td>
+            <td>Perjungti realaus laiko animacijos atkūrimą laiko juostoje</td>
           </tr>
           <tr>
-            <td><kbd>A / D</kbd></td>
-            <td>Step Frames</td>
-            <td>Step to Previous or Next animation frame</td>
-          </tr>
-          <tr>
-            <td><kbd>Shift+R</kbd></td>
-            <td>Replace Color</td>
-            <td>Modal to swap colors with live preview and pipette</td>
+            <td><kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Pakeisti spalvą</td>
+            <td>Spalvos keitimo dialogas su tiesiogine peržiūra ir pipete</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd></td>
-            <td>Color Adjust</td>
-            <td>HSV hue shift, saturation, and contrast adjustment</td>
+            <td>Spalvų reguliavimas</td>
+            <td>HSV atspalvio, sodrumo ir kontrasto reguliavimas</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd></td>
-            <td>Free Rotate</td>
-            <td>Arbitrary angle rotation using RotSprite algorithm</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Laisvas pasukimas</td>
+            <td>Laisvo kampo pasukimas su RotSprite algoritmu</td>
           </tr>
           <tr>
-            <td><kbd>Space+Drag</kbd></td>
-            <td>Pan Canvas</td>
-            <td>Smooth infinite panning across canvas coordinates</td>
+            <td><kbd>Space</kbd> + Vilkimas</td>
+            <td>Stumdyti drobę</td>
+            <td>Sklandus begalinis drobės stumdymas</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd></td>
-            <td>Zoom</td>
-            <td>Pixel-crisp zoom centered around mouse cursor</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + Ratukas</td>
+            <td>Mastelis</td>
+            <td>Pikseliškai tikslus mastelis aplink pelės žymeklį</td>
           </tr>
         </tbody>
       </table>
@@ -1029,37 +1124,37 @@
   <section id="downloads" class="download-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Atsisiuntimai</h2>
-        <p class="section-desc">Standalone zero-dependency desktop binaries and web client.</p>
+        <h2 class="section-title">Atsisiųskite ir kurkite</h2>
+        <p class="section-desc">Savarankiški darbalaukio paketai be priklausomybių ir žiniatinklio klientas.</p>
       </div>
 
       <div class="download-grid">
         <div class="dl-card">
           <div class="dl-icon">🪟</div>
           <h3 class="dl-platform">Windows</h3>
-          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Standalone portable executable</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Savarankiškas nešiojamas paketas</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Atsisiųsti .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🐧</div>
           <h3 class="dl-platform">Linux</h3>
-          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portable .tar.gz &amp; Debian .deb</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .deb / .tar.gz</a>
+          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Nešiojamas .tar.gz &amp; Debian .deb</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Atsisiųsti .deb / .tar.gz</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🍏</div>
           <h3 class="dl-platform">macOS</h3>
-          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur or later</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur arba naujesnė</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Atsisiųsti .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🌐</div>
-          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Experimental</span></h3>
-          <p class="dl-desc">Run directly in Chrome, Firefox, Safari, Edge<br/>Zero installation required.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Note: Web build is experimental and may contain browser-specific bugs.</span></p>
-          <a href="app/?lang=lt" class="btn btn-secondary btn-sm">Open in Browser</a>
+          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Eksperimentinis</span></h3>
+          <p class="dl-desc">Veikia tiesiogiai Chrome, Firefox, Safari ir Edge<br/>Nereikia jokio diegimo.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Pastaba: Naršyklės versija yra eksperimentinė ir gali turėti naršyklės klaidų.</span></p>
+          <a href="app/?lang=lt" class="btn btn-secondary btn-sm">Atverti naršyklėje</a>
         </div>
       </div>
     </div>
@@ -1068,22 +1163,21 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <p>OniAnvil is an open-source project released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
-      <p style="margin-top: 8px;">Icons provided by <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
-      <p style="margin-top: 8px;">Built with ❤️ in Rust using <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> and <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repository: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
+      <p>OniAnvil yra atvirojo koda projektas, išleistas pagal <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT licenciją</a>.</p>
+      <p style="margin-top: 8px;">Piktogramas teikia <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>).</p>
+      <p style="margin-top: 8px;">Sukurta su ❤️ Rust kalba naudojant <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> ir <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Saugykla: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
       <p style="margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.45;">
-        <strong>Disclaimer:</strong> OniAnvil is distributed free of charge on an "AS IS" basis without warranties of any kind. The authors and copyright holders bear no liability for any direct, indirect, or incidental damages or loss of data resulting from the use of this software.
+        <strong>Atsakomybės ribojimas:</strong> OniAnvil platinamas nemokamai principu „TOKS, KOKS YRA“ be jokių garantijų. Autoriai ir autorių teisių turėtojai neatsako už jokią tiesioginę, netiesioginę ar atsitiktinę žalą ar duomenų praradimą dėl šios programinės įrangos naudojimo.
       </p>
     </div>
   </footer>
-
 
   <!-- Video Lightbox Modal -->
   <div id="videoModal" class="video-modal-backdrop" onclick="if (event.target === this) closeVideoModal()">
     <div class="video-modal">
       <div class="video-modal-header">
         <span id="videoModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeVideoModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Užverti" onclick="closeVideoModal()">&times;</button>
       </div>
       <video id="videoModalPlayer" class="video-modal-player" controls autoplay loop playsinline></video>
     </div>
@@ -1094,10 +1188,10 @@
     <div class="image-modal">
       <div class="video-modal-header">
         <span id="imageModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeImageModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Užverti" onclick="closeImageModal()">&times;</button>
       </div>
       <div class="image-modal-body">
-        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Click to toggle 1:1 / Fit">
+        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Spustelėkite, kad perjungtumėte 1:1 / Talpinti">
       </div>
     </div>
   </div>

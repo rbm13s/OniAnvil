@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OniAnvil — Στούντιο pixel art και διαδοχικής κινούμενης εικόνας για άτλαντες παιχνιδιών</title>
-  <meta name="description" content="Υψηλής απόδοσης διαπλατφορμικός σταθμός εργασίας pixel art γραμμένος σε Rust. Χρονοδιάγραμμα πολλαπλών κομματιών, διαφάνεια onion skinning, στρώμα σχεδίου και εξαγωγή για μηχανές παιχνιδιών.">
+  <title>OniAnvil — Στούντιο Pixel Sprite &amp; Κινούμενων Σχεδίων Onion-Skin</title>
+  <meta name="description" content="Γρήγορος, εγγενής επεξεργαστής pixel art και στούντιο κινούμενων σχεδίων πολλαπλών επιπέδων σε Rust με συγχρονισμό άτλαντα έτοιμο για παιχνίδια.">
   <link rel="icon" type="image/x-icon" href="assets/icon.ico">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -83,15 +83,16 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="el.html" class="brand">
-        <img src="assets/icon_256x256.jpg" alt="OniAnvil Logo">
+        <img src="assets/icon_256x256.jpg" alt="Λογότυπο OniAnvil">
         <span>OniAnvil</span>
         <span class="badge-ver">v1.4.0</span>
       </a>
 
       <nav class="main-nav">
-        <a href="#features">Δυνατότητες</a>
+        <a href="#features">Χαρακτηριστικά</a>
         <a href="#tools">Εργαλεία</a>
-        <a href="#showcase">Στιγμιότυπα</a>
+        <a href="#videos">Βίντεο</a>
+        <a href="#showcase">Εικόνες</a>
         <a href="#shortcuts">Συντομεύσεις</a>
         <a href="#downloads">Λήψεις</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -99,7 +100,7 @@
 
       <div class="header-actions">
         <div class="lang-selector">
-          <select aria-label="Language" onchange="window.location.href=this.value">
+          <select aria-label="Γλώσσα" onchange="window.location.href=this.value">
             <option value="index.html">🇬🇧 English</option>
             <option value="ru.html">🇷🇺 Русский</option>
             <option value="uk.html">🇺🇦 Українська</option>
@@ -139,7 +140,7 @@
             <option value="ko.html">🇰🇷 한국어</option>
           </select>
         </div>
-        <a href="app/?lang=el" class="btn btn-primary btn-sm">Online</a>
+        <a href="app/?lang=el" class="btn btn-primary btn-sm">Δοκιμή Online</a>
       </div>
     </div>
   </header>
@@ -149,25 +150,25 @@
     <div class="container">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span>v1.4.0 • Open Source MIT • Native Desktop &amp; WebAssembly</span>
+        <span>Κυκλοφόρησε η v1.4.0 • Ανοιχτού Κώδικα MIT • Εγγενής Επιφάνεια Εργασίας &amp; WebAssembly</span>
       </div>
 
       <h1 class="hero-title">
-        Στούντιο pixel art και διαδοχικής κινούμενης εικόνας για άτλαντες παιχνιδιών
+        Στούντιο Pixel Sprite &amp; Κινούμενων Σχεδίων Onion-Skin<br/>Σχεδιασμένο για Έτοιμους Άτλαντες Παιχνιδιών
       </h1>
 
       <p class="hero-subtitle">
-        Υψηλής απόδοσης διαπλατφορμικός σταθμός εργασίας pixel art γραμμένος σε Rust. Χρονοδιάγραμμα πολλαπλών κομματιών, διαφάνεια onion skinning, στρώμα σχεδίου και εξαγωγή για μηχανές παιχνιδιών.
+        Γρήγορος, ελαφρύς σταθμός εργασίας pixel art &amp; κίνησης σε Rust. Κλασική διεπαφή, επίπεδα πολλαπλών καναλιών &amp; 16 λειτουργίες ανάμειξης, onion skinning &amp; παρεμβολή καρέ, μετατροπή σχεδίου αναφοράς, διαδικαστικές γεννήτριες VFX, 35 θέματα, 37 γλώσσες και εγγενείς + browser εκδόσεις.
       </p>
 
       <div class="hero-cta">
-        <a href="#downloads" class="btn btn-primary">Λήψεις</a>
-        <a href="app/?lang=el" class="btn btn-secondary">🚀 Launch in Browser (WASM, Experimental)</a>
-        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Star on GitHub</a>
+        <a href="#downloads" class="btn btn-primary">Δωρεάν Λήψη</a>
+        <a href="app/?lang=el" class="btn btn-secondary">🚀 Δοκιμή Online (WASM, Πειραματικό)</a>
+        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Αστέρι στο GitHub</a>
       </div>
 
       <div class="hero-preview">
-        <img src="screenshots/main.png" alt="OniAnvil Studio Workspace">
+        <img src="screenshots/main.png" alt="Χώρος Εργασίας Στούντιο OniAnvil">
       </div>
     </div>
   </section>
@@ -176,104 +177,80 @@
   <section id="features" class="features-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Δυνατότητες</h2>
-        <p class="section-desc">Designed for Indie Game Developers &amp; Pixel Artists</p>
+        <h2 class="section-title">Σχεδιασμένο για Indie Προγραμματιστές Παιχνιδιών &amp; Καλλιτέχνες Pixel</h2>
+        <p class="section-desc">Όλα όσα χρειάζεστε από το αρχικό σκίτσο έως έτοιμα για παραγωγή sprite sheets, κινούμενα GIF και μεταδεδομένα μηχανής παιχνιδιών.</p>
       </div>
 
       <div class="features-grid">
         <div class="card">
           <div class="card-icon">🎬</div>
-          <h3 class="card-title">Multi-Track Studio Timeline</h3>
+          <h3 class="card-title">Ομάδες Επιπέδων, 16 Λειτουργίες Ανάμειξης &amp; Χρονολόγιο</h3>
           <p class="card-body">
-            Independent layer tracks (V1, V2, V3...), layer visibility/locking, merge down, variable frame duration multipliers, linked frames, and loop tags.
+            Πτυσσόμενες ομάδες επιπέδων, 16 λειτουργίες ανάμειξης, μάσκες περικοπής, αδιαφάνεια κελιού ανά καρέ, συνδεδεμένα κελιά, πολλαπλασιαστές διάρκειας καρέ και αναπαραγωγή Μπροστά / Αντίστροφα / Ping-Pong.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🧅</div>
-          <h3 class="card-title">Configurable Onion Skinning</h3>
+          <h3 class="card-title">Onion Skinning &amp; Παρεμβολή Καρέ</h3>
           <p class="card-body">
-            Real-time multi-frame ghosting with independent previous and next frame tinting (red/blue), opacity falloff curves, and loop wrap-around support.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗺️</div>
-          <h3 class="card-title">Dual Atlas-Centric Architecture</h3>
-          <p class="card-body">
-            The game sprite atlas texture is the single source of truth. Edit individual frames or switch seamlessly to the global atlas view while keeping tiles synchronized.
+            Ρυθμιζόμενη διαφάνεια προηγούμενων/επόμενων καρέ με αναδίπλωση βρόχου, συν πειραματική Παρεμβολή Καρέ με 4 λειτουργίες (Ροή Pixel, Συνεκτική Κίνηση, Μορφοποίηση Dither, Ομαλή Διάλυση).
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📐</div>
-          <h3 class="card-title">Sketch &amp; Reference Layer</h3>
+          <h3 class="card-title">Επίπεδο Αναφοράς &amp; Μετατροπέας Σχεδίων</h3>
           <p class="card-body">
-            Load concept art or reference photos (PNG, JPEG, WebP) as an underlay with free pan, zoom, opacity, and smart color sampling with palette snapping.
+            Ιχνηλατήστε αναφορές PNG/JPEG/WebP με μετατόπιση/ζουμ/περιστροφή και <code>1:1 Pixel</code>, ή μετατρέψτε concept/AI art σε pixel sprites με 7 λειτουργίες δειγματοληψίας, 10 αλγόριθμους dithering και Chroma Key.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">Διαδικαστικά VFX &amp; Γεννήτριες Κίνησης</h3>
+          <p class="card-body">
+            Απρόσκοπτη Γεννήτρια Φωτιάς / VFX με παρακολούθηση Σημείου Δράσης, Τόξο Χτυπήματος, Λάμψη Χτυπήματος, Μετείκασμα, Αυτόματη Αδράνεια, Κύκλος Χρωμάτων, Σκιά Εδάφους και Μετατόπιση Καμβά με Αναδίπλωση.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✏️</div>
-          <h3 class="card-title">Precision Pixel Art Toolset</h3>
+          <h3 class="card-title">18 Εργαλεία, Συμμετρία &amp; Φίλτρα Pixel</h3>
           <p class="card-body">
-            Pixel-perfect line mode, custom brush stamping from selection, 3-click quadratic Bézier curves, solid flood-fill lasso, magic wand, and marching ants.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3 class="card-title">Palette Swapping &amp; Skins</h3>
-          <p class="card-body">
-            Create character skin variants (Day/Night, Team colors, Elemental skins) with instant palette swapping. Import and export GPL, PAL, and HEX palette formats.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Live FX &amp; RotSprite</h3>
-          <p class="card-body">
-            Color replacement with canvas/palette eyedropper, HSV adjustments, automatic outline generator, 3x3 convolution filters, and RotSprite free rotation.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">✂️</div>
-          <h3 class="card-title">Sheet Slicer &amp; 9-Grid UI</h3>
-          <p class="card-body">
-            Auto-detect sprite boundaries from raw sheets, configure 9-slice scalable UI margins, and pack textures with power-of-two padding and border extrusion.
+            Αυξητικές πινελιές Pixel-Perfect, Σπρέι/Μουτζούρα/Διασπορά, προσαρμοσμένες σφραγίδες επιλογής, συμμετρία 8 κατευθύνσεων &amp; διαγώνια, Φίλτρα Pixel Καμπύλες/Ποστεροποίηση/Αποθορυβοποίηση, RotSprite, Scale2x και μενού Πένας.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Game Engine Ready Export</h3>
+          <h3 class="card-title">Προτεραιότητα Άτλαντα, .aseprite &amp; Εξαγωγή Μηχανής</h3>
           <p class="card-body">
-            Export scaled PNGs with extruded borders to eliminate texture bleeding, generate animated GIFs, and produce standard sprite sheet JSON metadata.
+            Δυαδική εισαγωγή &amp; εξαγωγή <code>.aseprite</code>, έξυπνη αποδιπλοποίηση άτλαντα/παράλειψη κενών, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Μαζικό <code>.zip</code>, Τεμαχιστής Φύλλων και Διαδραστικό 9-Slice.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">📺</div>
-          <h3 class="card-title">35 Retro &amp; Modern Themes</h3>
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Εναλλαγή Παλέτας &amp; Εμφανίσεις Χαρακτήρων</h3>
           <p class="card-body">
-            Immerse yourself with authentic vintage hardware aesthetics including CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, Commodore 64, and PSX.
+            Δημιουργήστε εμφανίσεις ημέρας/νύχτας ή στοιχείων με ζωντανή επαναχαρτογράφηση άτλαντα, γεννήτρια διαβαθμίσεων, 25+ ρετρό παλέτες και εισαγωγή &amp; εξαγωγή GPL/PAL/HEX/ACT/PNG.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 class="card-title">Pivot &amp; Socket Action Points</h3>
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">Κλασικό UI, 35 Θέματα &amp; 37 Γλώσσες</h3>
           <p class="card-body">
-            Set custom origin rotation pivots and place named game socket points (e.g. muzzle flash, item grip, particle source) per frame with automatic metadata export.
+            Οικεία απερίσπαστη διάταξη, Λειτουργία Εστίασης <kbd>Tab</kbd>, αναζητήσιμη Παλέτα Εντολών, ρυθμιζόμενες συντομεύσεις, 35 θέματα ελεγμένα για WCAG AA και 37 εγγενείς μεταφράσεις διεπαφής.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 class="card-title">Native Desktop &amp; WebAssembly</h3>
+          <h3 class="card-title">Γρήγορος Πυρήνας Rust, Desktop &amp; Περιηγητής</h3>
           <p class="card-body">
-            Written in Rust for blistering performance on Windows, Linux, and macOS. A zero-install browser build is also available via WebAssembly (experimental status).
+            Αστραπιαίες εγγενείς εκδόσεις για Windows, Linux και macOS Universal (<code>wgpu</code>), εφαρμογή περιηγητή WebAssembly χωρίς εγκατάσταση, αυτόματη αποθήκευση 45s με ανάκτηση από σφάλμα και Οπτικό Ιστορικό.
           </p>
         </div>
       </div>
@@ -284,9 +261,9 @@
   <section id="tools" class="tools-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Εργαλεία</h2>
+        <h2 class="section-title">Πλήρης Αναφορά Εργαλείων</h2>
         <p class="section-desc">
-          Comprehensive 15-tool precision pixel art suite with 1-column / 2-column dock layouts and instant swatch swapping (<kbd>X</kbd>).
+          Το αριστερό πάνελ διαθέτει 18 εργαλεία με προτεραιότητα εικονιδίου προσαρμοσμένα για pixel art και κίνηση sprite. Εναλλάξτε μεταξύ λεπτής διάταξης 1 στήλης και 2 στηλών με τον διακόπτη <kbd>«</kbd> / <kbd>»</kbd>, ή αλλάξτε οποιαδήποτε συντόμευση στη <strong>Ρύθμιση συντομεύσεων</strong>. Εναλλάξτε Κύριο και Δευτερεύον χρώμα άμεσα με <kbd>X</kbd>.
         </p>
       </div>
 
@@ -294,10 +271,10 @@
         <table class="tools-table">
           <thead>
             <tr>
-              <th style="width: 220px;">Tool</th>
-              <th style="width: 100px;">Shortcut</th>
-              <th style="width: 200px;">Settings &amp; Options</th>
-              <th>Description &amp; Workflow</th>
+              <th style="width: 220px;">Εργαλείο</th>
+              <th style="width: 100px;">Συντόμευση</th>
+              <th style="width: 200px;">Ρυθμίσεις &amp; Επιλογές</th>
+              <th>Περιγραφή &amp; Ροή Εργασίας</th>
             </tr>
           </thead>
           <tbody>
@@ -306,17 +283,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-pencil"></i></span>
                   <div>
-                    <div>Pencil</div>
-                    <small style="color: var(--text-muted);">Pencil Tool</small>
+                    <div>Μολύβι</div>
+                    <small style="color: var(--text-muted);">Pencil</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>P</kbd></td>
+              <td><kbd>B</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
+                <span class="tag-badge">1–32 px</span>
                 <span class="tag-badge">Pixel-Perfect</span>
               </td>
-              <td>The fundamental pixel art instrument. Pixel-Perfect mode algorithmically eliminates staircase corners and double pixels on diagonal strokes.</td>
+              <td>Το βασικό όργανο pixel art. Η λειτουργία Pixel-Perfect εξαλείφει αλγοριθμικά τις ανεπιθύμητες γωνίες σκάλας και τα διπλά pixel σε διαγώνιες γραμμές για καθαρά περιγράμματα.</td>
             </tr>
 
             <tr>
@@ -324,17 +301,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eraser"></i></span>
                   <div>
-                    <div>Eraser</div>
-                    <small style="color: var(--text-muted);">Eraser Tool</small>
+                    <div>Γόμα</div>
+                    <small style="color: var(--text-muted);">Eraser</small>
                   </div>
                 </div>
               </td>
               <td><kbd>E</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Alpha Clear</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Καθαρισμός Alpha</span>
               </td>
-              <td>Removes pixel data back to transparency on the active layer without altering adjacent locked or unlocked layers.</td>
+              <td>Διαγράφει εικονοστοιχεία πίσω σε διαφάνεια στο ενεργό επίπεδο· υποστηρίζει Pixel-Perfect στο 1px και αντικατάσταση χρώματος με δεξί κλικ.</td>
             </tr>
 
             <tr>
@@ -342,17 +319,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eye-dropper"></i></span>
                   <div>
-                    <div>Eyedropper</div>
-                    <small style="color: var(--text-muted);">Pipette</small>
+                    <div>Σταγονόμετρο</div>
+                    <small style="color: var(--text-muted);">Eyedropper</small>
                   </div>
                 </div>
               </td>
               <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
               <td>
-                <span class="tag-badge">Canvas / Sketch</span>
-                <span class="tag-badge">Palette Snap</span>
+                <span class="tag-badge">Καμβάς / Σχέδιο</span>
+                <span class="tag-badge">Προσκόλληση Παλέτας</span>
               </td>
-              <td>Samples pixel colors directly from the canvas or reference sketch. Left-click assigns Primary swatch; Right-click sets Secondary swatch.</td>
+              <td>Δειγματοληπτεί χρώματα pixel από τον καμβά ή το σχέδιο αναφοράς. Το αριστερό κλικ ορίζει το Κύριο χρώμα· το δεξί κλικ ορίζει το Δευτερεύον χρώμα, με αυτόματη προσκόλληση στην παλέτα.</td>
             </tr>
 
             <tr>
@@ -360,17 +337,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-fill-drip"></i></span>
                   <div>
-                    <div>Paint Bucket</div>
+                    <div>Κουβάς Βαφής</div>
                     <small style="color: var(--text-muted);">Flood Fill</small>
                   </div>
                 </div>
               </td>
               <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Ανοχή 0–255</span>
+                <span class="tag-badge">Συνεχής / Καθολική</span>
               </td>
-              <td>Flood-fills contiguous color regions or replaces all matching color pixels across the frame with adjustable color tolerance.</td>
+              <td>Γεμίζει συνεχόμενες περιοχές χρώματος ή αντικαθιστά όλα τα αντίστοιχα pixel στο καρέ. Η ρυθμιζόμενη ανοχή επιτρέπει ομαλό γέμισμα σε σκιασμένα έργα.</td>
             </tr>
 
             <tr>
@@ -378,17 +355,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-brush"></i></span>
                   <div>
-                    <div>Gradient</div>
-                    <small style="color: var(--text-muted);">Linear &amp; Radial</small>
+                    <div>Διαβάθμιση</div>
+                    <small style="color: var(--text-muted);">Γραμμική / Ακτινική / Γωνιακή</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>U</kbd></td>
+              <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Linear / Radial</span>
+                <span class="tag-badge">Γραμμική / Ακτινική</span>
                 <span class="tag-badge">Dithering</span>
               </td>
-              <td>Interactive two-point gradient interpolation between Primary and Secondary swatches with optional retro Bayer pattern dithering.</td>
+              <td>Διαδραστική παρεμβολή διαβάθμισης δύο σημείων μεταξύ Κύριου και Δευτερεύοντος χρώματος με προεπιλογές και προαιρετικό Bayer dithering.</td>
             </tr>
 
             <tr>
@@ -396,17 +373,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-slash"></i></span>
                   <div>
-                    <div>Line</div>
-                    <small style="color: var(--text-muted);">Bresenham Line</small>
+                    <div>Γραμμή</div>
+                    <small style="color: var(--text-muted);">Γραμμή Bresenham</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>V</kbd></td>
+              <td><kbd>L</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Shift-Snap</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">Κλείδωμα Shift</span>
               </td>
-              <td>Draws straight pixel lines using Bresenham algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 0°, 45°, and 90°.</td>
+              <td>Σχεδιάζει ευθείες γραμμές pixel με τον αλγόριθμο Bresenham και ζωντανή προεπισκόπηση. Κρατήστε <kbd>Shift</kbd> για κλείδωμα γωνίας σε 0°, 45° ή 90°.</td>
             </tr>
 
             <tr>
@@ -414,17 +391,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-bezier-curve"></i></span>
                   <div>
-                    <div>Bézier Curve</div>
-                    <small style="color: var(--text-muted);">Quadratic Spline</small>
+                    <div>Καμπύλη</div>
+                    <small style="color: var(--text-muted);">Τετραγωνική Bézier</small>
                   </div>
                 </div>
               </td>
               <td><kbd>C</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">3-Point Spline</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">3 Σημείων</span>
               </td>
-              <td>Three-point quadratic Bézier curve: click to establish start point, drag to end point, and drag middle control node for silky organic curves.</td>
+              <td>Τετραγωνική καμπύλη Bézier τριών κλικ: ορίστε αρχικό και τελικό σημείο και σύρετε το μεσαίο σημείο ελέγχου για ομαλές οργανικές καμπύλες.</td>
             </tr>
 
             <tr>
@@ -432,17 +409,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-square"></i></span>
                   <div>
-                    <div>Rectangle</div>
-                    <small style="color: var(--text-muted);">Geometric Box</small>
+                    <div>Ορθογώνιο</div>
+                    <small style="color: var(--text-muted);">Γεωμετρικό Πλαίσιο</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>R</kbd></td>
+              <td><kbd>U</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Square</span>
+                <span class="tag-badge">Περίγραμμα / Γεμάτο</span>
+                <span class="tag-badge">Shift-Τετράγωνο</span>
               </td>
-              <td>Rasterizes boxes and rectangles. Toggle stroke outline, solid color fill, or filled with border. Holding <kbd>Shift</kbd> constrains to a square.</td>
+              <td>Σχεδιάζει ορθογώνια με περίγραμμα ή γεμάτα. Κρατώντας πατημένο το <kbd>Shift</kbd> περιορίζεται σε τετράγωνο 1:1.</td>
             </tr>
 
             <tr>
@@ -450,17 +427,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle"></i></span>
                   <div>
-                    <div>Ellipse</div>
-                    <small style="color: var(--text-muted);">Midpoint Circle</small>
+                    <div>Έλλειψη</div>
+                    <small style="color: var(--text-muted);">Κύκλος Μέσου Σημείου</small>
                   </div>
                 </div>
               </td>
               <td><kbd>O</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Circle</span>
+                <span class="tag-badge">Περίγραμμα / Γεμάτο</span>
+                <span class="tag-badge">Shift-Κύκλος</span>
               </td>
-              <td>Midpoint ellipse and circle rasterizer. Toggle outline or solid fill modes. Holding <kbd>Shift</kbd> forces an equidistant circle.</td>
+              <td>Σχεδιαστής ελλείψεων και κύκλων μέσου σημείου. Εναλλάξτε περίγραμμα ή γέμισμα. Κρατήστε <kbd>Shift</kbd> για τέλειο κύκλο.</td>
             </tr>
 
             <tr>
@@ -468,17 +445,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-chess-board"></i></span>
                   <div>
-                    <div>Dither Brush</div>
-                    <small style="color: var(--text-muted);">Pattern Shader</small>
+                    <div>Πινέλο Dither</div>
+                    <small style="color: var(--text-muted);">Μοτίβο Dithering</small>
                   </div>
                 </div>
               </td>
               <td><kbd>D</kbd></td>
               <td>
-                <span class="tag-badge">Bayer 2×2 / 4×4 / 8×8</span>
-                <span class="tag-badge">Checker / Diagonal</span>
+                <span class="tag-badge">Bayer / Σκακιέρα</span>
+                <span class="tag-badge">Διαγώνιο / 25%</span>
               </td>
-              <td>Authentic retro hardware shading alternating primary and secondary pixels according to classic Bayer and custom matrices.</td>
+              <td>Αυθεντική ρετρό σκίαση. Εναλλάσσει αυτόματα pixel προσκηνίου και φόντου για τη δημιουργία υφασμένων αποχρώσεων σε περιορισμένες παλέτες.</td>
             </tr>
 
             <tr>
@@ -486,17 +463,71 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle-half-stroke"></i></span>
                   <div>
-                    <div>Shading</div>
-                    <small style="color: var(--text-muted);">Ramp Stepper</small>
+                    <div>Εργαλείο Σκίασης</div>
+                    <small style="color: var(--text-muted);">Βηματιστής Διαβάθμισης</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>H</kbd></td>
+              <td><kbd>S</kbd></td>
               <td>
-                <span class="tag-badge">Lighten / Darken</span>
-                <span class="tag-badge">Palette Ramps</span>
+                <span class="tag-badge">Φωτισμός / Σκούρασμα</span>
+                <span class="tag-badge">Διαβαθμίσεις Παλέτας</span>
               </td>
-              <td>Steps pixel colors up or down within color ramps defined in the current palette. Ideal for non-destructive highlights and shadows.</td>
+              <td>Μετακινεί τα χρώματα pixel προς τα πάνω ή κάτω στις διαβαθμίσεις χρωμάτων της τρέχουσας παλέτας. Ιδανικό για φωτισμούς και σκιές.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-spray-can"></i></span>
+                  <div>
+                    <div>Σπρέι</div>
+                    <small style="color: var(--text-muted);">Ψεκασμός Pixel</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>Y</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Αναδίπλωση Πλακιδίων</span>
+              </td>
+              <td>Τυχαίος ψεκασμός pixel με ρυθμιζόμενη ακτίνα/πυκνότητα και υποστήριξη απρόσκοπτης αναδίπλωσης σε πλακιδωτές λειτουργίες προβολής.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-hand-pointer"></i></span>
+                  <div>
+                    <div>Μουτζούρα</div>
+                    <small style="color: var(--text-muted);">Ασφαλής για Alpha</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>K</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Προ-πολλαπλασιασμένο</span>
+              </td>
+              <td>Προ-πολλαπλασιασμένη ασφαλής για alpha μουτζούρα pixel που αναμειγνύει χρώματα ομαλά χωρίς σκούρα φωτοστέφανα στις άκρες.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-wand-sparkles"></i></span>
+                  <div>
+                    <div>Διασπορά</div>
+                    <small style="color: var(--text-muted);">Διασπορά Σφραγίδων</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>J</kbd></td>
+              <td>
+                <span class="tag-badge">Προσαρμοσμένες Σφραγίδες</span>
+                <span class="tag-badge">Περιστροφή</span>
+              </td>
+              <td>Διασκορπίζει πινελιές ή αποθηκευμένες προσαρμοσμένες σφραγίδες επιλογής κατά μήκος της γραμμής με τρέμουλο και περιστροφή.</td>
             </tr>
 
             <tr>
@@ -504,17 +535,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-vector-square"></i></span>
                   <div>
-                    <div>Rect Select</div>
-                    <small style="color: var(--text-muted);">Marquee Selection</small>
+                    <div>Ορθογώνια Επιλογή</div>
+                    <small style="color: var(--text-muted);">Πλαίσιο Επιλογής</small>
                   </div>
                 </div>
               </td>
               <td><kbd>M</kbd></td>
               <td>
-                <span class="tag-badge">Marching Ants</span>
-                <span class="tag-badge">Clipboard</span>
+                <span class="tag-badge">Κινούμενα Όρια</span>
+                <span class="tag-badge">Πρόχειρο / Μετακίνηση</span>
               </td>
-              <td>Defines rectangular pixel bounding boxes with animated marching ants boundary. Supports clipboard copy, cut, paste, and move.</td>
+              <td>Ορίζει ορθογώνια πλαίσια επιλογής. Υποστηρίζει αντιγραφή (<kbd>Ctrl/Cmd+C</kbd>), αποκοπή (<kbd>Ctrl/Cmd+X</kbd>), επικόλληση (<kbd>Ctrl/Cmd+V</kbd>) και μετακίνηση.</td>
             </tr>
 
             <tr>
@@ -522,17 +553,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-draw-polygon"></i></span>
                   <div>
-                    <div>Lasso Select</div>
-                    <small style="color: var(--text-muted);">Polygonal Lasso</small>
+                    <div>Επιλογή Λάσο</div>
+                    <small style="color: var(--text-muted);">Πολυγωνικό Λάσο</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>L</kbd></td>
+              <td><kbd>Q</kbd></td>
               <td>
-                <span class="tag-badge">Freehand Polygon</span>
-                <span class="tag-badge">Auto-Close</span>
+                <span class="tag-badge">Ελεύθερο Πολύγωνο</span>
+                <span class="tag-badge">Αυτόματο Κλείσιμο</span>
               </td>
-              <td>Freeform polygonal selection tool. Draw organic boundaries around complex shapes, characters, and props for isolated manipulation.</td>
+              <td>Ελεύθερο πολυγωνικό εργαλείο επιλογής. Σχεδιάστε οργανικά όρια γύρω από σύνθετα σχήματα, χαρακτήρες και αντικείμενα για απομονωμένη επεξεργασία.</td>
             </tr>
 
             <tr>
@@ -540,17 +571,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                   <div>
-                    <div>Magic Wand</div>
-                    <small style="color: var(--text-muted);">Color Selector</small>
+                    <div>Μαγικό Ραβδί</div>
+                    <small style="color: var(--text-muted);">Επιλογέας Χρώματος</small>
                   </div>
                 </div>
               </td>
               <td><kbd>W</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Ανοχή 0–255</span>
+                <span class="tag-badge">Συνεχής / Καθολική</span>
               </td>
-              <td>Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color within an adjustable RGB tolerance.</td>
+              <td>Επιλέγει συνεχόμενες ή καθολικές συστάδες pixel που ταιριάζουν με το επιλεγμένο χρώμα εντός ρυθμιζόμενης ανοχής RGB.</td>
             </tr>
 
             <tr>
@@ -558,319 +589,387 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-crosshairs"></i></span>
                   <div>
-                    <div>Pivot &amp; Sockets</div>
-                    <small style="color: var(--text-muted);">Action Points</small>
+                    <div>Άξονας &amp; Δράση</div>
+                    <small style="color: var(--text-muted);">Σημεία Δράσης</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>Y</kbd></td>
+              <td><kbd>P</kbd></td>
               <td>
-                <span class="tag-badge">Rotation Pivot</span>
-                <span class="tag-badge">Named Sockets</span>
+                <span class="tag-badge">Κέντρο Περιστροφής</span>
+                <span class="tag-badge">Επώνυμα Σημεία</span>
               </td>
-              <td>Defines frame rotation pivot center and assigns custom named socket points (e.g. <code>muzzle</code>, <code>grip</code>, <code>sparks</code>, <code>mount</code>).</td>
+              <td>Ορίζει το κέντρο περιστροφής καρέ και εκχωρεί προσαρμοσμένα επώνυμα σημεία (π.χ. <code>muzzle</code>, <code>grip</code>, <code>sparks</code>, <code>mount</code>) συγχρονισμένα με τα μεταδεδομένα του άτλαντα.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
+
   <!-- Video Demos Section -->
   <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
+        <h2 class="section-title">Βίντεο Επίδειξης</h2>
+        <p class="section-desc">Σύντομες παρουσιάσεις που δείχνουν τα εργαλεία, το onion skinning, τη μετατροπή σχεδίων και τις διαδικαστικές γεννήτριες του OniAnvil σε δράση.</p>
       </div>
+
       <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'Ροή Εργασίας &amp; Onion Skinning')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_workflow.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Ροή Εργασίας &amp; Onion Skinning</strong> — Σχεδίαση με Pixel-Perfect, Onion Skinning, Ζωντανή Προεπισκόπηση και Λειτουργία Εστίασης.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Μετατροπή σχεδίου σε sprite')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Μετατροπή σχεδίου σε sprite</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Μετατροπή Σχεδίου σε Sprite')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Μετατροπή Σχεδίου σε Sprite</strong> — Μετατροπή υποστρώματος αναφοράς με δειγματοληψία, dithering και αφαίρεση Chroma Key.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Εισαγωγή ενδιάμεσων καρέ (Πειραματικό)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Εισαγωγή ενδιάμεσων καρέ (Πειραματικό)</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Παρεμβολή Καρέ')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Παρεμβολή Καρέ</strong> — Δημιουργία ενδιάμεσων καρέ κίνησης μεταξύ βασικών στάσεων.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Γεννήτρια φωτιάς / VFX')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Γεννήτρια φωτιάς / VFX</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Γεννήτρια Φωτιάς / VFX')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Γεννήτρια Φωτιάς / VFX</strong> — Απρόσκοπτα κυκλική φωτιά &amp; καπνός με παρακολούθηση Σημείου Δράσης.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Γεννήτρια τόξου κοπής')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Γεννήτρια τόξου κοπής</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Γεννήτρια Τόξου Χτυπήματος')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Γεννήτρια Τόξου Χτυπήματος</strong> — Δημιουργία κινήσεων τόξου όπλου απευθείας στον άτλαντα.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Διαδικαστικές γεννήτριες κίνησης')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Διαδικαστικές γεννήτριες κίνησης</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Διαδικαστικές Κινήσεις')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Διαδικαστικές Κινήσεις</strong> — Λάμψη Χτυπήματος, Μετείκασμα, Αυτόματη Αδράνεια, Κύκλος Χρωμάτων &amp; Σκιά Εδάφους.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', 'Πλέγμα 3×3')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Πλέγμα 3&#215;3</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', 'Πλακιδωτή Ζωγραφική 3×3 &amp; Συμμετρία')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Πλακιδωτή Ζωγραφική 3×3 &amp; Συμμετρία</strong> — Απρόσκοπτη σχεδίαση με αναδίπλωση στα όρια των πλακιδίων.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Καμπύλη')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Καμπύλη</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Τετραγωνική Καμπύλη Bézier')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_curve.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Τετραγωνική Καμπύλη Bézier</strong> — Σχεδίαση καμπύλης pixel-perfect 3 κλικ με ζωντανό έλεγχο καμπυλότητας.</div>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- Showcase Section -->
-  <!-- Video Demos Section -->
-  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
-      </div>
-      <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Μετατροπή σχεδίου σε sprite')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Μετατροπή σχεδίου σε sprite</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Εισαγωγή ενδιάμεσων καρέ (Πειραματικό)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Εισαγωγή ενδιάμεσων καρέ (Πειραματικό)</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Γεννήτρια φωτιάς / VFX')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Γεννήτρια φωτιάς / VFX</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Γεννήτρια τόξου κοπής')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Γεννήτρια τόξου κοπής</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Διαδικαστικές γεννήτριες κίνησης')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Διαδικαστικές γεννήτριες κίνησης</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', 'Πλέγμα 3×3')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Πλέγμα 3&#215;3</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Καμπύλη')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Καμπύλη</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="showcase" class="showcase-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Στιγμιότυπα</h2>
-        <p class="section-desc">A deep dive into the user interface and key creative modules.</p>
+        <h2 class="section-title">Οπτική Παρουσίαση</h2>
+        <p class="section-desc">Μια αναλυτική ματιά στη διεπαφή χρήστη και τις βασικές δημιουργικές ενότητες.</p>
       </div>
 
       <!-- Tab 0: Workspace -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">1. Workspace</h3>
+        <h3 class="showcase-block-title">1. Χώρος Εργασίας</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/main.png" alt="OniAnvil Main Workspace">
-          <div class="caption">OniAnvil main workspace featuring multi-track studio timeline, viewport canvas with pixel grid, and dock panels.</div>
+          <img src="screenshots/main.png" alt="Κύριος Χώρος Εργασίας OniAnvil Σκούρο">
+          <div class="caption">Κύριος χώρος εργασίας OniAnvil (Σκούρο θέμα) με χρονολόγιο πολλαπλών καναλιών, καμβά με πλέγμα pixel και πλευρικά πάνελ.</div>
+        </div>
+        <div class="screenshot-showcase" style="margin-top: 24px;">
+          <img src="screenshots/main_light.png" alt="Κύριος Χώρος Εργασίας OniAnvil Ανοιχτό">
+          <div class="caption">Κύριος χώρος εργασίας OniAnvil (Ανοιχτό θέμα).</div>
         </div>
       </div>
 
       <!-- Tab 1: Tools & Toolbar -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">2. Tools & Toolbar</h3>
+        <h3 class="showcase-block-title">2. Εργαλεία &amp; Γραμμή Εργαλείων</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/tools.png" alt="Expanded 2-column tools panel">
-            <div class="caption">Expanded 2-column tools dock with icons, tool labels, and hotkeys.</div>
+            <img src="screenshots/tools.png" alt="Πάνελ εργαλείων 2 στηλών">
+            <div class="caption">Πάνελ εργαλείων 2 στηλών με προτεραιότητα εικονιδίου (18 εργαλεία με επεξηγήσεις και συντομεύσεις).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/toolbar.png" alt="Horizontal context toolbar">
-            <div class="caption">Top toolbar with tool options, brush size, pixel-perfect toggle, and view modes.</div>
+            <img src="screenshots/toolbar.png" alt="Οριζόντια γραμμή πλαισίου">
+            <div class="caption">Καθαρή επάνω γραμμή πλαισίου με μέγεθος πινέλου, Pixel-Perfect, Κλείδωμα Alpha, συμμετρία και λειτουργίες προβολής.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 2: Timeline & Layers -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">3. Timeline & Layers</h3>
+        <h3 class="showcase-block-title">3. Χρονολόγιο &amp; Επίπεδα</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/timeline.png" alt="Studio Multi-Track Timeline">
-          <div class="caption">Studio multi-track timeline with independent layer tracks (V1, V2...), frame duration multipliers, visibility/lock toggles, and playback transport.</div>
+          <img src="screenshots/timeline.png" alt="Χρονολόγιο Πολλαπλών Καναλιών Στούντιο">
+          <div class="caption">Χρονολόγιο πολλαπλών καναλιών στούντιο με ομάδες επιπέδων, 16 λειτουργίες ανάμειξης, μάσκες περικοπής, αδιαφάνεια κελιού, πολλαπλασιαστές διάρκειας, συνδεδεμένα καρέ και ελέγχους αναπαραγωγής.</div>
         </div>
       </div>
 
       <!-- Tab 3: Live Preview -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">4. Live Preview</h3>
+        <h3 class="showcase-block-title">4. Ζωντανή Προεπισκόπηση</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/live_preview.png" alt="Floating Live Animation Preview">
-            <div class="caption">Floating live playback preview window with real-time FPS counter and zoom controls.</div>
+            <img src="screenshots/live_preview.png" alt="Αιωρούμενη Ζωντανή Προεπισκόπηση Κίνησης">
+            <div class="caption">Πάνελ ζωντανής προεπισκόπησης αναπαραγωγής με φιλτράρισμα ετικετών, ταχύτητα FPS και ελέγχους ζουμ.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/live_preview_scroll_test.png" alt="Large Sprite Test in Preview">
-            <div class="caption">Preview window supporting smooth scrolling and zooming for large multi-frame animation sequences.</div>
+            <img src="screenshots/live_preview_scroll_test.png" alt="Δοκιμή Μεγάλου Sprite στην Προεπισκόπηση">
+            <div class="caption">Παράθυρο προεπισκόπησης που υποστηρίζει ομαλή κύλιση και ζουμ για μεγάλες ακολουθίες κίνησης πολλαπλών καρέ.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fullscreen_preview.png" alt="Προεπισκόπηση Sprite Πλήρους Οθόνης">
+            <div class="caption">Παράθυρο Προεπισκόπησης Sprite Πλήρους Οθόνης για έλεγχο σιλουέτας και χρονισμού χωρίς περισπασμούς.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 4: Palette & Swaps -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">5. Palette & Swaps</h3>
+        <h3 class="showcase-block-title">5. Παλέτα &amp; Εναλλαγές</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/palette_and_swaps.png" alt="Palette Editor and Color Swaps">
-            <div class="caption">Palette editor dock with HSV/RGB sliders, color swaps, and GPL/HEX import/export.</div>
+            <img src="screenshots/palette_and_swaps.png" alt="Επεξεργαστής Παλέτας και Εναλλαγές Χρωμάτων">
+            <div class="caption">Πάνελ επεξεργαστή παλέτας με ρυθμιστικά HSV/RGB, εναλλαγές χρωμάτων και εισαγωγή/εξαγωγή GPL/HEX.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/remap_to_palette.png" alt="Palette Remapping Dialog">
-            <div class="caption">Global palette remapping dialog for snapping arbitrary sprite colors to index-constrained palettes.</div>
+            <img src="screenshots/remap_to_palette.png" alt="Παράθυρο Επαναχαρτογράφησης Παλέτας">
+            <div class="caption">Παράθυρο καθολικής επαναχαρτογράφησης παλέτας για προσκόλληση αυθαίρετων χρωμάτων sprite σε περιορισμένες παλέτες.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 5: Pivot & Action Points -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">6. Pivot & Action Points</h3>
+        <h3 class="showcase-block-title">6. Σημεία Περιστροφής &amp; Δράσης</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/pivot_and_action_points.png" alt="Pivot and Socket Action Points">
-          <div class="caption">Interactive rotation pivot point and named socket attachment points (muzzle, hand, mount) with coordinates export.</div>
+          <img src="screenshots/pivot_and_action_points.png" alt="Σημείο Περιστροφής και Σημεία Δράσης">
+          <div class="caption">Διαδραστικό σημείο περιστροφής και επώνυμα σημεία σύνδεσης (κάννη, χέρι, βάση) με εξαγωγή συντεταγμένων.</div>
         </div>
       </div>
 
       <!-- Tab 6: Sketch & Onion Skin -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">7. Sketch & Onion Skin</h3>
+        <h3 class="showcase-block-title">7. Σχέδιο &amp; Onion Skin</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/sketch_and_onion_skin.png" alt="Sketch Underlay and Onion Skinning">
-          <div class="caption">Reference sketch tracing underlay with opacity slider, along with multi-frame onion skin ghosting.</div>
+          <img src="screenshots/sketch_and_onion_skin.png" alt="Υπόστρωμα Σχεδίου και Onion Skinning">
+          <div class="caption">Υπόστρωμα ιχνηλάτησης σχεδίου αναφοράς με ρυθμιστικό αδιαφάνειας, μαζί με διαφάνεια onion skin πολλαπλών καρέ.</div>
+        </div>
+        <div class="screenshot-gallery" style="margin-top: 24px;">
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Παράθυρο Μετατροπής Σχεδίου σε Sprite">
+            <div class="caption">Παράθυρο Μετατροπής Σχεδίου σε Sprite με 7 λειτουργίες δειγματοληψίας και προσκόλληση στην παλέτα στόχου.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Ζωντανή Προεπισκόπηση Μετατροπής Σχεδίου">
+            <div class="caption">Προεπισκόπηση μετατροπής σε πραγματικό χρόνο με προηγμένο dithering 10 μοτίβων.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Λειτουργίες Δειγματοληψίας Ακριβείας">
+            <div class="caption">7 λειτουργίες δειγματοληψίας: Κυρίαρχο, Διάμεσο, Προτεραιότητα Αντίθεσης, Μέγιστο Chroma, Γκαουσιανό και άλλα.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 Αλγόριθμοι Dithering">
+            <div class="caption">10 λειτουργίες dithering: Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, Burkes, Sierra Lite, Stucki, Μπλε Θόρυβος και Γραμμές Σάρωσης.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Αφαίρεση Φόντου &amp; Ρύθμιση Χρωμάτων">
+            <div class="caption">Αφαίρεση φόντου Chroma Key (γέμισμα ροής ή καθολικό, στο pixelized ή αρχικό σχέδιο) και ρύθμιση χρωμάτων.</div>
+          </div>
         </div>
       </div>
 
       <!-- Tab 7: Slicer & 9-Slice UI -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">8. Slicer & 9-Slice UI</h3>
+        <h3 class="showcase-block-title">8. Τεμαχιστής &amp; 9-Slice UI</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/slicer.png" alt="Sheet Slicer Tool">
-            <div class="caption">Automatic sprite boundary detection and interactive sheet slicer.</div>
+            <img src="screenshots/slicer.png" alt="Εργαλείο Τεμαχιστή Φύλλων">
+            <div class="caption">Αυτόματος εντοπισμός ορίων sprite και διαδραστικός τεμαχιστής φύλλων.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/3x3.png" alt="9-Slice Scalable UI Margin Editor">
-            <div class="caption">9-slice scalable UI margin editor for buttons, dialog boxes, and HUD components.</div>
+            <img src="screenshots/3x3.png" alt="Επεξεργαστής Περιθωρίων 9-Slice">
+            <div class="caption">Επεξεργαστής κλιμακούμενων περιθωρίων 9-slice UI για κουμπιά, παράθυρα διαλόγου και στοιχεία HUD.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/nine_slice_preview.png" alt="Διαδραστική Προεπισκόπηση 9-Slice">
+            <div class="caption">Διαδραστική προεπισκόπηση 9-Slice με ζωντανές λαβές αλλαγής μεγέθους και εξαγωγή JSON με 1 κλικ.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 8: Live FX & Filters -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">9. Live FX & Filters</h3>
+        <h3 class="showcase-block-title">9. Ζωντανά Εφέ &amp; Φίλτρα</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/outline_generator.png" alt="Pixel Outline Generator Modal">
-            <div class="caption">Automatic pixel outline generator modal with customizable thickness and diagonal connection modes.</div>
+            <img src="screenshots/pixel_filters.png" alt="Φίλτρα Pixel">
+            <div class="caption">Φίλτρα Pixel: Καμπύλες (RGB/R/G/B), Ποστεροποίηση, Αποκορεσμός και Αποθορυβοποίηση με ζωντανή προεπισκόπηση.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/replace_color.png" alt="Interactive Color Replacement Modal">
-            <div class="caption">Interactive color replacement modal with canvas dropper and live preview.</div>
+            <img src="screenshots/fire_generator.png" alt="Γεννήτρια Φωτιάς / VFX">
+            <div class="caption">Απρόσκοπτη Γεννήτρια Φωτιάς / VFX με προεπιλογές, dithering, άνεμο και παρακολούθηση Σημείου Δράσης.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/hue_saturation_contrast.png" alt="HSV and Contrast Adjustment Dialog">
-            <div class="caption">Hue shift, saturation, and contrast adjustment dialog.</div>
+            <img src="screenshots/proc_anim.png" alt="Διαδικαστικές Γεννήτριες Κίνησης">
+            <div class="caption">Διαδικαστικές Γεννήτριες Κίνησης: Λάμψη Χτυπήματος, Μετείκασμα, Αυτόματη Αδράνεια, Κύκλος Χρωμάτων και Σκιά Εδάφους.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/matrix_filter.png" alt="3x3 Convolution Matrix Filter Modal">
-            <div class="caption">3x3 convolution matrix filter modal featuring sharpen, blur, emboss, and edge detection presets.</div>
+            <img src="screenshots/slash_arc.png" alt="Γεννήτρια Τόξου Χτυπήματος">
+            <div class="caption">Γεννήτρια Τόξου Χτυπήματος για καθαρά ίχνη όπλων μάχης σώμα με σώμα απευθείας στον άτλαντα.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/offset_wrap.png" alt="Μετατόπιση Καμβά με Αναδίπλωση">
+            <div class="caption">Μετατόπιση Καμβά με Αναδίπλωση και ζωντανή προεπισκόπηση για απρόσκοπτες επαναλαμβανόμενες υφές.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/outline_generator.png" alt="Παράθυρο Γεννήτριας Περιγράμματος Pixel">
+            <div class="caption">Παράθυρο αυτόματης γεννήτριας περιγράμματος pixel με ρυθμιζόμενο πάχος και λειτουργίες διαγώνιας σύνδεσης.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/replace_color.png" alt="Διαδραστικό Παράθυρο Αντικατάστασης Χρώματος">
+            <div class="caption">Διαδραστικό παράθυρο αντικατάστασης χρώματος με σταγονόμετρο καμβά και ζωντανή προεπισκόπηση.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/hue_saturation_contrast.png" alt="Παράθυρο Ρύθμισης HSV και Αντίθεσης">
+            <div class="caption">Παράθυρο μετατόπισης απόχρωσης, κορεσμού και ρύθμισης αντίθεσης.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/matrix_filter.png" alt="Παράθυρο Φίλτρου Πίνακα Συνέλιξης 3x3">
+            <div class="caption">Παράθυρο φίλτρου πίνακα συνέλιξης 3x3 με προεπιλογές όξυνσης, θολώματος, ανάγλυφου και ανίχνευσης ακμών.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 9: 35 Retro Themes -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">10. 35 Retro Themes</h3>
+        <h3 class="showcase-block-title">10. 35 Ρετρό Θέματα</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/themes.png" alt="Theme Selection Menu">
-            <div class="caption">Theme selection menu featuring 35 retro gaming and modern studio themes.</div>
+            <img src="screenshots/themes.png" alt="Μενού Επιλογής Θεμάτων">
+            <div class="caption">Μενού επιλογής θεμάτων με 35 ρετρό gaming και σύγχρονα θέματα στούντιο.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/crt_orange_theme.png" alt="Retro CRT Amber Phosphor Theme">
-            <div class="caption">Retro CRT Amber/Orange phosphor terminal theme.</div>
+            <img src="screenshots/crt_orange_theme.png" alt="Ρετρό Θέμα CRT Κεχριμπάρι">
+            <div class="caption">Ρετρό θέμα τερματικού φωσφόρου CRT Κεχριμπάρι/Πορτοκαλί.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Aesthetic Theme">
-            <div class="caption">Classic 90s PlayStation (PSX) console aesthetic theme.</div>
+            <img src="screenshots/psx_theme.png" alt="Ρετρό Αισθητικό Θέμα PlayStation">
+            <div class="caption">Κλασικό αισθητικό θέμα κονσόλας PlayStation (PSX) της δεκαετίας του '90.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 10: Viewports & Backgrounds -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">11. Viewports & Backgrounds</h3>
+        <h3 class="showcase-block-title">11. Παράθυρα Προβολής &amp; Φόντα</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Dark Checkerboard with Grid">
-            <div class="caption">High-contrast pixel grid over dark checkerboard pattern.</div>
+            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Σκούρα Σκακιέρα με Πλέγμα">
+            <div class="caption">Πλέγμα pixel υψηλής αντίθεσης πάνω από μοτίβο σκούρας σκακιέρας.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/no_grid_light_checkerboard.png" alt="Light Checkerboard without Grid">
-            <div class="caption">Clean borderless canvas over light checkerboard pattern.</div>
+            <img src="screenshots/no_grid_light_checkerboard.png" alt="Ανοιχτή Σκακιέρα χωρίς Πλέγμα">
+            <div class="caption">Καθαρός καμβάς χωρίς περιγράμματα πάνω από μοτίβο ανοιχτής σκακιέρας.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/custom_solid_background.png" alt="Custom Solid Background Color">
-            <div class="caption">Custom solid color background for testing in-game sprite contrast.</div>
+            <img src="screenshots/custom_solid_background.png" alt="Προσαρμοσμένο Συμπαγές Χρώμα Φόντου">
+            <div class="caption">Προσαρμοσμένο συμπαγές χρώμα φόντου για έλεγχο της αντίθεσης sprite εντός παιχνιδιού.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 11: Menus & Dialogs -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">12. Menus & Dialogs</h3>
+        <h3 class="showcase-block-title">12. Μενού &amp; Παράθυρα Διαλόγου</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/file_menu.png" alt="File Menu">
-            <div class="caption">File menu: project management, format imports, and game engine exports.</div>
+            <img src="screenshots/file_menu.png" alt="Μενού Αρχείο">
+            <div class="caption">Μενού Αρχείο: διαχείριση έργων, εισαγωγές μορφών και εξαγωγές μηχανών παιχνιδιών.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/edit_menu.png" alt="Edit Menu">
-            <div class="caption">Edit menu: clipboard operations, undo/redo history, and color transforms.</div>
+            <img src="screenshots/edit_menu.png" alt="Μενού Επεξεργασία">
+            <div class="caption">Μενού Επεξεργασία: πρόχειρο, ιστορικό αναίρεσης, Μέγεθος καμβά, Αναδιάταξη πλέγματος και Αυτόματη περικοπή.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/select_menu.png" alt="Selection Menu">
-            <div class="caption">Selection menu: invert, clear, shrink, and expand selections.</div>
+            <img src="screenshots/select_menu.png" alt="Μενού Επιλογή">
+            <div class="caption">Μενού Επιλογή: αντιστροφή, εκκαθάριση, συστολή και διαστολή επιλογών.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/view_menu.png" alt="View Menu">
-            <div class="caption">View menu: rulers, guides, checkerboards, and zoom presets.</div>
-          </div>
-          <div class="gallery-item"><img src="screenshots/filters_menu.png" alt="Φίλτρα"><div class="caption">Φίλτρα</div></div>
-          <div class="gallery-item"><img src="screenshots/pen_menu.png" alt="Πένα"><div class="caption">Πένα</div></div>
-          <div class="gallery-item"><img src="screenshots/generate_menu.png" alt="Δημιουργία"><div class="caption">Δημιουργία</div></div>
-          <div class="gallery-item"><img src="screenshots/command_palette.png" alt="Παλέτα εντολών"><div class="caption">Παλέτα εντολών</div></div>
-          <div class="gallery-item"><img src="screenshots/configure_hotkeys.png" alt="Ρύθμιση συντομεύσεων"><div class="caption">Ρύθμιση συντομεύσεων</div></div>
-          <div class="gallery-item">
-            <img src="screenshots/new_project.png" alt="New Project Modal">
-            <div class="caption">New project modal with standard retro and modern canvas size presets.</div>
+            <img src="screenshots/filters_menu.png" alt="Μενού Φίλτρα">
+            <div class="caption">Μενού Φίλτρα: Φίλτρα Pixel, Πίνακας Συνέλιξης, Περίγραμμα, Αντικατάσταση Χρώματος και Καθαρισμός μεμονωμένων pixel.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/new_project_palettes.png" alt="Built-in Palettes in New Project">
-            <div class="caption">Built-in retro palettes in project creation (PICO-8, Game Boy, NES, Commodore 64).</div>
+            <img src="screenshots/pen_menu.png" alt="Μενού Πένα (Πειραματικό)">
+            <div class="caption">Μενού Πένα (Πειραματικό): δυναμική πίεσης γραφίδας, σταθεροποιητής πινέλου και προεπιλογές.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/canvas_size.png" alt="9-Grid Canvas Resize Modal">
-            <div class="caption">9-Grid canvas resize dialog with directional anchor pinning (Ctrl+Alt+C).</div>
+            <img src="screenshots/generate_menu.png" alt="Μενού Δημιουργία">
+            <div class="caption">Μενού Δημιουργία: Φωτιά/VFX, Διαδικαστικές κινήσεις, Τόξο χτυπήματος, Ενδιάμεσα καρέ και Μετατόπιση με αναδίπλωση.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Animation Inbetweening Modal">
-            <div class="caption">Experimental frame inbetweening modal with 4 motion algorithms and live preview.</div>
+            <img src="screenshots/view_menu.png" alt="Μενού Προβολή">
+            <div class="caption">Μενού Προβολή: χάρακες, οδηγοί, πλακιδωτή προεπισκόπηση, Λειτουργία Εστίασης, Πλήρης Οθόνη και θέματα.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/help.png" alt="Help and Hotkeys Reference Window">
-            <div class="caption">Interactive Help dialog with full keyboard shortcuts and documentation.</div>
+            <img src="screenshots/command_palette.png" alt="Παλέτα Εντολών">
+            <div class="caption">Αναζητήσιμη Παλέτα Εντολών για γρήγορη πρόσβαση σε οποιαδήποτε ενέργεια ή συντόμευση.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/configure_hotkeys.png" alt="Ρύθμιση Συντομεύσεων">
+            <div class="caption">Παράθυρο Ρύθμισης Συντομεύσεων με αυτόματη επίλυση συγκρούσεων.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project.png" alt="Παράθυρο Νέου Έργου">
+            <div class="caption">Παράθυρο νέου έργου με τυπικές ρετρό και σύγχρονες προεπιλογές μεγέθους καμβά.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project_palettes.png" alt="Ενσωματωμένες Παλέτες στο Νέο Έργο">
+            <div class="caption">Ενσωματωμένες ρετρό παλέτες κατά τη δημιουργία έργου (PICO-8, Game Boy, NES, Commodore 64).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/canvas_size.png" alt="Παράθυρο Αλλαγής Μεγέθους Καμβά 9-Πλέγματος">
+            <div class="caption">Παράθυρο αλλαγής μεγέθους καμβά 9-Πλέγματος με κατευθυντικό καρφίτσωμα άγκυρας (Ctrl+Alt+C).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Παράθυρο Παρεμβολής Κίνησης">
+            <div class="caption">Πειραματικό παράθυρο παρεμβολής καρέ με 4 αλγόριθμους κίνησης και ζωντανή προεπισκόπηση.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/help.png" alt="Παράθυρο Βοήθειας και Συντομεύσεων">
+            <div class="caption">Διαδραστικό παράθυρο Βοήθειας με πλήρεις συντομεύσεις πληκτρολογίου και τεκμηρίωση.</div>
           </div>
         </div>
       </div>
@@ -882,143 +981,138 @@
   <section id="shortcuts" class="shortcuts-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Συντομεύσεις</h2>
-        <p class="section-desc">Optimized for rapid one-handed muscle memory (use <kbd>Command (⌘)</kbd> on macOS in place of <kbd>Ctrl</kbd>).</p>
+        <h2 class="section-title">Αναφορά Συντομεύσεων Πληκτρολογίου</h2>
+        <p class="section-desc">Βελτιστοποιημένες για γρήγορη μυϊκή μνήμη με ένα χέρι (χρησιμοποιήστε <kbd>Command (⌘)</kbd> στο macOS αντί για <kbd>Ctrl</kbd>).</p>
       </div>
 
       <table class="shortcuts-table">
         <thead>
           <tr>
-            <th>Shortcut</th>
-            <th>Tool / Action</th>
-            <th>Description</th>
+            <th>Συντόμευση</th>
+            <th>Εργαλείο / Ενέργεια</th>
+            <th>Περιγραφή</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><kbd>P</kbd></td>
-            <td>Pencil</td>
-            <td>1px precision drawing with optional Pixel-Perfect mode</td>
+            <td><kbd>B</kbd></td>
+            <td>Μολύβι</td>
+            <td>Σχεδίαση ακριβείας 1px με προαιρετική λειτουργία Pixel-Perfect</td>
           </tr>
           <tr>
             <td><kbd>E</kbd></td>
-            <td>Eraser</td>
-            <td>Clear pixels back to transparency on active layer</td>
+            <td>Γόμα</td>
+            <td>Καθαρισμός pixel σε διαφάνεια στο ενεργό επίπεδο</td>
           </tr>
           <tr>
             <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
-            <td>Eyedropper</td>
-            <td>Sample color from active canvas or reference sketch</td>
+            <td>Σταγονόμετρο</td>
+            <td>Δειγματοληψία χρώματος από τον ενεργό καμβά ή σχέδιο αναφοράς</td>
           </tr>
           <tr>
             <td><kbd>G</kbd></td>
-            <td>Paint Bucket</td>
-            <td>Flood fill contiguous or global color region with tolerance</td>
-          </tr>
-          <tr>
-            <td><kbd>U</kbd></td>
-            <td>Gradient</td>
-            <td>Linear and radial gradients with dithering support</td>
-          </tr>
-          <tr>
-            <td><kbd>V</kbd></td>
-            <td>Line</td>
-            <td>Straight lines with <kbd>Shift</kbd> angle constraint</td>
-          </tr>
-          <tr>
-            <td><kbd>C</kbd></td>
-            <td>Bézier Curve</td>
-            <td>Smooth 3-point quadratic spline curve</td>
-          </tr>
-          <tr>
-            <td><kbd>R</kbd></td>
-            <td>Rectangle</td>
-            <td>Outlined or solid rectangular shapes (<kbd>Shift</kbd> for square)</td>
-          </tr>
-          <tr>
-            <td><kbd>O</kbd></td>
-            <td>Ellipse</td>
-            <td>Outlined or solid ellipses (<kbd>Shift</kbd> for perfect circle)</td>
-          </tr>
-          <tr>
-            <td><kbd>D</kbd></td>
-            <td>Dither Brush</td>
-            <td>Pattern dither drawing with Bayer and checker matrices</td>
-          </tr>
-          <tr>
-            <td><kbd>H</kbd></td>
-            <td>Shading</td>
-            <td>Step lighter or darker through palette color ramps</td>
-          </tr>
-          <tr>
-            <td><kbd>M</kbd></td>
-            <td>Rectangular Select</td>
-            <td>Select rectangular region with marching ants boundary</td>
+            <td>Κουβάς Βαφής / Διαβάθμιση</td>
+            <td>Εναλλαγή μεταξύ Κουβά Βαφής και Διαβάθμισης Dither</td>
           </tr>
           <tr>
             <td><kbd>L</kbd></td>
-            <td>Lasso Select</td>
-            <td>Freehand polygonal selection with auto-closing loop</td>
+            <td>Γραμμή</td>
+            <td>Ευθείες γραμμές με περιορισμό γωνίας <kbd>Shift</kbd></td>
+          </tr>
+          <tr>
+            <td><kbd>C</kbd></td>
+            <td>Καμπύλη</td>
+            <td>Ομαλή τετραγωνική καμπύλη Bézier 3 σημείων</td>
+          </tr>
+          <tr>
+            <td><kbd>U</kbd></td>
+            <td>Ορθογώνιο</td>
+            <td>Ορθογώνια σχήματα με περίγραμμα ή γεμάτα (<kbd>Shift</kbd> για τετράγωνο)</td>
+          </tr>
+          <tr>
+            <td><kbd>O</kbd></td>
+            <td>Έλλειψη</td>
+            <td>Ελλείψεις με περίγραμμα ή γεμάτες (<kbd>Shift</kbd> για τέλειο κύκλο)</td>
+          </tr>
+          <tr>
+            <td><kbd>D</kbd></td>
+            <td>Πινέλο Dither</td>
+            <td>Σχεδίαση μοτίβων dithering με μήτρες Bayer και σκακιέρας</td>
+          </tr>
+          <tr>
+            <td><kbd>S</kbd></td>
+            <td>Εργαλείο Σκίασης</td>
+            <td>Αυξητικό άνοιγμα ή σκούρασμα κατά μήκος της παλέτας</td>
+          </tr>
+          <tr>
+            <td><kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd></td>
+            <td>Σπρέι / Μουτζούρα / Διασπορά</td>
+            <td>Ψεκασμός υφής, προ-πολλαπλασιασμένη μουτζούρα και διασπορά σφραγίδας</td>
+          </tr>
+          <tr>
+            <td><kbd>M</kbd></td>
+            <td>Ορθογώνια Επιλογή</td>
+            <td>Επιλογή ορθογώνιας περιοχής με κινούμενα όρια</td>
+          </tr>
+          <tr>
+            <td><kbd>Q</kbd></td>
+            <td>Επιλογή Λάσο</td>
+            <td>Ελεύθερη πολυγωνική επιλογή με αυτόματο κλείσιμο βρόχου</td>
           </tr>
           <tr>
             <td><kbd>W</kbd></td>
-            <td>Magic Wand</td>
-            <td>Select color-contiguous pixel regions within tolerance</td>
+            <td>Μαγικό Ραβδί</td>
+            <td>Επιλογή συνεχόμενων χρωματικών περιοχών εντός ανοχής</td>
           </tr>
           <tr>
-            <td><kbd>Y</kbd></td>
-            <td>Pivot &amp; Sockets</td>
-            <td>Place rotation pivot point and named attachment sockets</td>
+            <td><kbd>P</kbd></td>
+            <td>Σημεία Περιστροφής &amp; Δράσης</td>
+            <td>Τοποθέτηση κέντρου περιστροφής και επώνυμων σημείων σύνδεσης</td>
           </tr>
           <tr>
             <td><kbd>X</kbd></td>
-            <td>Swap Swatches</td>
-            <td>Swap Primary and Secondary active color swatches</td>
+            <td>Εναλλαγή Χρωμάτων</td>
+            <td>Εναλλαγή Κύριου και Δευτερεύοντος ενεργού χρώματος</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
-            <td>Clipboard</td>
-            <td>Copy, Cut, and Paste selected pixel clusters across frames</td>
+            <td>Πρόχειρο</td>
+            <td>Αντιγραφή, Αποκοπή και Επικόλληση επιλεγμένων pixel μεταξύ καρέ</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (вЊ)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
-            <td>Canvas Resize</td>
-            <td>Open 9-point directional anchor canvas resize dialog</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
+            <td>Μέγεθος Καμβά</td>
+            <td>Άνοιγμα παραθύρου αλλαγής μεγέθους καμβά 9 σημείων</td>
           </tr>
           <tr>
-            <td><kbd>Space</kbd></td>
-            <td>Play / Pause</td>
-            <td>Toggle real-time animation playback in timeline</td>
+            <td><kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd></td>
+            <td>Αναπαραγωγή / Παύση</td>
+            <td>Εναλλαγή αναπαραγωγής κίνησης σε πραγματικό χρόνο στο χρονολόγιο</td>
           </tr>
           <tr>
-            <td><kbd>A / D</kbd></td>
-            <td>Step Frames</td>
-            <td>Step to Previous or Next animation frame</td>
-          </tr>
-          <tr>
-            <td><kbd>Shift+R</kbd></td>
-            <td>Replace Color</td>
-            <td>Modal to swap colors with live preview and pipette</td>
+            <td><kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Αντικατάσταση Χρώματος</td>
+            <td>Παράθυρο εναλλαγής χρωμάτων με ζωντανή προεπισκόπηση και σταγονόμετρο</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd></td>
-            <td>Color Adjust</td>
-            <td>HSV hue shift, saturation, and contrast adjustment</td>
+            <td>Ρύθμιση Χρώματος</td>
+            <td>Ρύθμιση απόχρωσης HSV, κορεσμού και αντίθεσης</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd></td>
-            <td>Free Rotate</td>
-            <td>Arbitrary angle rotation using RotSprite algorithm</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Ελεύθερη Περιστροφή</td>
+            <td>Περιστροφή αυθαίρετης γωνίας με τον αλγόριθμο RotSprite</td>
           </tr>
           <tr>
-            <td><kbd>Space+Drag</kbd></td>
-            <td>Pan Canvas</td>
-            <td>Smooth infinite panning across canvas coordinates</td>
+            <td><kbd>Space</kbd> + <kbd>Σύρσιμο</kbd></td>
+            <td>Μετατόπιση Καμβά</td>
+            <td>Ομαλή άπειρη μετατόπιση στις συντεταγμένες του καμβά</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd></td>
-            <td>Zoom</td>
-            <td>Pixel-crisp zoom centered around mouse cursor</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Τροχός</kbd></td>
+            <td>Ζουμ</td>
+            <td>Καθαρό ζουμ pixel με κέντρο τον δρομέα του ποντικιού</td>
           </tr>
         </tbody>
       </table>
@@ -1029,37 +1123,37 @@
   <section id="downloads" class="download-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Λήψεις</h2>
-        <p class="section-desc">Standalone zero-dependency desktop binaries and web client.</p>
+        <h2 class="section-title">Λήψη &amp; Χρήση</h2>
+        <p class="section-desc">Αυτόνομα εκτελέσιμα αρχεία επιφάνειας εργασίας χωρίς εξαρτήσεις και εφαρμογή ιστού.</p>
       </div>
 
       <div class="download-grid">
         <div class="dl-card">
           <div class="dl-icon">🪟</div>
           <h3 class="dl-platform">Windows</h3>
-          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Standalone portable executable</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Αυτόνομο φορητό εκτελέσιμο αρχείο</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Λήψη .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🐧</div>
           <h3 class="dl-platform">Linux</h3>
-          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portable .tar.gz &amp; Debian .deb</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .deb / .tar.gz</a>
+          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Φορητό .tar.gz &amp; Debian .deb</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Λήψη .deb / .tar.gz</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🍏</div>
           <h3 class="dl-platform">macOS</h3>
-          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur or later</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Καθολικό Εκτελέσιμο (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur ή νεότερο</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Λήψη .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🌐</div>
-          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Experimental</span></h3>
-          <p class="dl-desc">Run directly in Chrome, Firefox, Safari, Edge<br/>Zero installation required.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Note: Web build is experimental and may contain browser-specific bugs.</span></p>
-          <a href="app/?lang=el" class="btn btn-secondary btn-sm">Open in Browser</a>
+          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Πειραματικό</span></h3>
+          <p class="dl-desc">Εκτέλεση απευθείας σε Chrome, Firefox, Safari, Edge<br/>Δεν απαιτείται εγκατάσταση.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Σημείωση: Η έκδοση ιστού είναι πειραματική και ενδέχεται να περιέχει σφάλματα περιηγητή.</span></p>
+          <a href="app/?lang=el" class="btn btn-secondary btn-sm">Άνοιγμα στον Περιηγητή</a>
         </div>
       </div>
     </div>
@@ -1068,22 +1162,21 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <p>OniAnvil is an open-source project released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
-      <p style="margin-top: 8px;">Icons provided by <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
-      <p style="margin-top: 8px;">Built with ❤️ in Rust using <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> and <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repository: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
+      <p>Το OniAnvil είναι ένα έργο ανοιχτού κώδικα που διατίθεται υπό την <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">Άδεια MIT</a>.</p>
+      <p style="margin-top: 8px;">Τα εικονίδια παρέχονται από το <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> υπό την άδεια <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
+      <p style="margin-top: 8px;">Κατασκευασμένο με ❤️ σε Rust με χρήση των <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> και <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Αποθετήριο: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
       <p style="margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.45;">
-        <strong>Disclaimer:</strong> OniAnvil is distributed free of charge on an "AS IS" basis without warranties of any kind. The authors and copyright holders bear no liability for any direct, indirect, or incidental damages or loss of data resulting from the use of this software.
+        <strong>Αποποίηση Ευθύνης:</strong> Το OniAnvil διανέμεται δωρεάν «ΩΣ ΕΧΕΙ» χωρίς εγγυήσεις οποιουδήποτε είδους. Οι δημιουργοί και οι κάτοχοι πνευματικών δικαιωμάτων δεν φέρουν καμία ευθύνη για οποιαδήποτε άμεση, έμμεση ή παρεπόμενη ζημία ή απώλεια δεδομένων που προκύπτει από τη χρήση αυτού του λογισμικού.
       </p>
     </div>
   </footer>
-
 
   <!-- Video Lightbox Modal -->
   <div id="videoModal" class="video-modal-backdrop" onclick="if (event.target === this) closeVideoModal()">
     <div class="video-modal">
       <div class="video-modal-header">
         <span id="videoModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeVideoModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Κλείσιμο" onclick="closeVideoModal()">&times;</button>
       </div>
       <video id="videoModalPlayer" class="video-modal-player" controls autoplay loop playsinline></video>
     </div>
@@ -1094,10 +1187,10 @@
     <div class="image-modal">
       <div class="video-modal-header">
         <span id="imageModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeImageModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Κλείσιμο" onclick="closeImageModal()">&times;</button>
       </div>
       <div class="image-modal-body">
-        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Click to toggle 1:1 / Fit">
+        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Κάντε κλικ για εναλλαγή 1:1 / Προσαρμογή">
       </div>
     </div>
   </div>

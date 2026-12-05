@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OniAnvil — Pixel art- og løgskinds-animationsstudie bygget til spilklare teksturatlasser</title>
-  <meta name="description" content="Højtydende platformsudvidende pixel art-arbejdsstation skrevet i Rust. Flersporet tidslinje, konfigurerbart løgskind (Onion Skinning), skitselag, paletvarianter og eksport til spilmotorer.">
+  <title>OniAnvil — Pixel Sprite &amp; Onion-Skin Animationsstudie</title>
+  <meta name="description" content="Hurtig, nativ pixel art-editor og flerlags tidslinje-animationsstudie i Rust med spilklare atlasser.">
   <link rel="icon" type="image/x-icon" href="assets/icon.ico">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -91,15 +91,16 @@
       <nav class="main-nav">
         <a href="#features">Funktioner</a>
         <a href="#tools">Værktøjer</a>
-        <a href="#showcase">Skærmbilleder</a>
+        <a href="#videos">Videoer</a>
+        <a href="#showcase">Galleri</a>
         <a href="#shortcuts">Genveje</a>
-        <a href="#downloads">Downloads</a>
+        <a href="#downloads">Download</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
       </nav>
 
       <div class="header-actions">
         <div class="lang-selector">
-          <select aria-label="Language" onchange="window.location.href=this.value">
+          <select aria-label="Sprog" onchange="window.location.href=this.value">
             <option value="index.html">🇬🇧 English</option>
             <option value="ru.html">🇷🇺 Русский</option>
             <option value="uk.html">🇺🇦 Українська</option>
@@ -139,7 +140,7 @@
             <option value="ko.html">🇰🇷 한국어</option>
           </select>
         </div>
-        <a href="app/?lang=da" class="btn btn-primary btn-sm">Online</a>
+        <a href="app/?lang=da" class="btn btn-primary btn-sm">Prøv online</a>
       </div>
     </div>
   </header>
@@ -149,25 +150,25 @@
     <div class="container">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span>v1.4.0 • Open Source MIT • Native Desktop &amp; WebAssembly</span>
+        <span>v1.4.0 Udgivet • Open Source MIT • Nativ Desktop &amp; WebAssembly</span>
       </div>
 
       <h1 class="hero-title">
-        Pixel art- og løgskinds-animationsstudie bygget til spilklare teksturatlasser
+        Pixel Sprite &amp; Onion-Skin Animationsstudie<br/>Bygget til spilklare atlasser
       </h1>
 
       <p class="hero-subtitle">
-        Højtydende platformsudvidende pixel art-arbejdsstation skrevet i Rust. Flersporet tidslinje, konfigurerbart løgskind (Onion Skinning), skitselag, paletvarianter og eksport til spilmotorer.
+        Hurtig, let pixel art- &amp; animationsarbejdsstation i Rust. Klassisk brugerflade, flersporede lag &amp; 16 blandingstilstande, onion skinning &amp; mellembilleder, rasterisering af referenceskitser, procedurelle VFX-generatorer, 35 temaer, 37 sprog samt native + browser-udgaver.
       </p>
 
       <div class="hero-cta">
-        <a href="#downloads" class="btn btn-primary">Downloads</a>
-        <a href="app/?lang=da" class="btn btn-secondary">🚀 Launch in Browser (WASM, Experimental)</a>
-        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Star on GitHub</a>
+        <a href="#downloads" class="btn btn-primary">Download gratis</a>
+        <a href="app/?lang=da" class="btn btn-secondary">🚀 Prøv online (WASM, Eksperimentel)</a>
+        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Stjerne på GitHub</a>
       </div>
 
       <div class="hero-preview">
-        <img src="screenshots/main.png" alt="OniAnvil Studio Workspace">
+        <img src="screenshots/main.png" alt="OniAnvil Studio Arbejdsområde">
       </div>
     </div>
   </section>
@@ -176,104 +177,80 @@
   <section id="features" class="features-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Funktioner</h2>
-        <p class="section-desc">Designed for Indie Game Developers &amp; Pixel Artists</p>
+        <h2 class="section-title">Designet til indie-spiludviklere &amp; pixelkunstnere</h2>
+        <p class="section-desc">Alt hvad du behøver fra første skitse til produktionsklare sprite sheets, animerede GIF'er og spilmotor-metadata.</p>
       </div>
 
       <div class="features-grid">
         <div class="card">
           <div class="card-icon">🎬</div>
-          <h3 class="card-title">Multi-Track Studio Timeline</h3>
+          <h3 class="card-title">Laggrupper, 16 blandingstilstande &amp; Tidslinje</h3>
           <p class="card-body">
-            Independent layer tracks (V1, V2, V3...), layer visibility/locking, merge down, variable frame duration multipliers, linked frames, and loop tags.
+            Sammenklappelige laggrupper, 16 blandingstilstande, klippemasker, celle-uigennemsigtighed pr. billede, forbundne celler, varighedsmultiplikatorer og Fremad / Baglæns / Ping-pong afspilning.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🧅</div>
-          <h3 class="card-title">Configurable Onion Skinning</h3>
+          <h3 class="card-title">Onion Skinning &amp; Mellembilleder</h3>
           <p class="card-body">
-            Real-time multi-frame ghosting with independent previous and next frame tinting (red/blue), opacity falloff curves, and loop wrap-around support.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗺️</div>
-          <h3 class="card-title">Dual Atlas-Centric Architecture</h3>
-          <p class="card-body">
-            The game sprite atlas texture is the single source of truth. Edit individual frames or switch seamlessly to the global atlas view while keeping tiles synchronized.
+            Konfigurerbar gennemskinnelighed af forrige/næste billeder med løkkeombrydning, plus eksperimentelle Mellembilleder med 4 interpoleringstilstande (Pixel Flow, Coherent Motion, Dither Morph, Cross Dissolve).
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📐</div>
-          <h3 class="card-title">Sketch &amp; Reference Layer</h3>
+          <h3 class="card-title">Referencelag &amp; Skitserasterisering</h3>
           <p class="card-body">
-            Load concept art or reference photos (PNG, JPEG, WebP) as an underlay with free pan, zoom, opacity, and smart color sampling with palette snapping.
+            Kalker over PNG/JPEG/WebP-referencer med panorering/zoom/rotation og <code>1:1 pixels</code>, eller konverter koncept-/AI-kunst til pixel-sprites med 7 samplingstilstande, 10 dithering-algoritmer og Chroma Key-fjernelse.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">Procedurelle VFX- &amp; Animationsgeneratorer</h3>
+          <p class="card-body">
+            Sømløs Ild / VFX-generator med Action Point-sporing, Hugbue, Slagglimt, Efterbillede, Auto-hvile, Farvecyklus, Jordskygge og live-forhåndsvisning Forskyd lærred med ombrydning.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✏️</div>
-          <h3 class="card-title">Precision Pixel Art Toolset</h3>
+          <h3 class="card-title">18 værktøjer, Symmetri &amp; Pixelfiltre</h3>
           <p class="card-body">
-            Pixel-perfect line mode, custom brush stamping from selection, 3-click quadratic Bézier curves, solid flood-fill lasso, magic wand, and marching ants.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3 class="card-title">Palette Swapping &amp; Skins</h3>
-          <p class="card-body">
-            Create character skin variants (Day/Night, Team colors, Elemental skins) with instant palette swapping. Import and export GPL, PAL, and HEX palette formats.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Live FX &amp; RotSprite</h3>
-          <p class="card-body">
-            Color replacement with canvas/palette eyedropper, HSV adjustments, automatic outline generator, 3x3 convolution filters, and RotSprite free rotation.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">✂️</div>
-          <h3 class="card-title">Sheet Slicer &amp; 9-Grid UI</h3>
-          <p class="card-body">
-            Auto-detect sprite boundaries from raw sheets, configure 9-slice scalable UI margins, and pack textures with power-of-two padding and border extrusion.
+            Inkrementelle Pixel-Perfect strøg, Spray/Udtværing/Spredning, brugerdefinerede stempler, 8-vejs &amp; diagonal symmetri, Kurver/Posteriser/Støjfjerning, RotSprite, Scale2x og eksperimentel Pen-menu.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Game Engine Ready Export</h3>
+          <h3 class="card-title">Atlas-først, .aseprite &amp; Motoreksport</h3>
           <p class="card-body">
-            Export scaled PNGs with extruded borders to eliminate texture bleeding, generate animated GIFs, and produce standard sprite sheet JSON metadata.
+            Binær <code>.aseprite</code> import &amp; eksport, smart atlas-deduplikering/spring tomme over, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Batch <code>.zip</code>, Sheet-opdeler og Interaktiv 9-Slice forhåndsvisning.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">📺</div>
-          <h3 class="card-title">35 Retro &amp; Modern Themes</h3>
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Paletvarianter &amp; Figurtemaer</h3>
           <p class="card-body">
-            Immerse yourself with authentic vintage hardware aesthetics including CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, Commodore 64, and PSX.
+            Opret dag-/nat- eller elementære temaer med øjeblikkelig atlastilknytning, farveovergangsgenerator, 25+ retropaletter og GPL/PAL/HEX/ACT/PNG paletimport &amp; eksport.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 class="card-title">Pivot &amp; Socket Action Points</h3>
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">Klassisk UI, 35 Temaer &amp; 37 Sprog</h3>
           <p class="card-body">
-            Set custom origin rotation pivots and place named game socket points (e.g. muzzle flash, item grip, particle source) per frame with automatic metadata export.
+            Velkendt uforstyrret arbejdsområde, <kbd>Tab</kbd> Fokustilstand, søgbar Kommandopalette, tilpasselige genveje, 35 WCAG AA-kontrollerede temaer og 37 native UI-oversættelser.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 class="card-title">Native Desktop &amp; WebAssembly</h3>
+          <h3 class="card-title">Hurtig Rust-kerne, Desktop &amp; Browser</h3>
           <p class="card-body">
-            Written in Rust for blistering performance on Windows, Linux, and macOS. A zero-install browser build is also available via WebAssembly (experimental status).
+            Lynhurtige native udgaver til Windows, Linux og macOS Universal (<code>wgpu</code>), nul-installations WebAssembly-browserapp, 45s baggrunds-autolagring med gendannelse og Visuel historik.
           </p>
         </div>
       </div>
@@ -284,9 +261,9 @@
   <section id="tools" class="tools-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Værktøjer</h2>
+        <h2 class="section-title">Komplet værktøjsoversigt</h2>
         <p class="section-desc">
-          Comprehensive 15-tool precision pixel art suite with 1-column / 2-column dock layouts and instant swatch swapping (<kbd>X</kbd>).
+          Venstre dock indeholder 18 ikonværktøjer skræddersyet til pixel art og sprite-animation. Skift mellem et smalt 1-kolonne layout og et udvidet 2-kolonne panel med <kbd>«</kbd> / <kbd>»</kbd>, eller tilpas enhver genvej under <strong>Konfigurer genveje</strong>. Byt forgrunds- og baggrundsfarve øjeblikkeligt med <kbd>X</kbd>.
         </p>
       </div>
 
@@ -294,10 +271,10 @@
         <table class="tools-table">
           <thead>
             <tr>
-              <th style="width: 220px;">Tool</th>
-              <th style="width: 100px;">Shortcut</th>
-              <th style="width: 200px;">Settings &amp; Options</th>
-              <th>Description &amp; Workflow</th>
+              <th style="width: 220px;">Værktøj</th>
+              <th style="width: 100px;">Genvej</th>
+              <th style="width: 200px;">Indstillinger &amp; Muligheder</th>
+              <th>Beskrivelse &amp; Arbejdsgang</th>
             </tr>
           </thead>
           <tbody>
@@ -306,17 +283,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-pencil"></i></span>
                   <div>
-                    <div>Pencil</div>
-                    <small style="color: var(--text-muted);">Pencil Tool</small>
+                    <div>Blyant</div>
+                    <small style="color: var(--text-muted);">Pencil</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>P</kbd></td>
+              <td><kbd>B</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
+                <span class="tag-badge">1–32 px</span>
                 <span class="tag-badge">Pixel-Perfect</span>
               </td>
-              <td>The fundamental pixel art instrument. Pixel-Perfect mode algorithmically eliminates staircase corners and double pixels on diagonal strokes.</td>
+              <td>Det grundlæggende pixel art-værktøj. Pixel-Perfect tilstand fjerner algoritmisk trappehjørner og dobbeltpixels på diagonale streger for skarpe konturer.</td>
             </tr>
 
             <tr>
@@ -324,17 +301,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eraser"></i></span>
                   <div>
-                    <div>Eraser</div>
-                    <small style="color: var(--text-muted);">Eraser Tool</small>
+                    <div>Viskelæder</div>
+                    <small style="color: var(--text-muted);">Eraser</small>
                   </div>
                 </div>
               </td>
               <td><kbd>E</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Alpha Clear</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Ryd alfa</span>
               </td>
-              <td>Removes pixel data back to transparency on the active layer without altering adjacent locked or unlocked layers.</td>
+              <td>Fjerner pixels tilbage til gennemsigtighed på det aktive lag uden at ændre andre lag; understøtter farveudskiftning med højreklik.</td>
             </tr>
 
             <tr>
@@ -342,17 +319,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eye-dropper"></i></span>
                   <div>
-                    <div>Eyedropper</div>
-                    <small style="color: var(--text-muted);">Pipette</small>
+                    <div>Pipette</div>
+                    <small style="color: var(--text-muted);">Eyedropper</small>
                   </div>
                 </div>
               </td>
               <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
               <td>
-                <span class="tag-badge">Canvas / Sketch</span>
-                <span class="tag-badge">Palette Snap</span>
+                <span class="tag-badge">Lærred / Skitse</span>
+                <span class="tag-badge">Palet-fastgørelse</span>
               </td>
-              <td>Samples pixel colors directly from the canvas or reference sketch. Left-click assigns Primary swatch; Right-click sets Secondary swatch.</td>
+              <td>Henter pixelfarver fra lærredet eller referenceskitsen. Venstreklik vælger forgrundsfarven; højreklik sætter baggrundsfarven.</td>
             </tr>
 
             <tr>
@@ -360,7 +337,7 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-fill-drip"></i></span>
                   <div>
-                    <div>Paint Bucket</div>
+                    <div>Malingbøtte</div>
                     <small style="color: var(--text-muted);">Flood Fill</small>
                   </div>
                 </div>
@@ -368,9 +345,9 @@
               <td><kbd>G</kbd></td>
               <td>
                 <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Sammenhængende / Global</span>
               </td>
-              <td>Flood-fills contiguous color regions or replaces all matching color pixels across the frame with adjustable color tolerance.</td>
+              <td>Udfylder sammenhængende farveområder eller erstatter alle matchende pixels i billedet med justerbar farvetolerance.</td>
             </tr>
 
             <tr>
@@ -378,17 +355,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-brush"></i></span>
                   <div>
-                    <div>Gradient</div>
-                    <small style="color: var(--text-muted);">Linear &amp; Radial</small>
+                    <div>Farveovergang</div>
+                    <small style="color: var(--text-muted);">Gradient</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>U</kbd></td>
+              <td><kbd>G</kbd> *(skift)*</td>
               <td>
-                <span class="tag-badge">Linear / Radial</span>
+                <span class="tag-badge">Lineær / Radial / Vinklet</span>
                 <span class="tag-badge">Dithering</span>
               </td>
-              <td>Interactive two-point gradient interpolation between Primary and Secondary swatches with optional retro Bayer pattern dithering.</td>
+              <td>Interaktiv farveovergang mellem forgrund og baggrund med forudindstillinger og valgfri Bayer-dithering.</td>
             </tr>
 
             <tr>
@@ -396,17 +373,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-slash"></i></span>
                   <div>
-                    <div>Line</div>
-                    <small style="color: var(--text-muted);">Bresenham Line</small>
+                    <div>Linje</div>
+                    <small style="color: var(--text-muted);">Line</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>V</kbd></td>
+              <td><kbd>L</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Shift-Snap</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">Shift-lås</span>
               </td>
-              <td>Draws straight pixel lines using Bresenham algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 0°, 45°, and 90°.</td>
+              <td>Tegner lige pixellinjer med Bresenham-algoritmen og live trækforhåndsvisning. Hold <kbd>Shift</kbd> for vinkler på 45° og 90°.</td>
             </tr>
 
             <tr>
@@ -414,17 +391,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-bezier-curve"></i></span>
                   <div>
-                    <div>Bézier Curve</div>
-                    <small style="color: var(--text-muted);">Quadratic Spline</small>
+                    <div>Kurve</div>
+                    <small style="color: var(--text-muted);">Bézier Curve</small>
                   </div>
                 </div>
               </td>
               <td><kbd>C</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">3-Point Spline</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">3-punkts spline</span>
               </td>
-              <td>Three-point quadratic Bézier curve: click to establish start point, drag to end point, and drag middle control node for silky organic curves.</td>
+              <td>Tre-punkts kvadratisk Bézier-kurve: klik for startpunkt, klik for slutpunkt og træk det midterste kontrolpunkt.</td>
             </tr>
 
             <tr>
@@ -432,17 +409,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-square"></i></span>
                   <div>
-                    <div>Rectangle</div>
-                    <small style="color: var(--text-muted);">Geometric Box</small>
+                    <div>Rektangel</div>
+                    <small style="color: var(--text-muted);">Rectangle</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>R</kbd></td>
+              <td><kbd>U</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Square</span>
+                <span class="tag-badge">Omrids / Fyld</span>
+                <span class="tag-badge">Shift-kvadrat</span>
               </td>
-              <td>Rasterizes boxes and rectangles. Toggle stroke outline, solid color fill, or filled with border. Holding <kbd>Shift</kbd> constrains to a square.</td>
+              <td>Rasteriserer rektangler med omrids eller fyld. Hold <kbd>Shift</kbd> nede for et 1:1 kvadrat.</td>
             </tr>
 
             <tr>
@@ -451,16 +428,16 @@
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle"></i></span>
                   <div>
                     <div>Ellipse</div>
-                    <small style="color: var(--text-muted);">Midpoint Circle</small>
+                    <small style="color: var(--text-muted);">Ellipse</small>
                   </div>
                 </div>
               </td>
               <td><kbd>O</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Circle</span>
+                <span class="tag-badge">Omrids / Fyld</span>
+                <span class="tag-badge">Shift-cirkel</span>
               </td>
-              <td>Midpoint ellipse and circle rasterizer. Toggle outline or solid fill modes. Holding <kbd>Shift</kbd> forces an equidistant circle.</td>
+              <td>Midpoint-ellipse og cirkelrasterizer. Hold <kbd>Shift</kbd> nede for en perfekt cirkel.</td>
             </tr>
 
             <tr>
@@ -468,17 +445,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-chess-board"></i></span>
                   <div>
-                    <div>Dither Brush</div>
-                    <small style="color: var(--text-muted);">Pattern Shader</small>
+                    <div>Dithering-pensel</div>
+                    <small style="color: var(--text-muted);">Dither Brush</small>
                   </div>
                 </div>
               </td>
               <td><kbd>D</kbd></td>
               <td>
-                <span class="tag-badge">Bayer 2×2 / 4×4 / 8×8</span>
-                <span class="tag-badge">Checker / Diagonal</span>
+                <span class="tag-badge">Bayer / Skaktern</span>
+                <span class="tag-badge">Linjer</span>
               </td>
-              <td>Authentic retro hardware shading alternating primary and secondary pixels according to classic Bayer and custom matrices.</td>
+              <td>Autentisk retro-skygge der skifter mellem forgrunds- og baggrundspixels i klassiske skaktern- og dithermatricer.</td>
             </tr>
 
             <tr>
@@ -486,17 +463,71 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle-half-stroke"></i></span>
                   <div>
-                    <div>Shading</div>
-                    <small style="color: var(--text-muted);">Ramp Stepper</small>
+                    <div>Skyggeværktøj</div>
+                    <small style="color: var(--text-muted);">Shading</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>H</kbd></td>
+              <td><kbd>S</kbd></td>
               <td>
-                <span class="tag-badge">Lighten / Darken</span>
-                <span class="tag-badge">Palette Ramps</span>
+                <span class="tag-badge">Lysere / Mørkere</span>
+                <span class="tag-badge">Paletovergange</span>
               </td>
-              <td>Steps pixel colors up or down within color ramps defined in the current palette. Ideal for non-destructive highlights and shadows.</td>
+              <td>Trækker pixelfarver op eller ned langs farveovergange i den aktive palet for hurtige højlys og skygger.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-spray-can"></i></span>
+                  <div>
+                    <div>Spray</div>
+                    <small style="color: var(--text-muted);">Spray</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>Y</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Fliseombrydning</span>
+              </td>
+              <td>Tilfældig pixelspray med justerbar radius/tæthed og sømløs understøttelse af fliseombrydning.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-hand-pointer"></i></span>
+                  <div>
+                    <div>Udtværing</div>
+                    <small style="color: var(--text-muted);">Smudge</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>K</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Præmultipliceret</span>
+              </td>
+              <td>Præmultipliceret alfa-sikker pixeludtværing der blander farver jævnt uden mørke kantglorier.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-wand-sparkles"></i></span>
+                  <div>
+                    <div>Spredning</div>
+                    <small style="color: var(--text-muted);">Scatter</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>J</kbd></td>
+              <td>
+                <span class="tag-badge">Brugerdefinerede stempler</span>
+                <span class="tag-badge">Rotation</span>
+              </td>
+              <td>Spreder penselstrøg eller gemte markeringsstempler langs strøget med variation og rotation.</td>
             </tr>
 
             <tr>
@@ -504,17 +535,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-vector-square"></i></span>
                   <div>
-                    <div>Rect Select</div>
-                    <small style="color: var(--text-muted);">Marquee Selection</small>
+                    <div>Rektangulær markering</div>
+                    <small style="color: var(--text-muted);">Rect Select</small>
                   </div>
                 </div>
               </td>
               <td><kbd>M</kbd></td>
               <td>
-                <span class="tag-badge">Marching Ants</span>
-                <span class="tag-badge">Clipboard</span>
+                <span class="tag-badge">Animerede myrer</span>
+                <span class="tag-badge">Træk og flyt</span>
               </td>
-              <td>Defines rectangular pixel bounding boxes with animated marching ants boundary. Supports clipboard copy, cut, paste, and move.</td>
+              <td>Rektangulær markering med animeret ramme, Tilføj/Fjern/Snit-modifikatorer, udklipsholder (<kbd>Ctrl/Cmd+C</kbd>) og flytning.</td>
             </tr>
 
             <tr>
@@ -522,17 +553,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-draw-polygon"></i></span>
                   <div>
-                    <div>Lasso Select</div>
-                    <small style="color: var(--text-muted);">Polygonal Lasso</small>
+                    <div>Lassomarkering</div>
+                    <small style="color: var(--text-muted);">Lasso Select</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>L</kbd></td>
+              <td><kbd>Q</kbd></td>
               <td>
-                <span class="tag-badge">Freehand Polygon</span>
-                <span class="tag-badge">Auto-Close</span>
+                <span class="tag-badge">Frihåndspolygon</span>
+                <span class="tag-badge">Auto-luk</span>
               </td>
-              <td>Freeform polygonal selection tool. Draw organic boundaries around complex shapes, characters, and props for isolated manipulation.</td>
+              <td>Frihånds polygon-markeringsværktøj til komplekse former, figurer og objekter med non-zero winding fyld.</td>
             </tr>
 
             <tr>
@@ -540,17 +571,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                   <div>
-                    <div>Magic Wand</div>
-                    <small style="color: var(--text-muted);">Color Selector</small>
+                    <div>Tryllestav</div>
+                    <small style="color: var(--text-muted);">Magic Wand</small>
                   </div>
                 </div>
               </td>
               <td><kbd>W</kbd></td>
               <td>
                 <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Sammenhængende / Global</span>
               </td>
-              <td>Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color within an adjustable RGB tolerance.</td>
+              <td>Markerer sammenhængende eller globale pixelklynger med matchende farve inden for justerbar RGB-tolerance.</td>
             </tr>
 
             <tr>
@@ -558,319 +589,387 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-crosshairs"></i></span>
                   <div>
-                    <div>Pivot &amp; Sockets</div>
-                    <small style="color: var(--text-muted);">Action Points</small>
+                    <div>Dreje- &amp; handlingspunkt</div>
+                    <small style="color: var(--text-muted);">Pivot &amp; Action Points</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>Y</kbd></td>
+              <td><kbd>P</kbd></td>
               <td>
-                <span class="tag-badge">Rotation Pivot</span>
-                <span class="tag-badge">Named Sockets</span>
+                <span class="tag-badge">Rotationsorigo</span>
+                <span class="tag-badge">Navngivne punkter</span>
               </td>
-              <td>Defines frame rotation pivot center and assigns custom named socket points (e.g. <code>muzzle</code>, <code>grip</code>, <code>sparks</code>, <code>mount</code>).</td>
+              <td>Placerer billedets rotationsorigo og navngivne handlingspunkter (f.eks. <code>weapon</code>, <code>head</code>, <code>emitter</code>) synkroniseret med atlasmetadata.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
+
   <!-- Video Demos Section -->
   <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
+        <h2 class="section-title">Videodemonstrationer</h2>
+        <p class="section-desc">Korte gennemgange, der viser OniAnvil-værktøjer, onion skinning, skitserasterisering og procedurelle generatorer i aktion.</p>
       </div>
+
       <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'Arbejdsgang &amp; Onion Skinning')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_workflow.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Arbejdsgang &amp; Onion Skinning</strong> — Tegning med Pixel-Perfect, Onion Skinning, Live Forhåndsvisning og Fokustilstand.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Baka skiss till sprite')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Baka skiss till sprite</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Konverter skitse til sprite')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Konverter skitse til sprite</strong> — Rasterisering af referenceskitse med sampling, dithering og Chroma Key-fjernelse.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Indsæt mellembillede(r) (Eksperimentel)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Inds&#230;t mellembillede(r) (Eksperimentel)</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Mellembilleder')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Mellembilleder</strong> — Generering af mellemliggende animationsbilleder mellem nøgleposeringer.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Ild / VFX-generator')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Ild / VFX-generator</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Ild / VFX-generator</strong> — Sømløst gentagende ild &amp; røg med Action Point-sporing.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Hugbue-generator')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Hugbue-generator</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Hugbue-generator</strong> — Generering af våbenbue-animationer direkte ind i atlasset.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Procedurelle animationsgeneratorer')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Procedurelle animationsgeneratorer</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Procedurelle animationer')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Procedurelle animationer</strong> — Slagglimt, Efterbillede, Auto-hvile, Farvecyklus &amp; Jordskygge.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 Gitter')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 Gitter</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 Fliser &amp; Symmetri')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>3×3 Fliser &amp; Symmetri</strong> — Sømløs tegning på tværs af flisegrænser.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Kurve')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Kurve</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Kwadratisk Bézier-kurve')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_curve.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Kvadratisk Bézier-kurve</strong> — 3-kliks pixel-perfect kurvetegning med live krumningskontrol.</div>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- Showcase Section -->
-  <!-- Video Demos Section -->
-  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
-      </div>
-      <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Baka skiss till sprite')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Baka skiss till sprite</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Indsæt mellembillede(r) (Eksperimentel)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Inds&#230;t mellembillede(r) (Eksperimentel)</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Ild / VFX-generator')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Ild / VFX-generator</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Hugbue-generator')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Hugbue-generator</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Procedurelle animationsgeneratorer')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Procedurelle animationsgeneratorer</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 Gitter')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 Gitter</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Kurve')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Kurve</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="showcase" class="showcase-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Skærmbilleder</h2>
-        <p class="section-desc">A deep dive into the user interface and key creative modules.</p>
+        <h2 class="section-title">Visuelt Galleri</h2>
+        <p class="section-desc">Et dybdegående kig på brugerfladen og de vigtigste kreative moduler.</p>
       </div>
 
-      <!-- Tab 0: Workspace -->
+      <!-- 1. Workspace -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">1. Workspace</h3>
+        <h3 class="showcase-block-title">1. Arbejdsområde</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/main.png" alt="OniAnvil Main Workspace">
-          <div class="caption">OniAnvil main workspace featuring multi-track studio timeline, viewport canvas with pixel grid, and dock panels.</div>
+          <img src="screenshots/main.png" alt="OniAnvil Hovedarbejdsområde Mørkt">
+          <div class="caption">OniAnvil hovedarbejdsområde (Mørkt tema) med flersporet tidslinje, lærred med pixelgitter og sidepaneler.</div>
+        </div>
+        <div class="screenshot-showcase" style="margin-top: 24px;">
+          <img src="screenshots/main_light.png" alt="OniAnvil Hovedarbejdsområde Lyst">
+          <div class="caption">OniAnvil hovedarbejdsområde (Lyst tema).</div>
         </div>
       </div>
 
-      <!-- Tab 1: Tools & Toolbar -->
+      <!-- 2. Tools & Toolbar -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">2. Tools & Toolbar</h3>
+        <h3 class="showcase-block-title">2. Værktøjer &amp; Værktøjslinje</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/tools.png" alt="Expanded 2-column tools panel">
-            <div class="caption">Expanded 2-column tools dock with icons, tool labels, and hotkeys.</div>
+            <img src="screenshots/tools.png" alt="Udvidet 2-kolonne værktøjspanel">
+            <div class="caption">Ikon-først 2-kolonne værktøjsdock (18 værktøjer med værktøjstip og genveje).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/toolbar.png" alt="Horizontal context toolbar">
-            <div class="caption">Top toolbar with tool options, brush size, pixel-perfect toggle, and view modes.</div>
+            <img src="screenshots/toolbar.png" alt="Vandret kontekstværktøjslinje">
+            <div class="caption">Overskuelig kontekstværktøjslinje øverst til penselstørrelse, Pixel-Perfect, lås alfa, symmetri og visningstilstande.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 2: Timeline & Layers -->
+      <!-- 3. Timeline & Layers -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">3. Timeline & Layers</h3>
+        <h3 class="showcase-block-title">3. Tidslinje &amp; Lag</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/timeline.png" alt="Studio Multi-Track Timeline">
-          <div class="caption">Studio multi-track timeline with independent layer tracks (V1, V2...), frame duration multipliers, visibility/lock toggles, and playback transport.</div>
+          <img src="screenshots/timeline.png" alt="Flersporet Tidslinje">
+          <div class="caption">Flersporet tidslinje med laggrupper, 16 blandingstilstande, klippemasker, celle-uigennemsigtighed, varighedsmultiplikatorer og forbundne billeder.</div>
         </div>
       </div>
 
-      <!-- Tab 3: Live Preview -->
+      <!-- 4. Live Preview -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">4. Live Preview</h3>
+        <h3 class="showcase-block-title">4. Live Forhåndsvisning &amp; Fuldskærm</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/live_preview.png" alt="Floating Live Animation Preview">
-            <div class="caption">Floating live playback preview window with real-time FPS counter and zoom controls.</div>
+            <img src="screenshots/live_preview.png" alt="Live Forhåndsvisningspanel">
+            <div class="caption">Live afspilningspanel med mærkefiltrering, FPS-hastighed og zoomkontroller.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/live_preview_scroll_test.png" alt="Large Sprite Test in Preview">
-            <div class="caption">Preview window supporting smooth scrolling and zooming for large multi-frame animation sequences.</div>
+            <img src="screenshots/live_preview_scroll_test.png" alt="Stor Sprite-test i Forhåndsvisning">
+            <div class="caption">Forhåndsvisningsvindue med jævn rulning og zoom til store animationssekvenser.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fullscreen_preview.png" alt="Fuldskærms Sprite-forhåndsvisning">
+            <div class="caption">Fuldskærms sprite-forhåndsvisning til uforstyrret silhuet- og timingkontrol.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 4: Palette & Swaps -->
+      <!-- 5. Palette & Swaps -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">5. Palette & Swaps</h3>
+        <h3 class="showcase-block-title">5. Palet &amp; Temaer</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/palette_and_swaps.png" alt="Palette Editor and Color Swaps">
-            <div class="caption">Palette editor dock with HSV/RGB sliders, color swaps, and GPL/HEX import/export.</div>
+            <img src="screenshots/palette_and_swaps.png" alt="Paleteditor og Temaer">
+            <div class="caption">Paleteditor med HSV/RGB-skydere, farvevarianter og GPL/HEX import/eksport.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/remap_to_palette.png" alt="Palette Remapping Dialog">
-            <div class="caption">Global palette remapping dialog for snapping arbitrary sprite colors to index-constrained palettes.</div>
+            <img src="screenshots/remap_to_palette.png" alt="Tilknyt til palet">
+            <div class="caption">Global palettilknytningsdialog til at fastgøre spritefarver til en begrænset palet.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 5: Pivot & Action Points -->
+      <!-- 6. Pivot & Action Points -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">6. Pivot & Action Points</h3>
+        <h3 class="showcase-block-title">6. Dreje- &amp; Handlingspunkter</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/pivot_and_action_points.png" alt="Pivot and Socket Action Points">
-          <div class="caption">Interactive rotation pivot point and named socket attachment points (muzzle, hand, mount) with coordinates export.</div>
+          <img src="screenshots/pivot_and_action_points.png" alt="Drejepunkt og Handlingspunkter">
+          <div class="caption">Interaktivt rotationsdrejepunkt og navngivne handlingspunkter (munding, hånd, emitter) med koordinateksport.</div>
         </div>
       </div>
 
-      <!-- Tab 6: Sketch & Onion Skin -->
+      <!-- 7. Sketch & Onion Skin -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">7. Sketch & Onion Skin</h3>
+        <h3 class="showcase-block-title">7. Skitse &amp; Onion Skin</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/sketch_and_onion_skin.png" alt="Sketch Underlay and Onion Skinning">
-          <div class="caption">Reference sketch tracing underlay with opacity slider, along with multi-frame onion skin ghosting.</div>
+          <img src="screenshots/sketch_and_onion_skin.png" alt="Referenceskitse og Onion Skin">
+          <div class="caption">Referenceskitse-underlag med uigennemsigtighedsskyder samt flerbilleds onion skinning.</div>
         </div>
-      </div>
-
-      <!-- Tab 7: Slicer & 9-Slice UI -->
-      <div class="showcase-block">
-        <h3 class="showcase-block-title">8. Slicer & 9-Slice UI</h3>
-        <div class="screenshot-gallery">
+        <div class="screenshot-gallery" style="margin-top: 24px;">
           <div class="gallery-item">
-            <img src="screenshots/slicer.png" alt="Sheet Slicer Tool">
-            <div class="caption">Automatic sprite boundary detection and interactive sheet slicer.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Konverter skitse til sprite Dialog">
+            <div class="caption">'Konverter skitse til sprite'-dialog med 7 samplingstilstande og paletfastgørelse.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/3x3.png" alt="9-Slice Scalable UI Margin Editor">
-            <div class="caption">9-slice scalable UI margin editor for buttons, dialog boxes, and HUD components.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 8: Live FX & Filters -->
-      <div class="showcase-block">
-        <h3 class="showcase-block-title">9. Live FX & Filters</h3>
-        <div class="screenshot-gallery">
-          <div class="gallery-item">
-            <img src="screenshots/outline_generator.png" alt="Pixel Outline Generator Modal">
-            <div class="caption">Automatic pixel outline generator modal with customizable thickness and diagonal connection modes.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Konverter skitse Live Forhåndsvisning">
+            <div class="caption">Realtids konverteringsforhåndsvisning med 10 avancerede dithering-algoritmer.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/replace_color.png" alt="Interactive Color Replacement Modal">
-            <div class="caption">Interactive color replacement modal with canvas dropper and live preview.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Samplingstilstande">
+            <div class="caption">7 samplingstilstande: Dominant, Median, Kontrastprioritet, Maks. Kroma, Gaussisk og flere.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/hue_saturation_contrast.png" alt="HSV and Contrast Adjustment Dialog">
-            <div class="caption">Hue shift, saturation, and contrast adjustment dialog.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 Dithering-algoritmer">
+            <div class="caption">10 dithering-tilstande: Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, Burkes, Sierra Lite, Stucki, Blue Noise og Scanlines.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/matrix_filter.png" alt="3x3 Convolution Matrix Filter Modal">
-            <div class="caption">3x3 convolution matrix filter modal featuring sharpen, blur, emboss, and edge detection presets.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Baggrundsfjernelse & Farvejustering">
+            <div class="caption">Chroma Key-baggrundsfjernelse (fyld eller global, på pixeleret eller original skitse) og farvejustering.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 9: 35 Retro Themes -->
+      <!-- 8. Slicer & 9-Slice UI -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">10. 35 Retro Themes</h3>
+        <h3 class="showcase-block-title">8. Sheet-opdeler &amp; 9-Slice UI</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/themes.png" alt="Theme Selection Menu">
-            <div class="caption">Theme selection menu featuring 35 retro gaming and modern studio themes.</div>
+            <img src="screenshots/slicer.png" alt="Sheet-opdeler">
+            <div class="caption">Automatisk sprite-grænseregistrering og interaktiv sheet-opdeler.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/crt_orange_theme.png" alt="Retro CRT Amber Phosphor Theme">
-            <div class="caption">Retro CRT Amber/Orange phosphor terminal theme.</div>
+            <img src="screenshots/3x3.png" alt="9-Slice Skalerbar UI-editor">
+            <div class="caption">9-Slice skalerbar UI-margeneditor til knapper, dialogbokse og HUD-elementer.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Aesthetic Theme">
-            <div class="caption">Classic 90s PlayStation (PSX) console aesthetic theme.</div>
+            <img src="screenshots/nine_slice_preview.png" alt="Interaktiv 9-Slice Forhåndsvisning">
+            <div class="caption">Interaktiv 9-Slice forhåndsvisning med live skaleringshåndtag og 1-kliks JSON-kopiering.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 10: Viewports & Backgrounds -->
+      <!-- 9. Live FX & Filters -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">11. Viewports & Backgrounds</h3>
+        <h3 class="showcase-block-title">9. Live FX, Filtre &amp; Generatorer</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Dark Checkerboard with Grid">
-            <div class="caption">High-contrast pixel grid over dark checkerboard pattern.</div>
+            <img src="screenshots/pixel_filters.png" alt="Pixelfiltre">
+            <div class="caption">Pixelfiltre: Kurver (RGB/R/G/B), Posteriser, Afmætning og Støjfjerning med live forhåndsvisning.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/no_grid_light_checkerboard.png" alt="Light Checkerboard without Grid">
-            <div class="caption">Clean borderless canvas over light checkerboard pattern.</div>
+            <img src="screenshots/fire_generator.png" alt="Ild / VFX-generator">
+            <div class="caption">Sømløs Ild / VFX-generator med forudindstillinger, dithering, vind og Action Point-sporing.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/custom_solid_background.png" alt="Custom Solid Background Color">
-            <div class="caption">Custom solid color background for testing in-game sprite contrast.</div>
+            <img src="screenshots/proc_anim.png" alt="Procedurelle animationsgeneratorer">
+            <div class="caption">Procedurelle animationsgeneratorer: Slagglimt, Efterbillede, Auto-hvile, Farvecyklus og Jordskygge.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/slash_arc.png" alt="Hugbue-generator">
+            <div class="caption">Hugbue-generator til skarpe våbenspor bagt direkte ind i atlasset.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/offset_wrap.png" alt="Forskyd lærred med ombrydning">
+            <div class="caption">Forskyd lærred med ombrydning og live forhåndsvisning til sømløse fliser.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/outline_generator.png" alt="Omridsgenerator">
+            <div class="caption">Automatisk pixelomridsgenerator med justerbar tykkelse og hjørnetilstande.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/replace_color.png" alt="Erstat farve">
+            <div class="caption">Interaktiv farveerstatning med lærredspipette og live forhåndsvisning.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/hue_saturation_contrast.png" alt="Tone Mætning Kontrast">
+            <div class="caption">Dialog til justering af farvetone, mætning og kontrast.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/matrix_filter.png" alt="3x3 Konvolutionsmatrixfilter">
+            <div class="caption">3x3 konvolutionsmatrixfilter med forudindstillinger til skarphed, sløring, relief og kantdetektion.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 11: Menus & Dialogs -->
+      <!-- 10. 35 Retro Themes -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">12. Menus & Dialogs</h3>
+        <h3 class="showcase-block-title">10. 35 Retro- &amp; Moderne Temaer</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/file_menu.png" alt="File Menu">
-            <div class="caption">File menu: project management, format imports, and game engine exports.</div>
+            <img src="screenshots/themes.png" alt="Temamenu">
+            <div class="caption">Temavalgmenu med 35 retrokonsol- og moderne studietemaer.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/edit_menu.png" alt="Edit Menu">
-            <div class="caption">Edit menu: clipboard operations, undo/redo history, and color transforms.</div>
+            <img src="screenshots/crt_orange_theme.png" alt="CRT Amber Tema">
+            <div class="caption">Retro CRT Amber/Orange fosfor terminaltema.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/select_menu.png" alt="Selection Menu">
-            <div class="caption">Selection menu: invert, clear, shrink, and expand selections.</div>
+            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Tema">
+            <div class="caption">Klassisk 90'er PlayStation (PSX) konsoltema.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. Viewports & Backgrounds -->
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">11. Visninger &amp; Baggrunde</h3>
+        <div class="screenshot-gallery">
+          <div class="gallery-item">
+            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Mørkt skaktern med gitter">
+            <div class="caption">Kontrastrigt pixelgitter over mørkt skakternmønster.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/view_menu.png" alt="View Menu">
-            <div class="caption">View menu: rulers, guides, checkerboards, and zoom presets.</div>
-          </div>
-          <div class="gallery-item"><img src="screenshots/filters_menu.png" alt="Filtre"><div class="caption">Filtre</div></div>
-          <div class="gallery-item"><img src="screenshots/pen_menu.png" alt="Pen"><div class="caption">Pen</div></div>
-          <div class="gallery-item"><img src="screenshots/generate_menu.png" alt="Generer"><div class="caption">Generer</div></div>
-          <div class="gallery-item"><img src="screenshots/command_palette.png" alt="Kommandopalet"><div class="caption">Kommandopalet</div></div>
-          <div class="gallery-item"><img src="screenshots/configure_hotkeys.png" alt="Konfigur&#233;r genveje"><div class="caption">Konfigur&#233;r genveje</div></div>
-          <div class="gallery-item">
-            <img src="screenshots/new_project.png" alt="New Project Modal">
-            <div class="caption">New project modal with standard retro and modern canvas size presets.</div>
+            <img src="screenshots/no_grid_light_checkerboard.png" alt="Lyst skaktern uden gitter">
+            <div class="caption">Rent rammeløst lærred over lyst skakternmønster.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/new_project_palettes.png" alt="Built-in Palettes in New Project">
-            <div class="caption">Built-in retro palettes in project creation (PICO-8, Game Boy, NES, Commodore 64).</div>
+            <img src="screenshots/custom_solid_background.png" alt="Brugerdefineret ensfarvet baggrund">
+            <div class="caption">Brugerdefineret ensfarvet baggrund til test af sprite-kontrast i spillet.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. Menus & Dialogs -->
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">12. Menuer &amp; Dialoger</h3>
+        <div class="screenshot-gallery">
+          <div class="gallery-item">
+            <img src="screenshots/file_menu.png" alt="Filer-menu">
+            <div class="caption">Filer-menu: projektstyring, formatimport og eksport til spilmotorer.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/canvas_size.png" alt="9-Grid Canvas Resize Modal">
-            <div class="caption">9-Grid canvas resize dialog with directional anchor pinning (Ctrl+Alt+C).</div>
+            <img src="screenshots/edit_menu.png" alt="Redigér-menu">
+            <div class="caption">Redigér-menu: udklipsholder, historik, Lærredstørrelse, Omgitter og Automatisk beskæring.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Animation Inbetweening Modal">
-            <div class="caption">Experimental frame inbetweening modal with 4 motion algorithms and live preview.</div>
+            <img src="screenshots/select_menu.png" alt="Markering-menu">
+            <div class="caption">Markering-menu: inverter, ryd, formindsk og udvid markeringer.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/help.png" alt="Help and Hotkeys Reference Window">
-            <div class="caption">Interactive Help dialog with full keyboard shortcuts and documentation.</div>
+            <img src="screenshots/filters_menu.png" alt="Filtre-menu">
+            <div class="caption">Filtre-menu: Pixelfiltre, Konvolutionsmatrix, Omrids, Erstat farve og Oprydning af løse pixels.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/pen_menu.png" alt="Pen-menu (Eksperimentel)">
+            <div class="caption">Pen-menu (Eksperimentel): trykdynamik til tegneplade, penselstabilisator og forudindstillinger.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/generate_menu.png" alt="Generér-menu">
+            <div class="caption">Generér-menu: Ild/VFX, Procedurelle animationer, Hugbue, Mellembilleder og Forskyd med ombrydning.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/view_menu.png" alt="Vis-menu">
+            <div class="caption">Vis-menu: linealer, hjælpelinjer, flisevisning, Fokustilstand, Fuldskærm og temaer.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/command_palette.png" alt="Kommandopalette">
+            <div class="caption">Søgbar Kommandopalette til hurtig adgang til enhver handling eller genvej.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/configure_hotkeys.png" alt="Konfigurer genveje">
+            <div class="caption">Dialogen Konfigurer genveje med automatisk konfliktløsning.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project.png" alt="Guide til nyt projekt">
+            <div class="caption">Guide til nyt projekt med standard retro- og moderne lærredsstørrelser.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project_palettes.png" alt="Indbyggede paletter i nyt projekt">
+            <div class="caption">Indbyggede retropaletter ved projektoprettelse (PICO-8, Game Boy, NES, Commodore 64).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/canvas_size.png" alt="9-Punkts Lærredstørrelse Dialog">
+            <div class="caption">9-punkts lærredstørrelsesdialog med retningsanker (Ctrl+Alt+C).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Mellembilleder Generator Dialog">
+            <div class="caption">Eksperimentel mellembillede-dialog med 4 bevægelsesalgoritmer og live forhåndsvisning.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/help.png" alt="Tastaturgenveje Hjælpevindue">
+            <div class="caption">Interaktivt hjælpevindue med grupperede tastaturgenveje.</div>
           </div>
         </div>
       </div>
@@ -882,143 +981,143 @@
   <section id="shortcuts" class="shortcuts-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Genveje</h2>
-        <p class="section-desc">Optimized for rapid one-handed muscle memory (use <kbd>Command (⌘)</kbd> on macOS in place of <kbd>Ctrl</kbd>).</p>
+        <h2 class="section-title">Tastaturgenveje</h2>
+        <p class="section-desc">Optimeret til hurtigt énhåndsarbejde (brug <kbd>Command (⌘)</kbd> på macOS i stedet for <kbd>Ctrl</kbd>).</p>
       </div>
 
       <table class="shortcuts-table">
         <thead>
           <tr>
-            <th>Shortcut</th>
-            <th>Tool / Action</th>
-            <th>Description</th>
+            <th>Genvej</th>
+            <th>Værktøj / Handling</th>
+            <th>Beskrivelse</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><kbd>P</kbd></td>
-            <td>Pencil</td>
-            <td>1px precision drawing with optional Pixel-Perfect mode</td>
+            <td><kbd>B</kbd></td>
+            <td>Blyant</td>
+            <td>1px præcisionstegning med valgfri Pixel-Perfect tilstand</td>
           </tr>
           <tr>
             <td><kbd>E</kbd></td>
-            <td>Eraser</td>
-            <td>Clear pixels back to transparency on active layer</td>
+            <td>Viskelæder</td>
+            <td>Slet pixels tilbage til gennemsigtighed på aktivt lag</td>
           </tr>
           <tr>
             <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
-            <td>Eyedropper</td>
-            <td>Sample color from active canvas or reference sketch</td>
+            <td>Pipette</td>
+            <td>Hent farve fra aktivt lærred eller referenceskitse</td>
           </tr>
           <tr>
             <td><kbd>G</kbd></td>
-            <td>Paint Bucket</td>
-            <td>Flood fill contiguous or global color region with tolerance</td>
+            <td>Malingbøtte / Farveovergang</td>
+            <td>Udfyld sammenhængende område eller skift til farveovergang</td>
           </tr>
           <tr>
-            <td><kbd>U</kbd></td>
-            <td>Gradient</td>
-            <td>Linear and radial gradients with dithering support</td>
-          </tr>
-          <tr>
-            <td><kbd>V</kbd></td>
-            <td>Line</td>
-            <td>Straight lines with <kbd>Shift</kbd> angle constraint</td>
+            <td><kbd>L</kbd></td>
+            <td>Linje</td>
+            <td>Lige linjer med <kbd>Shift</kbd> vinkelbegrænsning</td>
           </tr>
           <tr>
             <td><kbd>C</kbd></td>
-            <td>Bézier Curve</td>
-            <td>Smooth 3-point quadratic spline curve</td>
+            <td>Kurve</td>
+            <td>Jævn 3-punkts kvadratisk Bézier-kurve</td>
           </tr>
           <tr>
-            <td><kbd>R</kbd></td>
-            <td>Rectangle</td>
-            <td>Outlined or solid rectangular shapes (<kbd>Shift</kbd> for square)</td>
+            <td><kbd>U</kbd></td>
+            <td>Rektangel</td>
+            <td>Omrids eller udfyldte rektangler (<kbd>Shift</kbd> for kvadrat)</td>
           </tr>
           <tr>
             <td><kbd>O</kbd></td>
             <td>Ellipse</td>
-            <td>Outlined or solid ellipses (<kbd>Shift</kbd> for perfect circle)</td>
+            <td>Omrids eller udfyldte ellipser (<kbd>Shift</kbd> for perfekt cirkel)</td>
           </tr>
           <tr>
             <td><kbd>D</kbd></td>
-            <td>Dither Brush</td>
-            <td>Pattern dither drawing with Bayer and checker matrices</td>
+            <td>Dithering-pensel</td>
+            <td>Mønsterdithering med Bayer- og skakternmatricer</td>
           </tr>
           <tr>
-            <td><kbd>H</kbd></td>
-            <td>Shading</td>
-            <td>Step lighter or darker through palette color ramps</td>
+            <td><kbd>S</kbd></td>
+            <td>Skyggeværktøj</td>
+            <td>Trinvis lysere eller mørkere langs palettens farveovergange</td>
+          </tr>
+          <tr>
+            <td><kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd></td>
+            <td>Spray / Udtværing / Spredning</td>
+            <td>Pixelspray, alfa-sikker udtværing og stempelspredning</td>
           </tr>
           <tr>
             <td><kbd>M</kbd></td>
-            <td>Rectangular Select</td>
-            <td>Select rectangular region with marching ants boundary</td>
+            <td>Rektangulær markering</td>
+            <td>Marker rektangulært område med animerede myrer</td>
           </tr>
           <tr>
-            <td><kbd>L</kbd></td>
-            <td>Lasso Select</td>
-            <td>Freehand polygonal selection with auto-closing loop</td>
+            <td><kbd>Q</kbd></td>
+            <td>Lassomarkering</td>
+            <td>Frihåndspolygon-markering med automatisk lukning</td>
           </tr>
           <tr>
             <td><kbd>W</kbd></td>
-            <td>Magic Wand</td>
-            <td>Select color-contiguous pixel regions within tolerance</td>
+            <td>Tryllestav</td>
+            <td>Marker sammenhængende farveområder inden for tolerance</td>
           </tr>
           <tr>
-            <td><kbd>Y</kbd></td>
-            <td>Pivot &amp; Sockets</td>
-            <td>Place rotation pivot point and named attachment sockets</td>
+            <td><kbd>P</kbd></td>
+            <td>Dreje- &amp; handlingspunkter</td>
+            <td>Placer rotationsdrejepunkt og navngivne handlingspunkter</td>
+          </tr>
+          <tr>
+            <td><kbd>Tab</kbd> / <kbd>Alt</kbd>+<kbd>F</kbd></td>
+            <td>Fokustilstand / Vend visning</td>
+            <td>Skjul sidepaneler (<kbd>Tab</kbd>) eller spejl visning (<kbd>Alt</kbd>+<kbd>F</kbd>)</td>
           </tr>
           <tr>
             <td><kbd>X</kbd></td>
-            <td>Swap Swatches</td>
-            <td>Swap Primary and Secondary active color swatches</td>
+            <td>Byt farver</td>
+            <td>Byt forgrunds- og baggrundsfarve</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
-            <td>Clipboard</td>
-            <td>Copy, Cut, and Paste selected pixel clusters across frames</td>
+            <td>Udklipsholder</td>
+            <td>Kopiér, klip og indsæt markerede pixels på tværs af billeder</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (вЊ)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
-            <td>Canvas Resize</td>
-            <td>Open 9-point directional anchor canvas resize dialog</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
+            <td>Lærredstørrelse</td>
+            <td>Åbn 9-punkts lærredstørrelsesdialog</td>
           </tr>
           <tr>
-            <td><kbd>Space</kbd></td>
-            <td>Play / Pause</td>
-            <td>Toggle real-time animation playback in timeline</td>
+            <td><kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd></td>
+            <td>Afspil / Pause</td>
+            <td>Slå animationsafspilning i tidslinjen til/fra</td>
           </tr>
           <tr>
-            <td><kbd>A / D</kbd></td>
-            <td>Step Frames</td>
-            <td>Step to Previous or Next animation frame</td>
-          </tr>
-          <tr>
-            <td><kbd>Shift+R</kbd></td>
-            <td>Replace Color</td>
-            <td>Modal to swap colors with live preview and pipette</td>
+            <td><kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Erstat farve</td>
+            <td>Dialog til at bytte farver med live forhåndsvisning og pipette</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd></td>
-            <td>Color Adjust</td>
-            <td>HSV hue shift, saturation, and contrast adjustment</td>
+            <td>Farvejustering</td>
+            <td>Justering af HSV farvetone, mætning og kontrast</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd></td>
-            <td>Free Rotate</td>
-            <td>Arbitrary angle rotation using RotSprite algorithm</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Fri rotation</td>
+            <td>Vilkårlig vinkelrotation med RotSprite-algoritme</td>
           </tr>
           <tr>
-            <td><kbd>Space+Drag</kbd></td>
-            <td>Pan Canvas</td>
-            <td>Smooth infinite panning across canvas coordinates</td>
+            <td><kbd>Space</kbd> + <kbd>Træk</kbd></td>
+            <td>Panorer lærred</td>
+            <td>Jævn uendelig panorering hen over lærredet</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd></td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Hjul</kbd></td>
             <td>Zoom</td>
-            <td>Pixel-crisp zoom centered around mouse cursor</td>
+            <td>Pixelskarp zoom centreret omkring musemarkøren</td>
           </tr>
         </tbody>
       </table>
@@ -1029,37 +1128,37 @@
   <section id="downloads" class="download-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Downloads</h2>
-        <p class="section-desc">Standalone zero-dependency desktop binaries and web client.</p>
+        <h2 class="section-title">Download &amp; Kom i Gang</h2>
+        <p class="section-desc">Selvstændige desktop-udgaver uden afhængigheder og webklient.</p>
       </div>
 
       <div class="download-grid">
         <div class="dl-card">
           <div class="dl-icon">🪟</div>
           <h3 class="dl-platform">Windows</h3>
-          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Standalone portable executable</p>
+          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Selvstændig bærbar eksekverbar fil</p>
           <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🐧</div>
           <h3 class="dl-platform">Linux</h3>
-          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portable .tar.gz &amp; Debian .deb</p>
+          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portabel .tar.gz &amp; Debian .deb</p>
           <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .deb / .tar.gz</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🍏</div>
           <h3 class="dl-platform">macOS</h3>
-          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur or later</p>
+          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur eller nyere</p>
           <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🌐</div>
-          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Experimental</span></h3>
-          <p class="dl-desc">Run directly in Chrome, Firefox, Safari, Edge<br/>Zero installation required.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Note: Web build is experimental and may contain browser-specific bugs.</span></p>
-          <a href="app/?lang=da" class="btn btn-secondary btn-sm">Open in Browser</a>
+          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Eksperimentel</span></h3>
+          <p class="dl-desc">Kør direkte i Chrome, Firefox, Safari, Edge<br/>Ingen installation påkrævet.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Bemærk: Web-udgaven er eksperimentel og kan indeholde browserspecifikke fejl.</span></p>
+          <a href="app/?lang=da" class="btn btn-secondary btn-sm">Åbn i browser</a>
         </div>
       </div>
     </div>
@@ -1068,22 +1167,21 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <p>OniAnvil is an open-source project released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
-      <p style="margin-top: 8px;">Icons provided by <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
-      <p style="margin-top: 8px;">Built with ❤️ in Rust using <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> and <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repository: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
+      <p>OniAnvil er et open source-projekt udgivet under <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT-licensen</a>.</p>
+      <p style="margin-top: 8px;">Ikoner leveret af <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
+      <p style="margin-top: 8px;">Bygget med ❤️ i Rust med <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> og <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repository: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
       <p style="margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.45;">
-        <strong>Disclaimer:</strong> OniAnvil is distributed free of charge on an "AS IS" basis without warranties of any kind. The authors and copyright holders bear no liability for any direct, indirect, or incidental damages or loss of data resulting from the use of this software.
+        <strong>Ansvarsfraskrivelse:</strong> OniAnvil distribueres gratis "SOM DEN ER" uden garantier af nogen art. Forfatterne og rettighedshaverne bærer intet ansvar for nogen direkte, indirekte eller hændelige skader eller tab af data som følge af brugen af denne software.
       </p>
     </div>
   </footer>
-
 
   <!-- Video Lightbox Modal -->
   <div id="videoModal" class="video-modal-backdrop" onclick="if (event.target === this) closeVideoModal()">
     <div class="video-modal">
       <div class="video-modal-header">
         <span id="videoModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeVideoModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Luk" onclick="closeVideoModal()">&times;</button>
       </div>
       <video id="videoModalPlayer" class="video-modal-player" controls autoplay loop playsinline></video>
     </div>
@@ -1094,10 +1192,10 @@
     <div class="image-modal">
       <div class="video-modal-header">
         <span id="imageModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeImageModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Luk" onclick="closeImageModal()">&times;</button>
       </div>
       <div class="image-modal-body">
-        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Click to toggle 1:1 / Fit">
+        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Klik for at skifte 1:1 / Tilpas">
       </div>
     </div>
   </div>

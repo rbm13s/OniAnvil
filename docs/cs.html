@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OniAnvil — Studio pro pixel art a animaci s cibulovým pauzováním pro herní atlasy</title>
-  <meta name="description" content="Vysoce výkonná multiplatformní pracovní stanice pro pixel art v jazyce Rust. Vícestopá časová osa, cibulové pauzování (Onion Skinning), vrstva skici, výměna palet a export pro herní enginy.">
+  <title>OniAnvil — Studio pro pixel art a onion-skin animaci navržené kolem atlasů připravených pro hry</title>
+  <meta name="description" content="Rychlá, lehká pracovní stanice pro pixel art a animaci v Rustu. Vícestopé vrstvy a 16 režimů prolnutí, onion skinning, interpolace snímků, rasterizace skic, procedurální generátory VFX a export do herních enginů.">
   <link rel="icon" type="image/x-icon" href="assets/icon.ico">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -91,7 +91,8 @@
       <nav class="main-nav">
         <a href="#features">Funkce</a>
         <a href="#tools">Nástroje</a>
-        <a href="#showcase">Snímky obrazovky</a>
+        <a href="#videos">Videa</a>
+        <a href="#showcase">Galerie</a>
         <a href="#shortcuts">Zkratky</a>
         <a href="#downloads">Stáhnout</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -99,7 +100,7 @@
 
       <div class="header-actions">
         <div class="lang-selector">
-          <select aria-label="Language" onchange="window.location.href=this.value">
+          <select aria-label="Jazyk" onchange="window.location.href=this.value">
             <option value="index.html">🇬🇧 English</option>
             <option value="ru.html">🇷🇺 Русский</option>
             <option value="uk.html">🇺🇦 Українська</option>
@@ -139,7 +140,7 @@
             <option value="ko.html">🇰🇷 한국어</option>
           </select>
         </div>
-        <a href="app/?lang=cs" class="btn btn-primary btn-sm">Online</a>
+        <a href="app/?lang=cs" class="btn btn-primary btn-sm">Vyzkoušet online</a>
       </div>
     </div>
   </header>
@@ -149,25 +150,25 @@
     <div class="container">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span>v1.4.0 • Open Source MIT • Native Desktop &amp; WebAssembly</span>
+        <span>v1.4.0 Vydáno • Open Source MIT • Nativní Desktop &amp; WebAssembly</span>
       </div>
 
       <h1 class="hero-title">
-        Studio pro pixel art a animaci s cibulovým pauzováním pro herní atlasy
+        Studio pro Pixel Art a Onion-Skin Animaci<br/>Navržené pro Atlasy Připravené pro Hry
       </h1>
 
       <p class="hero-subtitle">
-        Vysoce výkonná multiplatformní pracovní stanice pro pixel art v jazyce Rust. Vícestopá časová osa, cibulové pauzování (Onion Skinning), vrstva skici, výměna palet a export pro herní enginy.
+        Rychlá, lehká pracovní stanice pro pixel art a animaci v Rustu. Klasické rozhraní, vícestopé vrstvy a 16 režimů prolnutí, onion skinning a interpolace snímků, rasterizace skic, procedurální generátory VFX, 35 motivů, 37 jazyků a nativní i prohlížečová sestavení.
       </p>
 
       <div class="hero-cta">
-        <a href="#downloads" class="btn btn-primary">Stáhnout</a>
-        <a href="app/?lang=cs" class="btn btn-secondary">🚀 Launch in Browser (WASM, Experimental)</a>
-        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Star on GitHub</a>
+        <a href="#downloads" class="btn btn-primary">Stáhnout zdarma</a>
+        <a href="app/?lang=cs" class="btn btn-secondary">🚀 Vyzkoušet v prohlížeči (WASM, Experimentální)</a>
+        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Hvězda na GitHubu</a>
       </div>
 
       <div class="hero-preview">
-        <img src="screenshots/main.png" alt="OniAnvil Studio Workspace">
+        <img src="screenshots/main.png" alt="Pracovní plocha OniAnvil">
       </div>
     </div>
   </section>
@@ -176,104 +177,80 @@
   <section id="features" class="features-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Funkce</h2>
-        <p class="section-desc">Designed for Indie Game Developers &amp; Pixel Artists</p>
+        <h2 class="section-title">Navrženo pro Indie Vývojáře a Pixel Art Umělce</h2>
+        <p class="section-desc">Vše, co potřebujete od úvodní skici až po hotové sprite sheety, animované GIFy a metadata herních enginů.</p>
       </div>
 
       <div class="features-grid">
         <div class="card">
           <div class="card-icon">🎬</div>
-          <h3 class="card-title">Multi-Track Studio Timeline</h3>
+          <h3 class="card-title">Skupiny vrstev, 16 režimů prolnutí a časová osa</h3>
           <p class="card-body">
-            Independent layer tracks (V1, V2, V3...), layer visibility/locking, merge down, variable frame duration multipliers, linked frames, and loop tags.
+            Sbalitelné skupiny vrstev, 16 režimů prolnutí, ořezové masky, krytí buňky, propojené snímky, násobitele trvání a přehrávání Vpřed / Pozpátku / Ping-Pong.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🧅</div>
-          <h3 class="card-title">Configurable Onion Skinning</h3>
+          <h3 class="card-title">Onion Skinning a interpolace snímků</h3>
           <p class="card-body">
-            Real-time multi-frame ghosting with independent previous and next frame tinting (red/blue), opacity falloff curves, and loop wrap-around support.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗺️</div>
-          <h3 class="card-title">Dual Atlas-Centric Architecture</h3>
-          <p class="card-body">
-            The game sprite atlas texture is the single source of truth. Edit individual frames or switch seamlessly to the global atlas view while keeping tiles synchronized.
+            Nastavitelné prosvítání předchozích/následujících snímků se zacyklením a experimentální interpolace snímků se 4 režimy (Tok pixelů, Koherentní pohyb, Ditherový morfing, Prolnutí).
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📐</div>
-          <h3 class="card-title">Sketch &amp; Reference Layer</h3>
+          <h3 class="card-title">Referenční vrstva a rasterizátor skic</h3>
           <p class="card-body">
-            Load concept art or reference photos (PNG, JPEG, WebP) as an underlay with free pan, zoom, opacity, and smart color sampling with palette snapping.
+            Obkreslujte předlohy PNG/JPEG/WebP s posunem/zoomem/rotací a <code>Pixely 1:1</code> nebo převádějte koncepty a AI umění na sprity pomocí 7 režimů vzorkování, 10 algoritmů ditheringu a Chroma Key.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">Procedurální generátory VFX a animací</h3>
+          <p class="card-body">
+            Bezešvý generátor ohně / VFX se sledováním akčního bodu, Oblouk seku, Záblesk zásahu, Paobraz, Auto-nečinnost, Cyklus barev, Stín na zemi a Posun plátna se zavinutím.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✏️</div>
-          <h3 class="card-title">Precision Pixel Art Toolset</h3>
+          <h3 class="card-title">18 nástrojů, symetrie a pixelové filtry</h3>
           <p class="card-body">
-            Pixel-perfect line mode, custom brush stamping from selection, 3-click quadratic Bézier curves, solid flood-fill lasso, magic wand, and marching ants.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3 class="card-title">Palette Swapping &amp; Skins</h3>
-          <p class="card-body">
-            Create character skin variants (Day/Night, Team colors, Elemental skins) with instant palette swapping. Import and export GPL, PAL, and HEX palette formats.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Live FX &amp; RotSprite</h3>
-          <p class="card-body">
-            Color replacement with canvas/palette eyedropper, HSV adjustments, automatic outline generator, 3x3 convolution filters, and RotSprite free rotation.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">✂️</div>
-          <h3 class="card-title">Sheet Slicer &amp; 9-Grid UI</h3>
-          <p class="card-body">
-            Auto-detect sprite boundaries from raw sheets, configure 9-slice scalable UI margins, and pack textures with power-of-two padding and border extrusion.
+            Přírůstkové tahy Pixel-Perfect, Sprej/Rozmazání/Rozptyl, vlastní razítka z výběru, 8směrná a diagonální symetrie, filtry Křivky/Posterizace/Odšumění, RotSprite, Scale2x a experimentální menu Pero.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Game Engine Ready Export</h3>
+          <h3 class="card-title">Atlas-First, .aseprite a export do enginů</h3>
           <p class="card-body">
-            Export scaled PNGs with extruded borders to eliminate texture bleeding, generate animated GIFs, and produce standard sprite sheet JSON metadata.
+            Binární import a export <code>.aseprite</code>, chytrá deduplikace atlasu/přeskočení prázdných snímků, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, dávkový <code>.zip</code>, řezačka a náhled 9-Slice.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">📺</div>
-          <h3 class="card-title">35 Retro &amp; Modern Themes</h3>
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Záměna palet a vzhledy postav</h3>
           <p class="card-body">
-            Immerse yourself with authentic vintage hardware aesthetics including CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, Commodore 64, and PSX.
+            Vytvářejte denní/noční nebo živlové varianty s okamžitým přemapováním atlasu, generátor barevných přechodů, přes 25 retro palet a import/export GPL/PAL/HEX/ACT/PNG.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 class="card-title">Pivot &amp; Socket Action Points</h3>
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">Klasické UI, 35 motivů a 37 jazyků</h3>
           <p class="card-body">
-            Set custom origin rotation pivots and place named game socket points (e.g. muzzle flash, item grip, particle source) per frame with automatic metadata export.
+            Známé přehledné rozvržení, režim soustředění <kbd>Tab</kbd>, vyhledávací Paleta příkazů, přenastavitelné zkratky, 35 motivů ověřených dle WCAG AA a 37 nativních překladů.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 class="card-title">Native Desktop &amp; WebAssembly</h3>
+          <h3 class="card-title">Rychlé jádro v Rustu, Desktop i Prohlížeč</h3>
           <p class="card-body">
-            Written in Rust for blistering performance on Windows, Linux, and macOS. A zero-install browser build is also available via WebAssembly (experimental status).
+            Bleskové nativní verze pro Windows, Linux a macOS Universal (<code>wgpu</code>), webová aplikace WebAssembly bez instalace, automatické ukládání každých 45s s obnovou po pádu a Vizuální historie.
           </p>
         </div>
       </div>
@@ -284,9 +261,9 @@
   <section id="tools" class="tools-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Nástroje</h2>
+        <h2 class="section-title">Kompletní Přehled Nástrojů (18 Nástrojů)</h2>
         <p class="section-desc">
-          Comprehensive 15-tool precision pixel art suite with 1-column / 2-column dock layouts and instant swatch swapping (<kbd>X</kbd>).
+          Levý panel nabízí 18 ikonových nástrojů navržených pro pixel art a animaci spritů. Přepínejte mezi úzkým 1sloupcovým a 2sloupcovým rozvržením pomocí <kbd>«</kbd> / <kbd>»</kbd> nebo si libovolnou zkratku upravte v <strong>Nastavit klávesové zkratky</strong>. Barvy prohodíte klávesou <kbd>X</kbd>.
         </p>
       </div>
 
@@ -294,10 +271,10 @@
         <table class="tools-table">
           <thead>
             <tr>
-              <th style="width: 220px;">Tool</th>
-              <th style="width: 100px;">Shortcut</th>
-              <th style="width: 200px;">Settings &amp; Options</th>
-              <th>Description &amp; Workflow</th>
+              <th style="width: 220px;">Nástroj</th>
+              <th style="width: 100px;">Zkratka</th>
+              <th style="width: 200px;">Nastavení a možnosti</th>
+              <th>Popis a použití</th>
             </tr>
           </thead>
           <tbody>
@@ -306,17 +283,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-pencil"></i></span>
                   <div>
-                    <div>Pencil</div>
-                    <small style="color: var(--text-muted);">Pencil Tool</small>
+                    <div>Tužka</div>
+                    <small style="color: var(--text-muted);">Pencil</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>P</kbd></td>
+              <td><kbd>B</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
+                <span class="tag-badge">1–32 px</span>
                 <span class="tag-badge">Pixel-Perfect</span>
               </td>
-              <td>The fundamental pixel art instrument. Pixel-Perfect mode algorithmically eliminates staircase corners and double pixels on diagonal strokes.</td>
+              <td>Základní nástroj pro pixel art. Režim Pixel-Perfect odstraňuje schody na úhlopříčkách a podporuje vlastní razítka z výběru (<kbd>Ctrl/Cmd+B</kbd>) s rotací.</td>
             </tr>
 
             <tr>
@@ -324,17 +301,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eraser"></i></span>
                   <div>
-                    <div>Eraser</div>
-                    <small style="color: var(--text-muted);">Eraser Tool</small>
+                    <div>Guma</div>
+                    <small style="color: var(--text-muted);">Eraser</small>
                   </div>
                 </div>
               </td>
               <td><kbd>E</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Alpha Clear</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Pixel-Perfect</span>
               </td>
-              <td>Removes pixel data back to transparency on the active layer without altering adjacent locked or unlocked layers.</td>
+              <td>Maže pixely zpět na průhlednost na aktivní vrstvě, podporuje Pixel-Perfect při 1px a náhradu barvy pravým tlačítkem myši.</td>
             </tr>
 
             <tr>
@@ -342,17 +319,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eye-dropper"></i></span>
                   <div>
-                    <div>Eyedropper</div>
-                    <small style="color: var(--text-muted);">Pipette</small>
+                    <div>Kapátko</div>
+                    <small style="color: var(--text-muted);">Eyedropper</small>
                   </div>
                 </div>
               </td>
               <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
               <td>
-                <span class="tag-badge">Canvas / Sketch</span>
-                <span class="tag-badge">Palette Snap</span>
+                <span class="tag-badge">Plátno / Skica</span>
+                <span class="tag-badge">Přichycení k paletě</span>
               </td>
-              <td>Samples pixel colors directly from the canvas or reference sketch. Left-click assigns Primary swatch; Right-click sets Secondary swatch.</td>
+              <td>Nabírá barvy z plátna nebo referenční skici. Levé tlačítko nastaví barvu Popředí, pravé barvu Pozadí.</td>
             </tr>
 
             <tr>
@@ -360,7 +337,7 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-fill-drip"></i></span>
                   <div>
-                    <div>Paint Bucket</div>
+                    <div>Plechovka barvy</div>
                     <small style="color: var(--text-muted);">Flood Fill</small>
                   </div>
                 </div>
@@ -368,9 +345,9 @@
               <td><kbd>G</kbd></td>
               <td>
                 <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Souvislé / Globální</span>
               </td>
-              <td>Flood-fills contiguous color regions or replaces all matching color pixels across the frame with adjustable color tolerance.</td>
+              <td>Frontové BFS vyplnění souvislých oblastí nebo všech odpovídajících pixelů v mezích výběru.</td>
             </tr>
 
             <tr>
@@ -378,17 +355,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-brush"></i></span>
                   <div>
-                    <div>Gradient</div>
-                    <small style="color: var(--text-muted);">Linear &amp; Radial</small>
+                    <div>Přechod</div>
+                    <small style="color: var(--text-muted);">Linear / Radial / Angular</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>U</kbd></td>
+              <td><kbd>G</kbd> *(přepnout)*</td>
               <td>
-                <span class="tag-badge">Linear / Radial</span>
+                <span class="tag-badge">Lineární / Radiální / Úhlový</span>
                 <span class="tag-badge">Dithering</span>
               </td>
-              <td>Interactive two-point gradient interpolation between Primary and Secondary swatches with optional retro Bayer pattern dithering.</td>
+              <td>Lineární, radiální a úhlové přechody mezi barvou Popředí a Pozadí s předvolbami a ditheringem Bayer.</td>
             </tr>
 
             <tr>
@@ -396,17 +373,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-slash"></i></span>
                   <div>
-                    <div>Line</div>
+                    <div>Čára</div>
                     <small style="color: var(--text-muted);">Bresenham Line</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>V</kbd></td>
+              <td><kbd>L</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Shift-Snap</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">Přichycení Shift</span>
               </td>
-              <td>Draws straight pixel lines using Bresenham algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 0°, 45°, and 90°.</td>
+              <td>Kreslí rovné čáry Bresenhamovým algoritmem s živým náhledem. Podržte <kbd>Shift</kbd> pro uzamčení úhlů 45° a 90°.</td>
             </tr>
 
             <tr>
@@ -414,17 +391,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-bezier-curve"></i></span>
                   <div>
-                    <div>Bézier Curve</div>
+                    <div>Křivka</div>
                     <small style="color: var(--text-muted);">Quadratic Spline</small>
                   </div>
                 </div>
               </td>
               <td><kbd>C</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">3-Point Spline</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">3 kliknutí</span>
               </td>
-              <td>Three-point quadratic Bézier curve: click to establish start point, drag to end point, and drag middle control node for silky organic curves.</td>
+              <td>3kliková kvadratická Bézierova křivka s podporou režimu Pixel-Perfect při velikosti 1px.</td>
             </tr>
 
             <tr>
@@ -432,17 +409,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-square"></i></span>
                   <div>
-                    <div>Rectangle</div>
-                    <small style="color: var(--text-muted);">Geometric Box</small>
+                    <div>Obdélník</div>
+                    <small style="color: var(--text-muted);">Rectangle</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>R</kbd></td>
+              <td><kbd>U</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Square</span>
+                <span class="tag-badge">Obrys / Vyplněný</span>
+                <span class="tag-badge">Shift-Čtverec</span>
               </td>
-              <td>Rasterizes boxes and rectangles. Toggle stroke outline, solid color fill, or filled with border. Holding <kbd>Shift</kbd> constrains to a square.</td>
+              <td>Kreslí obrysové nebo vyplněné obdélníky. Podržením <kbd>Shift</kbd> omezíte tvar na čtverec 1:1.</td>
             </tr>
 
             <tr>
@@ -450,17 +427,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle"></i></span>
                   <div>
-                    <div>Ellipse</div>
+                    <div>Elipsa</div>
                     <small style="color: var(--text-muted);">Midpoint Circle</small>
                   </div>
                 </div>
               </td>
               <td><kbd>O</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Circle</span>
+                <span class="tag-badge">Obrys / Vyplněný</span>
+                <span class="tag-badge">Shift-Kružnice</span>
               </td>
-              <td>Midpoint ellipse and circle rasterizer. Toggle outline or solid fill modes. Holding <kbd>Shift</kbd> forces an equidistant circle.</td>
+              <td>Středové elipsy a kružnice. Podržením <kbd>Shift</kbd> vytvoříte přesnou kružnici.</td>
             </tr>
 
             <tr>
@@ -468,17 +445,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-chess-board"></i></span>
                   <div>
-                    <div>Dither Brush</div>
-                    <small style="color: var(--text-muted);">Pattern Shader</small>
+                    <div>Štětec ditheringu</div>
+                    <small style="color: var(--text-muted);">Dither Brush</small>
                   </div>
                 </div>
               </td>
               <td><kbd>D</kbd></td>
               <td>
-                <span class="tag-badge">Bayer 2×2 / 4×4 / 8×8</span>
-                <span class="tag-badge">Checker / Diagonal</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Šachovnice / Vzory</span>
               </td>
-              <td>Authentic retro hardware shading alternating primary and secondary pixels according to classic Bayer and custom matrices.</td>
+              <td>Maluje střídavé šachovnicové vzory ditheringu mezi barvou Popředí a Pozadí.</td>
             </tr>
 
             <tr>
@@ -486,17 +463,71 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle-half-stroke"></i></span>
                   <div>
-                    <div>Shading</div>
-                    <small style="color: var(--text-muted);">Ramp Stepper</small>
+                    <div>Nástroj stínování</div>
+                    <small style="color: var(--text-muted);">Shading Brush</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>H</kbd></td>
+              <td><kbd>S</kbd></td>
               <td>
-                <span class="tag-badge">Lighten / Darken</span>
-                <span class="tag-badge">Palette Ramps</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Zesvětlení / Ztmavení</span>
               </td>
-              <td>Steps pixel colors up or down within color ramps defined in the current palette. Ideal for non-destructive highlights and shadows.</td>
+              <td>Přírůstkové stínování Dodge/Burn podél barevných přechodů aktivní palety.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-spray-can"></i></span>
+                  <div>
+                    <div>Sprej</div>
+                    <small style="color: var(--text-muted);">Spray</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>Y</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Dlaždicové zavinutí</span>
+              </td>
+              <td>Náhodný rozprach pixelů s nastavitelnou hustotou a poloměrem a podporou zavinutí v dlaždicovém režimu.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-hand-pointer"></i></span>
+                  <div>
+                    <div>Rozmazání</div>
+                    <small style="color: var(--text-muted);">Smudge</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>K</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Premultiplied Alfa</span>
+              </td>
+              <td>Rozmazávání pixelů bezpečné pro průhlednost bez vytváření tmavých okrajových lemů.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-wand-sparkles"></i></span>
+                  <div>
+                    <div>Rozptyl</div>
+                    <small style="color: var(--text-muted);">Scatter</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>J</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Razítka a rotace</span>
+              </td>
+              <td>Rozptyluje stopy štětce nebo zachycená vlastní razítka s odchylkou polohy a rotací.</td>
             </tr>
 
             <tr>
@@ -504,17 +535,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-vector-square"></i></span>
                   <div>
-                    <div>Rect Select</div>
-                    <small style="color: var(--text-muted);">Marquee Selection</small>
+                    <div>Obdélníkový výběr</div>
+                    <small style="color: var(--text-muted);">Rect Select</small>
                   </div>
                 </div>
               </td>
               <td><kbd>M</kbd></td>
               <td>
-                <span class="tag-badge">Marching Ants</span>
-                <span class="tag-badge">Clipboard</span>
+                <span class="tag-badge">Pochodující mravenci</span>
+                <span class="tag-badge">Přesun tažením</span>
               </td>
-              <td>Defines rectangular pixel bounding boxes with animated marching ants boundary. Supports clipboard copy, cut, paste, and move.</td>
+              <td>Obdélníkový výběr s modifikátory Přidat/Odečíst/Průnik a přesunem obsahu tažením.</td>
             </tr>
 
             <tr>
@@ -522,17 +553,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-draw-polygon"></i></span>
                   <div>
-                    <div>Lasso Select</div>
-                    <small style="color: var(--text-muted);">Polygonal Lasso</small>
+                    <div>Laso</div>
+                    <small style="color: var(--text-muted);">Lasso Select</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>L</kbd></td>
+              <td><kbd>Q</kbd></td>
               <td>
-                <span class="tag-badge">Freehand Polygon</span>
-                <span class="tag-badge">Auto-Close</span>
+                <span class="tag-badge">Volný polygon</span>
+                <span class="tag-badge">Ořez na snímek</span>
               </td>
-              <td>Freeform polygonal selection tool. Draw organic boundaries around complex shapes, characters, and props for isolated manipulation.</td>
+              <td>Volné polygonální laso s řádkovým vyplněním oříznutým na hranice snímku.</td>
             </tr>
 
             <tr>
@@ -540,17 +571,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                   <div>
-                    <div>Magic Wand</div>
-                    <small style="color: var(--text-muted);">Color Selector</small>
+                    <div>Kouzelná hůlka</div>
+                    <small style="color: var(--text-muted);">Magic Wand</small>
                   </div>
                 </div>
               </td>
               <td><kbd>W</kbd></td>
               <td>
                 <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Souvislé / Globální</span>
               </td>
-              <td>Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color within an adjustable RGB tolerance.</td>
+              <td>Vybírá souvislé nebo globální oblasti stejné barvy v rámci nastavitelné RGB tolerance.</td>
             </tr>
 
             <tr>
@@ -558,319 +589,347 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-crosshairs"></i></span>
                   <div>
-                    <div>Pivot &amp; Sockets</div>
-                    <small style="color: var(--text-muted);">Action Points</small>
+                    <div>Bod počátku (Pivot)</div>
+                    <small style="color: var(--text-muted);">Pivot &amp; Action Points</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>Y</kbd></td>
+              <td><kbd>P</kbd></td>
               <td>
-                <span class="tag-badge">Rotation Pivot</span>
-                <span class="tag-badge">Named Sockets</span>
+                <span class="tag-badge">Počátek spritu</span>
+                <span class="tag-badge">Akční body</span>
               </td>
-              <td>Defines frame rotation pivot center and assigns custom named socket points (e.g. <code>muzzle</code>, <code>grip</code>, <code>sparks</code>, <code>mount</code>).</td>
+              <td>Interaktivní umístění počátku spritu a pojmenovaných herních akčních bodů (<code>weapon</code>, <code>head</code>, <code>emitter</code> atd.).</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
+
   <!-- Video Demos Section -->
   <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
+        <h2 class="section-title">Video Ukázky</h2>
+        <p class="section-desc">Krátké ukázky představující nástroje OniAnvil, onion skinning, rasterizaci skic a procedurální generátory v praxi.</p>
       </div>
+
       <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'Pracovní postup a Onion Skin')">
           <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+          <div class="caption"><strong>Pracovní postup a Onion Skin</strong> — Kreslení v Pixel-Perfect, Onion Skin, živý náhled a režim soustředění.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Převést skicu na sprite')">
           <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Přev&#233;st skicu na sprite</strong></div>
+          <div class="caption"><strong>Převést skicu na sprite</strong> — Rasterizace referenčního podkladu se vzorkováním, ditheringem a Chroma Key.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Vložit mezisnímek(y) (Experimentální)')">
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Interpolace mezisnímků')">
           <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Vložit mezisn&#237;mek(y) (Experiment&#225;ln&#237;)</strong></div>
+          <div class="caption"><strong>Interpolace mezisnímků</strong> — Generování přechodových snímků mezi klíčovými pózami.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Generátor ohně / VFX')">
           <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Gener&#225;tor ohně / VFX</strong></div>
+          <div class="caption"><strong>Generátor ohně / VFX</strong> — Plynule zacyklený oheň a kouř se sledováním akčního bodu.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Generátor oblouku seku')">
           <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Gener&#225;tor oblouku seku</strong></div>
+          <div class="caption"><strong>Generátor oblouku seku</strong> — Vytváření animací útoků zbraní přímo do atlasu.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Generátory procedurální animace')">
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Procedurální animace')">
           <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Gener&#225;tory procedur&#225;ln&#237; animace</strong></div>
+          <div class="caption"><strong>Procedurální animace</strong> — Záblesk zásahu, Paobraz, Auto-nečinnost, Cyklus barev a Stín na zemi.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', 'Mřížka 3×3')">
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', 'Dlaždicové kreslení 3×3 a symetrie')">
           <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Mř&#237;žka 3&#215;3</strong></div>
+          <div class="caption"><strong>Dlaždicové kreslení 3×3 a symetrie</strong> — Bezešvé kreslení se zavinutím přes hranice dlaždic.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Křivka')">
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Kvadratická Bézierova křivka')">
           <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Křivka</strong></div>
+          <div class="caption"><strong>Kvadratická Bézierova křivka</strong> — 3klikové kreslení v Pixel-Perfect s živým ovládáním zakřivení.</div>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- Showcase Section -->
-  <!-- Video Demos Section -->
-  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
-      </div>
-      <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Převést skicu na sprite')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Přev&#233;st skicu na sprite</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Vložit mezisnímek(y) (Experimentální)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Vložit mezisn&#237;mek(y) (Experiment&#225;ln&#237;)</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Generátor ohně / VFX')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Gener&#225;tor ohně / VFX</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Generátor oblouku seku')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Gener&#225;tor oblouku seku</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Generátory procedurální animace')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Gener&#225;tory procedur&#225;ln&#237; animace</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', 'Mřížka 3×3')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Mř&#237;žka 3&#215;3</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Křivka')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Křivka</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="showcase" class="showcase-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Snímky obrazovky</h2>
-        <p class="section-desc">A deep dive into the user interface and key creative modules.</p>
+        <h2 class="section-title">Vizuální Galerie</h2>
+        <p class="section-desc">Podrobný pohled na uživatelské rozhraní a klíčové tvůrčí moduly.</p>
       </div>
 
       <!-- Tab 0: Workspace -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">1. Workspace</h3>
+        <h3 class="showcase-block-title">1. Pracovní plocha</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/main.png" alt="OniAnvil Main Workspace">
-          <div class="caption">OniAnvil main workspace featuring multi-track studio timeline, viewport canvas with pixel grid, and dock panels.</div>
+          <img src="screenshots/main.png" alt="Hlavní pracovní plocha OniAnvil Tmavá">
+          <div class="caption">Hlavní pracovní plocha OniAnvil (Tmavý motiv) s vícestopou časovou osou, plátnem s pixelovou mřížkou a postranními panely.</div>
+        </div>
+        <div class="screenshot-showcase" style="margin-top: 24px;">
+          <img src="screenshots/main_light.png" alt="Hlavní pracovní plocha OniAnvil Světlá">
+          <div class="caption">Hlavní pracovní plocha OniAnvil (Světlý motiv).</div>
         </div>
       </div>
 
       <!-- Tab 1: Tools & Toolbar -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">2. Tools & Toolbar</h3>
+        <h3 class="showcase-block-title">2. Nástroje a lišta akcí</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/tools.png" alt="Expanded 2-column tools panel">
-            <div class="caption">Expanded 2-column tools dock with icons, tool labels, and hotkeys.</div>
+            <img src="screenshots/tools.png" alt="2sloupcový panel nástrojů">
+            <div class="caption">2sloupcový dok nástrojů založený na ikonách (18 nástrojů s popisky a zkratkami).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/toolbar.png" alt="Horizontal context toolbar">
-            <div class="caption">Top toolbar with tool options, brush size, pixel-perfect toggle, and view modes.</div>
+            <img src="screenshots/toolbar.png" alt="Vodorovná kontextová lišta">
+            <div class="caption">Čistá horní kontextová lišta s velikostí štětce, Pixel-Perfect, zamčením alfa, symetrií a režimy zobrazení.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 2: Timeline & Layers -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">3. Timeline & Layers</h3>
+        <h3 class="showcase-block-title">3. Časová osa a vrstvy</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/timeline.png" alt="Studio Multi-Track Timeline">
-          <div class="caption">Studio multi-track timeline with independent layer tracks (V1, V2...), frame duration multipliers, visibility/lock toggles, and playback transport.</div>
+          <img src="screenshots/timeline.png" alt="Vícestopá časová osa">
+          <div class="caption">Vícestopá časová osa se skupinami vrstev, 16 režimy prolnutí, ořezovými maskami, krytím buněk, násobiteli trvání, propojenými snímky a ovládáním přehrávání.</div>
         </div>
       </div>
 
       <!-- Tab 3: Live Preview -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">4. Live Preview</h3>
+        <h3 class="showcase-block-title">4. Živý náhled a celá obrazovka</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/live_preview.png" alt="Floating Live Animation Preview">
-            <div class="caption">Floating live playback preview window with real-time FPS counter and zoom controls.</div>
+            <img src="screenshots/live_preview.png" alt="Živý náhled animace">
+            <div class="caption">Dok živého náhledu s filtrováním značek, rychlostí FPS a ovládáním přiblížení.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/live_preview_scroll_test.png" alt="Large Sprite Test in Preview">
-            <div class="caption">Preview window supporting smooth scrolling and zooming for large multi-frame animation sequences.</div>
+            <img src="screenshots/live_preview_scroll_test.png" alt="Zoom v živém náhledu">
+            <div class="caption">Okno náhledu podporující plynulé posouvání a přibližování pro rozsáhlé animační sekvence.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fullscreen_preview.png" alt="Celoobrazovkový náhled">
+            <div class="caption">Celoobrazovkový náhled pro nerušenou kontrolu siluety a načasování animace.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 4: Palette & Swaps -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">5. Palette & Swaps</h3>
+        <h3 class="showcase-block-title">5. Paleta a záměny barev</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/palette_and_swaps.png" alt="Palette Editor and Color Swaps">
-            <div class="caption">Palette editor dock with HSV/RGB sliders, color swaps, and GPL/HEX import/export.</div>
+            <img src="screenshots/palette_and_swaps.png" alt="Editor palety a záměny">
+            <div class="caption">Dok editoru palety s posuvníky HSV/RGB, záměnami barev a importem/exportem GPL/HEX.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/remap_to_palette.png" alt="Palette Remapping Dialog">
-            <div class="caption">Global palette remapping dialog for snapping arbitrary sprite colors to index-constrained palettes.</div>
+            <img src="screenshots/remap_to_palette.png" alt="Dialog Přemapovat na paletu">
+            <div class="caption">Globální dialog přemapování palety pro přichycení libovolných barev k aktivní paletě.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 5: Pivot & Action Points -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">6. Pivot & Action Points</h3>
+        <h3 class="showcase-block-title">6. Body počátku (Pivot) a akční body</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/pivot_and_action_points.png" alt="Pivot and Socket Action Points">
-          <div class="caption">Interactive rotation pivot point and named socket attachment points (muzzle, hand, mount) with coordinates export.</div>
+          <img src="screenshots/pivot_and_action_points.png" alt="Body počátku a akční body">
+          <div class="caption">Interaktivní bod otáčení a pojmenované akční body (zbraň, ruka, emitor) s exportem souřadnic.</div>
         </div>
       </div>
 
       <!-- Tab 6: Sketch & Onion Skin -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">7. Sketch & Onion Skin</h3>
+        <h3 class="showcase-block-title">7. Skica a Onion Skin</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/sketch_and_onion_skin.png" alt="Sketch Underlay and Onion Skinning">
-          <div class="caption">Reference sketch tracing underlay with opacity slider, along with multi-frame onion skin ghosting.</div>
+          <img src="screenshots/sketch_and_onion_skin.png" alt="Podklad skici a Onion Skin">
+          <div class="caption">Podklad referenční skici s posuvníkem krytí spolu s vícesnímkovým prosvítáním Onion Skin.</div>
+        </div>
+        <div class="screenshot-gallery" style="margin-top: 24px;">
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Dialog Převést skicu na sprite">
+            <div class="caption">Dialog Převést skicu na sprite se 7 režimy vzorkování a přichycením k cílové paletě.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Živý náhled převodu skici">
+            <div class="caption">Náhled převodu v reálném čase s 10 pokročilými vzory ditheringu.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Režimy vzorkování">
+            <div class="caption">7 režimů vzorkování: Dominantní, Medián, Priorita kontrastu, Max. sytost, Gaussovský a další.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 algoritmů ditheringu">
+            <div class="caption">10 režimů ditheringu: Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, Burkes, Sierra Lite, Stucki, Modrý šum a Řádkování.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Odstranění pozadí a ladění barev">
+            <div class="caption">Odstranění pozadí Chroma Key (záplavově nebo globálně na původní skici či pixelizovaném spritu) a ladění barev.</div>
+          </div>
         </div>
       </div>
 
       <!-- Tab 7: Slicer & 9-Slice UI -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">8. Slicer & 9-Slice UI</h3>
+        <h3 class="showcase-block-title">8. Řezačka a rozhraní 9-Slice</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/slicer.png" alt="Sheet Slicer Tool">
-            <div class="caption">Automatic sprite boundary detection and interactive sheet slicer.</div>
+            <img src="screenshots/slicer.png" alt="Řezačka archu">
+            <div class="caption">Automatická detekce hranic spritů a interaktivní řezačka archu.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/3x3.png" alt="9-Slice Scalable UI Margin Editor">
-            <div class="caption">9-slice scalable UI margin editor for buttons, dialog boxes, and HUD components.</div>
+            <img src="screenshots/3x3.png" alt="Editor okrajů 9-Slice">
+            <div class="caption">Editor škálovatelných okrajů 9-slice pro tlačítka, dialogová okna a prvky HUD.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/nine_slice_preview.png" alt="Interaktivní náhled 9-Slice">
+            <div class="caption">Interaktivní náhled 9-Slice s úchyty změny velikosti a kopírováním JSON jedním kliknutím.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 8: Live FX & Filters -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">9. Live FX & Filters</h3>
+        <h3 class="showcase-block-title">9. Živé efekty, filtry a generátory</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/outline_generator.png" alt="Pixel Outline Generator Modal">
-            <div class="caption">Automatic pixel outline generator modal with customizable thickness and diagonal connection modes.</div>
+            <img src="screenshots/pixel_filters.png" alt="Pixelové filtry">
+            <div class="caption">Pixelové filtry: Křivky (RGB/R/G/B), Posterizace, Odbarvení a Odstranění šumu s živým náhledem.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/replace_color.png" alt="Interactive Color Replacement Modal">
-            <div class="caption">Interactive color replacement modal with canvas dropper and live preview.</div>
+            <img src="screenshots/fire_generator.png" alt="Generátor ohně / VFX">
+            <div class="caption">Bezešvý generátor ohně / VFX s předvolbami, ditheringem, větrem a sledováním akčního bodu.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/hue_saturation_contrast.png" alt="HSV and Contrast Adjustment Dialog">
-            <div class="caption">Hue shift, saturation, and contrast adjustment dialog.</div>
+            <img src="screenshots/proc_anim.png" alt="Generátory procedurálních animací">
+            <div class="caption">Generátory procedurálních animací: Záblesk zásahu, Paobraz, Auto-nečinnost, Cyklus barev a Stín na zemi.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/matrix_filter.png" alt="3x3 Convolution Matrix Filter Modal">
-            <div class="caption">3x3 convolution matrix filter modal featuring sharpen, blur, emboss, and edge detection presets.</div>
+            <img src="screenshots/slash_arc.png" alt="Generátor oblouku seku">
+            <div class="caption">Generátor oblouku seku pro ostré stopy útoků zbraní ukládané přímo do atlasu.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/offset_wrap.png" alt="Posun plátna se zavinutím">
+            <div class="caption">Posun plátna se zavinutím a živým náhledem pro bezešvé dlaždicové textury.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/outline_generator.png" alt="Generátor obrysu">
+            <div class="caption">Dialog automatického generátoru obrysu s nastavitelnou tloušťkou a režimy spojení.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/replace_color.png" alt="Nahradit barvu">
+            <div class="caption">Interaktivní okno náhrady barvy s kapátkem na plátně a živým náhledem.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/hue_saturation_contrast.png" alt="Úprava HSV a kontrastu">
+            <div class="caption">Dialog úpravy odstínu, sytosti a kontrastu.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/matrix_filter.png" alt="Maticový filtr 3x3">
+            <div class="caption">3×3 konvoluční filtr s předvolbami doostření, rozmazání, reliéfu a detekce hran.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 9: 35 Retro Themes -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">10. 35 Retro Themes</h3>
+        <h3 class="showcase-block-title">10. 35 retro a moderních motivů</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/themes.png" alt="Theme Selection Menu">
-            <div class="caption">Theme selection menu featuring 35 retro gaming and modern studio themes.</div>
+            <img src="screenshots/themes.png" alt="Nabídka výběru motivů">
+            <div class="caption">Nabídka výběru motivů obsahující 35 retro herních a moderních studiových motivů.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/crt_orange_theme.png" alt="Retro CRT Amber Phosphor Theme">
-            <div class="caption">Retro CRT Amber/Orange phosphor terminal theme.</div>
+            <img src="screenshots/crt_orange_theme.png" alt="Motiv CRT Jantar">
+            <div class="caption">Retro motiv terminálu CRT s jantarově oranžovým fosforem.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Aesthetic Theme">
-            <div class="caption">Classic 90s PlayStation (PSX) console aesthetic theme.</div>
+            <img src="screenshots/psx_theme.png" alt="Motiv PlayStation PSX">
+            <div class="caption">Klasický motiv estetiky konzole PlayStation (PSX) z 90. let.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 10: Viewports & Backgrounds -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">11. Viewports & Backgrounds</h3>
+        <h3 class="showcase-block-title">11. Náhledy a pozadí plátna</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Dark Checkerboard with Grid">
-            <div class="caption">High-contrast pixel grid over dark checkerboard pattern.</div>
+            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Tmavá šachovnice s mřížkou">
+            <div class="caption">Kontrastní pixelová mřížka nad tmavým vzorem šachovnice.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/no_grid_light_checkerboard.png" alt="Light Checkerboard without Grid">
-            <div class="caption">Clean borderless canvas over light checkerboard pattern.</div>
+            <img src="screenshots/no_grid_light_checkerboard.png" alt="Světlá šachovnice bez mřížky">
+            <div class="caption">Čisté bezokrajové plátno nad světlou šachovnicí.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/custom_solid_background.png" alt="Custom Solid Background Color">
-            <div class="caption">Custom solid color background for testing in-game sprite contrast.</div>
+            <img src="screenshots/custom_solid_background.png" alt="Vlastní jednolité pozadí">
+            <div class="caption">Vlastní jednolitá barva pozadí pro testování kontrastu spritů ve hře.</div>
           </div>
         </div>
       </div>
 
       <!-- Tab 11: Menus & Dialogs -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">12. Menus & Dialogs</h3>
+        <h3 class="showcase-block-title">12. Nabídky a dialogy</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/file_menu.png" alt="File Menu">
-            <div class="caption">File menu: project management, format imports, and game engine exports.</div>
+            <img src="screenshots/file_menu.png" alt="Nabídka Soubor">
+            <div class="caption">Nabídka Soubor: správa projektů, import formátů a exporty pro herní enginy.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/edit_menu.png" alt="Edit Menu">
-            <div class="caption">Edit menu: clipboard operations, undo/redo history, and color transforms.</div>
+            <img src="screenshots/edit_menu.png" alt="Nabídka Úpravy">
+            <div class="caption">Nabídka Úpravy: schránka, historie zpět, Velikost plátna, Re-Grid a Auto-ořez.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/select_menu.png" alt="Selection Menu">
-            <div class="caption">Selection menu: invert, clear, shrink, and expand selections.</div>
+            <img src="screenshots/select_menu.png" alt="Nabídka Výběr">
+            <div class="caption">Nabídka Výběr: invertovat, vymazat, zúžit a rozšířit výběry.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/view_menu.png" alt="View Menu">
-            <div class="caption">View menu: rulers, guides, checkerboards, and zoom presets.</div>
-          </div>
-          <div class="gallery-item"><img src="screenshots/filters_menu.png" alt="Filtry"><div class="caption">Filtry</div></div>
-          <div class="gallery-item"><img src="screenshots/pen_menu.png" alt="Pero"><div class="caption">Pero</div></div>
-          <div class="gallery-item"><img src="screenshots/generate_menu.png" alt="Generovat"><div class="caption">Generovat</div></div>
-          <div class="gallery-item"><img src="screenshots/command_palette.png" alt="Paleta př&#237;kazů"><div class="caption">Paleta př&#237;kazů</div></div>
-          <div class="gallery-item"><img src="screenshots/configure_hotkeys.png" alt="Nastavit kl&#225;vesov&#233; zkratky"><div class="caption">Nastavit kl&#225;vesov&#233; zkratky</div></div>
-          <div class="gallery-item">
-            <img src="screenshots/new_project.png" alt="New Project Modal">
-            <div class="caption">New project modal with standard retro and modern canvas size presets.</div>
+            <img src="screenshots/filters_menu.png" alt="Nabídka Filtry">
+            <div class="caption">Nabídka Filtry: Pixelové filtry, Konvoluční matice, Obrys, Nahradit barvu a Čištění zbloudilých pixelů.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/new_project_palettes.png" alt="Built-in Palettes in New Project">
-            <div class="caption">Built-in retro palettes in project creation (PICO-8, Game Boy, NES, Commodore 64).</div>
+            <img src="screenshots/pen_menu.png" alt="Nabídka Pero (Experimentální)">
+            <div class="caption">Nabídka Pero (Experimentální): dynamika přítlaku tabletu, stabilizátor štětce a předvolby.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/canvas_size.png" alt="9-Grid Canvas Resize Modal">
-            <div class="caption">9-Grid canvas resize dialog with directional anchor pinning (Ctrl+Alt+C).</div>
+            <img src="screenshots/generate_menu.png" alt="Nabídka Generovat">
+            <div class="caption">Nabídka Generovat: Oheň/VFX, Procedurální animace, Oblouk seku, Mezisnímky a Posun se zavinutím.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Animation Inbetweening Modal">
-            <div class="caption">Experimental frame inbetweening modal with 4 motion algorithms and live preview.</div>
+            <img src="screenshots/view_menu.png" alt="Nabídka Zobrazení">
+            <div class="caption">Nabídka Zobrazení: pravítka, vodítka, dlaždicový náhled, Režim soustředění, Celoobrazovkový náhled a motivy.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/help.png" alt="Help and Hotkeys Reference Window">
-            <div class="caption">Interactive Help dialog with full keyboard shortcuts and documentation.</div>
+            <img src="screenshots/command_palette.png" alt="Paleta příkazů">
+            <div class="caption">Vyhledávací Paleta příkazů pro rychlý přístup k libovolné akci nebo zkratce.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/configure_hotkeys.png" alt="Nastavit klávesové zkratky">
+            <div class="caption">Okno Nastavit klávesové zkratky s automatickým řešením konfliktů.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project.png" alt="Nový projekt">
+            <div class="caption">Okno nového projektu se standardními retro i moderními předvolbami rozměrů.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project_palettes.png" alt="Vestavěné palety v Novém projektu">
+            <div class="caption">Vestavěné retro palety při zakládání projektu (PICO-8, Game Boy, NES, Commodore 64).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/canvas_size.png" alt="Změna velikosti 9-Grid">
+            <div class="caption">Dialog změny velikosti plátna 9-Grid se směrovým ukotvením (Ctrl+Alt+C).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Interpolace snímků">
+            <div class="caption">Experimentální okno interpolace snímků se 4 pohybovými algoritmy a živým náhledem.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/help.png" alt="Nápověda a zkratky">
+            <div class="caption">Interaktivní okno Nápovědy s kompletním přehledem klávesových zkratek a dokumentací.</div>
           </div>
         </div>
       </div>
@@ -882,143 +941,153 @@
   <section id="shortcuts" class="shortcuts-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Zkratky</h2>
-        <p class="section-desc">Optimized for rapid one-handed muscle memory (use <kbd>Command (⌘)</kbd> on macOS in place of <kbd>Ctrl</kbd>).</p>
+        <h2 class="section-title">Přehled Klávesových Zkratek</h2>
+        <p class="section-desc">Optimalizováno pro rychlou práci jednou rukou (na macOS používejte <kbd>Command (⌘)</kbd> místo <kbd>Ctrl</kbd>).</p>
       </div>
 
       <table class="shortcuts-table">
         <thead>
           <tr>
-            <th>Shortcut</th>
-            <th>Tool / Action</th>
-            <th>Description</th>
+            <th>Zkratka</th>
+            <th>Nástroj / Akce</th>
+            <th>Popis</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><kbd>P</kbd></td>
-            <td>Pencil</td>
-            <td>1px precision drawing with optional Pixel-Perfect mode</td>
+            <td><kbd>B</kbd></td>
+            <td>Tužka</td>
+            <td>Přesné kreslení 1px s volitelným režimem Pixel-Perfect</td>
           </tr>
           <tr>
             <td><kbd>E</kbd></td>
-            <td>Eraser</td>
-            <td>Clear pixels back to transparency on active layer</td>
+            <td>Guma</td>
+            <td>Smazání pixelů zpět na průhlednost na aktivní vrstvě</td>
           </tr>
           <tr>
             <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
-            <td>Eyedropper</td>
-            <td>Sample color from active canvas or reference sketch</td>
+            <td>Kapátko</td>
+            <td>Nabrat barvu z aktivního plátna nebo referenční skici</td>
           </tr>
           <tr>
             <td><kbd>G</kbd></td>
-            <td>Paint Bucket</td>
-            <td>Flood fill contiguous or global color region with tolerance</td>
-          </tr>
-          <tr>
-            <td><kbd>U</kbd></td>
-            <td>Gradient</td>
-            <td>Linear and radial gradients with dithering support</td>
-          </tr>
-          <tr>
-            <td><kbd>V</kbd></td>
-            <td>Line</td>
-            <td>Straight lines with <kbd>Shift</kbd> angle constraint</td>
-          </tr>
-          <tr>
-            <td><kbd>C</kbd></td>
-            <td>Bézier Curve</td>
-            <td>Smooth 3-point quadratic spline curve</td>
-          </tr>
-          <tr>
-            <td><kbd>R</kbd></td>
-            <td>Rectangle</td>
-            <td>Outlined or solid rectangular shapes (<kbd>Shift</kbd> for square)</td>
-          </tr>
-          <tr>
-            <td><kbd>O</kbd></td>
-            <td>Ellipse</td>
-            <td>Outlined or solid ellipses (<kbd>Shift</kbd> for perfect circle)</td>
-          </tr>
-          <tr>
-            <td><kbd>D</kbd></td>
-            <td>Dither Brush</td>
-            <td>Pattern dither drawing with Bayer and checker matrices</td>
-          </tr>
-          <tr>
-            <td><kbd>H</kbd></td>
-            <td>Shading</td>
-            <td>Step lighter or darker through palette color ramps</td>
-          </tr>
-          <tr>
-            <td><kbd>M</kbd></td>
-            <td>Rectangular Select</td>
-            <td>Select rectangular region with marching ants boundary</td>
+            <td>Plechovka barvy / Přechod</td>
+            <td>Přepínání mezi souvislou/globální výplní a přechodem s ditheringem</td>
           </tr>
           <tr>
             <td><kbd>L</kbd></td>
-            <td>Lasso Select</td>
-            <td>Freehand polygonal selection with auto-closing loop</td>
+            <td>Čára</td>
+            <td>Rovné čáry s omezením úhlu klávesou <kbd>Shift</kbd></td>
+          </tr>
+          <tr>
+            <td><kbd>C</kbd></td>
+            <td>Bézierova křivka</td>
+            <td>Plynulá 3kliková kvadratická křivka</td>
+          </tr>
+          <tr>
+            <td><kbd>U</kbd></td>
+            <td>Obdélník</td>
+            <td>Obrysové nebo vyplněné obdélníky (<kbd>Shift</kbd> pro čtverec)</td>
+          </tr>
+          <tr>
+            <td><kbd>O</kbd></td>
+            <td>Elipsa</td>
+            <td>Obrysové nebo vyplněné elipsy (<kbd>Shift</kbd> pro přesnou kružnici)</td>
+          </tr>
+          <tr>
+            <td><kbd>D</kbd></td>
+            <td>Štětec ditheringu</td>
+            <td>Kreslení šachovnicových a maticových vzorů ditheringu</td>
+          </tr>
+          <tr>
+            <td><kbd>S</kbd></td>
+            <td>Stínování</td>
+            <td>Postupné zesvětlování nebo ztmavování podle palety</td>
+          </tr>
+          <tr>
+            <td><kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd></td>
+            <td>Sprej / Rozmazání / Rozptyl</td>
+            <td>Rozprach pixelů, premultiplied rozmazání a rozptyl razítek</td>
+          </tr>
+          <tr>
+            <td><kbd>M</kbd></td>
+            <td>Obdélníkový výběr</td>
+            <td>Výběr obdélníkové oblasti s pochodujícími mravenci</td>
+          </tr>
+          <tr>
+            <td><kbd>Q</kbd></td>
+            <td>Laso</td>
+            <td>Volný polygonální výběr oříznutý na snímek</td>
           </tr>
           <tr>
             <td><kbd>W</kbd></td>
-            <td>Magic Wand</td>
-            <td>Select color-contiguous pixel regions within tolerance</td>
+            <td>Kouzelná hůlka</td>
+            <td>Výběr souvislých barevných oblastí v rámci tolerance</td>
           </tr>
           <tr>
-            <td><kbd>Y</kbd></td>
-            <td>Pivot &amp; Sockets</td>
-            <td>Place rotation pivot point and named attachment sockets</td>
+            <td><kbd>P</kbd></td>
+            <td>Bod počátku (Pivot)</td>
+            <td>Umístění středu otáčení a pojmenovaných akčních bodů</td>
+          </tr>
+          <tr>
+            <td><kbd>Tab</kbd> / <kbd>Alt</kbd>+<kbd>F</kbd></td>
+            <td>Režim soustředění / Převrátit pohled</td>
+            <td>Skrýt panely (<kbd>Tab</kbd>) nebo vodorovně zrcadlit pohled (<kbd>Alt</kbd>+<kbd>F</kbd>)</td>
           </tr>
           <tr>
             <td><kbd>X</kbd></td>
-            <td>Swap Swatches</td>
-            <td>Swap Primary and Secondary active color swatches</td>
+            <td>Prohodit barvy</td>
+            <td>Prohození aktivních vzorků Popředí a Pozadí</td>
+          </tr>
+          <tr>
+            <td><kbd>[</kbd> / <kbd>]</kbd></td>
+            <td>Velikost štětce</td>
+            <td>Zmenšení nebo zvětšení velikosti štětce (1–32 px)</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
-            <td>Clipboard</td>
-            <td>Copy, Cut, and Paste selected pixel clusters across frames</td>
+            <td>Schránka</td>
+            <td>Kopírování, vyjmutí a vložení vybraných pixelů mezi snímky</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (вЊ)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
-            <td>Canvas Resize</td>
-            <td>Open 9-point directional anchor canvas resize dialog</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
+            <td>Velikost plátna</td>
+            <td>Otevření dialogu změny velikosti 9-Grid se směrovou kotvou</td>
           </tr>
           <tr>
-            <td><kbd>Space</kbd></td>
-            <td>Play / Pause</td>
-            <td>Toggle real-time animation playback in timeline</td>
+            <td><kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Mezerník</kbd></td>
+            <td>Přehrát / Pozastavit</td>
+            <td>Přepnutí přehrávání animace na časové ose</td>
           </tr>
           <tr>
-            <td><kbd>A / D</kbd></td>
-            <td>Step Frames</td>
-            <td>Step to Previous or Next animation frame</td>
-          </tr>
-          <tr>
-            <td><kbd>Shift+R</kbd></td>
-            <td>Replace Color</td>
-            <td>Modal to swap colors with live preview and pipette</td>
+            <td><kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Nahradit barvu</td>
+            <td>Okno pro náhradu barev s živým náhledem a kapátkem</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd></td>
-            <td>Color Adjust</td>
-            <td>HSV hue shift, saturation, and contrast adjustment</td>
+            <td>Úprava barev</td>
+            <td>Úprava odstínu, sytosti a kontrastu HSV</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd></td>
-            <td>Free Rotate</td>
-            <td>Arbitrary angle rotation using RotSprite algorithm</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Volné otočení</td>
+            <td>Otočení o libovolný úhel pomocí algoritmu RotSprite</td>
           </tr>
           <tr>
-            <td><kbd>Space+Drag</kbd></td>
-            <td>Pan Canvas</td>
-            <td>Smooth infinite panning across canvas coordinates</td>
+            <td><kbd>Mezerník</kbd> + <kbd>Tažení</kbd></td>
+            <td>Posun plátna</td>
+            <td>Plynulý nekonečný posun po souřadnicích plátna</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd></td>
-            <td>Zoom</td>
-            <td>Pixel-crisp zoom centered around mouse cursor</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Kolečko</kbd></td>
+            <td>Přiblížení</td>
+            <td>Pixelově ostré přiblížení na střed kurzoru myši</td>
+          </tr>
+          <tr>
+            <td><kbd>1</kbd> / <kbd>2</kbd> / <kbd>F</kbd> / <kbd>F1</kbd></td>
+            <td>Pohled / Přizpůsobit / Nápověda</td>
+            <td>Přepnout Snímek/Atlas (<kbd>1</kbd>/<kbd>2</kbd>), Přizpůsobit (<kbd>F</kbd>) a Zkratky (<kbd>F1</kbd>)</td>
           </tr>
         </tbody>
       </table>
@@ -1029,37 +1098,37 @@
   <section id="downloads" class="download-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Stáhnout</h2>
-        <p class="section-desc">Standalone zero-dependency desktop binaries and web client.</p>
+        <h2 class="section-title">Stažení a Spuštění</h2>
+        <p class="section-desc">Samostatné desktopové binární balíčky bez závislostí a webový klient.</p>
       </div>
 
       <div class="download-grid">
         <div class="dl-card">
           <div class="dl-icon">🪟</div>
           <h3 class="dl-platform">Windows</h3>
-          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Standalone portable executable</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Samostatný přenosný spustitelný soubor</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Stáhnout .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🐧</div>
           <h3 class="dl-platform">Linux</h3>
-          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portable .tar.gz &amp; Debian .deb</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .deb / .tar.gz</a>
+          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Přenosný .tar.gz a balíček Debian .deb</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Stáhnout .deb / .tar.gz</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🍏</div>
           <h3 class="dl-platform">macOS</h3>
-          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur or later</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Univerzální binární soubor (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur nebo novější</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Stáhnout .zip</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🌐</div>
-          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Experimental</span></h3>
-          <p class="dl-desc">Run directly in Chrome, Firefox, Safari, Edge<br/>Zero installation required.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Note: Web build is experimental and may contain browser-specific bugs.</span></p>
-          <a href="app/?lang=cs" class="btn btn-secondary btn-sm">Open in Browser</a>
+          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Experimentální</span></h3>
+          <p class="dl-desc">Spusťte přímo v Chrome, Firefox, Safari, Edge<br/>Bez nutnosti instalace.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Poznámka: Webová verze je experimentální a může obsahovat chyby specifické pro prohlížeč.</span></p>
+          <a href="app/?lang=cs" class="btn btn-secondary btn-sm">Otevřít v prohlížeči</a>
         </div>
       </div>
     </div>
@@ -1068,22 +1137,21 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <p>OniAnvil is an open-source project released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
-      <p style="margin-top: 8px;">Icons provided by <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
-      <p style="margin-top: 8px;">Built with ❤️ in Rust using <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> and <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repository: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
+      <p>OniAnvil je open-source projekt vydaný pod <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">Licencí MIT</a>.</p>
+      <p style="margin-top: 8px;">Ikony poskytuje <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> pod licencí <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
+      <p style="margin-top: 8px;">Vytvořeno s ❤️ v Rustu pomocí <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> a <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repozitář: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
       <p style="margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.45;">
-        <strong>Disclaimer:</strong> OniAnvil is distributed free of charge on an "AS IS" basis without warranties of any kind. The authors and copyright holders bear no liability for any direct, indirect, or incidental damages or loss of data resulting from the use of this software.
+        <strong>Vyloučení odpovědnosti:</strong> OniAnvil je šířen zdarma „tak jak je“ bez jakýchkoli záruk. Autoři a držitelé autorských práv nenesou žádnou odpovědnost za přímé, nepřímé nebo náhodné škody či ztrátu dat způsobenou používáním tohoto softwaru.
       </p>
     </div>
   </footer>
-
 
   <!-- Video Lightbox Modal -->
   <div id="videoModal" class="video-modal-backdrop" onclick="if (event.target === this) closeVideoModal()">
     <div class="video-modal">
       <div class="video-modal-header">
         <span id="videoModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeVideoModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Zavřít" onclick="closeVideoModal()">&times;</button>
       </div>
       <video id="videoModalPlayer" class="video-modal-player" controls autoplay loop playsinline></video>
     </div>
@@ -1094,10 +1162,10 @@
     <div class="image-modal">
       <div class="video-modal-header">
         <span id="imageModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeImageModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Zavřít" onclick="closeImageModal()">&times;</button>
       </div>
       <div class="image-modal-body">
-        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Click to toggle 1:1 / Fit">
+        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Kliknutím přepnete 1:1 / Přizpůsobit">
       </div>
     </div>
   </div>

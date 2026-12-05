@@ -1,24 +1,24 @@
 <div align="center">
 
-<img src="assets/icon_256x256.jpg" alt="OniAnvil Logo" width="128" height="128" style="border-radius: 24px;" />
+<img src="assets/icon_256x256.jpg" alt="OniAnvil логотипі" width="128" height="128" style="border-radius: 24px;" />
 
 # OniAnvil
 
-**Ойын атластарына негізделген пиксельдік графика және кадрлық анимация студиясы**
+**Ойын атластарына негізделген пиксельдік графика және кадрлық анимация (Onion-Skinning) студиясы**
 
-[![Build & Release](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml/badge.svg)](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml)
-[![Downloads](https://img.shields.io/github/downloads/rbm13s/OniAnvil/total?logo=github&color=blue)](https://github.com/rbm13s/OniAnvil/releases)
+[![Құрастыру және релиз](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml/badge.svg)](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml)
+[![Жүктеулер](https://img.shields.io/github/downloads/rbm13s/OniAnvil/total?logo=github&color=blue)](https://github.com/rbm13s/OniAnvil/releases)
 [![Rust](https://img.shields.io/badge/Rust-2021_Edition-orange?logo=rust)](https://www.rust-lang.org/)
-[![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.31-blue)](https://github.com/emilk/egui)
-[![Renderer](https://img.shields.io/badge/Renderer-wgpu-green)](https://wgpu.rs/)
-[![Languages](https://img.shields.io/badge/Languages-37_Locales-purple)](#localization)
-[![Platform](https://img.shields.io/badge/Platform-Windows_%7C_Linux_%7C_macOS_%7C_Web-0078D6)](#getting-started)
-[![Web Demo](https://img.shields.io/badge/Online_App-Try_in_Browser_(Experimental)-yellow?logo=webassembly)](https://rbm13s.github.io/OniAnvil/app/?lang=kk)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
+[![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.37-blue)](https://github.com/emilk/egui)
+[![Рендерер](https://img.shields.io/badge/Renderer-wgpu-green)](https://wgpu.rs/)
+[![Тілдер](https://img.shields.io/badge/Тілдер-37_тіл-purple)](#11-классикалық-эргономика-35-тақырып-37-тіл-және-апаттық-қалпына-келтіру)
+[![Платформалар](https://img.shields.io/badge/Платформалар-Windows_%7C_Linux_%7C_macOS_%7C_Web-0078D6)](#жылдам-бастау)
+[![Веб-нұсқа](https://img.shields.io/badge/Онлайн_қолданба-Браузерде_(Сынақтық)-yellow?logo=webassembly)](https://rbm13s.github.io/OniAnvil/app/?lang=kk)
+[![Лицензия: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 
 <br/>
 
-👉 **[🚀 Try OniAnvil in Browser (WebAssembly)](https://rbm13s.github.io/OniAnvil/app/?lang=kk)** *(⚠️ Experimental build: may contain WebGL/WASM limitations and bugs)* • **[🌐 Official Documentation Website](https://rbm13s.github.io/OniAnvil/kk.html)**
+👉 **[🚀 OniAnvil-ді браузерде іске қосу (WebAssembly)](https://rbm13s.github.io/OniAnvil/app/?lang=kk)** *(⚠️ Сынақтық веб-нұсқа: WebGL/WASM шектеулері мен қателер болуы мүмкін)* • **[🌐 Ресми құжаттама сайты](https://rbm13s.github.io/OniAnvil/kk.html)**
 
 <br/>
 
@@ -65,116 +65,508 @@
 
 ---
 
-## Ойын атластарына негізделген пиксельдік графика және кадрлық анимация студиясы
+## Мазмұны
 
-Rust тіліндегі пиксель-артқа арналған жоғары өнімді кроссплатформалық жұмыс станциясы. Көпжолды таймлайн, калька (Onion Skinning), эскиз қабаты және ойын қозғалтқыштарына экспорттау.
-
-### Visual Tour
-
-| Workspace | Timeline & Layers | Palette & Color Swaps |
-|:---:|:---:|:---:|
-| [![Workspace](screenshots/main.png)](screenshots/main.png) | [![Timeline](screenshots/timeline.png)](screenshots/timeline.png) | [![Palette](screenshots/palette_and_swaps.png)](screenshots/palette_and_swaps.png) |
-| **Workspace & Canvas** | **Multi-Track Studio Timeline** | **Palette Editor & Swaps** |
-
-| Sheet Slicer | 3x3 UI Margins | Rotation Pivot & Sockets |
-|:---:|:---:|:---:|
-| [![Slicer](screenshots/slicer.png)](screenshots/slicer.png) | [![3x3](screenshots/3x3.png)](screenshots/3x3.png) | [![Pivot](screenshots/pivot_and_action_points.png)](screenshots/pivot_and_action_points.png) |
-| **Automatic Sheet Slicer** | **9-Slice Scalable UI** | **Origin Pivot & Custom Sockets** |
-
----
-
-## Comprehensive Tools Reference
-
-| Icon | Tool | Shortcut | Options | Description |
-|:---:|:---|:---:|:---|:---|
-| `\u{f303}` | **Pencil** | <kbd>P</kbd> | 1–64 px, Pixel-Perfect | 1px precision raster drawing. Pixel-Perfect algorithm eliminates unwanted staircase corners. |
-| `\u{f12d}` | **Eraser** | <kbd>E</kbd> | 1–64 px | Removes pixel color data back to pure alpha transparency on active layer. |
-| `\u{f1fb}` | **Eyedropper** | <kbd>I</kbd> / <kbd>Alt</kbd> | Canvas / Sketch | Real-time pixel color sampling. Left-click sets Primary color; Right-click sets Secondary color. |
-| `\u{f576}` | **Paint Bucket** | <kbd>G</kbd> | Tolerance 0–255, 4/8-way | Flood fills connected color regions or all matching pixels on the canvas. |
-| `\u{f5c3}` | **Gradient** | <kbd>U</kbd> | Linear / Radial, Dither | Interactive two-point gradient interpolation with optional retro Bayer pattern dithering. |
-| `\u{f715}` | **Line** | <kbd>V</kbd> | 1–64 px, Shift-Snap | Bresenham straight line rasterizer with live rubber-banding preview. |
-| `\u{f55b}` | **Bézier Curve** | <kbd>C</kbd> | 1–64 px, 3-point | Three-point quadratic Bézier curve: start point, end point, and middle control node. |
-| `\u{f0c8}` | **Rectangle** | <kbd>R</kbd> | Outline / Solid / Both | Geometric box tool. Holding <kbd>Shift</kbd> constrains to a 1:1 square. |
-| `\u{f111}` | **Ellipse** | <kbd>O</kbd> | Outline / Solid / Both | Midpoint ellipse and circle rasterizer. Holding <kbd>Shift</kbd> forces an equidistant circle. |
-| `\u{f43c}` | **Dither Brush** | <kbd>D</kbd> | Bayer 2×2 / 4×4 / 8×8 | Authentic retro hardware shading alternating primary and secondary pixels. |
-| `\u{f042}` | **Shading** | <kbd>H</kbd> | Lighten / Darken | Steps pixel colors up or down within color ramps defined in the current palette. |
-| `\u{f5cb}` | **Rect Select** | <kbd>M</kbd> | Marching Ants, Clipboard | Defines rectangular pixel bounding boxes with animated marching ants boundary. |
-| `\u{f5ee}` | **Lasso Select** | <kbd>L</kbd> | Freehand Polygon | Freeform polygonal selection tool to isolate complex silhouettes. |
-| `\u{f0d0}` | **Magic Wand** | <kbd>W</kbd> | Tolerance 0–255 | Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color. |
-| `\u{f05b}` | **Pivot & Sockets** | <kbd>Y</kbd> | Center, Named Sockets | Sets frame rotation pivot center and assigns custom named socket points (`muzzle`, `grip`). |
+- [Кіріспе](#кіріспе)
+- [Негізгі мүмкіндіктер](#негізгі-мүмкіндіктер)
+- [Скриншоттар және көрнекі шолу](#скриншоттар-және-көрнекі-шолу)
+- [Құралдардың толық анықтамалығы (18 құрал)](#құралдардың-толық-анықтамалығы-18-құрал)
+- [Функционалдық құжаттама](#функционалдық-құжаттама)
+  - [1. Атлас — бірыңғай дереккөз және ашық сақтау](#1-атлас--бірыңғай-дереккөз-және-ашық-сақтау)
+  - [2. Қабат топтары, 16 араластыру режимі, кесу маскалары және таймлайн](#2-қабат-топтары-16-араластыру-режимі-кесу-маскалары-және-таймлайн)
+  - [3. Нақты уақыттағы анимацияны алдын ала қарау және толық экран режимі](#3-нақты-уақыттағы-анимацияны-алдын-ала-қарау-және-толық-экран-режимі)
+  - [4. Калька (Onion Skinning) және кадр аралық интерполяция](#4-калька-onion-skinning-және-кадр-аралық-интерполяция)
+  - [5. Анықтамалық қабат және эскизді спрайтқа айналдыру](#5-анықтамалық-қабат-және-эскизді-спрайтқа-айналдыру)
+  - [6. Процедуралық VFX және анимация генераторлары](#6-процедуралық-vfx-және-анимация-генераторлары)
+  - [7. Дәл таңдау, RotSprite және Scale2x](#7-дәл-таңдау-rotsprite-және-scale2x)
+  - [8. Пиксель сүзгілері, жанды эффектілер және сынақтық «Қалам» мәзірі](#8-пиксель-сүзгілері-жанды-эффектілер-және-сынақтық-қалам-мәзірі)
+  - [9. Палитраны басқару, кейіпкер скиндері және түс градиенттері](#9-палитраны-басқару-кейіпкер-скиндері-және-түс-градиенттері)
+  - [10. Атласты ақылды буу, .aseprite және ойын қозғалтқыштарына экспорт](#10-атласты-ақылды-буу-aseprite-және-ойын-қозғалтқыштарына-экспорт)
+  - [11. Классикалық эргономика, 35 тақырып, 37 тіл және апаттық қалпына келтіру](#11-классикалық-эргономика-35-тақырып-37-тіл-және-апаттық-қалпына-келтіру)
+- [Жылдам пернелер және басқару](#жылдам-пернелер-және-басқару)
+- [Жылдам бастау](#жылдам-бастау)
+  - [Дайын бинарлық жинақтар](#дайын-бинарлық-жинақтар)
+  - [Бастапқы кодтан құрастыру](#бастапқы-кодтан-құрастыру)
+- [Файл пішімі және жоба архитектурасы](#файл-пішімі-және-жоба-архитектурасы)
+- [Жобаға үлес қосу және алғыс](#жобаға-үлес-қосу-және-алғыс)
+- [Лицензия және жауапкершіліктен бас тарту](#лицензия-және-жауапкершіліктен-бас-тарту)
 
 ---
 
-## Key Features
+## Кіріспе
 
-1. **Dual Atlas-Centric Architecture**: The game sprite atlas texture is the single source of truth.
-2. **Multi-Track Layer Timeline**: Independent tracks (`V1, V2, V3...`), duration multipliers, linked frames, and loop tags.
-3. **Real-Time Live Preview**: Floating preview window with FPS control, playback loop, and zoom.
-4. **Configurable Onion Skinning**: Multi-frame ghosting with independent red/blue tinting and opacity falloff.
-5. **Reference Sketch Underlay**: Load PNG/JPEG/WebP concept art as an underlay with free pan, zoom, and eyedropper sampling.
-6. **Live FX & RotSprite**: HSV adjustment, automatic pixel outline generator, 3x3 convolution filters, and RotSprite rotation.
-7. **Palette Management & Skins**: Day/Night variants, team colors, and GPL/HEX palette import/export.
-8. **Sheet Slicer & 9-Slice UI**: Auto-detect sprite boundaries and configure 9-slice scalable UI margins.
-9. **Game Engine Ready Export**: Scaled PNGs with extruded borders, animated GIFs, and JSON metadata (Godot, Bevy, Raylib).
-10. **35 Retro & Modern Themes**: CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, PSX, and sleek studio dark/light themes with DaisyUI color dot swatches and compact scrollable menu.
-11. **9-Grid Canvas Resize**: Interactive 9-point directional anchor grid (Ctrl+Alt+C) to expand or crop canvas dimensions with pixel content pinned to any quadrant or center.
-12. **Animation Inbetweening (Experimental)**: Synthesize intermediate inbetween frames using 4 motion algorithms (Pixel Flow displacement, Coherent Motion, Dither Morphing, Cross Dissolve) with live playback preview.
-13. **Recent Projects History**: Quick access to recent .cf and .png projects from File -> Open Recent with 1-click clearing.
+**OniAnvil** (*атауы **Oni**on-Skinning (калька) + **Anvil** (спрайт соғу төсі) сөздерінен құралған*) — Rust тілінде жазылған жылдам, ашық бастапқы коды бар пиксель-арт және спрайт анимациясы студиясы. Бағдарлама Windows, Linux және macOS Universal жүйелерінде аппараттық үдетумен (`wgpu`) нативті түрде іске қосылады, сондай-ақ WebAssembly (`glow`) арқылы заманауи браузерлерде орнатусыз жұмыс істейді.
+
+Спрайт редакторларының көпшілігі анимацияны ойын қозғалтқышына жібермес бұрын біріктіріп, кесіп, қайта бууды талап ететін оқшауланған қабаттар ретінде сақтайды. **OniAnvil «алдымен атлас» қағидасымен жұмыс істейді:** спрайт-парақ текстурасы (`atlas_rgba`) негізгі шындық көзі болып табылады. Кадрлар, қабат топтары, араластыру режимдері, анимация тегтері, 9-slice жиектері және ойын нүктелері әрдайым атласпен синхрондалады.
+
+## Негізгі мүмкіндіктер
+
+- **Классикалық, алаңдатпайтын интерфейс**: үйреншікті жұмыс кеңістігі (сол жақта 18 белгішелі құрал, ортада кенеп, оң жақта жанды алдын ала қарау мен палитра, төменде көпжолақты таймлайн), <kbd>Tab</kbd> Фокус режимі, іздеуі бар **Пәрмендер палитрасы** және қақтығысты тексеретін толық перне баптауы.
+- **Жылдам, жеңіл және барлық жерде қолжетімді**: нативті Rust бағдарламасының лезде іске қосылуы, инкременталды Pixel-Perfect салу, **Windows / Linux (`.tar.gz` және `.deb`) / macOS Universal / Браузер (WASM)** жинақтары, **37 нативті тіл** және **WCAG AA тексеруінен өткен 35 тақырып**.
+- **Калька (Onion Skinning) және кадр интерполяциясы**: көпкадрлы көріну (алдыңғы/келесі кадрларды бояу, мөлдірліктің бәсеңдеуі, циклдік өту) және **4 интерполяция алгоритмі** (*Pixel Flow*, *Coherent Motion*, *Dither Morph*, *Cross Dissolve*).
+- **Анықтамалық қабат және икемді эскиз растеризаторы**: PNG/JPEG/WebP референстерін бастыру (`1:1 пиксель`, масштаб, бұру, мөлдірлік) немесе **7 сэмплдеу режимі**, **10 дизеринг алгоритмі** және Chroma Key фонын өшіру арқылы концепт/ЖИ-артты анық пиксель спрайттарға айналдыру.
+- **Процедуралық VFX және анимация генераторлары**: Action Point бақылауы бар үздіксіз циклді **От / VFX генераторы**, **Соққы доғасының генераторы**, *Соққы жарқылы*, *Із (Afterimage)*, *Авто-тыныштық*, *Түс циклі*, *Жер көлеңкесі* және үздіксіз тайлдар үшін жанды алдын ала қарауы бар **Орау арқылы ығыстыру (Wrap)**.
+- **Кәсіби қабаттар стегі және `.aseprite` алмасуы**: кірістірілген **қабат топтары**, **16 араластыру режимі**, **кесу маскалары**, кадрлық **ұяшық мөлдірлігі (Cel Opacity)**, бинарлық `.aseprite` / `.ase` импорт-экспорты, ақылды атлас дедупликациясы, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` және пакеттік `.zip` экспорты.
+- **Кіріктірілген сенімділік**: апаттық қалпына келтіруі бар **45 секунд сайынғы фондық автосақтау**, атомарлық `.png` + `.onianvil.json` жазуы, көпқойындылы құжаттар және **Көрнекі тарих** Undo/Redo.
 
 ---
 
-## Keyboard Shortcuts
+## Скриншоттар және көрнекі шолу
+
+> 🎬 **Бейне демонстрацияларды онлайн көріңіз:** Барлық 8 жұмыс процесі, құралдар және генератор демонстрацияларының интерактивті HTML5 ойнатқыштары **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** сайтында (немесе тікелей [`docs/video/`](video) қалтасында) қолжетімді:
+> [Жұмыс процесі және калька](video/demo_workflow.mp4) • [Эскизді спрайтқа пісіру](video/demo_bake_sketch.mp4) • [Кадр интерполяциясы](video/demo_inbetween.mp4) • [От / VFX генераторы](video/demo_vfx_generate_fire.mp4) • [Соққы доғасы генераторы](video/demo_vfx_generate_arc.mp4) • [Процедуралық анимациялар](video/demo_vfx_generate_procedural.mp4) • [3×3 тайлинг және симметрия](video/demo_tiled_symmetry.mp4) • [Безье қисығы](video/demo_curve.mp4)
+
+<div align="center">
+
+### 1. Негізгі жұмыс кеңістігі және кенеп
+*Аппараттық үдетілген вьюпорты, көпжолақты таймлайны, нақты уақыттағы алдын ала қарауы, палитрасы және дәл құралдар панелі бар жоғары өнімді пиксельдік орта.*
+<img src="screenshots/main.png" alt="OniAnvil негізгі жұмыс кеңістігі (Қараңғы тақырып)" width="950" /><br/><br/>
+<img src="screenshots/main_light.png" alt="OniAnvil негізгі жұмыс кеңістігі (Жарық тақырып)" width="950" />
+
+<br/><br/>
+
+### 2. Көпжолақты анимация таймлайны
+*Қабаттар бумасы (`V1, V2...`), байланыстырылған кадр ұяшықтары (`🔗`), ұстап тұру көбейткіштері және атаулы түрлі-түсті анимация тегтері бар бейсызық таймлайн.*
+<img src="screenshots/timeline.png" alt="OniAnvil көпжолақты таймлайны" width="950" />
+
+<br/><br/>
+
+### 3. Құралдар панелі және жылдам баптаулар панелі
+*1- және 2-бағанды докинг режимдері бар 18 сурет салу құралы (`34×28` белгішелері мен қалқымалы кеңестері), сондай-ақ қылқалам өлшемі, Pixel-Perfect, альфаны құлыптау, симметрия (Көлд., Тік, Квадро, Диагональ, 8×) және көру режимдеріне арналған таза контекстік панель.*
+<p align="center">
+  <img src="screenshots/toolbar.png" alt="OniAnvil жылдам баптаулар панелі" width="750" /><br/><br/>
+  <img src="screenshots/tools.png" alt="OniAnvil 2-бағанды құралдар панелі" />
+</p>
+
+<br/><br/>
+
+### 4. Нақты уақыттағы анимацияны қарау және толық экран режимі
+*Тегтер бойынша сүзгілеу, Кері/Пинг-понг режимдері, FPS баптауы, масштабтау/айналдыру басқаруы және толық экранды спрайт қарау терезесі (`Fit` / масштаб) бар арнайы панель.*
+<p align="center">
+  <img src="screenshots/live_preview.png" alt="OniAnvil жанды алдын ала қарау" />
+  &nbsp;&nbsp;
+  <img src="screenshots/live_preview_scroll_test.png" alt="Жанды алдын ала қарауда масштабтау" />
+  &nbsp;&nbsp;
+  <img src="screenshots/fullscreen_preview.png" alt="Спрайтты толық экранда қарау" width="320" />
+</p>
+
+<br/><br/>
+
+### 5. Палитраны басқару, алмастыру және түс градиенттері
+*Негізгі/фондық түстер ұяшықтары, екі нүктелі түс градиентін автоматты генерациялау және атаулы палитра скиндері бар кешенді түс қозғалтқышы.*
+<img src="screenshots/palette_and_swaps.png" alt="OniAnvil палитрасы және скиндері" />
+
+<br/><br/>
+
+### 6. Референс эскизін бастыру және кеңейтілген «Эскизді спрайтқа пісіру»
+*Концепт-арттар мен фотосуреттерді трансформациялау басқаруы, палитраға байланған тамызғыш және көпкадрлы калькасы бар астар/қабат ретінде жүктеңіз.*
+<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil эскизі және калькасы" />
+
+<br/>
+
+#### Эскизді спрайтқа пісіру (Концепт және ЖИ-арт растеризаторы)
+*Референстер мен ЖИ-суреттерді 7 дәл сэмплдеу алгоритмі (Басым, Медианалық, Контраст басымдығы, Макс. қанықтылық, Гаусс, Аймақ орташасы, Орталық нүкте), контурды қорғайтын 10 дизеринг режимі (Bayer 2×2/4×4/8×8, Флойд-Стейнберг, Аткинсон, Бёркс, Сьерра Лайт, Штуки, Көк шу, Сканлайндар) және Chroma Key фонын жою (пиксельденген спрайтта да, бастапқы эскизде де) арқылы анық пиксель спрайттарға айналдырыңыз.*
+
+<p align="center">
+  <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="«Эскизді спрайтқа пісіру» терезесі" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Эскизді пісіруді жанды қарау" />
+</p>
+
+<p align="center">
+  <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Сэмплдеу режимдері" />
+  &nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 дизеринг режимі" />
+  &nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Фонды жою және түс баптау" />
+</p>
+
+<br/><br/>
+
+### 7. Тірек нүктелері (Pivot) және соқтығыс Action Points
+*Кенептегі интерактивті гизмолар арқылы спрайттың айналу центрін және атаулы ойын нүктелерін (қару бекіткіштері, снаряд шығуы, бас, қадам) орнатыңыз.*
+<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil тірек және әрекет нүктелері" />
+
+<br/><br/>
+
+### 8. Парақ кескіш, 9-Grid масштабтағыш және интерактивті 9-Slice қарау
+*Спрайт шекараларын автоматты анықтау арқылы кесу, 9-slice UI жиектерін баптау және бір рет басу арқылы JSON көшіру мүмкіндігі бар интерактивті 9-Slice өлшем өзгерту терезесі.*
+<p align="center">
+  <img src="screenshots/slicer.png" alt="OniAnvil парақ кескіш" />
+  &nbsp;&nbsp;
+  <img src="screenshots/3x3.png" alt="OniAnvil 9-Slice өңдегіші" />
+  &nbsp;&nbsp;
+  <img src="screenshots/nine_slice_preview.png" alt="Интерактивті 9-Slice қарау" width="300" />
+</p>
+
+<br/><br/>
+
+### 9. Нақты уақыттағы кескін эффектілері және пиксель сүзгілері
+*Барлық эффект терезелерінде кенептегі жанды алдын ала қарау, интерактивті тамызғыштар, Қисықтар/Постеризация/Түссіздендіру/Дақ кетіру пиксель сүзгілері және бүлдірмейтін бас тарту бар.*
+<p align="center">
+  <img src="screenshots/pixel_filters.png" alt="Пиксель сүзгілері" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/outline_generator.png" alt="Контур генераторы" />
+</p>
+<p align="center">
+  <img src="screenshots/replace_color.png" alt="Түсті ауыстыру" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/hue_saturation_contrast.png" alt="Реңк, қанықтылық және контраст" />
+</p>
+<p align="center">
+  <img src="screenshots/matrix_filter.png" alt="Матрицалық сүзгі" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/remap_to_palette.png" alt="Палитраға байлау" />
+</p>
+
+<br/><br/>
+
+### 10. Процедуралық VFX және анимация генераторлары
+*Action Point бақылауы бар үздіксіз циклді от/түтін/плазма, Соққы жарқылы / Із / Авто-тыныштық / Түс циклі / Жер көлеңкесі, Соққы доғалары және жанды алдын ала қарауы бар Орау арқылы ығыстыру (Wrap) жасаңыз.*
+<p align="center">
+  <img src="screenshots/fire_generator.png" alt="От / VFX генераторы" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/proc_anim.png" alt="Процедуралық анимация генераторлары" width="460" />
+</p>
+<p align="center">
+  <img src="screenshots/slash_arc.png" alt="Соққы доғасының генераторы" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/offset_wrap.png" alt="Орау арқылы ығыстыру (Wrap)" width="460" />
+</p>
+
+<br/><br/>
+
+### 11. Кенеп торлары және фон режимдері
+*Пиксель торы, тайл торы, қараңғы шахмат, жарық шахмат және еркін тұтас фон түсі арасында лезде ауысыңыз.*
+<p align="center">
+  <img src="screenshots/grid_and_dark_checkerboard.png" alt="Тор және қараңғы шахмат" />
+  &nbsp;&nbsp;
+  <img src="screenshots/no_grid_light_checkerboard.png" alt="Жарық шахмат" />
+  &nbsp;&nbsp;
+  <img src="screenshots/custom_solid_background.png" alt="Тұтас фон" />
+</p>
+
+<br/><br/>
+
+### 12. Жаңа жоба жасау шебері
+*Жоба басында кенеп өлшемдерін, кадрлар санын, бағандар торын баптап, 20-дан астам түпнұсқа ретро палитралардың бірін таңдаңыз.*
+<p align="center">
+  <img src="screenshots/new_project.png" alt="Жаңа жоба шебері" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/new_project_palettes.png" alt="Жаңа жоба палитралары" />
+</p>
+
+<br/><br/>
+
+### 13. 35 түпнұсқа ретро және заманауи тақырыптар
+*DaisyUI стиліндегі түрлі-түсті нүктелі үлгілер, ықшам айналдырмалы тізім, Studio Dark, Studio Light, CRT Кәріптас/Жасыл/Көгілдір люминофорлары, классикалық консольдер (PlayStation 1, Game Boy, SNES, Dreamcast, Genesis) және дизайнерлік тақырыптар кіреді.*
+<p align="center">
+  <img src="screenshots/themes.png" alt="Тақырыптар мәзірі" />
+  &nbsp;&nbsp;
+  <img src="screenshots/crt_orange_theme.png" alt="CRT Кәріптас тақырыбы" width="300" />
+  &nbsp;&nbsp;
+  <img src="screenshots/psx_theme.png" alt="PSX тақырыбы" width="300" />
+</p>
+
+<br/><br/>
+
+### 14. Мәзір жүйесі, пәрмендер палитрасы және пернелерді баптау
+*Белгішелері теңестірілген ықшам жоғарғы мәзірлер (`Файл`, `Өңдеу`, `Таңдау`, `Сүзгілер`, `Қалам`, `Генерация`, `Көрініс`, `Тіл`, `Анықтама`), іздеуі бар Пәрмендер палитрасы, қақтығыстан қорғайтын перне баптауы және бір экранды топтастырылған пернелер анықтамасы.*
+<p align="center">
+  <img src="screenshots/file_menu.png" alt="Файл мәзірі" />
+  <img src="screenshots/edit_menu.png" alt="Өңдеу мәзірі" />
+  <img src="screenshots/select_menu.png" alt="Таңдау мәзірі" />
+  <img src="screenshots/filters_menu.png" alt="Сүзгілер мәзірі" />
+  <img src="screenshots/pen_menu.png" alt="Қалам мәзірі (Сынақтық)" />
+  <img src="screenshots/generate_menu.png" alt="Генерация мәзірі" />
+  <img src="screenshots/view_menu.png" alt="Көрініс мәзірі" />
+</p>
+<p align="center">
+  <img src="screenshots/command_palette.png" alt="Пәрмендер палитрасы" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/configure_hotkeys.png" alt="Жылдам пернелерді баптау" width="460" />
+</p>
+<p align="center">
+  <img src="screenshots/help.png" alt="Жылдам пернелер анықтамасы" width="700" />
+</p>
+
+<br/><br/>
+
+### 15. 9 нүкте бойынша кенеп өлшемін өзгерту (Зәкірлік байлау)
+*Пиксель мазмұнын кез келген бұрышқа немесе ортаға бекітіп, кенепті кеңейтуге немесе кесуге арналған интерактивті 9 нүктелі тор (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>).*
+<p align="center">
+  <img src="screenshots/canvas_size.png" alt="9 нүктелі кенеп өлшемін өзгерту" />
+</p>
+
+<br/><br/>
+
+### 16. Анимация интерполяциясы және қозғалыс синтезі
+*Жанды ойнату алдын ала қарауымен 4 арнайы қозғалыс алгоритмі (Pixel Flow, Coherent Motion, Dither Morphing, Cross Dissolve) арқылы аралық кадрлар жасаңыз.*
+<p align="center">
+  <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Аралық кадрлар генераторы" />
+</p>
+
+</div>
+
+---
+
+## Құралдардың толық анықтамалығы (18 құрал)
+
+OniAnvil сурет салу, қылқалам, пішін, таңдау және метадеректерге арналған 18 дәл құралды қамтиды. Белгішелер ашық **Font Awesome Free** жинағы арқылы көрсетіледі *(Белгішелер: CC BY 4.0, Қаріптер: SIL OFL 1.1)*.
+
+| Құрал | Белгіше | Перне | Өлшем | Pixel Perfect | Сипаттама |
+|:---|:---:|:---:|:---:|:---:|:---|
+| **Қарындаш** | ✏️ | <kbd>B</kbd> | 1..32 px | Иә | Инкременталды **Pixel-Perfect** бұрыш тазалауы, таңдаудан алынған штамптар (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>) және штампты бұруы бар негізгі құрал. |
+| **Өшіргіш** | 🧹 | <kbd>E</kbd> | 1..32 px | Иә | Пиксельдерді мөлдірлікке дейін өшіреді (`[0, 0, 0, 0]`), 1px-те Pixel-Perfect және тінтуірдің оң батырмасымен түс ауыстыруды қолдайды. |
+| **Тамызғыш** | 💉 | <kbd>I</kbd> / <kbd>Alt</kbd> | 1 px | Жоқ | Сол батырма негізгі түсті, оң батырма фондық түсті кенептен, қабаттардан немесе эскизден алады. |
+| **Құю** | 🪣 | <kbd>G</kbd> | — | Жоқ | Бапталатын түс дәлдігі (`0..=255`) және таңдау шекарасын ескеретін жылдам толтыру (BFS). |
+| **Градиент** | 🌈 | <kbd>G</kbd> *(ауыст.)* | — | Жоқ | Дайын үлгілері мен Bayer дизерингі бар негізгі және фондық түстер арасындағы сызықтық, радиалды және бұрыштық градиенттер. |
+| **Сызық** | 📏 | <kbd>L</kbd> | 1..16 px | Жоқ | Жанды алдын ала қарауы және <kbd>Shift</kbd> арқылы 45°/90° бұрыш бекітуі бар Брезенхэм сызығы. |
+| **Қисық** | 〰️ | <kbd>C</kbd> | 1..16 px | Иә | 3 рет шерту арқылы квадраттық Безье қисығы (1px-те Pixel-Perfect қолдайды). |
+| **Тіктөртбұрыш** | ⬜ | <kbd>U</kbd> | 1..16 px | Жоқ | Контурлы немесе толтырылған тіктөртбұрыштар. 1:1 шаршы үшін <kbd>Shift</kbd> басып тұрыңыз. |
+| **Эллипс** | ⭕ | <kbd>O</kbd> | 1..16 px | Жоқ | Эллипстер мен шеңберлер. Дәл шеңбер үшін <kbd>Shift</kbd> басып тұрыңыз. |
+| **Дизеринг қылқаламы** | 🏁 | <kbd>D</kbd> | 1..32 px | Жоқ | Негізгі және фондық түстер арасында шахматты дизеринг үлгілерімен бояйды. |
+| **Көлеңкелеу құралы** | 🌓 | <kbd>S</kbd> | 1..32 px | Жоқ | Белсенді палитра градиенттері бойынша қадамдық жарықтандыру (Dodge) және күңгірттеу (Burn). |
+| **Бүріккіш** | 💨 | <kbd>Y</kbd> | 1..32 px | Жоқ | Реттелетін тығыздық/радиусы және тайлды тасымалдау қолдауы бар кездейсоқ пиксель бүріккіші. |
+| **Жағу** | 👆 | <kbd>K</kbd> | 1..32 px | Жоқ | Шеттерінде қара дақ қалдырмайтын алдын ала көбейтілген альфа-қауіпсіз пиксель жағу. |
+| **Шашу** | ✨ | <kbd>J</kbd> | 1..32 px | Жоқ | Қылқалам іздерін немесе пайдаланушы штамптарын ығысу және бұру арқылы шашады. |
+| **Тіктөртбұрышты таңдау** | ⬚ | <kbd>M</kbd> | — | Жоқ | Жүгірмелі жиегі, Қосу/Алу/Қиылысу модификаторлары және жылжытуы бар тіктөртбұрышты таңдау. |
+| **Лассо таңдауы** | ➰ | <kbd>Q</kbd> | — | Жоқ | Өздігінен қиылысатын ілмектерде де non-zero winding ережесімен толтырылатын еркін көпбұрышты лассо. |
+| **Сиқырлы таяқша** | 🪄 | <kbd>W</kbd> | — | Жоқ | Реттелетін RGB дәлдігімен шектес немесе бүкіл кадрдағы сәйкес түсті пиксельдерді таңдау. |
+| **Тірек нүктесі (Пивот)** | 🎯 | <kbd>P</kbd> | — | Жоқ | Спрайттың бастапқы центрін (`0..=fw`, `0..=fh`) және атаулы Action Points (`weapon`, `head`, `emitter` т.б.) орнату. |
+
+---
+
+## Функционалдық құжаттама
+
+### 1. Атлас — бірыңғай дереккөз және ашық сақтау
+
+OniAnvil-де негізгі атлас текстурасы (`atlas_rgba`) ойын қозғалтқышы жүктейтін нақты спрайт-парақты білдіреді:
+- **Кадр режимі (`1`)**: атластағы ұяшығын лезде жаңарта отырып, бір белсенді анимация кадрына назар аударады.
+- **Атлас режимі (`2`)**: макро-теңестіру және пакеттік өңдеу үшін бүкіл спрайт-парақ торын көрсетеді.
+- **Қос ашық сақтау**: жобалар стандартты шығынсыз `.png` және қабат топтарын, араластыру режимдерін, тегтерді, ұстап тұру көбейткіштерін, пивоттарды, 9-slice жиектерін және палитра скиндерін сақтайтын жеңіл `.onianvil.json` файлы түрінде сақталады.
+- **9-Grid кенеп өлшемі, торды қайта белгілеу және авто-қию**: кенепті кез келген 9 нүктеге бекітіп кеңейтіңіз немесе қиыңыз (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>), кадр торын өзгертіңіз немесе `Өңдеу` мәзірінен бос жиектерді авто-кесіңіз.
+
+### 2. Қабат топтары, 16 араластыру режимі, кесу маскалары және таймлайн
+
+Төменгі таймлайн бейнемонтаж стиліндегі жолақтарды кәсіби композитинг құралдарымен біріктіреді:
+- **Қабат топтары және иерархия**: қабаттарды деңгейі реттелетін жиналмалы қалталарға біріктіріңіз.
+- **16 араластыру режимі, кесу маскалары және ұяшық мөлдірлігі**: Қалыпты, Көбейту, Экран, Қабаттастыру, Күңгірттеу, Жарықтандыру, Негізді жарықтандыру, Негізді күңгірттеу, Қатты жарық, Жұмсақ жарық, Айырмашылық, Шығару, Реңк, Қанықтылық, Түс және Жарықтылық режимдері; төменгі қабатқа кесу маскасы ретінде бекіту; жолақтарды қайталамай-ақ кадрлық мөлдірлікті (Cel Opacity) реттеу.
+- **Жолақ және кадр басқаруы**: көрінуі, өңдеуді құлыптау, төменге біріктіру, ұстап тұру көбейткіштері (`2×`, `3×`), байланыстырылған ұяшықтар (`🔗`), түрлі-түсті анимация тегтері (`idle`, `walk`, `attack`) және Алға / Кері / Пинг-понг ойнату (`1..=120` FPS).
+
+### 3. Нақты уақыттағы анимацияны алдын ала қарау және толық экран режимі
+
+- **Жанды алдын ала қарау панелі**: негізгі кенептің масштабы мен жылжуына тәуелсіз анимацияны ойнатады; тег бойынша сүзгі, айнымалы жылдамдық, зум/айналдыру және синхрондалған фондар (Қараңғы/Жарық шахмат, Тұтас түс немесе Маджента `#FF00FF`) бар.
+- **Толық экранды спрайт қарау**: сұлба мен анимация уақытын тексеруге арналған арнайы алаңдатпайтын терезе (`Fit` / масштаб).
+
+### 4. Калька (Onion Skinning) және кадр аралық интерполяция
+
+- **Кеңейтілген калька (Onion Skinning)**: алдыңғы/келесі кадрларды бөлек бояу, мөлдірліктің бәсеңдеу қисықтары, соңғы және бірінші кадр арасында циклдеу және <kbd>Space</kbd> арқылы жылдам шолу.
+- **Кадр интерполяциясы (Сынақтық)**: **4 қозғалыс алгоритмі** арқылы екі негізгі поза арасындағы аралық кадрларды жасаңыз:
+  - **Pixel Flow** (векторлық пиксель ығысуы),
+  - **Coherent Motion** (тұтас сұлбаны сақтайтын кластерлік бақылау),
+  - **Dither Morph** (реттелген Bayer ауысуы),
+  - **Cross Dissolve** (бірқалыпты альфа араластыру),
+  екі жақты / тура / кері бағыттармен, белсенді немесе барлық қабаттар ауқымымен және интерактивті алдын ала қараумен.
+
+### 5. Анықтамалық қабат және эскизді спрайтқа айналдыру
+
+- **Эскиз қабаты**: PNG, JPEG немесе WebP референстерін зум, ығысу, бұру, мөлдірлік, `1:1 пиксель` қосқышы және палитраға байланған тамызғышпен астар немесе үстіңгі қабат ретінде жүктеңіз.
+- **Эскизді спрайтқа пісіру**: **7 сэмплдеу режимі** (*Басым*, *Медианалық*, *Контраст басымдығы*, *Макс. қанықтылық*, *Гаусс*, *Аймақ орташасы*, *Орталық нүкте*), контурды қорғайтын **10 дизеринг алгоритмі** (*Bayer 2×2/4×4/8×8*, *Флойд-Стейнберг*, *Аткинсон*, *Бёркс*, *Сьерра Лайт*, *Штуки*, *Көк шу*, *Сканлайндар*), Chroma Key фонын жою және Контраст/Қанықтылық баптауы арқылы концепт-арт пен ЖИ-суреттерді пиксель спрайттарға айналдырыңыз.
+
+### 6. Процедуралық VFX және анимация генераторлары
+
+- **От / VFX генераторы**: дайын үлгілері, дизерингі, жел/турбуленттілік жүгірткілері, `Action Point` бақылауы және бір рет басу арқылы жаңа қабатқа пісіруі бар үздіксіз циклді от, түтін және плазма.
+- **Процедуралық анимация генераторлары**: *Соққы жарқылы*, *Із (Afterimage)*, *Авто-тыныштық*, *Түс циклі* және *Жер көлеңкесі* анимацияларын тікелей атласқа жасау.
+- **Соққы доғасының генераторы**: реттелетін серпілу бұрышы, қалыңдығы және өшуі бар қару іздерін жасау.
+- **Орау арқылы ығыстыру (Wrap)**: үздіксіз тайлдар жасау үшін жанды алдын ала қарауы бар көлденең/тік орап ығыстыру.
+
+### 7. Дәл таңдау, RotSprite және Scale2x
+
+- **Таңдау құралдары**: тіктөртбұрышты таңдау, көпбұрышты лассо (non-zero winding), сиқырлы таяқша, Кеңейту / Қысу / Жиек (Шеңбер, Шаршы, Ромб), Инверсия, Өшіру және кадр аралық алмасу буфері.
+- **Пиксель-қауіпсіз түрлендірулер**: **RotSprite** немесе Жақын көрші (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>) арқылы еркін бұру және бұлыңғырсыз **Scale2x** масштабтау.
+- **Кенеп эргономикасы**: альфаны құлыптау, уақытша көлденең айна көрінісі (<kbd>Alt</kbd>+<kbd>F</kbd>), сызғыштар мен бағыттаушылар (<kbd>Ctrl</kbd>+<kbd>R</kbd>), сондай-ақ `3×3`, Көлденең және Тік тайлды ораумен **8-жақты және диагональды симметрия**.
+
+### 8. Пиксель сүзгілері, жанды эффектілер және сынақтық «Қалам» мәзірі
+
+- **Пиксель сүзгілері**: Қисықтар (RGB және R/G/B арналары), Постеризация, Түссіздендіру (Luminance Rec.709) және Дақ кетіру (Despeckle) нақты уақыттағы кенеп қарауымен.
+- **Жанды эффектілер**: кенеп/палитра тамызғыштары бар Түсті ауыстыру (<kbd>Shift</kbd>+<kbd>R</kbd>), HSV түзету (<kbd>Ctrl</kbd>+<kbd>U</kbd>), Авто-контур генераторы (Сыртқы/Ішкі, Шеңбер/Шаршы/Ромб), 3×3 конволюция матрицалары (Бұлыңғыр, Айқындық, Жиек анықтау, Бедер) және бір рет басу арқылы бөлек пиксельдерді тазалау.
+- **«Қалам» мәзірі (Сынақтық)**: планшет қысымының динамикасы (Өлшем / Мөлдірлік), қылқалам тұрақтандырғышы және қылқалам үлгілеріне арналған жеке жоғарғы мәзір.
+
+### 9. Палитраны басқару, кейіпкер скиндері және түс градиенттері
+
+- **25+ кіріктірілген палитра**: DawnBringer (DB8, DB16, DB32), Windows 95, Game Boy, PICO-8, C64, NES, Endesga 32, Solarized, Sweetie 16 және т.б.
+- **Импорт және экспорт**: `.gpl`, `.pal`, `.hex`, Adobe Color Table (`.act`) және `.png`.
+- **Кейіпкер скиндері (палитра алмастыру) және градиенттер**: бүкіл атласты лезде қайта бояйтын атаулы скиндер (Негізгі, Алтын, Көлеңке т.б.), дизерингпен палитраға байлау және 2 нүктелі түс градиентін автогенерациялау.
+
+### 10. Атласты ақылды буу, .aseprite және ойын қозғалтқыштарына экспорт
+
+- **Ақылды атлас буушы**: бос жиектерді қию, екінің дәрежесі (POT) өлшемдері, жиек экструзиясы (текстура тігістерін жояды), **бос кадрларды өткізу** және тегтер мен кесінділерді дәл қайта есептей отырып **бірдей кадрларды бір рет сақтау**.
+- **Бинарлық `.aseprite` / `.ase` импорт және экспорт**: қабаттар, топтар, байланыстырылған ұяшықтар, араластыру режимдері, кадр ұзақтықтары, тегтер және кесінділермен толық алмасу (8-bit indexed және RGBA).
+- **Қозғалтқыш және ассет экспорттары**: Godot 4 `SpriteFrames` (`.tres`), стандартты Sprite Sheet JSON, анимациялық `GIF`, анимациялық `APNG`, Windows `.ico` / `.cur` (Pivot нүктелерімен), PNG тізбегі `.zip` және тегтер, қабаттар немесе 9-slice бөліктері бойынша **Пакеттік экспорт (.zip)**.
+- **Парақ кескіш және интерактивті 9-Slice**: шикі парақтардан кадр шекараларын автоанықтау және 1 рет басу арқылы JSON көшіруі бар масштабталатын 9-slice UI терезелерін тексеру.
+
+### 11. Классикалық эргономика, 35 тақырып, 37 тіл және апаттық қалпына келтіру
+
+- **Пәрмендер палитрасы және перне баптауы**: кез келген әрекетті Пәрмендер палитрасынан табыңыз, қақтығыстан қорғаумен пернелерді қайта тағайындаңыз және топтастырылған анықтаманы (<kbd>F1</kbd>) қараңыз.
+- **Фокус режимі және қойындылар**: <kbd>Tab</kbd> арқылы барлық панельдерді жасырыңыз, бірнеше жобамен қойындыларда жұмыс істеңіз және соңғы файлдарды Бастапқы экраннан немесе `Файл → Соңғы жобалар` бөлімінен ашыңыз.
+- **35 тақырып және 37 тіл**: Studio Dark/Light, Жүйелік (жарық таймлайнмен автосинхрондалатын), CRT терминалдары және ретро консольдер — барлығы WCAG AA контраст тексеруінен өткен — сондай-ақ **37 тілдегі** толық нативті интерфейс аудармасы.
+- **Автосақтау және көрнекі тарих**: апаттық қалпына келтіруі бар 45 секунд сайынғы фондық автосақтау, атомарлық жазу және Көрнекі тарих Undo/Redo.
+
+---
+
+## Жылдам пернелер және басқару
 
 > [!NOTE]
-> On macOS, use **<kbd>Command (⌘)</kbd>** everywhere **<kbd>Ctrl</kbd>** is indicated below.
+> macOS жүйесінде төменде **<kbd>Ctrl</kbd>** көрсетілген барлық жерде **<kbd>Command (⌘)</kbd>** пернесін пайдаланыңыз.
 
-| Shortcut | Tool / Action | Description |
-|:---:|:---|:---|
-| <kbd>P</kbd> | Pencil | 1px precision raster drawing |
-| <kbd>E</kbd> | Eraser | Clear pixels back to transparency |
-| <kbd>I</kbd> / <kbd>Alt</kbd> | Eyedropper | Sample color from canvas or sketch |
-| <kbd>G</kbd> | Paint Bucket | Flood fill contiguous color region |
-| <kbd>U</kbd> | Gradient | Linear and radial gradients |
-| <kbd>V</kbd> | Line | Straight lines with angle snapping |
-| <kbd>C</kbd> | Bézier Curve | Smooth 3-point quadratic spline |
-| <kbd>R</kbd> | Rectangle | Outlined or solid rectangular shapes |
-| <kbd>O</kbd> | Ellipse | Outlined or solid circles and ellipses |
-| <kbd>D</kbd> | Dither Brush | Pattern dither drawing |
-| <kbd>H</kbd> | Shading | Step lighter or darker through palette ramps |
-| <kbd>M</kbd> | Rectangular Select | Select region with marching ants |
-| <kbd>L</kbd> | Lasso Select | Freehand polygon selection |
-| <kbd>W</kbd> | Magic Wand | Select color-contiguous pixels |
-| <kbd>Y</kbd> | Pivot & Sockets | Rotation center and socket points |
-| <kbd>X</kbd> | Swap Swatches | Swap Primary and Secondary color swatches |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C / X / V</kbd> | Clipboard | Copy, cut, and paste pixel clusters |
-| <kbd>Space</kbd> | Play / Pause | Toggle animation playback |
-| <kbd>A / D</kbd> | Step Frames | Step to Previous / Next frame |
-| <kbd>Shift+R</kbd> | Replace Color | Interactive color replacement dialog |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd> | Color Adjust | HSV hue shift and contrast adjustment |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd> | Free Rotate | Arbitrary angle rotation via RotSprite |
-| <kbd>Space+Drag</kbd> | Pan Canvas | Smooth infinite panning |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd> | Zoom | Pixel-crisp cursor-centered zoom |
+| Перне | Құрал / Әрекет | Сипаттама |
+|:---|:---|:---|
+| <kbd>B</kbd> | **Қарындаш** | Pixel-Perfect режимі бар 1px дәлдікпен сурет салу |
+| <kbd>E</kbd> | **Өшіргіш** | Пиксельдерді мөлдірлікке дейін өшіру |
+| <kbd>I</kbd> / <kbd>Alt</kbd> | **Тамызғыш** | Кенептен немесе эскиз қабатынан түс алу |
+| <kbd>G</kbd> | **Құю / Градиент** | Құю мен дизеринг градиенті арасында ауысу |
+| <kbd>L</kbd> | **Сызық** | Жанды қарауы және Shift бекітуі бар түзу сызықтар |
+| <kbd>C</kbd> | **Қисық** | 3 рет шерту арқылы квадраттық Безье қисығы |
+| <kbd>U</kbd> | **Тіктөртбұрыш** | Контурлы немесе толтырылған тіктөртбұрыш/шаршы |
+| <kbd>O</kbd> | **Эллипс** | Контурлы немесе толтырылған эллипс/шеңбер |
+| <kbd>D</kbd> | **Дизеринг қылқаламы** | Шахматты дизеринг матрицаларымен салу |
+| <kbd>S</kbd> | **Көлеңкелеу** | Палитра градиенті бойынша жарықтандыру/күңгірттеу |
+| <kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd> | **Бүріккіш / Жағу / Шашу** | Бүрку, альфа-қауіпсіз жағу және штамптарды шашу |
+| <kbd>M</kbd> | **Тіктөртбұрышты таңдау** | Жүгірмелі жиегі бар тіктөртбұрышты аймақты таңдау |
+| <kbd>Q</kbd> | **Лассо** | Еркін көпбұрышты таңдау |
+| <kbd>W</kbd> | **Сиқырлы таяқша** | Шектес түсті аймақтарды таңдау |
+| <kbd>P</kbd> | **Тірек нүктесі (Пивот)** | Спрайттың айналу центрі мен Action Points орнату |
+| <kbd>Tab</kbd> / <kbd>Alt</kbd>+<kbd>F</kbd> | **Фокус режимі / Айналы көрініс** | Панельдерді жасыру (<kbd>Tab</kbd>) немесе көріністі аудару (<kbd>Alt</kbd>+<kbd>F</kbd>) |
+| <kbd>X</kbd> | **Түстерді алмастыру** | Негізгі және фондық түстердің орнын ауыстыру |
+| <kbd>[</kbd> / <kbd>]</kbd> | **Қылқалам өлшемі** | Қылқалам өлшемін кішірейту / үлкейту (`1..=32`) |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> | **Көшіру** | Таңдалған пиксельдерді алмасу буферіне көшіру |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>X</kbd> | **Қиып алу** | Таңдалған пиксельдерді алмасу буферіне қиып алу |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>V</kbd> | **Қою** | Алмасу буферіндегі пиксельдерді белсенді кадрға қою |
+| <kbd>Delete</kbd> / <kbd>Backspace</kbd> | **Өшіру** | Белсенді таңдау ішіндегі пиксельдерді тазалау |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>A</kbd> | **Бәрін таңдау** | Белсенді кадрдағы барлық пиксельдерді таңдау |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>D</kbd> / <kbd>Esc</kbd> | **Таңдауды алу** | Белсенді таңдау маскасын тазалау |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> | **Таңдауды инверттеу** | Белсенді таңдау маскасын инверттеу |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> | **Кадрды көшіру** | Таймлайнда белсенді кадрдың көшірмесін жасау |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd> | **Кенеп өлшемі** | 9-Grid кенеп өлшемін өзгерту терезесін ашу |
+| <kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd> | **Ойнату / Кідірту** | Анимацияны ойнатуды қосу немесе тоқтату |
+| <kbd>Shift</kbd> + <kbd>R</kbd> | **Түсті ауыстыру** | Жанды қарауы бар түс ауыстыру терезесін ашу |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd> | **Түсті түзету** | HSV реңк, қанықтылық және контраст терезесін ашу |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> | **Еркін бұру** | Еркін бұрышқа бұру терезесін ашу (RotSprite) |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Z</kbd> | **Болдырмау** | Соңғы әрекетті болдырмау |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Y</kbd> / <kbd>Ctrl</kbd>/<kbd>Command (⌘)</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | **Қайтару** | Болдырылған әрекетті қайтару |
+| <kbd>Space</kbd> + Сүйреу / Ортаңғы батырма | **Жылжыту** | Кенеп бойынша еркін жылжу |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + Дөңгелек / <kbd>+</kbd> / <kbd>-</kbd> | **Масштаб** | Меңзерге қатысты пиксельдік зум |
+| <kbd>1</kbd> / <kbd>2</kbd> | **Көру режимі** | Кадр режимі (<kbd>1</kbd>) мен Атлас режимі (<kbd>2</kbd>) арасында ауысу |
+| <kbd>F</kbd> | **Кенепті сыйдыру** | Белсенді кадрды ортаға автоматты сыйдыру |
+| <kbd>F1</kbd> | **Анықтама** | Жылдам пернелер терезесін ашу |
 
 ---
 
-## Getting Started
+## Жылдам бастау
 
-### Standalone Binaries
-- **Windows**: Download `OniAnvil-1.4.0-windows-x86_64.zip`, extract, and launch `onianvil.exe`.
-- **Linux**: Download `OniAnvil-1.4.0-linux-x86_64.tar.gz` (portable) or install `onianvil_1.4.0_amd64.deb`.
-- **macOS**: Download `OniAnvil-1.4.0-macos-universal.zip`, extract, and drag `OniAnvil.app` to Applications.
-- **Web**: Run directly in your browser without installing anything: **[Launch WebAssembly App](https://rbm13s.github.io/OniAnvil/app/?lang=kk)**.
+### Дайын бинарлық жинақтар
+
+Дайын дербес жинақтарды **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** бетінен жүктеп алыңыз немесе **[itch.io](https://rbm13s.itch.io/onianvil)** арқылы орнатыңыз:
+
+- **Windows**: `OniAnvil-1.4.0-windows-x86_64.zip` мұрағатын жүктеп, ашыңыз да `OniAnvil.exe` файлын іске қосыңыз.
+- **Linux**: `OniAnvil-1.4.0-linux-x86_64.tar.gz` портативті мұрағатын жүктеңіз немесе Debian/Ubuntu үшін `onianvil_1.4.0_amd64.deb` бумасын орнатыңыз:
+  ```bash
+  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  ```
+- **macOS**: `OniAnvil-1.4.0-macos-universal.zip` файлын жүктеп, ашыңыз және `OniAnvil.app` қолданбасын «Қолданбалар» қалтасына сүйреңіз. Әмбебап бинарник Apple Silicon (M1/M2/M3/M4) және Intel Mac компьютерлерінде нативті жұмыс істейді.
+- **Веб-нұсқа**: орнатусыз тікелей браузерде іске қосыңыз: **[WebAssembly қолданбасын ашу](https://rbm13s.github.io/OniAnvil/app/?lang=kk)**.
   > [!WARNING]
-  > The WebAssembly (browser) build has an **Experimental** status. Due to browser sandbox constraints, WebGL/WebGPU differences, and clipboard limitations, you may encounter minor graphical glitches or performance bottlenecks. For production work, native desktop builds are strongly recommended.
+  > WebAssembly (браузерлік) жинағы **Сынақтық (Experimental)** мәртебесіне ие. Браузер шектеулеріне, WebGL/WebGPU айырмашылықтарына және алмасу буферінің ерекшеліктеріне байланысты нативті нұсқамен салыстырғанда шағын графикалық ауытқулар немесе өнімділік төмендеуі мүмкін. Негізгі жұмыс үшін нативті жинақтарды пайдалану ұсынылады.
 
 ---
 
-## License & Disclaimer
+### Бастапқы кодтан құрастыру
 
-This project is licensed under the **[MIT License](../LICENSE)**.
+#### Талаптар
+- **Rust құралдар жинағы**: [rustup.rs](https://rustup.rs/) арқылы Rust (1.88+ ұсынылады) орнатыңыз:
+  ```bash
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  ```
+- **Linux құрастыру тәуелділіктері** (Debian/Ubuntu):
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y build-essential pkg-config libxcb-render0-dev libxcb-shape0-dev \
+    libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-dev libssl-dev libgtk-3-dev libgl1-mesa-dev
+  ```
 
-### Disclaimer of Warranty & Limitation of Liability
+#### 1. Нативті нұсқаны компиляциялау және іске қосу
+```bash
+# Репозиторийді клондау
+git clone https://github.com/rbm13s/OniAnvil.git
+cd OniAnvil
+
+# Тесттерді іске қосу
+cargo test
+
+# Релиз нұсқасын құрастыру және іске қосу
+cargo run --release
+```
+
+#### 2. WebAssembly нұсқасын компиляциялау (Trunk арқылы)
+```bash
+# wasm32 мақсатын және Trunk құрастырғышын орнату
+rustup target add wasm32-unknown-unknown
+cargo install --locked trunk
+
+# Ыстық қайта жүктеуі бар жергілікті әзірлеу серверін іске қосу
+trunk serve
+
+# Оңтайландырылған релизді docs/app/ қалтасына құрастыру
+./build_wasm.sh        # Linux/macOS үшін
+./build_wasm.ps1       # Windows PowerShell үшін
+```
+
+---
+
+## Файл пішімі және жоба архитектурасы
+
+OniAnvil жабық бинарлық пішімдерді қолданбайды. Әрбір жоба нұсқаны бақылау жүйелеріне (Git) ыңғайлы екі түсінікті файлдан тұрады:
+
+```
+my_character/
+├── my_character.png            # Стандартты PNG спрайт-парақ атласы (кез келген қозғалтқышта ашылады)
+└── my_character.onianvil.json   # Метадеректері бар серіктес файл
+```
+
+`.onianvil.json` файлында мыналар сақталады:
+- Кенеп торының параметрлері: кадр өлшемдері, бағандар саны, кадрлар саны.
+- Қабаттар иерархиясы: жолақ атаулары, топтар, араластыру режимдері, кесу маскалары, мөлдірлік, көріну және құлыптау жалаушалары.
+- Анимация тегтері: атауы, бастапқы/соңғы кадр индекстері, ойнату бағыты (Алға, Кері, Пинг-понг), кадр ұзақтықтары.
+- Палитра: белсенді түс үлгілері, кейіпкердің атаулы скиндері, белсенді скин индексі.
+- Анықтамалық эскиз: сурет жолы, масштаб, ығысу, бұрыш, мөлдірлік, қабат режимі.
+- Тірек нүктелері: айналу центрі (Pivot), пайдаланушы Action Points, қару және соқтығыс зәкірлері.
+
+---
+
+## Жобаға үлес қосу және алғыс
+
+Кез келген үлес, қате туралы есеп және жаңа мүмкіндік ұсыныстары құпталады!
+1. GitHub-та репозиторийді форк жасаңыз.
+2. Жаңа тармақ құрыңыз: `git checkout -b feature/my-new-feature`.
+3. Өзгерістерді бекітіңіз: `git commit -am 'Add new pixel tool'`.
+4. Тармақты жіберіңіз: `git push origin feature/my-new-feature`.
+5. Pull Request ашыңыз.
+
+### Алғыс
+- Бастапқы демо-спрайт **"Cat 2D Pixel Art"** авторы **xzany** ([itch.io беті](https://xzany.itch.io/cat-2d-pixel-art)).
+- Интерфейс пен графика тамаша **[egui](https://github.com/emilk/egui)** және **[wgpu](https://wgpu.rs/)** кітапханалары негізінде жасалған.
+- Интерфейс белгішелері @fontawesome ұсынған **[Font Awesome Free](https://fontawesome.com)** жинағынан алынған (Белгішелер: CC BY 4.0, Қаріптер: SIL OFL 1.1, Код: MIT License).
+- Кіріктірілген ретро палитралар қатарында **DawnBringer** (Richard Fhager) жасаған **DB8**, **DB16** және **DB32** ([DawnBringer Palettes](https://github.com/geoffb/dawnbringer-palettes)), сондай-ақ классикалық **Windows 95 (256)** палитрасы бар.
+
+---
+
+## Лицензия және жауапкершіліктен бас тарту
+
+Жоба **[MIT License](../LICENSE)** лицензиясымен таратылады. Сіз OniAnvil бағдарламасын коммерциялық және жеке ойын әзірлеу процестерінде еркін пайдалана, өзгерте, тарата және біріктіре аласыз.
+
+### Кепілдіктерден бас тарту және жауапкершілікті шектеу
 > [!IMPORTANT]
-> **OniAnvil** is distributed **free of charge** on an **"AS IS"** and **"AS AVAILABLE"** basis, without warranties or conditions of any kind, either express or implied.
-> 
-> Under no circumstances shall the author(s), copyright holders, or contributors be held liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, loss of data, file corruption, hardware failure, lost profits, or business interruption) arising in any way out of the use of or inability to use this software. You assume all responsibility and risk for using this program.
+> **OniAnvil** **тегін**, **«БОЛҒАН КҮЙІНДЕ» («AS IS»)** және **«ҚОЛЖЕТІМДІ БОЛУЫНА ҚАРАЙ» («AS AVAILABLE»)** шарттарымен, ешқандай ашық немесе жасырын кепілдіктерсіз таратылады.
+>
+> Ешбір жағдайда авторлар, құқық иеленушілер немесе үлес қосушылар осы бағдарламалық жасақтаманы пайдалану немесе пайдалана алмау салдарынан туындаған кез келген тікелей, жанама, кездейсоқ, арнайы немесе салдарлық залалдар (соның ішінде деректерді жоғалту, файлдардың бүлінуі, жабдықтың істен шығуы, жоғалған пайда немесе қызметтің тоқтап қалуы) үшін жауап бермейді. Бұл бағдарламаны пайдалануға байланысты барлық тәуекелді өзіңіз көтересіз.

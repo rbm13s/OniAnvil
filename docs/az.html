@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OniAnvil — Oyun atlasları bazasında piksel qrafikası və kadrba-kadr animasiya studiyası</title>
-  <meta name="description" content="Rust-da yazılmış yüksək məhsuldarlıqlı piksel-art iş stansiyası. Çoxcığırlı taymlayn, çevik kalka (Onion Skinning), eskiz qatı və oyun mühərrikləri üçün ixrac.">
+  <meta name="description" content="Rust-da yazılmış sürətli, yerli piksel-art redaktoru və oyun atlası ilə sinxronlaşdırılmış çoxqatlı zaman xətti animasiya studiyası.">
   <link rel="icon" type="image/x-icon" href="assets/icon.ico">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -83,7 +83,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="az.html" class="brand">
-        <img src="assets/icon_256x256.jpg" alt="OniAnvil Logo">
+        <img src="assets/icon_256x256.jpg" alt="OniAnvil Loqosu">
         <span>OniAnvil</span>
         <span class="badge-ver">v1.4.0</span>
       </a>
@@ -91,6 +91,7 @@
       <nav class="main-nav">
         <a href="#features">Xüsusiyyətlər</a>
         <a href="#tools">Alətlər</a>
+        <a href="#videos">Videolar</a>
         <a href="#showcase">Skrinşotlar</a>
         <a href="#shortcuts">Qaynar düymələr</a>
         <a href="#downloads">Yüklə</a>
@@ -139,7 +140,7 @@
             <option value="ko.html">🇰🇷 한국어</option>
           </select>
         </div>
-        <a href="app/?lang=az" class="btn btn-primary btn-sm">Online</a>
+        <a href="app/?lang=az" class="btn btn-primary btn-sm">Onlayn Sına</a>
       </div>
     </div>
   </header>
@@ -149,25 +150,25 @@
     <div class="container">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span>v1.4.0 • Open Source MIT • Native Desktop &amp; WebAssembly</span>
+        <span>v1.4.0 Buraxıldı • Açıq Mənbə MIT • Yerli Masaüstü və WebAssembly</span>
       </div>
 
       <h1 class="hero-title">
-        Oyun atlasları bazasında piksel qrafikası və kadrba-kadr animasiya studiyası
+        Oyun Atlasları Bazasında<br/>Piksel Qrafikası və Kadrba-Kadr Animasiya Studiyası
       </h1>
 
       <p class="hero-subtitle">
-        Rust-da yazılmış yüksək məhsuldarlıqlı piksel-art iş stansiyası. Çoxcığırlı taymlayn, çevik kalka (Onion Skinning), eskiz qatı və oyun mühərrikləri üçün ixrac.
+        Rust dilində sürətli, yüngül piksel-art və animasiya iş stansiyası. Klassik interfeys, çoxcığırlı qatlar və 16 qarışdırma rejimi, kalka (Onion Skinning) və aralıq kadrların yaradılması, istinad eskizinin rasterizasiyası, prosedur VFX generatorları, 35 mövzu, 37 dil, yerli və brauzer versiyaları.
       </p>
 
       <div class="hero-cta">
-        <a href="#downloads" class="btn btn-primary">Yüklə</a>
-        <a href="app/?lang=az" class="btn btn-secondary">🚀 Launch in Browser (WASM, Experimental)</a>
-        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Star on GitHub</a>
+        <a href="#downloads" class="btn btn-primary">Pulsuz Yüklə</a>
+        <a href="app/?lang=az" class="btn btn-secondary">🚀 Brauzerdə Sına (WASM, Eksperimental)</a>
+        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ GitHub-da Ulduz Ver</a>
       </div>
 
       <div class="hero-preview">
-        <img src="screenshots/main.png" alt="OniAnvil Studio Workspace">
+        <img src="screenshots/main.png" alt="OniAnvil Studiya İş Sahəsi">
       </div>
     </div>
   </section>
@@ -176,104 +177,80 @@
   <section id="features" class="features-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Xüsusiyyətlər</h2>
-        <p class="section-desc">Designed for Indie Game Developers &amp; Pixel Artists</p>
+        <h2 class="section-title">İndi Oyun Tərtibatçıları və Piksel Rəssamları Üçün Hazırlanıb</h2>
+        <p class="section-desc">İlkin eskizdən istehsala hazır spryt vərəqlərinə, animasiyalı GIF-lərə və mühərrik metaməlumatlarına qədər lazım olan hər şey.</p>
       </div>
 
       <div class="features-grid">
         <div class="card">
           <div class="card-icon">🎬</div>
-          <h3 class="card-title">Multi-Track Studio Timeline</h3>
+          <h3 class="card-title">Qat Qrupları, 16 Qarışdırma Rejimi və Zaman Xətti</h3>
           <p class="card-body">
-            Independent layer tracks (V1, V2, V3...), layer visibility/locking, merge down, variable frame duration multipliers, linked frames, and loop tags.
+            Yığıla bilən qat qrupları, 16 qarışdırma rejimi, kəsmə maskaları, hər kadr üçün kadr şəffaflığı (Cel Opacity), əlaqəli kadrlar, saxlama çarpanları və İrəli / Əks / Pinq-Ponq oxutma.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🧅</div>
-          <h3 class="card-title">Configurable Onion Skinning</h3>
+          <h3 class="card-title">Kalka (Onion Skinning) və Aralıq Kadrlar</h3>
           <p class="card-body">
-            Real-time multi-frame ghosting with independent previous and next frame tinting (red/blue), opacity falloff curves, and loop wrap-around support.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗺️</div>
-          <h3 class="card-title">Dual Atlas-Centric Architecture</h3>
-          <p class="card-body">
-            The game sprite atlas texture is the single source of truth. Edit individual frames or switch seamlessly to the global atlas view while keeping tiles synchronized.
+            Dövrə keçidi ilə tənzimlənən əvvəlki/növbəti kadr kölgələməsi, üstəlik 4 interpolyasiya rejimi (Pixel Flow, Coherent Motion, Dither Morph, Cross Dissolve) ilə eksperimental Aralıq Kadrların Yaradılması.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📐</div>
-          <h3 class="card-title">Sketch &amp; Reference Layer</h3>
+          <h3 class="card-title">İstinad Qatı və Eskiz Rasterizatoru</h3>
           <p class="card-body">
-            Load concept art or reference photos (PNG, JPEG, WebP) as an underlay with free pan, zoom, opacity, and smart color sampling with palette snapping.
+            PNG/JPEG/WebP istinadlarını sürüşdürmə/miqyas/fırlatma və <code>1:1 Piksel</code> ilə izləyin və ya 7 nümunəalma rejimi, 10 dizerinq alqoritmi və Xroma Açar silməsi ilə konsept/AI rəsmlərini piksel sprytlarına çevirin.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">Prosedur VFX və Animasiya Generatorları</h3>
+          <p class="card-body">
+            Fəaliyyət Nöqtəsi izləməli fasiləsiz Alov / VFX Generatoru, Zərbə Qövsü, Zərbə Parıltısı, Qalıq İz, Avto-Hərəkətsiz, Rəng Dövrü, Yer Kölgəsi və canlı önizləməli Sarımla Sürüşdürmə.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✏️</div>
-          <h3 class="card-title">Precision Pixel Art Toolset</h3>
+          <h3 class="card-title">18 Alət, Simmetriya və Piksel Filtrləri</h3>
           <p class="card-body">
-            Pixel-perfect line mode, custom brush stamping from selection, 3-click quadratic Bézier curves, solid flood-fill lasso, magic wand, and marching ants.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3 class="card-title">Palette Swapping &amp; Skins</h3>
-          <p class="card-body">
-            Create character skin variants (Day/Night, Team colors, Elemental skins) with instant palette swapping. Import and export GPL, PAL, and HEX palette formats.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Live FX &amp; RotSprite</h3>
-          <p class="card-body">
-            Color replacement with canvas/palette eyedropper, HSV adjustments, automatic outline generator, 3x3 convolution filters, and RotSprite free rotation.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">✂️</div>
-          <h3 class="card-title">Sheet Slicer &amp; 9-Grid UI</h3>
-          <p class="card-body">
-            Auto-detect sprite boundaries from raw sheets, configure 9-slice scalable UI margins, and pack textures with power-of-two padding and border extrusion.
+            Artımlı Dəqiq Piksel toxunuşları, Sprey/Bulandırma/Səpələmə, xüsusi seçim ştampları, 8 tərəfli və diaqonal simmetriya, Əyrilər/Posterizasiya/Ləkə Təmizləmə Piksel Filtrləri, RotSprite, Scale2x və eksperimental Qələm menyusu.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Game Engine Ready Export</h3>
+          <h3 class="card-title">Atlas Mərkəzli, .aseprite və Mühərrik İxracı</h3>
           <p class="card-body">
-            Export scaled PNGs with extruded borders to eliminate texture bleeding, generate animated GIFs, and produce standard sprite sheet JSON metadata.
+            İkili <code>.aseprite</code> idxalı və ixracı, ağıllı atlas dublikat təmizləmə/boşları ötürmə, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Toplu <code>.zip</code>, Vərəq Kəsicisi və İnteraktiv 9-Dilim önizləməsi.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">📺</div>
-          <h3 class="card-title">35 Retro &amp; Modern Themes</h3>
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Palitra Dəyişdirmə və Personaj Dəriləri</h3>
           <p class="card-body">
-            Immerse yourself with authentic vintage hardware aesthetics including CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, Commodore 64, and PSX.
+            Canlı atlas yenidən rəngləməsi ilə gündüz/gecə və ya elementar dərilər yaradın, rəng qradasiyası generatorundan, 25+ retro palitradan və GPL/PAL/HEX/ACT/PNG palitra idxal/ixracından istifadə edin.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 class="card-title">Pivot &amp; Socket Action Points</h3>
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">Klassik İnterfeys, 35 Mövzu və 37 Dil</h3>
           <p class="card-body">
-            Set custom origin rotation pivots and place named game socket points (e.g. muzzle flash, item grip, particle source) per frame with automatic metadata export.
+            Tanış, diqqəti yayındırmayan düzüm, <kbd>Tab</kbd> Fokus Rejimi, axtarışlı Əmr Palitrası, yenidən təyin edilə bilən qısayollar, 35 WCAG AA yoxlanılmış mövzu və 37 dildə yerli interfeys tərcüməsi.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 class="card-title">Native Desktop &amp; WebAssembly</h3>
+          <h3 class="card-title">Sürətli Rust Nüvəsi, Masaüstü və Brauzer</h3>
           <p class="card-body">
-            Written in Rust for blistering performance on Windows, Linux, and macOS. A zero-install browser build is also available via WebAssembly (experimental status).
+            Windows, Linux və macOS Universal (<code>wgpu</code>) üçün ildırım sürətli yerli versiyalar, quraşdırmasız WebAssembly brauzer tətbiqi, qəzadan bərpa ilə 45s arxa plan avtosaxlaması və Vizual Tarixçə Geri al.
           </p>
         </div>
       </div>
@@ -284,9 +261,9 @@
   <section id="tools" class="tools-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Alətlər</h2>
+        <h2 class="section-title">Alətlərin Tam Təsviri</h2>
         <p class="section-desc">
-          Comprehensive 15-tool precision pixel art suite with 1-column / 2-column dock layouts and instant swatch swapping (<kbd>X</kbd>).
+          Sol paneldə piksel-art və spryt animasiyası üçün hazırlanmış 18 ikona əsaslı alət var. <kbd>«</kbd> / <kbd>»</kbd> düyməsi ilə yığcam 1 sütunlu və genişləndirilmiş 2 sütunlu panel arasında keçid edin və ya <strong>Qısa yolları tənzimlə</strong> bölməsində istənilən qısayolu dəyişdirin. <kbd>X</kbd> ilə Ön və Arxa plan rənglərini dərhal dəyişdirin.
         </p>
       </div>
 
@@ -294,10 +271,10 @@
         <table class="tools-table">
           <thead>
             <tr>
-              <th style="width: 220px;">Tool</th>
-              <th style="width: 100px;">Shortcut</th>
-              <th style="width: 200px;">Settings &amp; Options</th>
-              <th>Description &amp; Workflow</th>
+              <th style="width: 220px;">Alət</th>
+              <th style="width: 100px;">Qısayol</th>
+              <th style="width: 200px;">Parametrlər və Seçimlər</th>
+              <th>Təsvir və İş Prosesi</th>
             </tr>
           </thead>
           <tbody>
@@ -306,17 +283,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-pencil"></i></span>
                   <div>
-                    <div>Pencil</div>
+                    <div>Qələm</div>
                     <small style="color: var(--text-muted);">Pencil Tool</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>P</kbd></td>
+              <td><kbd>B</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Pixel-Perfect</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Dəqiq Piksel</span>
               </td>
-              <td>The fundamental pixel art instrument. Pixel-Perfect mode algorithmically eliminates staircase corners and double pixels on diagonal strokes.</td>
+              <td>Əsas piksel-art aləti. Dəqiq Piksel (Pixel-Perfect) rejimi dəqiq kontur xətləri üçün diaqonal toxunuşlardakı pilləli küncləri və qoşa pikselləri alqoritmik olaraq təmizləyir.</td>
             </tr>
 
             <tr>
@@ -324,17 +301,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eraser"></i></span>
                   <div>
-                    <div>Eraser</div>
+                    <div>Pozan</div>
                     <small style="color: var(--text-muted);">Eraser Tool</small>
                   </div>
                 </div>
               </td>
               <td><kbd>E</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Alpha Clear</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Şəffaflıq Təmizləmə</span>
               </td>
-              <td>Removes pixel data back to transparency on the active layer without altering adjacent locked or unlocked layers.</td>
+              <td>Aktiv qatda pikselləri şəffaflığa qədər silir, 1px-də Dəqiq Piksel və sağ kliklə rəng əvəzləməsini dəstəkləyir.</td>
             </tr>
 
             <tr>
@@ -342,17 +319,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eye-dropper"></i></span>
                   <div>
-                    <div>Eyedropper</div>
-                    <small style="color: var(--text-muted);">Pipette</small>
+                    <div>Pipet</div>
+                    <small style="color: var(--text-muted);">Eyedropper</small>
                   </div>
                 </div>
               </td>
               <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
               <td>
-                <span class="tag-badge">Canvas / Sketch</span>
-                <span class="tag-badge">Palette Snap</span>
+                <span class="tag-badge">Kətan / Eskiz</span>
+                <span class="tag-badge">Palitraya Yapış</span>
               </td>
-              <td>Samples pixel colors directly from the canvas or reference sketch. Left-click assigns Primary swatch; Right-click sets Secondary swatch.</td>
+              <td>Kətandan, qatlardan və ya istinad eskizindən piksel rənglərini götürür. Sol klik Əsas rəngi, Sağ klik İkinci rəngi təyin edir.</td>
             </tr>
 
             <tr>
@@ -360,17 +337,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-fill-drip"></i></span>
                   <div>
-                    <div>Paint Bucket</div>
+                    <div>Boya qabı</div>
                     <small style="color: var(--text-muted);">Flood Fill</small>
                   </div>
                 </div>
               </td>
               <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Dözümlülük 0–255</span>
+                <span class="tag-badge">Qonşu / Qlobal</span>
               </td>
-              <td>Flood-fills contiguous color regions or replaces all matching color pixels across the frame with adjustable color tolerance.</td>
+              <td>Tənzimlənən Rəng Dözümlülüyü (0–255) və seçim sərhədləri ilə qonşu rəng sahələrini və ya kadrdakı bütün uyğun pikselləri doldurur.</td>
             </tr>
 
             <tr>
@@ -378,17 +355,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-brush"></i></span>
                   <div>
-                    <div>Gradient</div>
-                    <small style="color: var(--text-muted);">Linear &amp; Radial</small>
+                    <div>Qradiyent</div>
+                    <small style="color: var(--text-muted);">Xətti / Radial / Bucaqlı</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>U</kbd></td>
+              <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Linear / Radial</span>
-                <span class="tag-badge">Dithering</span>
+                <span class="tag-badge">Xətti / Radial</span>
+                <span class="tag-badge">Dizerinq</span>
               </td>
-              <td>Interactive two-point gradient interpolation between Primary and Secondary swatches with optional retro Bayer pattern dithering.</td>
+              <td>Hazır şablonlar və Bayer/dizerinq seçimləri ilə Əsas və İkinci rənglər arasında interaktiv qradiyent interpolyasiyası.</td>
             </tr>
 
             <tr>
@@ -396,17 +373,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-slash"></i></span>
                   <div>
-                    <div>Line</div>
-                    <small style="color: var(--text-muted);">Bresenham Line</small>
+                    <div>Xətt</div>
+                    <small style="color: var(--text-muted);">Bresenham Xətti</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>V</kbd></td>
+              <td><kbd>L</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Shift-Snap</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">Shift Bərkitmə</span>
               </td>
-              <td>Draws straight pixel lines using Bresenham algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 0°, 45°, and 90°.</td>
+              <td>Canlı dartma önizləməsi ilə Bresenham düz xətt aləti. Bucaqları 45°/90°-yə bərkitmək üçün <kbd>Shift</kbd> saxlayın.</td>
             </tr>
 
             <tr>
@@ -414,17 +391,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-bezier-curve"></i></span>
                   <div>
-                    <div>Bézier Curve</div>
-                    <small style="color: var(--text-muted);">Quadratic Spline</small>
+                    <div>Əyri</div>
+                    <small style="color: var(--text-muted);">Kvadratik Bezye</small>
                   </div>
                 </div>
               </td>
               <td><kbd>C</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">3-Point Spline</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">3 Nöqtəli Əyri</span>
               </td>
-              <td>Three-point quadratic Bézier curve: click to establish start point, drag to end point, and drag middle control node for silky organic curves.</td>
+              <td>3 klikli kvadratik Bezye əyrisi (1px-də Dəqiq Piksel dəstəklənir): başlanğıc, son və orta nəzarət nöqtəsini tənzimləyin.</td>
             </tr>
 
             <tr>
@@ -432,17 +409,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-square"></i></span>
                   <div>
-                    <div>Rectangle</div>
-                    <small style="color: var(--text-muted);">Geometric Box</small>
+                    <div>Düzbucaqlı</div>
+                    <small style="color: var(--text-muted);">Həndəsi Qutu</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>R</kbd></td>
+              <td><kbd>U</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Square</span>
+                <span class="tag-badge">Kontur / Dolu</span>
+                <span class="tag-badge">Shift Kvadrat</span>
               </td>
-              <td>Rasterizes boxes and rectangles. Toggle stroke outline, solid color fill, or filled with border. Holding <kbd>Shift</kbd> constrains to a square.</td>
+              <td>Konturlu və ya dolu düzbucaqlılar çəkir. 1:1 kvadrat üçün <kbd>Shift</kbd> düyməsini saxlayın.</td>
             </tr>
 
             <tr>
@@ -450,17 +427,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle"></i></span>
                   <div>
-                    <div>Ellipse</div>
-                    <small style="color: var(--text-muted);">Midpoint Circle</small>
+                    <div>Elips</div>
+                    <small style="color: var(--text-muted);">Orta Nöqtə Dairəsi</small>
                   </div>
                 </div>
               </td>
               <td><kbd>O</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Circle</span>
+                <span class="tag-badge">Kontur / Dolu</span>
+                <span class="tag-badge">Shift Dairə</span>
               </td>
-              <td>Midpoint ellipse and circle rasterizer. Toggle outline or solid fill modes. Holding <kbd>Shift</kbd> forces an equidistant circle.</td>
+              <td>Orta nöqtəli elips və dairə rasterizatoru. Dəqiq dairə çəkmək üçün <kbd>Shift</kbd> düyməsini saxlayın.</td>
             </tr>
 
             <tr>
@@ -468,17 +445,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-chess-board"></i></span>
                   <div>
-                    <div>Dither Brush</div>
-                    <small style="color: var(--text-muted);">Pattern Shader</small>
+                    <div>Dizerinq fırçası</div>
+                    <small style="color: var(--text-muted);">Naxış Kölgələndirmə</small>
                   </div>
                 </div>
               </td>
               <td><kbd>D</kbd></td>
               <td>
                 <span class="tag-badge">Bayer 2×2 / 4×4 / 8×8</span>
-                <span class="tag-badge">Checker / Diagonal</span>
+                <span class="tag-badge">Şahmat / Diaqonal</span>
               </td>
-              <td>Authentic retro hardware shading alternating primary and secondary pixels according to classic Bayer and custom matrices.</td>
+              <td>Ön və Arxa plan rəngləri arasında növbələşən şahmat dizerinq naxışları çəkərək retro teksturalı kölgələr yaradır.</td>
             </tr>
 
             <tr>
@@ -486,17 +463,71 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle-half-stroke"></i></span>
                   <div>
-                    <div>Shading</div>
-                    <small style="color: var(--text-muted);">Ramp Stepper</small>
+                    <div>Kölgələndirmə aləti</div>
+                    <small style="color: var(--text-muted);">Qradasiya Addımlayıcı</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>H</kbd></td>
+              <td><kbd>S</kbd></td>
               <td>
-                <span class="tag-badge">Lighten / Darken</span>
-                <span class="tag-badge">Palette Ramps</span>
+                <span class="tag-badge">Açıqlaşdır / Tündləşdir</span>
+                <span class="tag-badge">Palitra Qradasiyası</span>
               </td>
-              <td>Steps pixel colors up or down within color ramps defined in the current palette. Ideal for non-destructive highlights and shadows.</td>
+              <td>Aktiv palitra qradasiyaları boyunca artımlı Açıqlaşdırma (Dodge) və Tündləşdirmə (Burn) kölgələndirməsi edir.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-spray-can"></i></span>
+                  <div>
+                    <div>Sprey</div>
+                    <small style="color: var(--text-muted);">Piksel Spreyi</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>Y</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Mozaika Dövrü</span>
+              </td>
+              <td>Mozaika önizləmə rejimlərində tənzimlənən radius/sıxlıq və fasiləsiz kənar dövrü dəstəyi ilə təsadüfi piksel püskürtməsi.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-hand-pointer"></i></span>
+                  <div>
+                    <div>Bulandırma</div>
+                    <small style="color: var(--text-muted);">Alfa-Təhlükəsiz</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>K</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Əvvəlcədən Vurulmuş</span>
+              </td>
+              <td>Qaranlıq kənar haloları yaratmadan rəngləri hamar qarışdıran əvvəlcədən vurulmuş alfa-təhlükəsiz piksel bulandırması.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-wand-sparkles"></i></span>
+                  <div>
+                    <div>Səpələmə</div>
+                    <small style="color: var(--text-muted);">Ştamp Səpələməsi</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>J</kbd></td>
+              <td>
+                <span class="tag-badge">Xüsusi Ştamplar</span>
+                <span class="tag-badge">Fırlanma</span>
+              </td>
+              <td>Fırça toxunuşlarını və ya tutulmuş xüsusi seçim ştamplarını titrəmə və fırlanma ilə toxunuş boyunca səpələyir.</td>
             </tr>
 
             <tr>
@@ -504,17 +535,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-vector-square"></i></span>
                   <div>
-                    <div>Rect Select</div>
-                    <small style="color: var(--text-muted);">Marquee Selection</small>
+                    <div>Düzbucaqlı seçim</div>
+                    <small style="color: var(--text-muted);">Çərçivə Seçimi</small>
                   </div>
                 </div>
               </td>
               <td><kbd>M</kbd></td>
               <td>
-                <span class="tag-badge">Marching Ants</span>
-                <span class="tag-badge">Clipboard</span>
+                <span class="tag-badge">Qaçan Qarışqalar</span>
+                <span class="tag-badge">Bufer / Dartma</span>
               </td>
-              <td>Defines rectangular pixel bounding boxes with animated marching ants boundary. Supports clipboard copy, cut, paste, and move.</td>
+              <td>Animasiyalı «qaçan qarışqalar», Əlavə et/Çıxar/Kəsişdir modifikatorları, bufer əməliyyatları və dartıb aparma ilə düzbucaqlı seçim.</td>
             </tr>
 
             <tr>
@@ -522,17 +553,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-draw-polygon"></i></span>
                   <div>
-                    <div>Lasso Select</div>
-                    <small style="color: var(--text-muted);">Polygonal Lasso</small>
+                    <div>Lasso seçimi</div>
+                    <small style="color: var(--text-muted);">Çoxbucaqlı Lasso</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>L</kbd></td>
+              <td><kbd>Q</kbd></td>
               <td>
-                <span class="tag-badge">Freehand Polygon</span>
-                <span class="tag-badge">Auto-Close</span>
+                <span class="tag-badge">Sərbəst Çoxbucaqlı</span>
+                <span class="tag-badge">Avto-Bağlanma</span>
               </td>
-              <td>Freeform polygonal selection tool. Draw organic boundaries around complex shapes, characters, and props for isolated manipulation.</td>
+              <td>Öz-özünü kəsən ilgəklər üzərində kadrla kəsilmiş skan xətti doldurması ilə sərbəst çoxbucaqlı lasso seçimi.</td>
             </tr>
 
             <tr>
@@ -540,17 +571,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                   <div>
-                    <div>Magic Wand</div>
-                    <small style="color: var(--text-muted);">Color Selector</small>
+                    <div>Sehrli çubuq</div>
+                    <small style="color: var(--text-muted);">Rəng Seçici</small>
                   </div>
                 </div>
               </td>
               <td><kbd>W</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Dözümlülük 0–255</span>
+                <span class="tag-badge">Qonşu / Qlobal</span>
               </td>
-              <td>Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color within an adjustable RGB tolerance.</td>
+              <td>Tənzimlənən RGB dözümlülüyü daxilində kliklənmiş piksel rənginə uyğun qonşu və ya bütün kadr üzrə piksel qruplarını seçir.</td>
             </tr>
 
             <tr>
@@ -558,319 +589,387 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-crosshairs"></i></span>
                   <div>
-                    <div>Pivot &amp; Sockets</div>
-                    <small style="color: var(--text-muted);">Action Points</small>
+                    <div>Dayaq və Fəaliyyət Nöqtəsi</div>
+                    <small style="color: var(--text-muted);">Fəaliyyət Nöqtələri</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>Y</kbd></td>
+              <td><kbd>P</kbd></td>
               <td>
-                <span class="tag-badge">Rotation Pivot</span>
-                <span class="tag-badge">Named Sockets</span>
+                <span class="tag-badge">Spryt Mərkəzi</span>
+                <span class="tag-badge">Adlandırılmış Nöqtələr</span>
               </td>
-              <td>Defines frame rotation pivot center and assigns custom named socket points (e.g. <code>muzzle</code>, <code>grip</code>, <code>sparks</code>, <code>mount</code>).</td>
+              <td>Spryt Mərkəzini (<code>0..=fw</code>, <code>0..=fh</code>) və oyun mühərriki atlas metaməlumatları ilə sinxronlaşdırılmış adlandırılmış Fəaliyyət Nöqtələrini (<code>weapon</code>, <code>head</code>, <code>emitter</code>) yerləşdirir.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
+
   <!-- Video Demos Section -->
   <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
+        <h2 class="section-title">Video Demolar</h2>
+        <p class="section-desc">OniAnvil alətlərini, kalkanı (Onion Skinning), eskiz rasterizasiyasını və prosedur generatorları iş başında göstərən qısa icmallar.</p>
       </div>
+
       <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'İş Prosesi və Kalka')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_workflow.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>İş Prosesi və Kalka</strong> — Dəqiq Piksel, Kalka (Onion Skinning), Canlı Önizləmə və Fokus Rejimi ilə rəsm.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Taslağı Sprite\'a Dönüştür')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Taslağı Sprite&#39;a D&#246;n&#252;şt&#252;r</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Eskizi Spryta Çevirmə')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Eskizi Spryta Çevirmə</strong> — Nümunəalma, dizerinq və Xroma Açar fon silməsi ilə istinad eskizinin rasterizasiyası.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Aralıq kadr(lar) daxil et (Eksperimental)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Aralıq kadr(lar) daxil et (Eksperimental)</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Aralıq Kadrların Yaradılması')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Aralıq Kadrların Yaradılması</strong> — Əsas pozalar arasında aralıq animasiya kadrlarının yaradılması.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Alov / VFX Generatoru')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Alov / VFX Generatoru</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Alov / VFX Generatoru</strong> — Fəaliyyət Nöqtəsi izləməli fasiləsiz dövrələnən alov və tüstü.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Zərbə qövsü generatoru')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Zərbə q&#246;vs&#252; generatoru</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Zərbə Qövsü Generatoru')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Zərbə Qövsü Generatoru</strong> — Birbaşa atlasa yaxın döyüş silahı zərbə qövsü animasiyalarının yaradılması.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Prosedur animasiya generatorları')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Prosedur animasiya generatorları</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Prosedur Animasiyalar')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Prosedur Animasiyalar</strong> — Zərbə Parıltısı, Qalıq İz, Avto-Hərəkətsiz, Rəng Dövrü və Yer Kölgəsi.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 Tor')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 Tor</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 Mozaika və Simmetriya')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>3×3 Mozaika və Simmetriya</strong> — Mozaika sərhədləri boyunca fasiləsiz dövrələnən rəsm.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Əyri')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Əyri</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Kvadratik Bezye Əyrisi')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_curve.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Kvadratik Bezye Əyrisi</strong> — Canlı əyrilik idarəetməsi ilə 3 klikli dəqiq piksel əyrisi.</div>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- Showcase Section -->
-  <!-- Video Demos Section -->
-  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
-      </div>
-      <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Taslağı Sprite\'a Dönüştür')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Taslağı Sprite&#39;a D&#246;n&#252;şt&#252;r</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Aralıq kadr(lar) daxil et (Eksperimental)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Aralıq kadr(lar) daxil et (Eksperimental)</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Alov / VFX Generatoru')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Alov / VFX Generatoru</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Zərbə qövsü generatoru')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Zərbə q&#246;vs&#252; generatoru</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Prosedur animasiya generatorları')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Prosedur animasiya generatorları</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 Tor')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 Tor</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Əyri')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Əyri</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="showcase" class="showcase-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Skrinşotlar</h2>
-        <p class="section-desc">A deep dive into the user interface and key creative modules.</p>
+        <h2 class="section-title">Vizual İcmal</h2>
+        <p class="section-desc">İstifadəçi interfeysinə və əsas yaradıcı modullara yaxından baxış.</p>
       </div>
 
-      <!-- Tab 0: Workspace -->
+      <!-- 1. Workspace -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">1. Workspace</h3>
+        <h3 class="showcase-block-title">1. İş Sahəsi</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/main.png" alt="OniAnvil Main Workspace">
-          <div class="caption">OniAnvil main workspace featuring multi-track studio timeline, viewport canvas with pixel grid, and dock panels.</div>
+          <img src="screenshots/main.png" alt="OniAnvil Əsas İş Sahəsi Qaranlıq">
+          <div class="caption">Çoxcığırlı studiya zaman xətti, piksel torlu baxış sahəsi və yan panelləri ilə OniAnvil əsas studiya iş sahəsi (Qaranlıq mövzu).</div>
+        </div>
+        <div class="screenshot-showcase" style="margin-top: 24px;">
+          <img src="screenshots/main_light.png" alt="OniAnvil Əsas İş Sahəsi İşıqlı">
+          <div class="caption">OniAnvil əsas studiya iş sahəsi (İşıqlı mövzu).</div>
         </div>
       </div>
 
-      <!-- Tab 1: Tools & Toolbar -->
+      <!-- 2. Tools & Toolbar -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">2. Tools & Toolbar</h3>
+        <h3 class="showcase-block-title">2. Alətlər və Hərəkət Paneli</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/tools.png" alt="Expanded 2-column tools panel">
-            <div class="caption">Expanded 2-column tools dock with icons, tool labels, and hotkeys.</div>
+            <img src="screenshots/tools.png" alt="Genişləndirilmiş 2 sütunlu alətlər paneli">
+            <div class="caption">İkona əsaslı 2 sütunlu alətlər paneli (ipucu və qısayollarla 18 alət).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/toolbar.png" alt="Horizontal context toolbar">
-            <div class="caption">Top toolbar with tool options, brush size, pixel-perfect toggle, and view modes.</div>
+            <img src="screenshots/toolbar.png" alt="Üfüqi kontekst paneli">
+            <div class="caption">Fırça ölçüsü, Dəqiq Piksel, Şəffaflığı kilidlə, simmetriya və görünüş rejimləri ilə təmiz yuxarı kontekstual panel.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 2: Timeline & Layers -->
+      <!-- 3. Timeline & Layers -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">3. Timeline & Layers</h3>
+        <h3 class="showcase-block-title">3. Zaman Xətti və Qatlar</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/timeline.png" alt="Studio Multi-Track Timeline">
-          <div class="caption">Studio multi-track timeline with independent layer tracks (V1, V2...), frame duration multipliers, visibility/lock toggles, and playback transport.</div>
+          <img src="screenshots/timeline.png" alt="Studiya Çoxcığırlı Zaman Xətti">
+          <div class="caption">Qat qrupları, 16 qarışdırma rejimi, kəsmə maskaları, kadr şəffaflığı, saxlama çarpanları, əlaqəli kadrlar və oxutma idarəetməsi ilə studiya çoxcığırlı zaman xətti.</div>
         </div>
       </div>
 
-      <!-- Tab 3: Live Preview -->
+      <!-- 4. Live Preview -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">4. Live Preview</h3>
+        <h3 class="showcase-block-title">4. Canlı Önizləmə</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/live_preview.png" alt="Floating Live Animation Preview">
-            <div class="caption">Floating live playback preview window with real-time FPS counter and zoom controls.</div>
+            <img src="screenshots/live_preview.png" alt="Üzən Canlı Animasiya Önizləməsi">
+            <div class="caption">Teq filtrləməsi, FPS sürəti və miqyas idarəetməsi ilə canlı oxutma önizləmə paneli.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/live_preview_scroll_test.png" alt="Large Sprite Test in Preview">
-            <div class="caption">Preview window supporting smooth scrolling and zooming for large multi-frame animation sequences.</div>
+            <img src="screenshots/live_preview_scroll_test.png" alt="Önizləmədə Böyük Spryt Testi">
+            <div class="caption">Böyük çoxkadrlı animasiya ardıcıllıqları üçün hamar sürüşdürmə və miqyaslamanı dəstəkləyən önizləmə pəncərəsi.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fullscreen_preview.png" alt="Tam Ekran Spryt Önizləməsi">
+            <div class="caption">Diqqəti yayındırmayan siluet və zamanlama yoxlamaları üçün Tam Ekran Spryt Önizləməsi pəncərəsi.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 4: Palette & Swaps -->
+      <!-- 5. Palette & Swaps -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">5. Palette & Swaps</h3>
+        <h3 class="showcase-block-title">5. Palitra və Dəyişdirmə</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/palette_and_swaps.png" alt="Palette Editor and Color Swaps">
-            <div class="caption">Palette editor dock with HSV/RGB sliders, color swaps, and GPL/HEX import/export.</div>
+            <img src="screenshots/palette_and_swaps.png" alt="Palitra Redaktoru və Rəng Dəyişdirmə">
+            <div class="caption">HSV/RGB sürgüləri, rəng dəyişdirmələri və GPL/HEX idxal/ixracı ilə palitra redaktoru paneli.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/remap_to_palette.png" alt="Palette Remapping Dialog">
-            <div class="caption">Global palette remapping dialog for snapping arbitrary sprite colors to index-constrained palettes.</div>
+            <img src="screenshots/remap_to_palette.png" alt="Palitraya Uyğunlaşdırma Pəncərəsi">
+            <div class="caption">İxtiyari spryt rənglərini indekslənmiş palitralara uyğunlaşdırmaq üçün qlobal palitra uyğunlaşdırma dialoqu.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 5: Pivot & Action Points -->
+      <!-- 6. Pivot & Action Points -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">6. Pivot & Action Points</h3>
+        <h3 class="showcase-block-title">6. Dayaq və Fəaliyyət Nöqtələri</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/pivot_and_action_points.png" alt="Pivot and Socket Action Points">
-          <div class="caption">Interactive rotation pivot point and named socket attachment points (muzzle, hand, mount) with coordinates export.</div>
+          <img src="screenshots/pivot_and_action_points.png" alt="Dayaq və Fəaliyyət Nöqtələri">
+          <div class="caption">Koordinat ixracı ilə interaktiv fırlanma dayaq nöqtəsi və adlandırılmış fəaliyyət nöqtələri (silah, əl, dayaq).</div>
         </div>
       </div>
 
-      <!-- Tab 6: Sketch & Onion Skin -->
+      <!-- 7. Sketch & Onion Skin -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">7. Sketch & Onion Skin</h3>
+        <h3 class="showcase-block-title">7. Eskiz və Kalka</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/sketch_and_onion_skin.png" alt="Sketch Underlay and Onion Skinning">
-          <div class="caption">Reference sketch tracing underlay with opacity slider, along with multi-frame onion skin ghosting.</div>
+          <img src="screenshots/sketch_and_onion_skin.png" alt="Eskiz Altlığı və Kalka">
+          <div class="caption">Şəffaflıq sürgüsü ilə istinad eskizi izləmə altlığı və çoxkadrlı kalka kölgələməsi.</div>
         </div>
-      </div>
-
-      <!-- Tab 7: Slicer & 9-Slice UI -->
-      <div class="showcase-block">
-        <h3 class="showcase-block-title">8. Slicer & 9-Slice UI</h3>
-        <div class="screenshot-gallery">
+        <div class="screenshot-gallery" style="margin-top: 24px;">
           <div class="gallery-item">
-            <img src="screenshots/slicer.png" alt="Sheet Slicer Tool">
-            <div class="caption">Automatic sprite boundary detection and interactive sheet slicer.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Eskizi Spryta Çevirmə Pəncərəsi">
+            <div class="caption">7 nümunəalma rejimi və hədəf palitraya yapışma ilə Eskizi Spryta Çevirmə dialoqu.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/3x3.png" alt="9-Slice Scalable UI Margin Editor">
-            <div class="caption">9-slice scalable UI margin editor for buttons, dialog boxes, and HUD components.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 8: Live FX & Filters -->
-      <div class="showcase-block">
-        <h3 class="showcase-block-title">9. Live FX & Filters</h3>
-        <div class="screenshot-gallery">
-          <div class="gallery-item">
-            <img src="screenshots/outline_generator.png" alt="Pixel Outline Generator Modal">
-            <div class="caption">Automatic pixel outline generator modal with customizable thickness and diagonal connection modes.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Eskiz Çevirmə Canlı Önizləmə">
+            <div class="caption">Təkmilləşdirilmiş 10 naxışlı dizerinq ilə real-vaxt çevirmə önizləməsi.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/replace_color.png" alt="Interactive Color Replacement Modal">
-            <div class="caption">Interactive color replacement modal with canvas dropper and live preview.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Nümunəalma Rejimləri">
+            <div class="caption">7 nümunəalma rejimi: Dominant, Median, Kontrast Üstünlüyü, Maksimum Xroma, Qauss və daha çoxu.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/hue_saturation_contrast.png" alt="HSV and Contrast Adjustment Dialog">
-            <div class="caption">Hue shift, saturation, and contrast adjustment dialog.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 Dizerinq Alqoritmi">
+            <div class="caption">10 dizerinq rejimi: Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, Burkes, Sierra Lite, Stucki, Mavi Səs-küy və Skan Xətləri.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/matrix_filter.png" alt="3x3 Convolution Matrix Filter Modal">
-            <div class="caption">3x3 convolution matrix filter modal featuring sharpen, blur, emboss, and edge detection presets.</div>
+            <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Fon Silmə və Rəng Tənzimləmə">
+            <div class="caption">Xroma Açar fon silməsi (pikselləşdirilmiş və ya orijinal eskizdə doldurma və ya qlobal) və rəng tənzimləməsi.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 9: 35 Retro Themes -->
+      <!-- 8. Slicer & 9-Slice UI -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">10. 35 Retro Themes</h3>
+        <h3 class="showcase-block-title">8. Vərəq Kəsicisi və 9-Dilim UI</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/themes.png" alt="Theme Selection Menu">
-            <div class="caption">Theme selection menu featuring 35 retro gaming and modern studio themes.</div>
+            <img src="screenshots/slicer.png" alt="Vərəq Kəsicisi Aləti">
+            <div class="caption">Avtomatik spryt sərhədini aşkarlama və interaktiv vərəq kəsicisi.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/crt_orange_theme.png" alt="Retro CRT Amber Phosphor Theme">
-            <div class="caption">Retro CRT Amber/Orange phosphor terminal theme.</div>
+            <img src="screenshots/3x3.png" alt="9-Dilim Miqyaslanan UI Kənar Redaktoru">
+            <div class="caption">Düymələr, dialoq qutuları və HUD komponentləri üçün 9-dilim miqyaslanan UI kənar redaktoru.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Aesthetic Theme">
-            <div class="caption">Classic 90s PlayStation (PSX) console aesthetic theme.</div>
+            <img src="screenshots/nine_slice_preview.png" alt="İnteraktiv 9-Dilim Önizləməsi">
+            <div class="caption">Canlı ölçüləndirmə tutacaqları və 1 kliklə JSON ixracı ilə İnteraktiv 9-Dilim önizləməsi.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 10: Viewports & Backgrounds -->
+      <!-- 9. Live FX & Filters -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">11. Viewports & Backgrounds</h3>
+        <h3 class="showcase-block-title">9. Canlı Effektlər, Filtrlər və Prosedur Generatorlar</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Dark Checkerboard with Grid">
-            <div class="caption">High-contrast pixel grid over dark checkerboard pattern.</div>
+            <img src="screenshots/pixel_filters.png" alt="Piksel Filtrləri">
+            <div class="caption">Piksel Filtrləri: Canlı önizləmə ilə Əyrilər (RGB/R/G/B), Posterizasiya, Rəngsizləşdirmə və Ləkə Təmizləmə.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/no_grid_light_checkerboard.png" alt="Light Checkerboard without Grid">
-            <div class="caption">Clean borderless canvas over light checkerboard pattern.</div>
+            <img src="screenshots/fire_generator.png" alt="Alov / VFX Generatoru">
+            <div class="caption">Hazır şablonlar, dizerinq, külək və Fəaliyyət Nöqtəsi izləməli fasiləsiz Alov / VFX Generatoru.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/custom_solid_background.png" alt="Custom Solid Background Color">
-            <div class="caption">Custom solid color background for testing in-game sprite contrast.</div>
+            <img src="screenshots/proc_anim.png" alt="Prosedur Animasiya Generatorları">
+            <div class="caption">Prosedur Animasiya Generatorları: Zərbə Parıltısı, Qalıq İz, Avto-Hərəkətsiz, Rəng Dövrü və Yer Kölgəsi.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/slash_arc.png" alt="Zərbə Qövsü Generatoru">
+            <div class="caption">Birbaşa atlasa bişirilən dəqiq yaxın döyüş silahı izləri üçün Zərbə Qövsü generatoru.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/offset_wrap.png" alt="Sarımla Sürüşdürmə">
+            <div class="caption">Fasiləsiz mozaika teksturaları üçün canlı önizləməli Sarımla Sürüşdürmə.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/outline_generator.png" alt="Piksel Kontur Generatoru Pəncərəsi">
+            <div class="caption">Tənzimlənən qalınlıq və diaqonal birləşmə rejimləri ilə avtomatik piksel kontur generatoru.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/replace_color.png" alt="İnteraktiv Rəng Əvəzləmə Pəncərəsi">
+            <div class="caption">Kətan pipeti və canlı önizləmə ilə interaktiv rəng əvəzləmə pəncərəsi.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/hue_saturation_contrast.png" alt="HSV və Kontrast Tənzimləmə Dialoqu">
+            <div class="caption">Çalar sürüşməsi, doyğunluq və kontrast tənzimləmə dialoqu.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/matrix_filter.png" alt="3x3 Konvolyusiya Matris Filtri Pəncərəsi">
+            <div class="caption">Kəskinləşdirmə, bulanıqlıq, qabartma və kənar aşkarlama şablonları ilə 3×3 konvolyusiya matris filtri.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 11: Menus & Dialogs -->
+      <!-- 10. 35 Retro Themes -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">12. Menus & Dialogs</h3>
+        <h3 class="showcase-block-title">10. 35 Retro Mövzu</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/file_menu.png" alt="File Menu">
-            <div class="caption">File menu: project management, format imports, and game engine exports.</div>
+            <img src="screenshots/themes.png" alt="Mövzu Seçim Menyusu">
+            <div class="caption">35 retro oyun və müasir studiya mövzusunu əhatə edən mövzu seçim menyusu.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/edit_menu.png" alt="Edit Menu">
-            <div class="caption">Edit menu: clipboard operations, undo/redo history, and color transforms.</div>
+            <img src="screenshots/crt_orange_theme.png" alt="Retro CRT Kəhrəba Fosfor Mövzusu">
+            <div class="caption">Retro CRT Kəhrəba/Narıncı fosfor terminal mövzusu.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/select_menu.png" alt="Selection Menu">
-            <div class="caption">Selection menu: invert, clear, shrink, and expand selections.</div>
+            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Estetik Mövzusu">
+            <div class="caption">Klassik 90-cı illər PlayStation (PSX) konsol estetikası mövzusu.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. Viewports & Backgrounds -->
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">11. Baxış Sahələri və Arxa Fonlar</h3>
+        <div class="screenshot-gallery">
+          <div class="gallery-item">
+            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Torlu Tünd Şahmat Lövhəsi">
+            <div class="caption">Tünd şahmat lövhəsi üzərində yüksək kontrastlı piksel toru.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/view_menu.png" alt="View Menu">
-            <div class="caption">View menu: rulers, guides, checkerboards, and zoom presets.</div>
-          </div>
-          <div class="gallery-item"><img src="screenshots/filters_menu.png" alt="Filtrlər"><div class="caption">Filtrlər</div></div>
-          <div class="gallery-item"><img src="screenshots/pen_menu.png" alt="Qələm"><div class="caption">Qələm</div></div>
-          <div class="gallery-item"><img src="screenshots/generate_menu.png" alt="Yaradılış"><div class="caption">Yaradılış</div></div>
-          <div class="gallery-item"><img src="screenshots/command_palette.png" alt="Əmrlər palitrası"><div class="caption">Əmrlər palitrası</div></div>
-          <div class="gallery-item"><img src="screenshots/configure_hotkeys.png" alt="Qısa yolları tənzimlə"><div class="caption">Qısa yolları tənzimlə</div></div>
-          <div class="gallery-item">
-            <img src="screenshots/new_project.png" alt="New Project Modal">
-            <div class="caption">New project modal with standard retro and modern canvas size presets.</div>
+            <img src="screenshots/no_grid_light_checkerboard.png" alt="Torsuz Açıq Şahmat Lövhəsi">
+            <div class="caption">Açıq şahmat lövhəsi üzərində təmiz sərhədsiz kətan.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/new_project_palettes.png" alt="Built-in Palettes in New Project">
-            <div class="caption">Built-in retro palettes in project creation (PICO-8, Game Boy, NES, Commodore 64).</div>
+            <img src="screenshots/custom_solid_background.png" alt="Fərdi Bütöv Rəng Fonu">
+            <div class="caption">Oyun daxilində spryt kontrastını yoxlamaq üçün fərdi bütöv rəng fonu.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. Menus & Dialogs -->
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">12. Menyular və Dialoqlar</h3>
+        <div class="screenshot-gallery">
+          <div class="gallery-item">
+            <img src="screenshots/file_menu.png" alt="Fayl Menyusu">
+            <div class="caption">Fayl menyusu: layihə idarəetməsi, format idxalı və oyun mühərriklərinə ixrac.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/canvas_size.png" alt="9-Grid Canvas Resize Modal">
-            <div class="caption">9-Grid canvas resize dialog with directional anchor pinning (Ctrl+Alt+C).</div>
+            <img src="screenshots/edit_menu.png" alt="Düzəliş Menyusu">
+            <div class="caption">Düzəliş menyusu: bufer, geri alma tarixçəsi, Kətan Ölçüsü, Yenidən Torlama və Avto-Kəsmə.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Animation Inbetweening Modal">
-            <div class="caption">Experimental frame inbetweening modal with 4 motion algorithms and live preview.</div>
+            <img src="screenshots/select_menu.png" alt="Seçim Menyusu">
+            <div class="caption">Seçim menyusu: tərsinə çevir, təmizlə, daralt və genişləndir.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/help.png" alt="Help and Hotkeys Reference Window">
-            <div class="caption">Interactive Help dialog with full keyboard shortcuts and documentation.</div>
+            <img src="screenshots/filters_menu.png" alt="Filtrlər Menyusu">
+            <div class="caption">Filtrlər menyusu: Piksel Filtrləri, Konvolyusiya Matrisi, Kontur, Rəngi Əvəz Et və Tək Pikselləri Təmizlə.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/pen_menu.png" alt="Qələm Menyusu (Eksperimental)">
+            <div class="caption">Qələm menyusu (Eksperimental): planşet təzyiq dinamikası, fırça sabitləşdirici və şablonlar.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/generate_menu.png" alt="Yaradılış Menyusu">
+            <div class="caption">Yaradılış menyusu: Alov/VFX, Prosedur Animasiyalar, Zərbə Qövsü, Aralıq Kadrlar və Sarımla Sürüşdürmə.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/view_menu.png" alt="Görünüş Menyusu">
+            <div class="caption">Görünüş menyusu: xətkeşlər, istiqamətləndiricilər, mozaika önizləməsi, Fokus Rejimi, Tam Ekran Önizləmə və mövzular.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/command_palette.png" alt="Əmr Palitrası">
+            <div class="caption">İstənilən əməliyyata və ya qısayola sürətli keçid üçün axtarışlı Əmr Palitrası.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/configure_hotkeys.png" alt="Qısa Yolları Tənzimlə">
+            <div class="caption">Avtomatik münaqişə həlli ilə Qısa Yolları Tənzimlə pəncərəsi.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project.png" alt="Yeni Layihə Pəncərəsi">
+            <div class="caption">Standart retro və müasir kətan ölçüsü şablonları ilə yeni layihə pəncərəsi.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project_palettes.png" alt="Yeni Layihədə Daxili Palitralar">
+            <div class="caption">Layihə yaradarkən daxili retro palitralar (PICO-8, Game Boy, NES, Commodore 64).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/canvas_size.png" alt="9 Nöqtəli Kətan Ölçüləndirməsi">
+            <div class="caption">İstiqamət lövbəri bərkitməsi ilə 9 nöqtəli kətan ölçüləndirməsi dialoqu (Ctrl+Alt+C).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Aralıq Kadrların Yaradılması Pəncərəsi">
+            <div class="caption">4 hərəkət alqoritmi və canlı önizləmə ilə eksperimental aralıq kadrların yaradılması pəncərəsi.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/help.png" alt="Kömək və Qısayollar Pəncərəsi">
+            <div class="caption">Tam klaviatura qısayolları və sənədləşmə ilə interaktiv Kömək dialoqu.</div>
           </div>
         </div>
       </div>
@@ -882,143 +981,143 @@
   <section id="shortcuts" class="shortcuts-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Qaynar düymələr</h2>
-        <p class="section-desc">Optimized for rapid one-handed muscle memory (use <kbd>Command (⌘)</kbd> on macOS in place of <kbd>Ctrl</kbd>).</p>
+        <h2 class="section-title">Klaviatura Qısayolları</h2>
+        <p class="section-desc">Sürətli təkəlli iş üçün optimallaşdırılıb (macOS-da <kbd>Ctrl</kbd> əvəzinə <kbd>Command (⌘)</kbd> istifadə edin).</p>
       </div>
 
       <table class="shortcuts-table">
         <thead>
           <tr>
-            <th>Shortcut</th>
-            <th>Tool / Action</th>
-            <th>Description</th>
+            <th>Qısayol</th>
+            <th>Alət / Əməliyyat</th>
+            <th>Təsvir</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><kbd>P</kbd></td>
-            <td>Pencil</td>
-            <td>1px precision drawing with optional Pixel-Perfect mode</td>
+            <td><kbd>B</kbd></td>
+            <td>Qələm</td>
+            <td>İstəyə bağlı Dəqiq Piksel rejimi ilə 1px dəqiq rəsm</td>
           </tr>
           <tr>
             <td><kbd>E</kbd></td>
-            <td>Eraser</td>
-            <td>Clear pixels back to transparency on active layer</td>
+            <td>Pozan</td>
+            <td>Aktiv qatda pikselləri şəffaflığa qədər silir</td>
           </tr>
           <tr>
             <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
-            <td>Eyedropper</td>
-            <td>Sample color from active canvas or reference sketch</td>
+            <td>Pipet</td>
+            <td>Aktiv kətandan və ya istinad eskizindən rəng götürür</td>
           </tr>
           <tr>
             <td><kbd>G</kbd></td>
-            <td>Paint Bucket</td>
-            <td>Flood fill contiguous or global color region with tolerance</td>
-          </tr>
-          <tr>
-            <td><kbd>U</kbd></td>
-            <td>Gradient</td>
-            <td>Linear and radial gradients with dithering support</td>
-          </tr>
-          <tr>
-            <td><kbd>V</kbd></td>
-            <td>Line</td>
-            <td>Straight lines with <kbd>Shift</kbd> angle constraint</td>
-          </tr>
-          <tr>
-            <td><kbd>C</kbd></td>
-            <td>Bézier Curve</td>
-            <td>Smooth 3-point quadratic spline curve</td>
-          </tr>
-          <tr>
-            <td><kbd>R</kbd></td>
-            <td>Rectangle</td>
-            <td>Outlined or solid rectangular shapes (<kbd>Shift</kbd> for square)</td>
-          </tr>
-          <tr>
-            <td><kbd>O</kbd></td>
-            <td>Ellipse</td>
-            <td>Outlined or solid ellipses (<kbd>Shift</kbd> for perfect circle)</td>
-          </tr>
-          <tr>
-            <td><kbd>D</kbd></td>
-            <td>Dither Brush</td>
-            <td>Pattern dither drawing with Bayer and checker matrices</td>
-          </tr>
-          <tr>
-            <td><kbd>H</kbd></td>
-            <td>Shading</td>
-            <td>Step lighter or darker through palette color ramps</td>
-          </tr>
-          <tr>
-            <td><kbd>M</kbd></td>
-            <td>Rectangular Select</td>
-            <td>Select rectangular region with marching ants boundary</td>
+            <td>Boya qabı / Qradiyent</td>
+            <td>Boya qabı və Dizerinq Qradiyenti arasında keçid</td>
           </tr>
           <tr>
             <td><kbd>L</kbd></td>
-            <td>Lasso Select</td>
-            <td>Freehand polygonal selection with auto-closing loop</td>
+            <td>Xətt</td>
+            <td><kbd>Shift</kbd> bucaq kilidi ilə düz xətlər</td>
+          </tr>
+          <tr>
+            <td><kbd>C</kbd></td>
+            <td>Əyri</td>
+            <td>Hamar 3 nöqtəli kvadratik Bezye əyrisi</td>
+          </tr>
+          <tr>
+            <td><kbd>U</kbd></td>
+            <td>Düzbucaqlı</td>
+            <td>Konturlu və ya dolu düzbucaqlı formalar (kvadrat üçün <kbd>Shift</kbd>)</td>
+          </tr>
+          <tr>
+            <td><kbd>O</kbd></td>
+            <td>Elips</td>
+            <td>Konturlu və ya dolu elipslər (dəqiq dairə üçün <kbd>Shift</kbd>)</td>
+          </tr>
+          <tr>
+            <td><kbd>D</kbd></td>
+            <td>Dizerinq fırçası</td>
+            <td>Bayer və şahmat matrisləri ilə naxışlı dizerinq rəsmi</td>
+          </tr>
+          <tr>
+            <td><kbd>S</kbd></td>
+            <td>Kölgələndirmə aləti</td>
+            <td>Palitra qradasiyaları boyunca açıqlaşdırma və ya tündləşdirmə</td>
+          </tr>
+          <tr>
+            <td><kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd></td>
+            <td>Sprey / Bulandırma / Səpələmə</td>
+            <td>Tekstura spreyi, alfa-təhlükəsiz bulandırma və ştamp səpələməsi</td>
+          </tr>
+          <tr>
+            <td><kbd>M</kbd></td>
+            <td>Düzbucaqlı seçim</td>
+            <td>«Qaçan qarışqalar» sərhədi ilə düzbucaqlı sahə seçimi</td>
+          </tr>
+          <tr>
+            <td><kbd>Q</kbd></td>
+            <td>Lasso seçimi</td>
+            <td>Avtomatik bağlanan sərbəst çoxbucaqlı seçimi</td>
           </tr>
           <tr>
             <td><kbd>W</kbd></td>
-            <td>Magic Wand</td>
-            <td>Select color-contiguous pixel regions within tolerance</td>
+            <td>Sehrli çubuq</td>
+            <td>Dözümlülük daxilində qonşu rəng sahələrini seçir</td>
           </tr>
           <tr>
-            <td><kbd>Y</kbd></td>
-            <td>Pivot &amp; Sockets</td>
-            <td>Place rotation pivot point and named attachment sockets</td>
+            <td><kbd>P</kbd></td>
+            <td>Dayaq və Fəaliyyət Nöqtəsi</td>
+            <td>Spryt mərkəzini və adlandırılmış fəaliyyət nöqtələrini yerləşdirir</td>
+          </tr>
+          <tr>
+            <td><kbd>Tab</kbd> / <kbd>Alt</kbd> + <kbd>F</kbd></td>
+            <td>Fokus Rejimi / Görünüşü Əks Etdir</td>
+            <td>Yan panelləri gizlədir (<kbd>Tab</kbd>) və ya kətanı güzgüləyir (<kbd>Alt</kbd>+<kbd>F</kbd>)</td>
           </tr>
           <tr>
             <td><kbd>X</kbd></td>
-            <td>Swap Swatches</td>
-            <td>Swap Primary and Secondary active color swatches</td>
+            <td>Rəngləri Dəyişdir</td>
+            <td>Əsas və İkinci aktiv rəng nümunələrini dəyişdirir</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
-            <td>Clipboard</td>
-            <td>Copy, Cut, and Paste selected pixel clusters across frames</td>
+            <td>Mübadilə Buferi</td>
+            <td>Seçilmiş piksel qruplarını kadrlar arasında kopyalayın, kəsin və yapışdırın</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (вЊ)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
-            <td>Canvas Resize</td>
-            <td>Open 9-point directional anchor canvas resize dialog</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
+            <td>Kətan Ölçüsü</td>
+            <td>9 nöqtəli istiqamət lövbəri ilə kətan ölçüləndirməsi dialoqunu açır</td>
           </tr>
           <tr>
-            <td><kbd>Space</kbd></td>
-            <td>Play / Pause</td>
-            <td>Toggle real-time animation playback in timeline</td>
+            <td><kbd>Enter</kbd> / <kbd>Ctrl</kbd> + <kbd>Space</kbd></td>
+            <td>Oynat / Fasilə</td>
+            <td>Zaman xəttində real-vaxt animasiya oxutmasını dəyişdirir</td>
           </tr>
           <tr>
-            <td><kbd>A / D</kbd></td>
-            <td>Step Frames</td>
-            <td>Step to Previous or Next animation frame</td>
-          </tr>
-          <tr>
-            <td><kbd>Shift+R</kbd></td>
-            <td>Replace Color</td>
-            <td>Modal to swap colors with live preview and pipette</td>
+            <td><kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>Rəngi əvəz et</td>
+            <td>Canlı önizləmə və pipetlə rəng dəyişdirmə pəncərəsi</td>
           </tr>
           <tr>
             <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd></td>
-            <td>Color Adjust</td>
-            <td>HSV hue shift, saturation, and contrast adjustment</td>
+            <td>Rəng Tənzimləməsi</td>
+            <td>HSV çalar sürüşməsi, doyğunluq və kontrast tənzimləməsi</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd></td>
-            <td>Free Rotate</td>
-            <td>Arbitrary angle rotation using RotSprite algorithm</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td>
+            <td>İxtiyari Fırlatma</td>
+            <td>RotSprite alqoritmi ilə ixtiyari bucaqla fırlatma</td>
           </tr>
           <tr>
-            <td><kbd>Space+Drag</kbd></td>
-            <td>Pan Canvas</td>
-            <td>Smooth infinite panning across canvas coordinates</td>
+            <td><kbd>Space</kbd> + <kbd>Dartma</kbd></td>
+            <td>Kətanı Sürüşdür</td>
+            <td>Kətan koordinatları üzrə hamar sonsuz sürüşdürmə</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd></td>
-            <td>Zoom</td>
-            <td>Pixel-crisp zoom centered around mouse cursor</td>
+            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Çarx</kbd></td>
+            <td>Miqyas</td>
+            <td>Siçan kursorunun ətrafında mərkəzlənmiş piksel-dəqiq miqyaslama</td>
           </tr>
         </tbody>
       </table>
@@ -1029,37 +1128,37 @@
   <section id="downloads" class="download-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Yüklə</h2>
-        <p class="section-desc">Standalone zero-dependency desktop binaries and web client.</p>
+        <h2 class="section-title">Yüklə və İşə Sal</h2>
+        <p class="section-desc">Asılılıqsız müstəqil masaüstü icra faylları və veb-müştəri.</p>
       </div>
 
       <div class="download-grid">
         <div class="dl-card">
           <div class="dl-icon">🪟</div>
           <h3 class="dl-platform">Windows</h3>
-          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Standalone portable executable</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Müstəqil portativ icra faylı</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">.zip Yüklə</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🐧</div>
           <h3 class="dl-platform">Linux</h3>
-          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portable .tar.gz &amp; Debian .deb</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .deb / .tar.gz</a>
+          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portativ .tar.gz və Debian .deb</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">.deb / .tar.gz Yüklə</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🍏</div>
           <h3 class="dl-platform">macOS</h3>
-          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur or later</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Universal Binar (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur və ya daha yeni</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">.zip Yüklə</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🌐</div>
-          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Experimental</span></h3>
-          <p class="dl-desc">Run directly in Chrome, Firefox, Safari, Edge<br/>Zero installation required.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Note: Web build is experimental and may contain browser-specific bugs.</span></p>
-          <a href="app/?lang=az" class="btn btn-secondary btn-sm">Open in Browser</a>
+          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Eksperimental</span></h3>
+          <p class="dl-desc">Birbaşa Chrome, Firefox, Safari, Edge-də işə salın<br/>Quraşdırma tələb olunmur.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Qeyd: Veb versiya eksperimentaldır və brauzerə xas xətalar ola bilər.</span></p>
+          <a href="app/?lang=az" class="btn btn-secondary btn-sm">Brauzerdə Aç</a>
         </div>
       </div>
     </div>
@@ -1068,11 +1167,11 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <p>OniAnvil is an open-source project released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
-      <p style="margin-top: 8px;">Icons provided by <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
-      <p style="margin-top: 8px;">Built with ❤️ in Rust using <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> and <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repository: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
+      <p>OniAnvil <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT Lisenziyası</a> altında buraxılmış açıq mənbəli layihədir.</p>
+      <p style="margin-top: 8px;">İkonalar <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a> lisenziyası ilə <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> tərəfindən təmin edilib.</p>
+      <p style="margin-top: 8px;"><a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> və <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a> istifadə edilərək Rust-da ❤️ ilə hazırlanıb. Repozitoriya: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
       <p style="margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.45;">
-        <strong>Disclaimer:</strong> OniAnvil is distributed free of charge on an "AS IS" basis without warranties of any kind. The authors and copyright holders bear no liability for any direct, indirect, or incidental damages or loss of data resulting from the use of this software.
+        <strong>Məsuliyyətdən imtina:</strong> OniAnvil heç bir zəmanət olmadan «OLDUĞU KİMİ» əsasında ödənişsiz paylanır. Müəlliflər və müəllif hüquqları sahibləri bu proqram təminatının istifadəsi nəticəsində yaranan hər hansı birbaşa, dolayı və ya təsadüfi zərərlərə və ya məlumat itkisinə görə məsuliyyət daşımırlar.
       </p>
     </div>
   </footer>
@@ -1083,7 +1182,7 @@
     <div class="video-modal">
       <div class="video-modal-header">
         <span id="videoModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeVideoModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Bağla" onclick="closeVideoModal()">&times;</button>
       </div>
       <video id="videoModalPlayer" class="video-modal-player" controls autoplay loop playsinline></video>
     </div>
@@ -1094,10 +1193,10 @@
     <div class="image-modal">
       <div class="video-modal-header">
         <span id="imageModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeImageModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Bağla" onclick="closeImageModal()">&times;</button>
       </div>
       <div class="image-modal-body">
-        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Click to toggle 1:1 / Fit">
+        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="1:1 / Sığdır keçidi üçün klikləyin">
       </div>
     </div>
   </div>

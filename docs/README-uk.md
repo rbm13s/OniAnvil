@@ -1,24 +1,24 @@
 <div align="center">
 
-<img src="assets/icon_256x256.jpg" alt="OniAnvil Logo" width="128" height="128" style="border-radius: 24px;" />
+<img src="assets/icon_256x256.jpg" alt="Логотип OniAnvil" width="128" height="128" style="border-radius: 24px;" />
 
 # OniAnvil
 
-**Студія піксельної графіки та покадрової анімації на базі ігрових атласів**
+**Студія піксельної графіки та покадрової анімації (Onion-Skinning) на базі ігрових атласів**
 
-[![Build & Release](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml/badge.svg)](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml)
-[![Downloads](https://img.shields.io/github/downloads/rbm13s/OniAnvil/total?logo=github&color=blue)](https://github.com/rbm13s/OniAnvil/releases)
+[![Збірка та реліз](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml/badge.svg)](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml)
+[![Завантаження](https://img.shields.io/github/downloads/rbm13s/OniAnvil/total?logo=github&color=blue)](https://github.com/rbm13s/OniAnvil/releases)
 [![Rust](https://img.shields.io/badge/Rust-2021_Edition-orange?logo=rust)](https://www.rust-lang.org/)
-[![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.31-blue)](https://github.com/emilk/egui)
-[![Renderer](https://img.shields.io/badge/Renderer-wgpu-green)](https://wgpu.rs/)
-[![Languages](https://img.shields.io/badge/Languages-37_Locales-purple)](#localization)
-[![Platform](https://img.shields.io/badge/Platform-Windows_%7C_Linux_%7C_macOS_%7C_Web-0078D6)](#getting-started)
-[![Web Demo](https://img.shields.io/badge/Online_App-Try_in_Browser_(Experimental)-yellow?logo=webassembly)](https://rbm13s.github.io/OniAnvil/app/?lang=uk)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
+[![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.37-blue)](https://github.com/emilk/egui)
+[![Рендерер](https://img.shields.io/badge/Renderer-wgpu-green)](https://wgpu.rs/)
+[![Мови](https://img.shields.io/badge/Мови-37_мов-purple)](#11-класична-ергономіка-35-тем-37-мов-та-відновлення-після-збоїв)
+[![Платформи](https://img.shields.io/badge/Платформи-Windows_%7C_Linux_%7C_macOS_%7C_Web-0078D6)](#швидкий-старт)
+[![Веб-версія](https://img.shields.io/badge/Онлайн_застосунок-У_браузері_(Експериментально)-yellow?logo=webassembly)](https://rbm13s.github.io/OniAnvil/app/?lang=uk)
+[![Ліцензія: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 
 <br/>
 
-👉 **[🚀 Try OniAnvil in Browser (WebAssembly)](https://rbm13s.github.io/OniAnvil/app/?lang=uk)** *(⚠️ Experimental build: may contain WebGL/WASM limitations and bugs)* • **[🌐 Official Documentation Website](https://rbm13s.github.io/OniAnvil/uk.html)**
+👉 **[🚀 Запустити OniAnvil у браузері (WebAssembly)](https://rbm13s.github.io/OniAnvil/app/?lang=uk)** *(⚠️ Експериментальна веб-версія: можливі обмеження WebGL/WASM та баги)* • **[🌐 Офіційний сайт документації](https://rbm13s.github.io/OniAnvil/uk.html)**
 
 <br/>
 
@@ -65,116 +65,508 @@
 
 ---
 
-## Студія піксельної графіки та покадрової анімації на базі ігрових атласів
+## Зміст
 
-Високопродуктивна кросплатформна робоча станція для піксель-арту на Rust. Багатодоріжковий таймлайн, гнучка калька (Onion Skinning), шар ескізів, скіни палітр та експорт для ігрових рушіїв.
-
-### Visual Tour
-
-| Workspace | Timeline & Layers | Palette & Color Swaps |
-|:---:|:---:|:---:|
-| [![Workspace](screenshots/main.png)](screenshots/main.png) | [![Timeline](screenshots/timeline.png)](screenshots/timeline.png) | [![Palette](screenshots/palette_and_swaps.png)](screenshots/palette_and_swaps.png) |
-| **Workspace & Canvas** | **Multi-Track Studio Timeline** | **Palette Editor & Swaps** |
-
-| Sheet Slicer | 3x3 UI Margins | Rotation Pivot & Sockets |
-|:---:|:---:|:---:|
-| [![Slicer](screenshots/slicer.png)](screenshots/slicer.png) | [![3x3](screenshots/3x3.png)](screenshots/3x3.png) | [![Pivot](screenshots/pivot_and_action_points.png)](screenshots/pivot_and_action_points.png) |
-| **Automatic Sheet Slicer** | **9-Slice Scalable UI** | **Origin Pivot & Custom Sockets** |
-
----
-
-## Comprehensive Tools Reference
-
-| Icon | Tool | Shortcut | Options | Description |
-|:---:|:---|:---:|:---|:---|
-| `\u{f303}` | **Pencil** | <kbd>P</kbd> | 1–64 px, Pixel-Perfect | 1px precision raster drawing. Pixel-Perfect algorithm eliminates unwanted staircase corners. |
-| `\u{f12d}` | **Eraser** | <kbd>E</kbd> | 1–64 px | Removes pixel color data back to pure alpha transparency on active layer. |
-| `\u{f1fb}` | **Eyedropper** | <kbd>I</kbd> / <kbd>Alt</kbd> | Canvas / Sketch | Real-time pixel color sampling. Left-click sets Primary color; Right-click sets Secondary color. |
-| `\u{f576}` | **Paint Bucket** | <kbd>G</kbd> | Tolerance 0–255, 4/8-way | Flood fills connected color regions or all matching pixels on the canvas. |
-| `\u{f5c3}` | **Gradient** | <kbd>U</kbd> | Linear / Radial, Dither | Interactive two-point gradient interpolation with optional retro Bayer pattern dithering. |
-| `\u{f715}` | **Line** | <kbd>V</kbd> | 1–64 px, Shift-Snap | Bresenham straight line rasterizer with live rubber-banding preview. |
-| `\u{f55b}` | **Bézier Curve** | <kbd>C</kbd> | 1–64 px, 3-point | Three-point quadratic Bézier curve: start point, end point, and middle control node. |
-| `\u{f0c8}` | **Rectangle** | <kbd>R</kbd> | Outline / Solid / Both | Geometric box tool. Holding <kbd>Shift</kbd> constrains to a 1:1 square. |
-| `\u{f111}` | **Ellipse** | <kbd>O</kbd> | Outline / Solid / Both | Midpoint ellipse and circle rasterizer. Holding <kbd>Shift</kbd> forces an equidistant circle. |
-| `\u{f43c}` | **Dither Brush** | <kbd>D</kbd> | Bayer 2×2 / 4×4 / 8×8 | Authentic retro hardware shading alternating primary and secondary pixels. |
-| `\u{f042}` | **Shading** | <kbd>H</kbd> | Lighten / Darken | Steps pixel colors up or down within color ramps defined in the current palette. |
-| `\u{f5cb}` | **Rect Select** | <kbd>M</kbd> | Marching Ants, Clipboard | Defines rectangular pixel bounding boxes with animated marching ants boundary. |
-| `\u{f5ee}` | **Lasso Select** | <kbd>L</kbd> | Freehand Polygon | Freeform polygonal selection tool to isolate complex silhouettes. |
-| `\u{f0d0}` | **Magic Wand** | <kbd>W</kbd> | Tolerance 0–255 | Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color. |
-| `\u{f05b}` | **Pivot & Sockets** | <kbd>Y</kbd> | Center, Named Sockets | Sets frame rotation pivot center and assigns custom named socket points (`muzzle`, `grip`). |
+- [Вступ](#вступ)
+- [Ключові переваги](#ключові-переваги)
+- [Скріншоти та візуальний тур](#скріншоти-та-візуальний-тур)
+- [Повний довідник інструментів (18 інструментів)](#повний-довідник-інструментів-18-інструментів)
+- [Функціональна документація](#функціональна-документація)
+  - [1. Атлас як єдине джерело істини та відкрите зберігання](#1-атлас-як-єдине-джерело-істини-та-відкрите-зберігання)
+  - [2. Групи шарів, 16 режимів накладання, обтравочні маски та таймлайн](#2-групи-шарів-16-режимів-накладання-обтравочні-маски-та-таймлайн)
+  - [3. Живий попередній перегляд анімації та повноекранний режим](#3-живий-попередній-перегляд-анімації-та-повноекранний-режим)
+  - [4. Калька (Onion Skinning) та інтерполяція кадрів](#4-калька-onion-skinning-та-інтерполяція-кадрів)
+  - [5. Шар-референс та запікання ескізу у спрайт](#5-шар-референс-та-запікання-ескізу-у-спрайт)
+  - [6. Процедурні VFX та генератори анімацій](#6-процедурні-vfx-та-генератори-анімацій)
+  - [7. Точне виділення, RotSprite та Scale2x](#7-точне-виділення-rotsprite-та-scale2x)
+  - [8. Піксельні фільтри, живі ефекти та експериментальне меню «Перо»](#8-піксельні-фільтри-живі-ефекти-та-експериментальне-меню-перо)
+  - [9. Керування палітрами, скіни персонажів та колірні рампи](#9-керування-палітрами-скіни-персонажів-та-колірні-рампи)
+  - [10. Розумне пакування атласів, .aseprite та експорт у ігрові рушії](#10-розумне-пакування-атласів-aseprite-та-експорт-у-ігрові-рушії)
+  - [11. Класична ергономіка, 35 тем, 37 мов та відновлення після збоїв](#11-класична-ергономіка-35-тем-37-мов-та-відновлення-після-збоїв)
+- [Гарячі клавіші та керування](#гарячі-клавіші-та-керування)
+- [Швидкий старт](#швидкий-старт)
+  - [Готові бінарні збірки](#готові-бінарні-збірки)
+  - [Збірка з вихідного коду](#збірка-з-вихідного-коду)
+- [Формат файлів та архітектура проєкту](#формат-файлів-та-архітектура-проєкту)
+- [Участь у розробці та подяки](#участь-у-розробці-та-подяки)
+- [Ліцензія та відмова від відповідальності](#ліцензія-та-відмова-від-відповідальності)
 
 ---
 
-## Key Features
+## Вступ
 
-1. **Dual Atlas-Centric Architecture**: The game sprite atlas texture is the single source of truth.
-2. **Multi-Track Layer Timeline**: Independent tracks (`V1, V2, V3...`), duration multipliers, linked frames, and loop tags.
-3. **Real-Time Live Preview**: Floating preview window with FPS control, playback loop, and zoom.
-4. **Configurable Onion Skinning**: Multi-frame ghosting with independent red/blue tinting and opacity falloff.
-5. **Reference Sketch Underlay**: Load PNG/JPEG/WebP concept art as an underlay with free pan, zoom, and eyedropper sampling.
-6. **Live FX & RotSprite**: HSV adjustment, automatic pixel outline generator, 3x3 convolution filters, and RotSprite rotation.
-7. **Palette Management & Skins**: Day/Night variants, team colors, and GPL/HEX palette import/export.
-8. **Sheet Slicer & 9-Slice UI**: Auto-detect sprite boundaries and configure 9-slice scalable UI margins.
-9. **Game Engine Ready Export**: Scaled PNGs with extruded borders, animated GIFs, and JSON metadata (Godot, Bevy, Raylib).
-10. **35 Retro & Modern Themes**: CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, PSX, and sleek studio dark/light themes with DaisyUI color dot swatches and compact scrollable menu.
-11. **9-Grid Canvas Resize**: Interactive 9-point directional anchor grid (Ctrl+Alt+C) to expand or crop canvas dimensions with pixel content pinned to any quadrant or center.
-12. **Animation Inbetweening (Experimental)**: Synthesize intermediate inbetween frames using 4 motion algorithms (Pixel Flow displacement, Coherent Motion, Dither Morphing, Cross Dissolve) with live playback preview.
-13. **Recent Projects History**: Quick access to recent .cf and .png projects from File -> Open Recent with 1-click clearing.
+**OniAnvil** (*від **Oni**on-Skinning (покадрова калька) + **Anvil** (ковадло для кування спрайтів)*) — швидка відкрита студія піксельної графіки та спрайтової анімації, написана мовою Rust. Застосунок працює нативно з апаратним прискоренням (`wgpu`) на Windows, Linux та macOS Universal, а також запускається без встановлення у сучасних браузерах через WebAssembly (`glow`).
+
+Більшість редакторів спрайтів зберігають анімацію у вигляді ізольованих шарів, які доводиться зводити, нарізати та перепаковувати перед передачею в ігровий рушій. **OniAnvil працює за принципом «атлас передусім»:** текстура спрайт-листа (`atlas_rgba`) є головним джерелом істини. Кадри, групи шарів, режими накладання, теги анімації, поля 9-slice та ігрові точки опори завжди синхронізовані з атласом.
+
+## Ключові переваги
+
+- **Класичний інтерфейс без зайвого шуму**: звичне компонування робочої області (18 інструментів з іконками ліворуч, полотно в центрі, живий перегляд і палітра праворуч, багатодоріжковий таймлайн знизу), режим фокусування <kbd>Tab</kbd>, **Палітра команд** з пошуком та повне перепризначення гарячих клавіш із перевіркою конфліктів.
+- **Швидкий, легкий і доступний усюди**: миттєвий запуск нативного Rust-застосунку, інкрементальне малювання Pixel-Perfect, збірки для **Windows / Linux (`.tar.gz` та `.deb`) / macOS Universal / браузера (WASM)**, **37 нативних мов** та **35 тем із перевіркою контрастності WCAG AA**.
+- **Калька (Onion Skinning) та інтерполяція кадрів**: багатокадрове просвічування (підсвітка попередніх/наступних кадрів, згасання прозорості, зациклення) у поєднанні з **4 алгоритмами інтерполяції кадрів** (*Pixel Flow*, *Coherent Motion*, *Dither Morph*, *Cross Dissolve*).
+- **Шар-референс та гнучкий растеризатор ескізів**: обводьте референси PNG/JPEG/WebP (`1:1 пікселі`, масштаб, поворот, прозорість) або перетворюйте концепт-арт та ШІ-зображення на чіткі піксельні спрайти за допомогою **7 режимів семплювання**, **10 алгоритмів дизерингу** та видалення фону за Chroma Key.
+- **Процедурні VFX та генератори анімацій**: безшовний зациклений **Генератор вогню / VFX** (з відстеженням Action Point), **Генератор дуги удару**, *Спалах удару*, *Шлейф (Afterimage)*, *Авто-спокій*, *Цикл кольорів*, *Тінь на землі* та **Циклічний зсув (Wrap)** із живим переглядом для безшовних тайлів.
+- **Професійний стек шарів та двосторонній `.aseprite`**: вкладені **групи шарів**, **16 режимів накладання**, **обтравочні маски**, покадрова **прозорість комірок (Cel Opacity)**, бінарний імпорт та експорт `.aseprite` / `.ase`, розумна дедуплікація атласів, експорт у Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` та пакетний експорт `.zip`.
+- **Вбудована надійність**: неблокуюче **фонове автозбереження кожні 45 секунд** із відновленням після збою, атомарний запис `.png` + `.onianvil.json`, багатовкладкові документи та **Візуальна історія** Undo/Redo.
 
 ---
 
-## Keyboard Shortcuts
+## Скріншоти та візуальний тур
+
+> 🎬 **Дивіться відеодемонстрації онлайн:** Інтерактивні HTML5-плеєри всіх 8 демонстрацій робочого процесу, інструментів та генераторів доступні на **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (або безпосередньо у [`docs/video/`](video)):
+> [Робочий процес і калька](video/demo_workflow.mp4) • [Запікання ескізу у спрайт](video/demo_bake_sketch.mp4) • [Інтерполяція кадрів](video/demo_inbetween.mp4) • [Генератор вогню / VFX](video/demo_vfx_generate_fire.mp4) • [Генератор дуги удару](video/demo_vfx_generate_arc.mp4) • [Процедурні анімації](video/demo_vfx_generate_procedural.mp4) • [Тайлінг 3×3 і симетрія](video/demo_tiled_symmetry.mp4) • [Крива Безьє](video/demo_curve.mp4)
+
+<div align="center">
+
+### 1. Головне робоче середовище та полотно
+*Високопродуктивне піксельне робоче середовище з апаратним в'юпортом, багатодоріжковим таймлайном, живим попереднім переглядом, палітрою та точними панелями інструментів.*
+<img src="screenshots/main.png" alt="Головне робоче середовище OniAnvil (Темна тема)" width="950" /><br/><br/>
+<img src="screenshots/main_light.png" alt="Головне робоче середовище OniAnvil (Світла тема)" width="950" />
+
+<br/><br/>
+
+### 2. Багатодоріжковий таймлайн анімації
+*Нелінійний багатодоріжковий таймлайн зі стопкою шарів (`V1, V2...`), пов'язаними комірками кадрів (`🔗`), множниками утримання та іменованими кольоровими тегами анімації.*
+<img src="screenshots/timeline.png" alt="Багатодоріжковий таймлайн OniAnvil" width="950" />
+
+<br/><br/>
+
+### 3. Панель інструментів та контекстна панель
+*Повний набір із 18 інструментів малювання з 1- та 2-колонковими режимами докінгу (іконки `34×28` зі спливаючими підказками) та чистою верхньою панеллю для розміру пензля, Pixel-Perfect, блокування прозорості, симетрії (Гориз., Верт., Квадро, Діагональ, 8×) і режимів перегляду.*
+<p align="center">
+  <img src="screenshots/toolbar.png" alt="Панель швидких налаштувань OniAnvil" width="750" /><br/><br/>
+  <img src="screenshots/tools.png" alt="2-колонкова панель інструментів OniAnvil" />
+</p>
+
+<br/><br/>
+
+### 4. Живий попередній перегляд та повноекранний режим
+*Окрема панель живого відтворення з фільтрацією за тегами, режимами Назад / Пінг-понг, регулюванням FPS, зумом/прокручуванням та модальним вікном повноекранного перегляду (`Fit` / масштаб).*
+<p align="center">
+  <img src="screenshots/live_preview.png" alt="Живий перегляд OniAnvil" />
+  &nbsp;&nbsp;
+  <img src="screenshots/live_preview_scroll_test.png" alt="Масштабування у живому перегляді" />
+  &nbsp;&nbsp;
+  <img src="screenshots/fullscreen_preview.png" alt="Повноекранний перегляд спрайту" width="320" />
+</p>
+
+<br/><br/>
+
+### 5. Керування палітрами, скіни та колірні рампи
+*Потужний рушій кольорів з комірками основного/фонового кольорів, автоматичною генерацією двоточкових колірних рамп та іменованими скінами палітри.*
+<img src="screenshots/palette_and_swaps.png" alt="Палітра та скіни OniAnvil" />
+
+<br/><br/>
+
+### 6. Обведення референсів та просунуте «Запекти ескіз у спрайт»
+*Завантажуйте концепт-арти або фотографії як підкладку чи накладання з трансформаціями, розумним вибором кольору з прив'язкою до палітри та багатокадровою калькою.*
+<img src="screenshots/sketch_and_onion_skin.png" alt="Ескіз і калька OniAnvil" />
+
+<br/>
+
+#### Запекти ескіз у спрайт (растеризатор концепт-арту та ШІ-арту)
+*Перетворюйте референси та ШІ-зображення на чіткі піксельні спрайти за допомогою 7 алгоритмів семплювання (Домінуючий, Медіанний, Пріоритет контрасту, Макс. насиченість, Гаус, Середнє по області, Центральна точка), 10 режимів дизерингу (Bayer 2×2/4×4/8×8, Флойд-Стейнберг, Аткінсон, Бьоркс, Сьєрра Лайт, Штукі, Синій шум, Сканлайни) із захистом контурів та видалення фону Chroma Key (як за пікселізованим спрайтом, так і за оригінальним ескізом).*
+
+<p align="center">
+  <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Вікно «Запекти ескіз у спрайт»" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Живий перегляд запікання ескізу" />
+</p>
+
+<p align="center">
+  <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Режими семплювання" />
+  &nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 режимів дизерингу" />
+  &nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Видалення фону та корекція кольору" />
+</p>
+
+<br/><br/>
+
+### 7. Точки опори (Pivot) та ігрові Action Points
+*Задавайте центр обертання спрайту та іменовані ігрові точки (кріплення зброї, виліт снарядів, голова, кроки) за допомогою інтерактивних гизмо на полотні.*
+<img src="screenshots/pivot_and_action_points.png" alt="Точки опори та дії OniAnvil" />
+
+<br/><br/>
+
+### 8. Нарізка аркушів, 9-Grid та інтерактивний 9-Slice перегляд
+*Автоматична нарізка спрайт-листів за межами пікселів, налаштування полів 9-slice UI та інтерактивне вікно перегляду 9-Slice із копіюванням JSON в один клік.*
+<p align="center">
+  <img src="screenshots/slicer.png" alt="Нарізувач аркушів OniAnvil" />
+  &nbsp;&nbsp;
+  <img src="screenshots/3x3.png" alt="Редактор полів 9-Slice OniAnvil" />
+  &nbsp;&nbsp;
+  <img src="screenshots/nine_slice_preview.png" alt="Інтерактивний перегляд 9-Slice" width="300" />
+</p>
+
+<br/><br/>
+
+### 9. Живі ефекти та піксельні фільтри (з попереднім переглядом)
+*Усі діалоги ефектів мають живий перегляд на полотні, інтерактивні піпетки, піксельні фільтри (Криві / Постеризація / Знебарвлення / Деспекл) та неруйнівне скасування.*
+<p align="center">
+  <img src="screenshots/pixel_filters.png" alt="Піксельні фільтри" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/outline_generator.png" alt="Генератор контуру" />
+</p>
+<p align="center">
+  <img src="screenshots/replace_color.png" alt="Заміна кольору" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/hue_saturation_contrast.png" alt="Тон, насиченість і контраст" />
+</p>
+<p align="center">
+  <img src="screenshots/matrix_filter.png" alt="Матричний фільтр" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/remap_to_palette.png" alt="Прив'язка до палітри" />
+</p>
+
+<br/><br/>
+
+### 10. Процедурні VFX та генератори анімацій
+*Створюйте безшовний зациклений вогонь/дим/плазму з прив'язкою до Action Point, ефекти спалаху удару / шлейфу / авто-спокою / циклу кольорів / тіні на землі, дуги ударів та циклічний зсув полотна (Wrap) із живим переглядом.*
+<p align="center">
+  <img src="screenshots/fire_generator.png" alt="Генератор вогню / VFX" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/proc_anim.png" alt="Генератори процедурної анімації" width="460" />
+</p>
+<p align="center">
+  <img src="screenshots/slash_arc.png" alt="Генератор дуги удару" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/offset_wrap.png" alt="Циклічний зсув (Wrap)" width="460" />
+</p>
+
+<br/><br/>
+
+### 11. Сітки полотна та режими фону
+*Миттєво перемикайтеся між піксельною сіткою, тайловою сіткою, темною шахівницею, світлою шахівницею та довільним суцільним кольором фону.*
+<p align="center">
+  <img src="screenshots/grid_and_dark_checkerboard.png" alt="Сітка та темна шахівниця" />
+  &nbsp;&nbsp;
+  <img src="screenshots/no_grid_light_checkerboard.png" alt="Світла шахівниця" />
+  &nbsp;&nbsp;
+  <img src="screenshots/custom_solid_background.png" alt="Власний суцільний фон" />
+</p>
+
+<br/><br/>
+
+### 12. Майстер створення нового проєкту
+*Налаштовуйте розміри кадрів, кількість кадрів, сітку колонок і обирайте одну з понад 20 автентичних ретро-палітр під час створення проєкту.*
+<p align="center">
+  <img src="screenshots/new_project.png" alt="Майстер нового проєкту" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/new_project_palettes.png" alt="Палітри нового проєкту" />
+</p>
+
+<br/><br/>
+
+### 13. 35 автентичних ретро та сучасних тем
+*Включає візуальні колірні мітки у стилі DaisyUI, компактний прокручуваний список, Studio Dark, Studio Light, ЕПТ-монітори (бурштиновий/зелений/блакитний люмінофор), класичні консолі (PlayStation 1, Game Boy, SNES, Dreamcast, Genesis) та дизайнерські теми.*
+<p align="center">
+  <img src="screenshots/themes.png" alt="Меню вибору тем" />
+  &nbsp;&nbsp;
+  <img src="screenshots/crt_orange_theme.png" alt="Бурштинова CRT-тема" width="300" />
+  &nbsp;&nbsp;
+  <img src="screenshots/psx_theme.png" alt="Тема PSX" width="300" />
+</p>
+
+<br/><br/>
+
+### 14. Система меню, палітра команд та налаштування клавіш
+*Компактні верхні меню з вирівняними іконками (`Файл`, `Правка`, `Виділення`, `Фільтри`, `Перо`, `Генерація`, `Вигляд`, `Мова`, `Довідка`), Палітра команд із пошуком, повне перепризначення клавіш із захистом від конфліктів та згрупована шпаргалка комбінацій на одному екрані.*
+<p align="center">
+  <img src="screenshots/file_menu.png" alt="Меню Файл" />
+  <img src="screenshots/edit_menu.png" alt="Меню Правка" />
+  <img src="screenshots/select_menu.png" alt="Меню Виділення" />
+  <img src="screenshots/filters_menu.png" alt="Меню Фільтри" />
+  <img src="screenshots/pen_menu.png" alt="Меню Перо (Експериментально)" />
+  <img src="screenshots/generate_menu.png" alt="Меню Генерація" />
+  <img src="screenshots/view_menu.png" alt="Меню Вигляд" />
+</p>
+<p align="center">
+  <img src="screenshots/command_palette.png" alt="Палітра команд" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/configure_hotkeys.png" alt="Налаштування гарячих клавіш" width="460" />
+</p>
+<p align="center">
+  <img src="screenshots/help.png" alt="Вікно довідки гарячих клавіш" width="700" />
+</p>
+
+<br/><br/>
+
+### 15. Зміна розміру полотна по 9 точках (Якірна прив'язка)
+*Інтерактивна сітка з 9 точок (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>) для розширення або обрізання полотна з прив'язкою пікселів до будь-якого кута, краю чи центру.*
+<p align="center">
+  <img src="screenshots/canvas_size.png" alt="Вікно зміни розміру полотна по 9 точках" />
+</p>
+
+<br/><br/>
+
+### 16. Інтерполяція кадрів та синтез руху
+*Створюйте проміжні кадри за допомогою 4 спеціалізованих алгоритмів руху (Pixel Flow, Coherent Motion, Dither Morph, Cross Dissolve) з інтерактивним плеєром попереднього перегляду.*
+<p align="center">
+  <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Генератор проміжних кадрів" />
+</p>
+
+</div>
+
+---
+
+## Повний довідник інструментів (18 інструментів)
+
+OniAnvil містить 18 точних інструментів для малювання, пензлів, фігур, виділення та метаданих. Іконки відображаються за допомогою відкритого набору **Font Awesome Free** *(Іконки: CC BY 4.0, Шрифти: SIL OFL 1.1)*.
+
+| Інструмент | Іконка | Клавіша | Розмір | Pixel Perfect | Опис |
+|:---|:---:|:---:|:---:|:---:|:---|
+| **Олівець** | ✏️ | <kbd>B</kbd> | 1..32 px | Так | Основний інструмент малювання з інкрементальним режимом **Pixel-Perfect**, власними пензлями-штампами (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>) та обертанням штампа. |
+| **Гумка** | 🧹 | <kbd>E</kbd> | 1..32 px | Так | Стирає пікселі до прозорості (`[0, 0, 0, 0]`), підтримує Pixel-Perfect на 1px та заміну кольору правою кнопкою миші. |
+| **Піпетка** | 💉 | <kbd>I</kbd> / <kbd>Alt</kbd> | 1 px | Ні | ЛКМ бере основний колір; ПКМ — фоновий колір із полотна, шарів або ескізу-референсу. |
+| **Заливка** | 🪣 | <kbd>G</kbd> | — | Ні | Швидка заливка (BFS) із налаштованим допуском кольору (`0..=255`) та урахуванням меж виділення. |
+| **Градієнт** | 🌈 | <kbd>G</kbd> *(перем.)* | — | Ні | Лінійні, радіальні та кутові градієнти між основним і фоновим кольорами з пресетами та дизерингом Bayer. |
+| **Лінія** | 📏 | <kbd>L</kbd> | 1..16 px | Ні | Пряма лінія Брезенхема з живим переглядом та прив'язкою до кутів 45°/90° через <kbd>Shift</kbd>. |
+| **Крива** | 〰️ | <kbd>C</kbd> | 1..16 px | Так | Квадратична крива Безьє у 3 кліки (підтримує Pixel-Perfect на 1px). |
+| **Прямокутник** | ⬜ | <kbd>U</kbd> | 1..16 px | Ні | Контурні або залиті прямокутники. Утримуйте <kbd>Shift</kbd> для квадрата 1:1. |
+| **Еліпс** | ⭕ | <kbd>O</kbd> | 1..16 px | Ні | Еліпси та кола. Утримуйте <kbd>Shift</kbd> для ідеального кола. |
+| **Пензель дизерингу** | 🏁 | <kbd>D</kbd> | 1..32 px | Ні | Малює шаховими матрицями дизерингу між основним і фоновим кольорами. |
+| **Тіні / Світло** | 🌓 | <kbd>S</kbd> | 1..32 px | Ні | Покрокове освітлення (Dodge) і затемнення (Burn) уздовж колірних рамп активної палітри. |
+| **Спрей** | 💨 | <kbd>Y</kbd> | 1..32 px | Ні | Випадкове розпилення пікселів із налаштованою щільністю/радіусом та підтримкою циклічного тайлінгу. |
+| **Палець** | 👆 | <kbd>K</kbd> | 1..32 px | Ні | Розмивання пікселів з урахуванням передмноженої прозорості без темних ореолів на межах. |
+| **Розкид** | ✨ | <kbd>J</kbd> | 1..32 px | Ні | Розкидає відбитки пензля або захоплені власні штампи зі зсувом і обертанням. |
+| **Прямокутне виділення** | ⬚ | <kbd>M</kbd> | — | Ні | Прямокутне виділення з «мурашиною рамкою», режимами Додати/Відняти/Перетнути та переміщенням. |
+| **Ласо** | ➰ | <kbd>Q</kbd> | — | Ні | Вільне багатокутне ласо з рядковою заливкою (non-zero winding) навіть при самоперетинах. |
+| **Чарівна паличка** | 🪄 | <kbd>W</kbd> | — | Ні | Виділення суміжних або всіх пікселів однакового кольору з налаштованим допуском RGB. |
+| **Точка опори** | 🎯 | <kbd>P</kbd> | — | Ні | Інтерактивне розміщення центру обертання (`0..=fw`, `0..=fh`) та іменованих Action Points (`weapon`, `head`, `emitter` тощо). |
+
+---
+
+## Функціональна документація
+
+### 1. Атлас як єдине джерело істини та відкрите зберігання
+
+В OniAnvil головна текстура атласу (`atlas_rgba`) представляє реальний спрайт-лист таким, яким його завантажить ваш ігровий рушій:
+- **Режим кадру (`1`)**: фокус на одному активному кадрі анімації з миттєвим оновленням його комірки в атласі.
+- **Режим атласу (`2`)**: відображення всієї сітки спрайт-листа для макровирівнювання та пакетного редагування.
+- **Подвійне відкрите зберігання**: проєкти зберігаються у стандартний `.png` без втрат і легкий файл-супутник `.onianvil.json` з групами шарів, режимами накладання, тегами, множниками тривалості, точками опори, полями 9-slice та скінами палітри.
+- **Зміна розміру полотна 9-Grid, перерозмітка сітки та автокадрування**: розширюйте або обрізайте полотно відносно будь-якої з 9 точок (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>), змінюйте сітку кадрів або автоматично обрізайте порожні краї з меню `Правка`.
+
+### 2. Групи шарів, 16 режимів накладання, обтравочні маски та таймлайн
+
+Нижній таймлайн поєднує доріжки у стилі відеомонтажу з професійними інструментами композитингу:
+- **Групи шарів та ієрархія**: організуйте шари у згортані папки з керуванням вкладеністю.
+- **16 режимів накладання, обтравочні маски та прозорість комірок**: змішуйте шари в режимах Звичайний, Множення, Екран, Перекриття, Затемнення, Освітлення, Освітлення основи, Затемнення основи, Жорстке світло, М'яке світло, Різниця, Виключення, Відтінок, Насиченість, Колір та Яскравість; прикріплюйте шар як обтравочну маску до нижнього; регулюйте покадрову прозорість (Cel Opacity) без дублювання доріжок.
+- **Керування доріжками та кадрами**: видимість, блокування, злиття вниз, множники утримання (`2×`, `3×`), пов'язані комірки (`🔗`), кольорові теги анімації (`idle`, `walk`, `attack`) та відтворення Вперед / Назад / Пінг-понг (`1..=120` FPS).
+
+### 3. Живий попередній перегляд анімації та повноекранний режим
+
+- **Панель живого перегляду**: відтворює анімацію незалежно від масштабу та панорамування основного полотна, з фільтрацією за тегами, змінною швидкістю, зумом/прокручуванням та синхронізованим фоном (Темна/Світла шахівниця, Суцільний колір або Маджента `#FF00FF`).
+- **Повноекранний перегляд спрайту**: окреме модальне вікно без зайвих елементів інтерфейсу для перевірки силуету та таймінгу анімації на весь екран (`Fit` / масштаб).
+
+### 4. Калька (Onion Skinning) та інтерполяція кадрів
+
+- **Просунута калька (Onion Skinning)**: незалежне підсвічування попередніх/наступних кадрів, налаштоване згасання прозорості, зациклення між останнім і першим кадрами, а також швидкий перегляд по <kbd>Space</kbd>.
+- **Інтерполяція кадрів (Експериментально)**: синтезуйте проміжні кадри між двома ключовими позами за допомогою **4 алгоритмів руху**:
+  - **Pixel Flow** (векторне зміщення пікселів),
+  - **Coherent Motion** (відстеження зв'язаних кластерів зі збереженням силуету),
+  - **Dither Morph** (впорядкований перехід за матрицею Байєра),
+  - **Cross Dissolve** (плавне альфа-змішування),
+  із двонапрямленим / прямим / зворотним режимами, вибором області (активний чи всі шари) та інтерактивним переглядом.
+
+### 5. Шар-референс та запікання ескізу у спрайт
+
+- **Шар ескізу**: завантажуйте референси PNG, JPEG або WebP у режимі підкладки або накладання з масштабом, зсувом, обертанням, прозорістю, перемикачем `1:1 пікселі` та захопленням кольору з прив'язкою до палітри.
+- **Запекти ескіз у спрайт**: перетворюйте концепт-арт і ШІ-зображення на чіткі піксельні спрайти за допомогою **7 режимів семплювання** (*Домінуючий*, *Медіанний*, *Пріоритет контрасту*, *Макс. насиченість*, *Гаус*, *Середнє по області*, *Центральна точка*), **10 алгоритмів дизерингу** (*Bayer 2×2/4×4/8×8*, *Флойд-Стейнберг*, *Аткінсон*, *Бьоркс*, *Сьєрра Лайт*, *Штукі*, *Синій шум*, *Сканлайни*) із захистом контурів, видалення фону Chroma Key (заливкою або глобально, за оригіналом чи пікселізацією) та налаштування контрасту/насиченості.
+
+### 6. Процедурні VFX та генератори анімацій
+
+- **Генератор вогню / VFX**: безшовний зациклений вогонь, дим і плазма з пресетами, дизерингом, налаштуванням вітру/турбулентності, відстеженням `Action Point` та запіканням у новий шар в один клік.
+- **Процедурні анімації**: генерація анімацій *Спалах удару*, *Шлейф (Afterimage)*, *Авто-спокій*, *Цикл кольорів* і *Тінь на землі* прямо в атлас.
+- **Генератор дуги удару**: створення дуг змахів зброї з налаштуванням кута розмаху, товщини та згасання.
+- **Циклічний зсув (Wrap)**: зсув пікселів по горизонталі/вертикалі із зацикленням країв та живим переглядом для безшовних тайлів.
+
+### 7. Точне виділення, RotSprite та Scale2x
+
+- **Набір інструментів виділення**: прямокутне виділення, багатокутне ласо (non-zero winding), чарівна паличка, Розширити / Стиснути / Рамка (Коло, Квадрат, Ромб), Інверсія, Видалення та міжкадровий буфер обміну (Копіювати/Вирізати/Вставити).
+- **Піксель-безпечні трансформації**: поворот на довільний кут через **RotSprite** або Найближчий сусід (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>), а також масштабування **Scale2x** без розмиття.
+- **Ергономіка полотна**: блокування прозорості, тимчасове горизонтальне віддзеркалення виду (<kbd>Alt</kbd>+<kbd>F</kbd>), лінійки та напрямні (<kbd>Ctrl</kbd>+<kbd>R</kbd>), а також **8-стороння та діагональна симетрія** разом із режимами безшовного малювання `3×3`, по горизонталі та по вертикалі.
+
+### 8. Піксельні фільтри, живі ефекти та експериментальне меню «Перо»
+
+- **Піксельні фільтри**: Криві (RGB та канали R/G/B), Постеризація, Знебарвлення (Luminance Rec.709) і Деспекл із живим переглядом на полотні.
+- **Живі ефекти**: Заміна кольору (<kbd>Shift</kbd>+<kbd>R</kbd>) з піпетками по полотну й палітрі, корекція HSV (<kbd>Ctrl</kbd>+<kbd>U</kbd>), Генератор контуру (Ззовні/Всередині, Коло/Квадрат/Ромб), матриці згортки 3×3 (Розмиття, Різкість, Межі, Тиснення) та очищення поодиноких пікселів в 1 клік.
+- **Меню «Перо» (Експериментально)**: охайно винесене верхнє меню для динаміки тиску планшета (Розмір / Прозорість), стабілізатора пензля (повзунок + точне введення) та пресетів пензлів.
+
+### 9. Керування палітрами, скіни персонажів та колірні рампи
+
+- **25+ вбудованих палітр**: DawnBringer (DB8, DB16, DB32), Windows 95, Game Boy, PICO-8, C64, NES, Endesga 32, Solarized, Sweetie 16 та інші.
+- **Імпорт та експорт**: `.gpl`, `.pal`, `.hex`, Adobe Color Table (`.act`) та `.png`.
+- **Скіни персонажів (свопи палітри) та рампи**: створюйте іменовані скіни (Базовий, Золотий, Тінь тощо) з миттєвим перефарбуванням усього атласу, переприв'язкою до палітри з дизерингом та автогенерацією 2-точкових колірних рамп.
+
+### 10. Розумне пакування атласів, .aseprite та експорт у ігрові рушії
+
+- **Розумний пакувальник атласів**: обрізання порожніх полів, розміри степеня двійки (POT), екструзія меж (усуває шви фільтрації), **пропуск порожніх кадрів** та **дедуплікація однакових кадрів** із точним перерахунком тегів і зрізів.
+- **Бінарний імпорт та експорт `.aseprite` / `.ase`**: повний обмін шарами, групами, пов'язаними комірками, режимами накладання, тривалостями кадрів, тегами та зрізами (8-bit indexed та RGBA).
+- **Експорт для рушіїв та асетів**: Godot 4 `SpriteFrames` (`.tres`), стандартний Sprite Sheet JSON, анімований `GIF`, анімований `APNG`, Windows `.ico` / `.cur` (з гарячими точками з Pivot), архів PNG-послідовності `.zip` та **Пакетний експорт (.zip)** за тегами анімації, шарами або частинами 9-slice.
+- **Нарізувач аркушів та інтерактивний 9-Slice**: автовизначення меж спрайтів на сирих аркушах і тестування масштабованих 9-slice UI-рамок із копіюванням JSON в 1 клік.
+
+### 11. Класична ергономіка, 35 тем, 37 мов та відновлення після збоїв
+
+- **Палітра команд та налаштування клавіш**: знаходьте будь-яку дію через Палітру команд, перепризначайте комбінації із захистом від конфліктів і переглядайте згруповану довідку клавіш (<kbd>F1</kbd>).
+- **Режим фокусування та вкладки**: приховуйте всі панелі через <kbd>Tab</kbd>, працюйте з кількома проєктами у вкладках і відкривайте нещодавні файли зі стартового екрана або з `Файл → Недавні проекти`.
+- **35 тем і 37 мов**: Studio Dark/Light, Системна (з автоперемиканням світлого таймлайну), ЕПТ-термінали та ретро-консолі — усі перевірені за контрастністю WCAG AA — плюс повний нативний переклад інтерфейсу **37 мовами**.
+- **Автозбереження та візуальна історія**: неблокуюче фонове автозбереження кожні 45 секунд із відновленням після збою, атомарний запис та Візуальна історія Undo/Redo.
+
+---
+
+## Гарячі клавіші та керування
 
 > [!NOTE]
-> On macOS, use **<kbd>Command (⌘)</kbd>** everywhere **<kbd>Ctrl</kbd>** is indicated below.
+> На macOS використовуйте **<kbd>Command (⌘)</kbd>** скрізь, де нижче вказано **<kbd>Ctrl</kbd>**.
 
-| Shortcut | Tool / Action | Description |
-|:---:|:---|:---|
-| <kbd>P</kbd> | Pencil | 1px precision raster drawing |
-| <kbd>E</kbd> | Eraser | Clear pixels back to transparency |
-| <kbd>I</kbd> / <kbd>Alt</kbd> | Eyedropper | Sample color from canvas or sketch |
-| <kbd>G</kbd> | Paint Bucket | Flood fill contiguous color region |
-| <kbd>U</kbd> | Gradient | Linear and radial gradients |
-| <kbd>V</kbd> | Line | Straight lines with angle snapping |
-| <kbd>C</kbd> | Bézier Curve | Smooth 3-point quadratic spline |
-| <kbd>R</kbd> | Rectangle | Outlined or solid rectangular shapes |
-| <kbd>O</kbd> | Ellipse | Outlined or solid circles and ellipses |
-| <kbd>D</kbd> | Dither Brush | Pattern dither drawing |
-| <kbd>H</kbd> | Shading | Step lighter or darker through palette ramps |
-| <kbd>M</kbd> | Rectangular Select | Select region with marching ants |
-| <kbd>L</kbd> | Lasso Select | Freehand polygon selection |
-| <kbd>W</kbd> | Magic Wand | Select color-contiguous pixels |
-| <kbd>Y</kbd> | Pivot & Sockets | Rotation center and socket points |
-| <kbd>X</kbd> | Swap Swatches | Swap Primary and Secondary color swatches |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C / X / V</kbd> | Clipboard | Copy, cut, and paste pixel clusters |
-| <kbd>Space</kbd> | Play / Pause | Toggle animation playback |
-| <kbd>A / D</kbd> | Step Frames | Step to Previous / Next frame |
-| <kbd>Shift+R</kbd> | Replace Color | Interactive color replacement dialog |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd> | Color Adjust | HSV hue shift and contrast adjustment |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd> | Free Rotate | Arbitrary angle rotation via RotSprite |
-| <kbd>Space+Drag</kbd> | Pan Canvas | Smooth infinite panning |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd> | Zoom | Pixel-crisp cursor-centered zoom |
+| Комбінація | Інструмент / Дія | Опис |
+|:---|:---|:---|
+| <kbd>B</kbd> | **Олівець** | Точне малювання по пікселях із режимом Pixel-Perfect |
+| <kbd>E</kbd> | **Гумка** | Стирання пікселів до прозорості |
+| <kbd>I</kbd> / <kbd>Alt</kbd> | **Піпетка** | Захоплення кольору з полотна або шару ескізу-референсу |
+| <kbd>G</kbd> | **Заливка / Градієнт** | Перемикання між Заливкою та Градієнтом із дизерингом |
+| <kbd>L</kbd> | **Лінія** | Прямі лінії з попереднім переглядом і прив'язкою по Shift |
+| <kbd>C</kbd> | **Крива** | Квадратична крива Безьє у 3 кліки |
+| <kbd>U</kbd> | **Прямокутник** | Контурний або залитий прямокутник/квадрат |
+| <kbd>O</kbd> | **Еліпс** | Контурний або залитий еліпс/коло |
+| <kbd>D</kbd> | **Пензель дизерингу** | Малювання шаховими матрицями дизерингу |
+| <kbd>S</kbd> | **Тіні / Світло** | Покрокове освітлення/затемнення за рампою палітри |
+| <kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd> | **Спрей / Палець / Розкид** | Розпилення, альфа-безпечне розмивання та розкид штампів |
+| <kbd>M</kbd> | **Прямокутне виділення** | Виділення прямокутної області з «мурашиною рамкою» |
+| <kbd>Q</kbd> | **Ласо** | Вільне багатокутне виділення |
+| <kbd>W</kbd> | **Чарівна паличка** | Виділення суміжних колірних областей |
+| <kbd>P</kbd> | **Точка опори** | Розміщення центру обертання спрайту та Action Points |
+| <kbd>Tab</kbd> / <kbd>Alt</kbd>+<kbd>F</kbd> | **Режим фокусу / Віддзеркалити** | Приховати бічні панелі (<kbd>Tab</kbd>) або віддзеркалити вид (<kbd>Alt</kbd>+<kbd>F</kbd>) |
+| <kbd>X</kbd> | **Поміняти кольори** | Поміняти місцями основний і фоновий кольори |
+| <kbd>[</kbd> / <kbd>]</kbd> | **Розмір пензля** | Зменшити / збільшити розмір пензля (`1..=32`) |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> | **Копіювати** | Скопіювати виділені пікселі в буфер обміну |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>X</kbd> | **Вирізати** | Вирізати виділені пікселі в буфер обміну |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>V</kbd> | **Вставити** | Вставити пікселі з буфера обміну в активний кадр |
+| <kbd>Delete</kbd> / <kbd>Backspace</kbd> | **Видалити** | Очистити пікселі всередині активного виділення |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>A</kbd> | **Виділити все** | Виділити всі пікселі в активному кадрі |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>D</kbd> / <kbd>Esc</kbd> | **Зняти виділення** | Очистити активну маску виділення |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> | **Інвертувати виділення** | Інвертувати активну маску виділення |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> | **Дублювати кадр** | Дублювати активний кадр на таймлайні |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd> | **Розмір полотна** | Відкрити вікно зміни розміру полотна 9-Grid |
+| <kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd> | **Пуск / Пауза** | Увімкнути або зупинити відтворення анімації |
+| <kbd>Shift</kbd> + <kbd>R</kbd> | **Заміна кольору** | Відкрити вікно заміни кольору з живим переглядом |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd> | **Корекція кольору** | Відкрити вікно корекції HSV (Тон / Насиченість / Контраст) |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> | **Довільний поворот** | Відкрити вікно повороту на довільний кут (RotSprite) |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Z</kbd> | **Скасувати** | Скасувати останню дію |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Y</kbd> / <kbd>Ctrl</kbd>/<kbd>Command (⌘)</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | **Повторити** | Повторити скасовану дію |
+| <kbd>Space</kbd> + Перетягування / СКМ | **Панорамування** | Плавне переміщення полотном |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + Колесо / <kbd>+</kbd> / <kbd>-</kbd> | **Масштаб** | Піксельно-чіткий зум відносно курсора |
+| <kbd>1</kbd> / <kbd>2</kbd> | **Режим перегляду** | Перемикання між Режимом кадру (<kbd>1</kbd>) і Режимом атласу (<kbd>2</kbd>) |
+| <kbd>F</kbd> | **Вписати полотно** | Автоматично відцентрувати активний кадр |
+| <kbd>F1</kbd> | **Довідка** | Відкрити вікно гарячих клавіш |
 
 ---
 
-## Getting Started
+## Швидкий старт
 
-### Standalone Binaries
-- **Windows**: Download `OniAnvil-1.4.0-windows-x86_64.zip`, extract, and launch `onianvil.exe`.
-- **Linux**: Download `OniAnvil-1.4.0-linux-x86_64.tar.gz` (portable) or install `onianvil_1.4.0_amd64.deb`.
-- **macOS**: Download `OniAnvil-1.4.0-macos-universal.zip`, extract, and drag `OniAnvil.app` to Applications.
-- **Web**: Run directly in your browser without installing anything: **[Launch WebAssembly App](https://rbm13s.github.io/OniAnvil/app/?lang=uk)**.
+### Готові бінарні збірки
+
+Завантажуйте готові автономні збірки зі сторінки **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** або встановлюйте через **[itch.io](https://rbm13s.itch.io/onianvil)**:
+
+- **Windows**: завантажте `OniAnvil-1.4.0-windows-x86_64.zip`, розпакуйте та запустіть `OniAnvil.exe`.
+- **Linux**: завантажте портативний архів `OniAnvil-1.4.0-linux-x86_64.tar.gz` або встановіть пакет `onianvil_1.4.0_amd64.deb` для Debian/Ubuntu:
+  ```bash
+  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  ```
+- **macOS**: завантажте `OniAnvil-1.4.0-macos-universal.zip`, розпакуйте та перетягніть `OniAnvil.app` до теки «Програми». Універсальний бінарник нативно працює на Apple Silicon (M1/M2/M3/M4) та Intel Mac.
+- **Веб-версія**: запускайте прямо в браузері без встановлення: **[Запустити WebAssembly-застосунок](https://rbm13s.github.io/OniAnvil/app/?lang=uk)**.
   > [!WARNING]
-  > The WebAssembly (browser) build has an **Experimental** status. Due to browser sandbox constraints, WebGL/WebGPU differences, and clipboard limitations, you may encounter minor graphical glitches or performance bottlenecks. For production work, native desktop builds are strongly recommended.
+  > Збірка WebAssembly (для браузера) має статус **Експериментально**. Через обмеження пісочниці браузера, відмінності WebGL/WebGPU та буфера обміну можливі незначні графічні артефакти або зниження продуктивності порівняно з нативною версією. Для серйозної роботи наполегливо рекомендуємо нативні збірки.
 
 ---
 
-## License & Disclaimer
+### Збірка з вихідного коду
 
-This project is licensed under the **[MIT License](../LICENSE)**.
+#### Вимоги
+- **Інструментарій Rust**: встановіть Rust (рекомендовано 1.88+) через [rustup.rs](https://rustup.rs/):
+  ```bash
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  ```
+- **Залежності для збірки на Linux** (Debian/Ubuntu):
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y build-essential pkg-config libxcb-render0-dev libxcb-shape0-dev \
+    libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-dev libssl-dev libgtk-3-dev libgl1-mesa-dev
+  ```
 
-### Disclaimer of Warranty & Limitation of Liability
+#### 1. Компіляція та запуск нативної версії
+```bash
+# Клонувати репозиторій
+git clone https://github.com/rbm13s/OniAnvil.git
+cd OniAnvil
+
+# Запустити тести
+cargo test
+
+# Зібрати й запустити релізну версію
+cargo run --release
+```
+
+#### 2. Компіляція WebAssembly-версії (через Trunk)
+```bash
+# Встановити ціль wasm32 та збирач Trunk
+rustup target add wasm32-unknown-unknown
+cargo install --locked trunk
+
+# Запустити локальний сервер розробки з гарячим перезавантаженням
+trunk serve
+
+# Зібрати оптимізований реліз у теку docs/app/
+./build_wasm.sh        # Для Linux/macOS
+./build_wasm.ps1       # Для Windows PowerShell
+```
+
+---
+
+## Формат файлів та архітектура проєкту
+
+OniAnvil принципово не використовує закриті бінарні формати. Кожен проєкт складається з двох зрозумілих файлів, зручних для систем контролю версій (Git):
+
+```
+my_character/
+├── my_character.png            # Стандартний PNG-спрайтшит атлас (відкривається в будь-якому рушії)
+└── my_character.onianvil.json   # Файл-супутник із метаданими
+```
+
+У файлі `.onianvil.json` зберігаються:
+- Параметри сітки полотна: розміри кадру, кількість колонок, кількість кадрів.
+- Ієрархія шарів: назви доріжок, групи, режими накладання, обтравочні маски, прозорість, прапорці видимості та блокування.
+- Теги анімації: назва, початковий/кінцевий індекс кадру, напрямок відтворення (Вперед, Назад, Пінг-понг), тривалості кадрів.
+- Палітра: активні зразки кольору, іменовані скіни персонажа, індекс активного скіна.
+- Шар-референс: шлях до зображення, масштаб, зсув, поворот, прозорість, режим відображення.
+- Точки прив'язки: центр обертання (Pivot), користувацькі Action Points, якорі зброї та колізій.
+
+---
+
+## Участь у розробці та подяки
+
+Ми раді будь-яким внескам, звітам про помилки та ідеям нових функцій!
+1. Зробіть форк репозиторію на GitHub.
+2. Створіть гілку: `git checkout -b feature/my-new-feature`.
+3. Зафіксуйте зміни: `git commit -am 'Add new pixel tool'`.
+4. Надішліть гілку: `git push origin feature/my-new-feature`.
+5. Відкрийте Pull Request.
+
+### Подяки
+- Стартовий демо-спрайт **"Cat 2D Pixel Art"** створений автором **xzany** ([сторінка на itch.io](https://xzany.itch.io/cat-2d-pixel-art)).
+- Інтерфейс і графіка побудовані на базі чудових бібліотек **[egui](https://github.com/emilk/egui)** та **[wgpu](https://wgpu.rs/)**.
+- Іконки інтерфейсу надано **[Font Awesome Free](https://fontawesome.com)** від @fontawesome (Іконки: CC BY 4.0, Шрифти: SIL OFL 1.1, Код: MIT License).
+- Вбудовані ретро-палітри включають **DB8**, **DB16** і **DB32**, створені **DawnBringer** (Richard Fhager) ([DawnBringer Palettes](https://github.com/geoffb/dawnbringer-palettes)), а також класичну палітру **Windows 95 (256)**.
+
+---
+
+## Ліцензія та відмова від відповідальності
+
+Проєкт поширюється за ліцензією **[MIT License](../LICENSE)**. Ви можете вільно використовувати, змінювати, поширювати та інтегрувати OniAnvil у комерційні та особисті пайплайни розробки ігор.
+
+### Відмова від гарантій та обмеження відповідальності
 > [!IMPORTANT]
-> **OniAnvil** is distributed **free of charge** on an **"AS IS"** and **"AS AVAILABLE"** basis, without warranties or conditions of any kind, either express or implied.
-> 
-> Under no circumstances shall the author(s), copyright holders, or contributors be held liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, loss of data, file corruption, hardware failure, lost profits, or business interruption) arising in any way out of the use of or inability to use this software. You assume all responsibility and risk for using this program.
+> **OniAnvil** поширюється **безкоштовно** на умовах **«ЯК Є» («AS IS»)** та **«ЗА НАЯВНОСТІ» («AS AVAILABLE»)** без жодних явних чи неявних гарантій.
+>
+> За жодних обставин автори, правовласники або учасники розробки не несуть відповідальності за будь-які прямі, непрямі, випадкові, особливі або побічні збитки (включно, серед іншого, з втратою даних, пошкодженням файлів, збоями обладнання, втраченою вигодою або перериванням діяльності), що виникли внаслідок використання або неможливості використання цього програмного забезпечення. Ви берете на себе всі ризики, пов'язані з використанням цієї програми.

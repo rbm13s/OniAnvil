@@ -1,24 +1,24 @@
 <div align="center">
 
-<img src="assets/icon_256x256.jpg" alt="OniAnvil Logo" width="128" height="128" style="border-radius: 24px;" />
+<img src="assets/icon_256x256.jpg" alt="OniAnvil լոգո" width="128" height="128" style="border-radius: 24px;" />
 
 # OniAnvil
 
-**Փիքսելային արվեստի և անիմացիայի ստուդիա՝ խաղային ատլասների հիման վրա**
+**Փիքսել-սփրայթների և կադրային անիմացիայի (Onion-Skinning) ստուդիա խաղային ատլասների հիման վրա**
 
-[![Build & Release](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml/badge.svg)](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml)
-[![Downloads](https://img.shields.io/github/downloads/rbm13s/OniAnvil/total?logo=github&color=blue)](https://github.com/rbm13s/OniAnvil/releases)
+[![Կառուցում և թողարկում](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml/badge.svg)](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml)
+[![Ներբեռնումներ](https://img.shields.io/github/downloads/rbm13s/OniAnvil/total?logo=github&color=blue)](https://github.com/rbm13s/OniAnvil/releases)
 [![Rust](https://img.shields.io/badge/Rust-2021_Edition-orange?logo=rust)](https://www.rust-lang.org/)
-[![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.31-blue)](https://github.com/emilk/egui)
-[![Renderer](https://img.shields.io/badge/Renderer-wgpu-green)](https://wgpu.rs/)
-[![Languages](https://img.shields.io/badge/Languages-37_Locales-purple)](#localization)
-[![Platform](https://img.shields.io/badge/Platform-Windows_%7C_Linux_%7C_macOS_%7C_Web-0078D6)](#getting-started)
-[![Web Demo](https://img.shields.io/badge/Online_App-Try_in_Browser_(Experimental)-yellow?logo=webassembly)](https://rbm13s.github.io/OniAnvil/app/?lang=hy)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
+[![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.37-blue)](https://github.com/emilk/egui)
+[![Ռենդերեր](https://img.shields.io/badge/Renderer-wgpu-green)](https://wgpu.rs/)
+[![Լեզուներ](https://img.shields.io/badge/Լեզուներ-37_լեզու-purple)](#11-դասական-էրգոնոմիկա-35-թեմա-37-լեզու-և-վթարային-վերականգնում)
+[![Հարթակներ](https://img.shields.io/badge/Հարթակներ-Windows_%7C_Linux_%7C_macOS_%7C_Web-0078D6)](#արագ-մեկնարկ)
+[![Վեբ տարբերակ](https://img.shields.io/badge/Օնլայն_հավելված-Դիտարկիչում_(Փորձնական)-yellow?logo=webassembly)](https://rbm13s.github.io/OniAnvil/app/?lang=hy)
+[![Արտոնագիր: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 
 <br/>
 
-👉 **[🚀 Try OniAnvil in Browser (WebAssembly)](https://rbm13s.github.io/OniAnvil/app/?lang=hy)** *(⚠️ Experimental build: may contain WebGL/WASM limitations and bugs)* • **[🌐 Official Documentation Website](https://rbm13s.github.io/OniAnvil/hy.html)**
+👉 **[🚀 Գործարկել OniAnvil-ը դիտարկիչում (WebAssembly)](https://rbm13s.github.io/OniAnvil/app/?lang=hy)** *(⚠️ Փորձնական վեբ տարբերակ՝ հնարավոր են WebGL/WASM սահմանափակումներ և սխալներ)* • **[🌐 Փաստաթղթերի պաշտոնական կայք](https://rbm13s.github.io/OniAnvil/hy.html)**
 
 <br/>
 
@@ -65,116 +65,508 @@
 
 ---
 
-## Փիքսելային արվեստի և անիմացիայի ստուդիա՝ խաղային ատլասների հիման վրա
+## Բովանդակություն
 
-Բարձր արտադրողականությամբ պիքսել-արտի աշխատանքային կայան Rust-ով: Բազմաշերտ թայմլայն, ճկուն կալկա (Onion Skinning), էսքիզների շերտ և արտահանում խաղային շարժիչների համար:
-
-### Visual Tour
-
-| Workspace | Timeline & Layers | Palette & Color Swaps |
-|:---:|:---:|:---:|
-| [![Workspace](screenshots/main.png)](screenshots/main.png) | [![Timeline](screenshots/timeline.png)](screenshots/timeline.png) | [![Palette](screenshots/palette_and_swaps.png)](screenshots/palette_and_swaps.png) |
-| **Workspace & Canvas** | **Multi-Track Studio Timeline** | **Palette Editor & Swaps** |
-
-| Sheet Slicer | 3x3 UI Margins | Rotation Pivot & Sockets |
-|:---:|:---:|:---:|
-| [![Slicer](screenshots/slicer.png)](screenshots/slicer.png) | [![3x3](screenshots/3x3.png)](screenshots/3x3.png) | [![Pivot](screenshots/pivot_and_action_points.png)](screenshots/pivot_and_action_points.png) |
-| **Automatic Sheet Slicer** | **9-Slice Scalable UI** | **Origin Pivot & Custom Sockets** |
-
----
-
-## Comprehensive Tools Reference
-
-| Icon | Tool | Shortcut | Options | Description |
-|:---:|:---|:---:|:---|:---|
-| `\u{f303}` | **Pencil** | <kbd>P</kbd> | 1–64 px, Pixel-Perfect | 1px precision raster drawing. Pixel-Perfect algorithm eliminates unwanted staircase corners. |
-| `\u{f12d}` | **Eraser** | <kbd>E</kbd> | 1–64 px | Removes pixel color data back to pure alpha transparency on active layer. |
-| `\u{f1fb}` | **Eyedropper** | <kbd>I</kbd> / <kbd>Alt</kbd> | Canvas / Sketch | Real-time pixel color sampling. Left-click sets Primary color; Right-click sets Secondary color. |
-| `\u{f576}` | **Paint Bucket** | <kbd>G</kbd> | Tolerance 0–255, 4/8-way | Flood fills connected color regions or all matching pixels on the canvas. |
-| `\u{f5c3}` | **Gradient** | <kbd>U</kbd> | Linear / Radial, Dither | Interactive two-point gradient interpolation with optional retro Bayer pattern dithering. |
-| `\u{f715}` | **Line** | <kbd>V</kbd> | 1–64 px, Shift-Snap | Bresenham straight line rasterizer with live rubber-banding preview. |
-| `\u{f55b}` | **Bézier Curve** | <kbd>C</kbd> | 1–64 px, 3-point | Three-point quadratic Bézier curve: start point, end point, and middle control node. |
-| `\u{f0c8}` | **Rectangle** | <kbd>R</kbd> | Outline / Solid / Both | Geometric box tool. Holding <kbd>Shift</kbd> constrains to a 1:1 square. |
-| `\u{f111}` | **Ellipse** | <kbd>O</kbd> | Outline / Solid / Both | Midpoint ellipse and circle rasterizer. Holding <kbd>Shift</kbd> forces an equidistant circle. |
-| `\u{f43c}` | **Dither Brush** | <kbd>D</kbd> | Bayer 2×2 / 4×4 / 8×8 | Authentic retro hardware shading alternating primary and secondary pixels. |
-| `\u{f042}` | **Shading** | <kbd>H</kbd> | Lighten / Darken | Steps pixel colors up or down within color ramps defined in the current palette. |
-| `\u{f5cb}` | **Rect Select** | <kbd>M</kbd> | Marching Ants, Clipboard | Defines rectangular pixel bounding boxes with animated marching ants boundary. |
-| `\u{f5ee}` | **Lasso Select** | <kbd>L</kbd> | Freehand Polygon | Freeform polygonal selection tool to isolate complex silhouettes. |
-| `\u{f0d0}` | **Magic Wand** | <kbd>W</kbd> | Tolerance 0–255 | Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color. |
-| `\u{f05b}` | **Pivot & Sockets** | <kbd>Y</kbd> | Center, Named Sockets | Sets frame rotation pivot center and assigns custom named socket points (`muzzle`, `grip`). |
+- [Ներածություն](#ներածություն)
+- [Հիմնական հնարավորություններ](#հիմնական-հնարավորություններ)
+- [Էկրանակադրեր և տեսողական ուղեցույց](#էկրանակադրեր-և-տեսողական-ուղեցույց)
+- [Գործիքների ամբողջական տեղեկատու (18 գործիք)](#գործիքների-ամբողջական-տեղեկատու-18-գործիք)
+- [Գործառութային փաստաթղթավորում](#գործառութային-փաստաթղթավորում)
+  - [1. Ատլասը որպես միակ աղբյուր և բաց պահպանում](#1-ատլասը-որպես-միակ-աղբյուր-և-բաց-պահպանում)
+  - [2. Շերտերի խմբեր, 16 խառնման ռեժիմ, կտրող դիմակներ և ժամանակացույց](#2-շերտերի-խմբեր-16-խառնման-ռեժիմ-կտրող-դիմակներ-և-ժամանակացույց)
+  - [3. Անիմացիայի իրական ժամանակի դիտում և լիաէկրան ռեժիմ](#3-անիմացիայի-իրական-ժամանակի-դիտում-և-լիաէկրան-ռեժիմ)
+  - [4. Կալկա (Onion Skinning) և կադրերի ինտերպոլյացիա](#4-կալկա-onion-skinning-և-կադրերի-ինտերպոլյացիա)
+  - [5. Հենակետային շերտ և էսքիզի թխում սփրայթի մեջ](#5-հենակետային-շերտ-և-էսքիզի-թխում-սփրայթի-մեջ)
+  - [6. Ընթացակարգային VFX և անիմացիայի գեներատորներ](#6-ընթացակարգային-vfx-և-անիմացիայի-գեներատորներ)
+  - [7. Ճշգրիտ ընտրություն, RotSprite և Scale2x](#7-ճշգրիտ-ընտրություն-rotsprite-և-scale2x)
+  - [8. Պիքսելային ֆիլտրեր, կենդանի էֆեկտներ և փորձնական «Գրիչ» ընտրացանկ](#8-պիքսելային-ֆիլտրեր-կենդանի-էֆեկտներ-և-փորձնական-գրիչ-ընտրացանկ)
+  - [9. Ներկապնակների կառավարում, կերպարների սքիններ և գունային գրադիենտներ](#9-ներկապնակների-կառավարում-կերպարների-սքիններ-և-գունային-գրադիենտներ)
+  - [10. Ատլասի խելացի փաթեթավորում, .aseprite և արտահանում խաղային շարժիչներ](#10-ատլասի-խելացի-փաթեթավորում-aseprite-և-արտահանում-խաղային-շարժիչներ)
+  - [11. Դասական էրգոնոմիկա, 35 թեմա, 37 լեզու և վթարային վերականգնում](#11-դասական-էրգոնոմիկա-35-թեմա-37-լեզու-և-վթարային-վերականգնում)
+- [Ստեղնաշարի կարճ ստեղներ և կառավարում](#ստեղնաշարի-կարճ-ստեղներ-և-կառավարում)
+- [Արագ մեկնարկ](#արագ-մեկնարկ)
+  - [Պատրաստի երկուական հավաքումներ](#պատրաստի-երկուական-հավաքումներ)
+  - [Կառուցում սկզբնական կոդից](#կառուցում-սկզբնական-կոդից)
+- [Ֆայլերի ձևաչափ և նախագծի ճարտարապետություն](#ֆայլերի-ձևաչափ-և-նախագծի-ճարտարապետություն)
+- [Մասնակցություն և շնորհակալություններ](#մասնակցություն-և-շնորհակալություններ)
+- [Արտոնագիր և պատասխանատվության սահմանափակում](#արտոնագիր-և-պատասխանատվության-սահմանափակում)
 
 ---
 
-## Key Features
+## Ներածություն
 
-1. **Dual Atlas-Centric Architecture**: The game sprite atlas texture is the single source of truth.
-2. **Multi-Track Layer Timeline**: Independent tracks (`V1, V2, V3...`), duration multipliers, linked frames, and loop tags.
-3. **Real-Time Live Preview**: Floating preview window with FPS control, playback loop, and zoom.
-4. **Configurable Onion Skinning**: Multi-frame ghosting with independent red/blue tinting and opacity falloff.
-5. **Reference Sketch Underlay**: Load PNG/JPEG/WebP concept art as an underlay with free pan, zoom, and eyedropper sampling.
-6. **Live FX & RotSprite**: HSV adjustment, automatic pixel outline generator, 3x3 convolution filters, and RotSprite rotation.
-7. **Palette Management & Skins**: Day/Night variants, team colors, and GPL/HEX palette import/export.
-8. **Sheet Slicer & 9-Slice UI**: Auto-detect sprite boundaries and configure 9-slice scalable UI margins.
-9. **Game Engine Ready Export**: Scaled PNGs with extruded borders, animated GIFs, and JSON metadata (Godot, Bevy, Raylib).
-10. **35 Retro & Modern Themes**: CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, PSX, and sleek studio dark/light themes with DaisyUI color dot swatches and compact scrollable menu.
-11. **9-Grid Canvas Resize**: Interactive 9-point directional anchor grid (Ctrl+Alt+C) to expand or crop canvas dimensions with pixel content pinned to any quadrant or center.
-12. **Animation Inbetweening (Experimental)**: Synthesize intermediate inbetween frames using 4 motion algorithms (Pixel Flow displacement, Coherent Motion, Dither Morphing, Cross Dissolve) with live playback preview.
-13. **Recent Projects History**: Quick access to recent .cf and .png projects from File -> Open Recent with 1-click clearing.
+**OniAnvil** (*անվանումը կազմված է **Oni**on-Skinning (կադրային կալկա) + **Anvil** (սփրայթների սալ) բառերից*) — Rust լեզվով գրված արագ, բաց կոդով փիքսել-արտի և սփրայթային անիմացիայի ստուդիա է։ Հավելվածը աշխատում է բնականորեն ապարատային արագացմամբ (`wgpu`) Windows, Linux և macOS Universal համակարգերում, ինչպես նաև առանց տեղադրման ժամանակակից դիտարկիչներում՝ WebAssembly-ի (`glow`) միջոցով։
+
+Սփրայթների խմբագրիչների մեծ մասը անիմացիան պահում է որպես մեկուսացված շերտեր, որոնք պետք է միացվեն, կտրվեն և վերափաթեթավորվեն խաղային շարժիչ ուղարկելուց առաջ։ **OniAnvil-ը աշխատում է «նախ ատլասը» սկզբունքով.** սփրայթ-թերթի տեքստուրան (`atlas_rgba`) հիմնական ճշմարտության աղբյուրն է։ Կադրերը, շերտերի խմբերը, խառնման ռեժիմները, անիմացիայի թեգերը, 9-slice եզրերը և խաղային կետերը մշտապես համաժամեցված են ատլասի հետ։
+
+## Հիմնական հնարավորություններ
+
+- **Դասական, չշեղող ինտերֆեյս**: ծանոթ աշխատանքային դասավորություն (18 պատկերակային գործիք ձախից, կտավը կենտրոնում, կենդանի դիտումն ու ներկապնակը աջից, բազմաուղի ժամանակացույցը ներքևում), <kbd>Tab</kbd> ֆոկուսի ռեժիմ, որոնելի **Հրամանների ներկապնակ** և ստեղների լրիվ կարգավորում կոնֆլիկտների ստուգմամբ։
+- **Արագ, թեթև և ամենուր հասանելի**: Rust հավելվածի ակնթարթային մեկնարկ, ինկրեմենտալ Pixel-Perfect նկարչություն, **Windows / Linux (`.tar.gz` և `.deb`) / macOS Universal / Դիտարկիչ (WASM)**, **37 մայրենի լեզու** և **WCAG AA ստուգված 35 թեմա**։
+- **Կալկա (Onion Skinning) և կադրերի ինտերպոլյացիա**: բազմակադր թափանցիկ ցուցադրում (նախորդ/հաջորդ կադրերի գունավորում, թափանցիկության մարում, ցիկլային անցում) **ինտերպոլյացիայի 4 ալգորիթմների** հետ (*Pixel Flow*, *Coherent Motion*, *Dither Morph*, *Cross Dissolve*)։
+- **Հենակետային շերտ և ճկուն էսքիզի ռաստերիզատոր**: վերանկարեք PNG/JPEG/WebP հենակետերը (`1:1 փիքսել`, մասշտաբ, պտույտ, թափանցիկություն) կամ փոխակերպեք կոնցեպտ/ԱԲ-արտը հստակ փիքսելային սփրայթների **7 սեմփլինգի ռեժիմով**, **10 դիզերինգի ալգորիթմով** և Chroma Key ֆոնի հեռացմամբ։
+- **Ընթացակարգային VFX և անիմացիայի գեներատորներ**: անխափան ցիկլային **Կրակի / VFX գեներատոր** (Action Point-ի հետևմամբ), **Հարվածի աղեղի գեներատոր**, *Հարվածի բռնկում*, *Հետք (Afterimage)*, *Ավտո-դադար*, *Գույների ցիկլ*, *Հողի ստվեր* և **Տեղաշարժ փաթաթմամբ (Wrap)** կենդանի դիտմամբ անխափան սալիկների համար։
+- **Պրոֆեսիոնալ շերտերի ստեկ և `.aseprite` փոխանակում**: ներդրված **շերտերի խմբեր**, **16 խառնման ռեժիմ**, **կտրող դիմակներ**, կադրային **բջջի թափանցիկություն (Cel Opacity)**, երկուական `.aseprite` / `.ase` ներմուծում և արտահանում, ատլասի խելացի դեդուպլիկացիա, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` և փաթեթային `.zip` արտահանում։
+- **Ներկառուցված հուսալիություն**: չարգելափակող **45-վայրկյանանոց ֆոնային ավտոպահպանում** վթարային վերականգնմամբ, ատոմային `.png` + `.onianvil.json` գրառում, բազմաթերթ փաստաթղթեր և **Տեսողական պատմություն** Undo/Redo։
 
 ---
 
-## Keyboard Shortcuts
+## Էկրանակադրեր և տեսողական ուղեցույց
+
+> 🎬 **Դիտեք տեսադեմոները օնլայն.** Բոլոր 8 աշխատանքային գործընթացների, գործիքների և գեներատորների ինտերակտիվ HTML5 նվագարկիչները հասանելի են **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** հասցեում (կամ ուղղակիորեն [`docs/video/`](video) պանակում)՝
+> [Աշխատանքային գործընթաց և կալկա](video/demo_workflow.mp4) • [Թխել էսքիզը սփրայթի մեջ](video/demo_bake_sketch.mp4) • [Կադրերի ինտերպոլյացիա](video/demo_inbetween.mp4) • [Կրակի / VFX գեներատոր](video/demo_vfx_generate_fire.mp4) • [Հարվածի աղեղի գեներատոր](video/demo_vfx_generate_arc.mp4) • [Ընթացակարգային անիմացիաներ](video/demo_vfx_generate_procedural.mp4) • [3×3 սալիկավորում և համաչափություն](video/demo_tiled_symmetry.mp4) • [Բեզյեի կոր](video/demo_curve.mp4)
+
+<div align="center">
+
+### 1. Հիմնական կտավ և ստուդիայի աշխատանքային տարածք
+*Բարձր արտադրողականությամբ փիքսելային տարածք՝ ապարատային դիտման դաշտով, բազմաուղի ժամանակացույցով, կենդանի դիտմամբ, ներկապնակով և ճշգրիտ վահանակներով։*
+<img src="screenshots/main.png" alt="OniAnvil հիմնական աշխատանքային տարածք (Մուգ թեմա)" width="950" /><br/><br/>
+<img src="screenshots/main_light.png" alt="OniAnvil հիմնական աշխատանքային տարածք (Բաց թեմա)" width="950" />
+
+<br/><br/>
+
+### 2. Բազմաուղի անիմացիայի ժամանակացույց
+*Ոչ գծային ժամանակացույց՝ շերտերի դասավորությամբ (`V1, V2...`), կապակցված կադրերով (`🔗`), պահման բազմապատկիչներով և գունավոր անիմացիայի թեգերով։*
+<img src="screenshots/timeline.png" alt="OniAnvil բազմաուղի ժամանակացույց" width="950" />
+
+<br/><br/>
+
+### 3. Գործիքների և արագ կարգավորումների վահանակ
+*18 նկարչական գործիք 1- և 2-սյունակային դոկինգի ռեժիմներով (`34×28` պատկերակներ հուշումներով) և մաքուր կոնտեքստային վահանակով վրձնի չափի, Pixel-Perfect-ի, ալֆայի կողպման, համաչափության (Հորիզ., Ուղղ., Քառակի, Անկյունագծային, 8×) և դիտման ռեժիմների համար։*
+<p align="center">
+  <img src="screenshots/toolbar.png" alt="OniAnvil արագ կարգավորումների վահանակ" width="750" /><br/><br/>
+  <img src="screenshots/tools.png" alt="OniAnvil 2-սյունակային գործիքների վահանակ" />
+</p>
+
+<br/><br/>
+
+### 4. Կենդանի անիմացիայի և լիաէկրան դիտում
+*Առանձին կենդանի նվագարկման վահանակ թեգերի զտմամբ, Հակադարձ/Պինգ-պոնգ ռեժիմներով, FPS կառավարմամբ, մասշտաբավորմամբ և լիաէկրան դիտման պատուհանով (`Fit` / մասշտաբ)։*
+<p align="center">
+  <img src="screenshots/live_preview.png" alt="OniAnvil կենդանի դիտում" />
+  &nbsp;&nbsp;
+  <img src="screenshots/live_preview_scroll_test.png" alt="Մասշտաբավորում կենդանի դիտման մեջ" />
+  &nbsp;&nbsp;
+  <img src="screenshots/fullscreen_preview.png" alt="Լիաէկրան սփրայթի դիտում" width="320" />
+</p>
+
+<br/><br/>
+
+### 5. Ներկապնակների կառավարում, փոխարինում և գունային գրադիենտներ
+*Գունային հզոր շարժիչ՝ առաջնապլանի/ետնապլանի գույների բջիջներով, երկու կետով գրադիենտների ավտոմատ գեներացմամբ և ներկապնակի անվանված սքիններով։*
+<img src="screenshots/palette_and_swaps.png" alt="OniAnvil ներկապնակ և սքիններ" />
+
+<br/><br/>
+
+### 6. Հենակետային էսքիզի գծագրում և «Թխել էսքիզը սփրայթի մեջ»
+*Բեռնեք կոնցեպտ-արտ կամ լուսանկար որպես տակդիր կամ վերադիր շերտ՝ փոխակերպումներով, ներկապնակին կապված կաթոցիկով և բազմակադր կալկայով։*
+<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil էսքիզ և կալկա" />
+
+<br/>
+
+#### Թխել էսքիզը սփրայթի մեջ (Կոնցեպտ և ԱԲ-արտի ռաստերիզատոր)
+*Փոխակերպեք հենակետերն ու ԱԲ պատկերները հստակ փիքսելային սփրայթների 7 սեմփլինգի ալգորիթմով (Գերիշխող, Մեդիան, Կոնտրաստի առաջնահերթություն, Առավելագույն քրոմա, Գաուս, Տարածքի միջին, Կենտրոնական կետ), եզրագծերի պաշտպանությամբ 10 դիզերինգի ռեժիմով (Bayer 2×2/4×4/8×8, Ֆլոյդ-Սթեյնբերգ, Աթքինսոն, Բերքս, Սիեռա Լայթ, Շտուկի, Կապույտ աղմուկ, Սքանլայներ) և Chroma Key ֆոնի հեռացմամբ (ինչպես փիքսելացված սփրայթի, այնպես էլ սկզբնական էսքիզի վրա)։*
+
+<p align="center">
+  <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="«Թխել էսքիզը սփրայթի մեջ» պատուհան" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Էսքիզի թխման կենդանի դիտում" />
+</p>
+
+<p align="center">
+  <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Սեմփլինգի ռեժիմներ" />
+  &nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 դիզերինգի ռեժիմ" />
+  &nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Ֆոնի հեռացում և գույնի կարգավորում" />
+</p>
+
+<br/><br/>
+
+### 7. Առանցքային կետեր (Pivot) և գործողության կետեր
+*Սահմանեք սփրայթի պտտման կենտրոնը և անվանված խաղային կետերը (զենքի ամրակ, արկի ելք, գլուխ, քայլ) կտավի վրա ինտերակտիվ գիզմոներով։*
+<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil առանցքային և գործողության կետեր" />
+
+<br/><br/>
+
+### 8. Թերթի կտրիչ, 9-Grid և ինտերակտիվ 9-Slice դիտում
+*Սփրայթների սահմանների ավտոմատ կտրում, 9-slice UI եզրերի կարգավորում և ինտերակտիվ 9-Slice չափափոխման պատուհան՝ մեկ սեղմումով JSON պատճենմամբ։*
+<p align="center">
+  <img src="screenshots/slicer.png" alt="OniAnvil թերթի կտրիչ" />
+  &nbsp;&nbsp;
+  <img src="screenshots/3x3.png" alt="OniAnvil 9-Slice խմբագրիչ" />
+  &nbsp;&nbsp;
+  <img src="screenshots/nine_slice_preview.png" alt="Ինտերակտիվ 9-Slice դիտում" width="300" />
+</p>
+
+<br/><br/>
+
+### 9. Իրական ժամանակի պատկերի էֆեկտներ և փիքսելային ֆիլտրեր
+*Բոլոր էֆեկտների պատուհաններն ունեն կտավի վրա կենդանի նախադիտում, ինտերակտիվ կաթոցիկներ, Կորեր/Պոստերիզացիա/Գունազրկում/Մաքրում փիքսելային ֆիլտրեր և անվնաս չեղարկում։*
+<p align="center">
+  <img src="screenshots/pixel_filters.png" alt="Պիքսելային ֆիլտրեր" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/outline_generator.png" alt="Եզրագծի գեներատոր" />
+</p>
+<p align="center">
+  <img src="screenshots/replace_color.png" alt="Գույնի փոխարինում" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/hue_saturation_contrast.png" alt="Երանգ, հագեցվածություն և կոնտրաստ" />
+</p>
+<p align="center">
+  <img src="screenshots/matrix_filter.png" alt="Մատրիցային ֆիլտր" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/remap_to_palette.png" alt="Կապում ներկապնակին" />
+</p>
+
+<br/><br/>
+
+### 10. Ընթացակարգային VFX և անիմացիայի գեներատորներ
+*Ստեղծեք անխափան ցիկլային կրակ/ծուխ/պլազմա Action Point-ի հետևմամբ, Հարվածի բռնկում / Հետք / Ավտո-դադար / Գույների ցիկլ / Հողի ստվեր, Հարվածի աղեղներ և Տեղաշարժ փաթաթմամբ (Wrap) կենդանի դիտմամբ։*
+<p align="center">
+  <img src="screenshots/fire_generator.png" alt="Կրակի / VFX գեներատոր" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/proc_anim.png" alt="Ընթացակարգային անիմացիայի գեներատորներ" width="460" />
+</p>
+<p align="center">
+  <img src="screenshots/slash_arc.png" alt="Հարվածի աղեղի գեներատոր" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/offset_wrap.png" alt="Տեղաշարժ փաթաթմամբ (Wrap)" width="460" />
+</p>
+
+<br/><br/>
+
+### 11. Կտավի ցանցեր և ֆոնի ռեժիմներ
+*Ակնթարթորեն անցեք փիքսելային ցանցի, սալիկների ցանցի, մուգ շախմատի, բաց շախմատի և կամայական միագույն ֆոնի միջև։*
+<p align="center">
+  <img src="screenshots/grid_and_dark_checkerboard.png" alt="Ցանց և մուգ շախմատ" />
+  &nbsp;&nbsp;
+  <img src="screenshots/no_grid_light_checkerboard.png" alt="Բաց շախմատ" />
+  &nbsp;&nbsp;
+  <img src="screenshots/custom_solid_background.png" alt="Միագույն ֆոն" />
+</p>
+
+<br/><br/>
+
+### 12. Նոր նախագծի ստեղծման վարպետ
+*Կարգավորեք կտավի չափերը, կադրերի քանակը, սյունակների ցանցը և ընտրեք ավելի քան 20 իսկական ռետրո ներկապնակներից։*
+<p align="center">
+  <img src="screenshots/new_project.png" alt="Նոր նախագծի վարպետ" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/new_project_palettes.png" alt="Նոր նախագծի ներկապնակներ" />
+</p>
+
+<br/><br/>
+
+### 13. 35 իսկական ռետրո և ժամանակակից թեմա
+*Ներառում է DaisyUI ոճի գունային կետեր, կոմպակտ ոլորվող ցանկ, Studio Dark, Studio Light, CRT սաթ/կանաչ/երկնագույն ֆոսֆորներ, դասական կոնսոլներ (PlayStation 1, Game Boy, SNES, Dreamcast, Genesis) և դիզայներական թեմաներ։*
+<p align="center">
+  <img src="screenshots/themes.png" alt="Թեմաների ընտրացանկ" />
+  &nbsp;&nbsp;
+  <img src="screenshots/crt_orange_theme.png" alt="CRT սաթե թեմա" width="300" />
+  &nbsp;&nbsp;
+  <img src="screenshots/psx_theme.png" alt="PSX թեմա" width="300" />
+</p>
+
+<br/><br/>
+
+### 14. Ընտրացանկի համակարգ, հրամանների ներկապնակ և ստեղների կարգավորում
+*Կոմպակտ վերին ընտրացանկեր (`Ֆայլ`, `Խմբագրել`, `Ընտրել`, `Ֆիլտրեր`, `Գրիչ`, `Գեներացում`, `Տեսք`, `Լեզու`, `Օգնություն`), որոնելի Հրամանների ներկապնակ, կոնֆլիկտներից պաշտպանված ստեղների կարգավորում և խմբավորված հուշաթերթ։*
+<p align="center">
+  <img src="screenshots/file_menu.png" alt="Ֆայլ ընտրացանկ" />
+  <img src="screenshots/edit_menu.png" alt="Խմբագրել ընտրացանկ" />
+  <img src="screenshots/select_menu.png" alt="Ընտրել ընտրացանկ" />
+  <img src="screenshots/filters_menu.png" alt="Ֆիլտրեր ընտրացանկ" />
+  <img src="screenshots/pen_menu.png" alt="Գրիչ ընտրացանկ (Փորձնական)" />
+  <img src="screenshots/generate_menu.png" alt="Գեներացում ընտրացանկ" />
+  <img src="screenshots/view_menu.png" alt="Տեսք ընտրացանկ" />
+</p>
+<p align="center">
+  <img src="screenshots/command_palette.png" alt="Հրամանների ներկապնակ" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/configure_hotkeys.png" alt="Կարգավորել ստեղները" width="460" />
+</p>
+<p align="center">
+  <img src="screenshots/help.png" alt="Ստեղների օգնության պատուհան" width="700" />
+</p>
+
+<br/><br/>
+
+### 15. 9-կետանոց կտավի չափափոխում (Խարիսխային ամրացում)
+*Ինտերակտիվ 9-կետանոց ցանց (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>) կտավը ընդլայնելու կամ կտրելու համար՝ փիքսելները ցանկացած անկյունում կամ կենտրոնում ամրացնելով։*
+<p align="center">
+  <img src="screenshots/canvas_size.png" alt="9-կետանոց կտավի չափափոխում" />
+</p>
+
+<br/><br/>
+
+### 16. Անիմացիայի ինտերպոլյացիա և շարժման սինթեզ
+*Ստեղծեք միջանկյալ կադրեր 4 մասնագիտացված շարժման ալգորիթմներով (Pixel Flow, Coherent Motion, Dither Morphing, Cross Dissolve) կենդանի նվագարկման նախադիտմամբ։*
+<p align="center">
+  <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Միջանկյալ կադրերի գեներատոր" />
+</p>
+
+</div>
+
+---
+
+## Գործիքների ամբողջական տեղեկատու (18 գործիք)
+
+OniAnvil-ը ներառում է նկարչության, վրձինների, պատկերների, ընտրության և մետատվյալների 18 ճշգրիտ գործիք։ Պատկերակները ցուցադրվում են բաց **Font Awesome Free** հավաքածուով *(Պատկերակներ՝ CC BY 4.0, Տառատեսակներ՝ SIL OFL 1.1)*։
+
+| Գործիք | Պատկերակ | Ստեղն | Չափ | Pixel Perfect | Նկարագրություն |
+|:---|:---:|:---:|:---:|:---:|:---|
+| **Մատիտ** | ✏️ | <kbd>B</kbd> | 1..32 px | Այո | Հիմնական նկարչական գործիք **Pixel-Perfect** անկյունների մաքրմամբ, ընտրությունից ստեղծված դրոշմներով (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>) և դրոշմի պտույտով։ |
+| **Ռետին** | 🧹 | <kbd>E</kbd> | 1..32 px | Այո | Մաքրում է փիքսելները մինչև թափանցիկություն (`[0, 0, 0, 0]`), ունի Pixel-Perfect 1px-ում և աջ կոճակով գույնի փոխարինում։ |
+| **Կաթոցիկ** | 💉 | <kbd>I</kbd> / <kbd>Alt</kbd> | 1 px | Ոչ | Ձախ կոճակը վերցնում է առաջնապլանի գույնը, աջ կոճակը՝ ետնապլանի գույնը կտավից, շերտերից կամ էսքիզից։ |
+| **Լցնել** | 🪣 | <kbd>G</kbd> | — | Ոչ | Արագ լցում (BFS) կարգավորելի գունային թույլտվությամբ (`0..=255`) և ընտրության սահմանների հաշվառմամբ։ |
+| **Գրադիենտ** | 🌈 | <kbd>G</kbd> *(փոխանջ.)* | — | Ոչ | Գծային, շառավղային և անկյունային գրադիենտներ առաջնապլանի և ետնապլանի գույների միջև՝ նախադրյալներով և Bayer դիզերինգով։ |
+| **Գիծ** | 📏 | <kbd>L</kbd> | 1..16 px | Ոչ | Բրեզենհեմի ուղիղ գիծ կենդանի նախադիտմամբ և <kbd>Shift</kbd>-ով 45°/90° անկյունների ֆիքսմամբ։ |
+| **Կոր** | 〰️ | <kbd>C</kbd> | 1..16 px | Այո | 3-սեղմումանոց քառակուսային Բեզյեի կոր (Pixel-Perfect աջակցություն 1px-ում)։ |
+| **Ուղղանկյուն** | ⬜ | <kbd>U</kbd> | 1..16 px | Ոչ | Եզրագծված կամ լցված ուղղանկյուններ։ 1:1 քառակուսու համար պահեք <kbd>Shift</kbd>-ը։ |
+| **Էլիպս** | ⭕ | <kbd>O</kbd> | 1..16 px | Ոչ | Էլիպսներ և շրջանագծեր։ Կատարյալ շրջանագծի համար պահեք <kbd>Shift</kbd>-ը։ |
+| **Դիզերինգի վրձին** | 🏁 | <kbd>D</kbd> | 1..32 px | Ոչ | Նկարում է շախմատաձև դիզերինգի կաղապարներով առաջնապլանի և ետնապլանի գույների միջև։ |
+| **Ստվերագծման գործիք** | 🌓 | <kbd>S</kbd> | 1..32 px | Ոչ | Աստիճանական բացացում (Dodge) և մգացում (Burn) ակտիվ ներկապնակի գրադիենտների երկայնքով։ |
+| **Սպրեյ** | 💨 | <kbd>Y</kbd> | 1..32 px | Ոչ | Պատահական փիքսելային փոշեցիր կարգավորվող խտությամբ/շառավղով և սալիկային փաթաթման աջակցությամբ։ |
+| **Լղոզում** | 👆 | <kbd>K</kbd> | 1..32 px | Ոչ | Նախապես բազմապատկված ալֆա-անվտանգ փիքսելների լղոզում՝ առանց մուգ եզրերի։ |
+| **Ցրում** | ✨ | <kbd>J</kbd> | 1..32 px | Ոչ | Ցրում է վրձնի դրոշմները կամ ընտրված դրոշմները շեղումով և պտույտով։ |
+| **Ուղղանկյուն ընտրություն** | ⬚ | <kbd>M</kbd> | — | Ոչ | Ուղղանկյուն տիրույթ անիմացիոն եզրագծով, Ավելացնել/Հանել/Հատել ռեժիմներով և տեղաշարժմամբ։ |
+| **Լասո ընտրություն** | ➰ | <kbd>Q</kbd> | — | Ոչ | Ազատ բազմանկյուն լասո non-zero winding լցմամբ՝ նույնիսկ ինքնահատվող օղակներում։ |
+| **Կախարդական փայտիկ** | 🪄 | <kbd>W</kbd> | — | Ոչ | Հարակից կամ գլոբալ նույն գույնի փիքսելների ընտրություն RGB թույլտվությամբ։ |
+| **Առանցքային կետ (Պիվոտ)** | 🎯 | <kbd>P</kbd> | — | Ոչ | Սփրայթի սկզբնակետի (`0..=fw`, `0..=fh`) և անվանված խաղային Action Points-ի (`weapon`, `head`, `emitter` և այլն) տեղադրում։ |
+
+---
+
+## Գործառութային փաստաթղթավորում
+
+### 1. Ատլասը որպես միակ աղբյուր և բաց պահպանում
+
+OniAnvil-ում գլխավոր տեքստուրային ատլասը (`atlas_rgba`) ներկայացնում է իրական սփրայթ-թերթը այնպես, ինչպես այն կբեռնի ձեր խաղային շարժիչը.
+- **Կադրի ռեժիմ (`1`)**: կենտրոնանում է մեկ ակտիվ կադրի վրա՝ ակնթարթորեն թարմացնելով նրա բջիջը ատլասում։
+- **Ատլասի ռեժիմ (`2`)**: ցուցադրում է ամբողջ սփրայթ-թերթի ցանցը՝ մակրո-հավասարեցման և փաթեթային խմբագրման համար։
+- **Կրկնակի բաց պահպանում**: նախագծերը պահվում են ստանդարտ `.png` և թեթև `.onianvil.json` ուղեկից ֆայլում, որը պահում է շերտերի խմբերը, խառնման ռեժիմները, թեգերը, պահման բազմապատկիչները, առանցքային կետերը, 9-slice եզրերը և ներկապնակի սքինները։
+- **9-Grid կտավի չափափոխում, ցանցի փոփոխում և ավտո-կտրում**: ընդլայնեք կամ կտրեք կտավը 9 կետերից ցանկացածի վրա ամրացնելով (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>), փոխեք կադրերի ցանցը կամ կտրեք դատարկ եզրերը `Խմբագրել` ընտրացանկից։
+
+### 2. Շերտերի խմբեր, 16 խառնման ռեժիմ, կտրող դիմակներ և ժամանակացույց
+
+Ստորին ժամանակացույցը համադրում է տեսամոնտաժի ոճի ուղիները պրոֆեսիոնալ կոմպոզիտինգի հետ.
+- **Շերտերի խմբեր և հիերարխիա**: կազմակերպեք շերտերը ծալվող պանակների մեջ՝ ներդրման կառավարմամբ։
+- **16 խառնման ռեժիմ, կտրող դիմակներ և բջջի թափանցիկություն**: Սովորական, Բազմապատկում, Էկրան, Վերադրում, Մգացում, Լուսավորում, Հիմքի լուսավորում, Հիմքի մգացում, Կոշտ լույս, Փափուկ լույս, Տարբերություն, Բացառում, Երանգ, Հագեցվածություն, Գույն և Պայծառություն; ամրացում ստորին շերտին որպես կտրող դիմակ; կադրային Cel Opacity կարգավորում։
+- **Ուղիների և կադրերի կառավարում**: տեսանելիություն, կողպում, միաձուլում ներքև, պահման բազմապատկիչներ (`2×`, `3×`), կապակցված բջիջներ (`🔗`), գունավոր թեգեր (`idle`, `walk`, `attack`) և Առաջ / Հետ / Պինգ-պոնգ նվագարկում (`1..=120` FPS)։
+
+### 3. Անիմացիայի իրական ժամանակի դիտում և լիաէկրան ռեժիմ
+
+- **Կենդանի դիտման վահանակ**: նվագարկում է անիմացիան հիմնական կտավի մասշտաբից անկախ՝ թեգերի զտմամբ, փոփոխական արագությամբ, զում/ոլորմամբ և համաժամեցված ֆոներով (Մուգ/Բաց շախմատ, Միագույն ֆոն կամ Մաջենտա `#FF00FF`)։
+- **Լիաէկրան սփրայթի դիտում**: մաքուր պատուհան՝ ուրվագիծն ու անիմացիայի ժամանակացույցը ստուգելու համար (`Fit` / մասշտաբ)։
+
+### 4. Կալկա (Onion Skinning) և կադրերի ինտերպոլյացիա
+
+- **Ընդլայնված կալկա**: նախորդ/հաջորդ կադրերի անկախ գունավորում, թափանցիկության մարման կորեր, վերջին և առաջին կադրերի միջև ցիկլային անցում և արագ հայացք <kbd>Space</kbd>-ով։
+- **Կադրերի ինտերպոլյացիա (Փորձնական)**: ստեղծեք միջանկյալ կադրեր երկու հիմնական դիրքերի միջև **4 շարժման ալգորիթմներով**՝
+  - **Pixel Flow** (վեկտորային փիքսելների տեղաշարժ),
+  - **Coherent Motion** (ուրվագիծը պահպանող կլաստերների հետևում),
+  - **Dither Morph** (կարգավորված Bayer անցում),
+  - **Cross Dissolve** (հարթ ալֆա խառնում),
+  երկկողմանի / առաջ / հակադարձ ռեժիմներով, ակտիվ կամ բոլոր շերտերի տիրույթով և կենդանի նախադիտմամբ։
+
+### 5. Հենակետային շերտ և էսքիզի թխում սփրայթի մեջ
+
+- **Էսքիզի շերտ**: բեռնեք PNG, JPEG կամ WebP հենակետեր որպես տակդիր կամ վերադիր մասշտաբով, տեղաշարժով, պտույտով, թափանցիկությամբ, `1:1 փիքսել` անջատիչով և ներկապնակին կապված կաթոցիկով։
+- **Թխել էսքիզը սփրայթի մեջ**: փոխակերպեք կոնցեպտ-արտն ու ԱԲ պատկերները փիքսելային սփրայթների **7 սեմփլինգի ռեժիմով**, եզրագծերի պաշտպանությամբ **10 դիզերինգի ալգորիթմով**, Chroma Key ֆոնի հեռացմամբ և Կոնտրաստի/Հագեցվածության կարգավորմամբ։
+
+### 6. Ընթացակարգային VFX և անիմացիայի գեներատորներ
+
+- **Կրակի / VFX գեներատոր**: անխափան ցիկլային կրակ, ծուխ և պլազմա նախադրյալներով, դիզերինգով, քամու/տուրբուլենտության սահիչներով, `Action Point` հետևմամբ և մեկ սեղմումով նոր շերտում թխմամբ։
+- **Ընթացակարգային անիմացիաներ**: *Հարվածի բռնկում*, *Հետք (Afterimage)*, *Ավտո-դադար*, *Գույների ցիկլ* և *Հողի ստվեր* ուղղակիորեն ատլասում։
+- **Հարվածի աղեղի գեներատոր**: զենքի հարվածների աղեղներ՝ կարգավորվող բացվածքով, հաստությամբ և մարումով։
+- **Տեղաշարժ փաթաթմամբ (Wrap)**: հորիզոնական/ուղղահայաց տեղաշարժ եզրերի փաթաթմամբ և կենդանի նախադիտմամբ անխափան սալիկների համար։
+
+### 7. Ճշգրիտ ընտրություն, RotSprite և Scale2x
+
+- **Ընտրության գործիքներ**: ուղղանկյուն ընտրություն, բազմանկյուն լասո (non-zero winding), կախարդական փայտիկ, Ընդլայնել / Սեղմել / Եզրագիծ (Շրջան, Քառակուսի, Շեղանկյուն), Շրջել, Ջնջել և միջկադրային փոխանակման բուֆեր։
+- **Փիքսել-անվտանգ փոխակերպումներ**: կամայական անկյան տակ պտույտ **RotSprite**-ով կամ Մոտակա հարևանով (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>) և **Scale2x** մեծացում առանց աղոտացման։
+- **Կտավի էրգոնոմիկա**: ալֆայի կողպում, ժամանակավոր հորիզոնական արտացոլում (<kbd>Alt</kbd>+<kbd>F</kbd>), քանոններ և ուղեցույցներ (<kbd>Ctrl</kbd>+<kbd>R</kbd>), ինչպես նաև **8-կողմանի և անկյունագծային համաչափություն** `3×3`, հորիզոնական և ուղղահայաց սալիկավորմամբ։
+
+### 8. Պիքսելային ֆիլտրեր, կենդանի էֆեկտներ և փորձնական «Գրիչ» ընտրացանկ
+
+- **Պիքսելային ֆիլտրեր**: Կորեր (RGB և R/G/B ալիքներ), Պոստերիզացիա, Գունազրկում (Luminance Rec.709) և Մաքրում (Despeckle) կենդանի նախադիտմամբ։
+- **Կենդանի էֆեկտներ**: Գույնի փոխարինում (<kbd>Shift</kbd>+<kbd>R</kbd>) կաթոցիկներով, HSV կարգավորում (<kbd>Ctrl</kbd>+<kbd>U</kbd>), Ավտո-եզրագծի գեներատոր, 3×3 կոնվոլյուցիայի մատրիցաներ և մեկ սեղմումով միայնակ փիքսելների մաքրում։
+- **«Գրիչ» ընտրացանկ (Փորձնական)**: պլանշետի ճնշման դինամիկա (Չափ / Թափանցիկություն), վրձնի կայունացուցիչ և վրձնի նախադրյալներ։
+
+### 9. Ներկապնակների կառավարում, կերպարների սքիններ և գունային գրադիենտներ
+
+- **25+ ներկառուցված ներկապնակ**: DawnBringer (DB8, DB16, DB32), Windows 95, Game Boy, PICO-8, C64, NES, Endesga 32, Solarized, Sweetie 16 և այլն։
+- **Ներմուծում և արտահանում**: `.gpl`, `.pal`, `.hex`, Adobe Color Table (`.act`) և `.png`։
+- **Կերպարների սքիններ և գրադիենտներ**: անվանված սքիններ ամբողջ ատլասի ակնթարթային վերաներկմամբ, դիզերինգով կապում ներկապնակին և 2-կետանոց գունային գրադիենտների ավտոգեներացում։
+
+### 10. Ատլասի խելացի փաթեթավորում, .aseprite և արտահանում խաղային շարժիչներ
+
+- **Խելացի ատլասի փաթեթավորող**: դատարկ եզրերի կտրում, երկուսի աստիճան (POT) չափեր, եզրերի էքստրուզիա, **դատարկ կադրերի բացթողում** և **նույնական կադրերի դեդուպլիկացիա** թեգերի ու կտրվածքների ճշգրիտ վերահաշվարկով։
+- **Երկուական `.aseprite` / `.ase` ներմուծում և արտահանում**: շերտերի, խմբերի, կապակցված բջիջների, խառնման ռեժիմների, կադրերի տևողությունների, թեգերի և կտրվածքների լրիվ փոխանակում։
+- **Շարժիչի և ռեսուրսների արտահանում**: Godot 4 `SpriteFrames` (`.tres`), Sprite Sheet JSON, անիմացիոն `GIF`, անիմացիոն `APNG`, Windows `.ico` / `.cur` (Pivot կետերով), PNG հաջորդականության `.zip` և **Փաթեթային արտահանում (.zip)** ըստ թեգերի, շերտերի կամ 9-slice մասերի։
+- **Թերթի կտրիչ և ինտերակտիվ 9-Slice**: սփրայթների սահմանների ավտոմատ հայտնաբերում և մասշտաբավորվող 9-slice UI բլոկների փորձարկում 1-սեղմումով JSON արտահանմամբ։
+
+### 11. Դասական էրգոնոմիկա, 35 թեմա, 37 լեզու և վթարային վերականգնում
+
+- **Հրամանների ներկապնակ և ստեղներ**: գտեք ցանկացած գործողություն Հրամանների ներկապնակում, փոխեք ստեղները կոնֆլիկտներից պաշտպանությամբ և դիտեք խմբավորված տեղեկատուն (<kbd>F1</kbd>)։
+- **Ֆոկուսի ռեժիմ և ներդիրներ**: թաքցրեք վահանակները <kbd>Tab</kbd>-ով, աշխատեք բազմաթիվ նախագծերով ներդիրներում և բացեք վերջին ֆայլերը։
+- **35 թեմա և 37 լեզու**: Studio Dark/Light, Համակարգային, CRT տերմինալներ և ռետրո կոնսոլներ — բոլորը WCAG AA ստուգված — գումարած լրիվ թարգմանություն **37 լեզվով**։
+- **Ավտոպահպանում և տեսողական պատմություն**: 45-վայրկյանանոց ֆոնային ավտոպահպանում վթարային վերականգնմամբ, ատոմային գրառում և Տեսողական պատմություն Undo/Redo։
+
+---
+
+## Ստեղնաշարի կարճ ստեղներ և կառավարում
 
 > [!NOTE]
-> On macOS, use **<kbd>Command (⌘)</kbd>** everywhere **<kbd>Ctrl</kbd>** is indicated below.
+> macOS-ում ամենուր, որտեղ ստորև նշված է **<kbd>Ctrl</kbd>**, օգտագործեք **<kbd>Command (⌘)</kbd>**։
 
-| Shortcut | Tool / Action | Description |
-|:---:|:---|:---|
-| <kbd>P</kbd> | Pencil | 1px precision raster drawing |
-| <kbd>E</kbd> | Eraser | Clear pixels back to transparency |
-| <kbd>I</kbd> / <kbd>Alt</kbd> | Eyedropper | Sample color from canvas or sketch |
-| <kbd>G</kbd> | Paint Bucket | Flood fill contiguous color region |
-| <kbd>U</kbd> | Gradient | Linear and radial gradients |
-| <kbd>V</kbd> | Line | Straight lines with angle snapping |
-| <kbd>C</kbd> | Bézier Curve | Smooth 3-point quadratic spline |
-| <kbd>R</kbd> | Rectangle | Outlined or solid rectangular shapes |
-| <kbd>O</kbd> | Ellipse | Outlined or solid circles and ellipses |
-| <kbd>D</kbd> | Dither Brush | Pattern dither drawing |
-| <kbd>H</kbd> | Shading | Step lighter or darker through palette ramps |
-| <kbd>M</kbd> | Rectangular Select | Select region with marching ants |
-| <kbd>L</kbd> | Lasso Select | Freehand polygon selection |
-| <kbd>W</kbd> | Magic Wand | Select color-contiguous pixels |
-| <kbd>Y</kbd> | Pivot & Sockets | Rotation center and socket points |
-| <kbd>X</kbd> | Swap Swatches | Swap Primary and Secondary color swatches |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C / X / V</kbd> | Clipboard | Copy, cut, and paste pixel clusters |
-| <kbd>Space</kbd> | Play / Pause | Toggle animation playback |
-| <kbd>A / D</kbd> | Step Frames | Step to Previous / Next frame |
-| <kbd>Shift+R</kbd> | Replace Color | Interactive color replacement dialog |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd> | Color Adjust | HSV hue shift and contrast adjustment |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd> | Free Rotate | Arbitrary angle rotation via RotSprite |
-| <kbd>Space+Drag</kbd> | Pan Canvas | Smooth infinite panning |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd> | Zoom | Pixel-crisp cursor-centered zoom |
+| Կարճ ստեղն | Գործիք / Գործողություն | Նկարագրություն |
+|:---|:---|:---|
+| <kbd>B</kbd> | **Մատիտ** | 1px ճշգրտությամբ նկարչություն Pixel-Perfect ռեժիմով |
+| <kbd>E</kbd> | **Ռետին** | Փիքսելների մաքրում մինչև թափանցիկություն |
+| <kbd>I</kbd> / <kbd>Alt</kbd> | **Կաթոցիկ** | Գույնի վերցնում կտավից կամ էսքիզի շերտից |
+| <kbd>G</kbd> | **Լցնել / Գրադիենտ** | Անցում լցման և դիզերինգի գրադիենտի միջև |
+| <kbd>L</kbd> | **Գիծ** | Ուղիղ գծեր կենդանի նախադիտմամբ և Shift ֆիքսմամբ |
+| <kbd>C</kbd> | **Կոր** | 3-սեղմումանոց քառակուսային Բեզյեի կոր |
+| <kbd>U</kbd> | **Ուղղանկյուն** | Եզրագծված կամ լցված ուղղանկյուն/քառակուսի |
+| <kbd>O</kbd> | **Էլիպս** | Եզրագծված կամ լցված էլիպս/շրջանագիծ |
+| <kbd>D</kbd> | **Դիզերինգի վրձին** | Նկարում շախմատաձև դիզերինգի մատրիցաներով |
+| <kbd>S</kbd> | **Ստվերագծում** | Բացացում/մգացում ներկապնակի գրադիենտի երկայնքով |
+| <kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd> | **Սպրեյ / Լղոզում / Ցրում** | Փոշեցիր, ալֆա-անվտանգ լղոզում և դրոշմների ցրում |
+| <kbd>M</kbd> | **Ուղղանկյուն ընտրություն** | Ուղղանկյուն տիրույթի ընտրություն անիմացիոն եզրագծով |
+| <kbd>Q</kbd> | **Լասո** | Ազատ բազմանկյուն ընտրություն |
+| <kbd>W</kbd> | **Կախարդական փայտիկ** | Հարակից գունային տիրույթների ընտրություն |
+| <kbd>P</kbd> | **Առանցքային կետ (Պիվոտ)** | Պտտման կենտրոնի և Action Points-ի տեղադրում |
+| <kbd>Tab</kbd> / <kbd>Alt</kbd>+<kbd>F</kbd> | **Ֆոկուսի ռեժիմ / Արտացոլել** | Թաքցնել վահանակները (<kbd>Tab</kbd>) կամ արտացոլել տեսքը (<kbd>Alt</kbd>+<kbd>F</kbd>) |
+| <kbd>X</kbd> | **Փոխել գույները** | Փոխել առաջնապլանի և ետնապլանի գույների տեղերը |
+| <kbd>[</kbd> / <kbd>]</kbd> | **Վրձնի չափ** | Փոքրացնել / մեծացնել վրձնի չափը (`1..=32`) |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> | **Պատճենել** | Պատճենել ընտրված փիքսելները փոխանակման բուֆերում |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>X</kbd> | **Կտրել** | Կտրել ընտրված փիքսելները փոխանակման բուֆերում |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>V</kbd> | **Տեղադրել** | Տեղադրել բուֆերից փիքսելները ակտիվ կադրում |
+| <kbd>Delete</kbd> / <kbd>Backspace</kbd> | **Ջնջել** | Մաքրել փիքսելները ակտիվ ընտրության ներսում |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>A</kbd> | **Ընտրել բոլորը** | Ընտրել ակտիվ կադրի բոլոր փիքսելները |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>D</kbd> / <kbd>Esc</kbd> | **Հանել ընտրությունը** | Մաքրել ակտիվ ընտրության դիմակը |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> | **Շրջել ընտրությունը** | Շրջել ակտիվ ընտրության դիմակը |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> | **Կրկնօրինակել կադրը** | Կրկնօրինակել ակտիվ կադրը ժամանակացույցում |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd> | **Կտավի չափ** | Բացել 9-Grid կտավի չափափոխման պատուհանը |
+| <kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd> | **Նվագարկել / Դադար** | Միացնել կամ կանգնեցնել անիմացիայի նվագարկումը |
+| <kbd>Shift</kbd> + <kbd>R</kbd> | **Գույնի փոխարինում** | Բացել գույնի փոխարինման պատուհանը կենդանի դիտմամբ |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd> | **Գույնի կարգավորում** | Բացել HSV երանգի, հագեցվածության և կոնտրաստի պատուհանը |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> | **Ազատ պտույտ** | Կամայական անկյան տակ պտույտի պատուհան (RotSprite) |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Z</kbd> | **Հետարկել** | Հետարկել վերջին գործողությունը |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Y</kbd> / <kbd>Ctrl</kbd>/<kbd>Command (⌘)</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | **Կրկնել** | Կրկնել հետարկված գործողությունը |
+| <kbd>Space</kbd> + Քաշել / Միջին կոճակ | **Տեղաշարժել** | Հարթ տեղաշարժ կտավի վրայով |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + Անիվ / <kbd>+</kbd> / <kbd>-</kbd> | **Մասշտաբ** | Փիքսել-ճշգրիտ զում կուրսորի շուրջ |
+| <kbd>1</kbd> / <kbd>2</kbd> | **Դիտման ռեժիմ** | Անցում Կադրի ռեժիմի (<kbd>1</kbd>) և Ատլասի ռեժիմի (<kbd>2</kbd>) միջև |
+| <kbd>F</kbd> | **Տեղավորել կտավը** | Ավտոմատ կենտրոնացնել ակտիվ կադրը |
+| <kbd>F1</kbd> | **Օգնություն** | Բացել ստեղնաշարի կարճ ստեղների պատուհանը |
 
 ---
 
-## Getting Started
+## Արագ մեկնարկ
 
-### Standalone Binaries
-- **Windows**: Download `OniAnvil-1.4.0-windows-x86_64.zip`, extract, and launch `onianvil.exe`.
-- **Linux**: Download `OniAnvil-1.4.0-linux-x86_64.tar.gz` (portable) or install `onianvil_1.4.0_amd64.deb`.
-- **macOS**: Download `OniAnvil-1.4.0-macos-universal.zip`, extract, and drag `OniAnvil.app` to Applications.
-- **Web**: Run directly in your browser without installing anything: **[Launch WebAssembly App](https://rbm13s.github.io/OniAnvil/app/?lang=hy)**.
+### Պատրաստի երկուական հավաքումներ
+
+Ներբեռնեք պատրաստի ինքնուրույն հավաքումները **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** էջից կամ տեղադրեք **[itch.io](https://rbm13s.itch.io/onianvil)**-ի միջոցով.
+
+- **Windows**: ներբեռնեք `OniAnvil-1.4.0-windows-x86_64.zip`, արդյունահանեք և գործարկեք `OniAnvil.exe`-ն։
+- **Linux**: ներբեռնեք պորտատիվ `OniAnvil-1.4.0-linux-x86_64.tar.gz` արխիվը կամ տեղադրեք `onianvil_1.4.0_amd64.deb` փաթեթը Debian/Ubuntu-ում.
+  ```bash
+  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  ```
+- **macOS**: ներբեռնեք `OniAnvil-1.4.0-macos-universal.zip`, արդյունահանեք և տեղափոխեք `OniAnvil.app`-ը Applications պանակ։ Ունիվերսալ երկուական ֆայլը բնականորեն աշխատում է Apple Silicon (M1/M2/M3/M4) և Intel Mac համակարգիչների վրա։
+- **Վեբ տարբերակ**: գործարկեք ուղղակիորեն դիտարկիչում առանց տեղադրման՝ **[Գործարկել WebAssembly հավելվածը](https://rbm13s.github.io/OniAnvil/app/?lang=hy)**։
   > [!WARNING]
-  > The WebAssembly (browser) build has an **Experimental** status. Due to browser sandbox constraints, WebGL/WebGPU differences, and clipboard limitations, you may encounter minor graphical glitches or performance bottlenecks. For production work, native desktop builds are strongly recommended.
+  > WebAssembly (դիտարկիչի) տարբերակը ունի **Փորձնական** կարգավիճակ։ Դիտարկիչի սահմանափակումների, WebGL/WebGPU տարբերությունների և փոխանակման բուֆերի պատճառով հնարավոր են փոքր գրաֆիկական շեղումներ կամ արտադրողականության նվազում բնական տարբերակի համեմատ։ Լուրջ աշխատանքի համար խորհուրդ է տրվում օգտագործել աշխատասեղանի տարբերակը։
 
 ---
 
-## License & Disclaimer
+### Կառուցում սկզբնական կոդից
 
-This project is licensed under the **[MIT License](../LICENSE)**.
+#### Պահանջներ
+- **Rust գործիքակազմ**: տեղադրեք Rust-ը (խորհուրդ է տրվում 1.88+) [rustup.rs](https://rustup.rs/)-ից.
+  ```bash
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  ```
+- **Linux-ի կառուցման կախվածություններ** (Debian/Ubuntu).
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y build-essential pkg-config libxcb-render0-dev libxcb-shape0-dev \
+    libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-dev libssl-dev libgtk-3-dev libgl1-mesa-dev
+  ```
 
-### Disclaimer of Warranty & Limitation of Liability
+#### 1. Աշխատասեղանի տարբերակի կոմպիլյացիա և գործարկում
+```bash
+# Կլոնավորել պահոցը
+git clone https://github.com/rbm13s/OniAnvil.git
+cd OniAnvil
+
+# Գործարկել թեստերը
+cargo test
+
+# Կառուցել և գործարկել օպտիմիզացված թողարկման տարբերակը
+cargo run --release
+```
+
+#### 2. WebAssembly տարբերակի կոմպիլյացիա (Trunk-ով)
+```bash
+# Տեղադրել wasm32 թիրախը և Trunk-ը
+rustup target add wasm32-unknown-unknown
+cargo install --locked trunk
+
+# Գործարկել տեղական զարգացման սերվերը
+trunk serve
+
+# Կառուցել օպտիմիզացված տարբերակը docs/app/ պանակում
+./build_wasm.sh        # Linux/macOS-ում
+./build_wasm.ps1       # Windows PowerShell-ում
+```
+
+---
+
+## Ֆայլերի ձևաչափ և նախագծի ճարտարապետություն
+
+OniAnvil-ը խուսափում է փակ երկուական ձևաչափերից։ Յուրաքանչյուր նախագիծ բաղկացած է երկու մաքուր, Git-ով հեշտությամբ վերահսկվող ֆայլերից.
+
+```
+my_character/
+├── my_character.png            # Ստանդարտ PNG սփրայթ-թերթի ատլաս (բացվում է ցանկացած շարժիչում)
+└── my_character.onianvil.json   # Մետատվյալների ուղեկից ֆայլ
+```
+
+`.onianvil.json` ֆայլը պահում է.
+- Կտավի ցանցի կարգավորումները՝ կադրի չափերը, սյունակների և կադրերի քանակը։
+- Շերտերի հիերարխիան՝ ուղիների անունները, խմբերը, խառնման ռեժիմները, կտրող դիմակները, թափանցիկությունը, տեսանելիությունը և կողպումը։
+- Անիմացիայի թեգերը՝ անունը, սկզբնական/վերջնական կադրի ինդեքսները, նվագարկման ուղղությունը (Առաջ, Հետ, Պինգ-պոնգ), կադրերի տևողությունները։
+- Ներկապնակը՝ ակտիվ գույները, կերպարի անվանված սքինները, ակտիվ սքինի ինդեքսը։
+- Հենակետային էսքիզը՝ պատկերի ուղին, մասշտաբը, տեղաշարժը, պտույտը, թափանցիկությունը, շերտի ռեժիմը։
+- Առանցքային կետերը՝ պտտման կենտրոնը (Pivot), Action Points-ը, զենքի և բախման կետերը։
+
+---
+
+## Մասնակցություն և շնորհակալություններ
+
+Ներդրումները, սխալների մասին հաղորդագրությունները և նոր գործառույթների առաջարկները ողջունվում են։
+1. Կատարեք պահոցի Fork GitHub-ում։
+2. Ստեղծեք ճյուղ՝ `git checkout -b feature/my-new-feature`։
+3. Պահպանեք փոփոխությունները՝ `git commit -am 'Add new pixel tool'`։
+4. Ուղարկեք ճյուղը՝ `git push origin feature/my-new-feature`։
+5. Բացեք Pull Request։
+
+### Շնորհակալություններ
+- Մեկնարկային դեմո սփրայթ **"Cat 2D Pixel Art"**-ը ստեղծվել է **xzany**-ի կողմից ([itch.io էջ](https://xzany.itch.io/cat-2d-pixel-art))։
+- Ինտերֆեյսն ու գրաֆիկան կառուցված են հրաշալի **[egui](https://github.com/emilk/egui)** և **[wgpu](https://wgpu.rs/)** գրադարանների հիման վրա։
+- Ինտերֆեյսի պատկերակները տրամադրված են **[Font Awesome Free](https://fontawesome.com)**-ի կողմից (Պատկերակներ՝ CC BY 4.0, Տառատեսակներ՝ SIL OFL 1.1, Կոդ՝ MIT License)։
+- Ներկառուցված ռետրո ներկապնակները ներառում են **DB8**, **DB16** և **DB32**՝ ստեղծված **DawnBringer** (Richard Fhager)-ի կողմից ([DawnBringer Palettes](https://github.com/geoffb/dawnbringer-palettes)), և դասական **Windows 95 (256)** ներկապնակը։
+
+---
+
+## Արտոնագիր և պատասխանատվության սահմանափակում
+
+Նախագիծը տարածվում է **[MIT License](../LICENSE)** արտոնագրով։ Դուք կարող եք ազատորեն օգտագործել, փոփոխել, տարածել և ինտեգրել OniAnvil-ը առևտրային և անձնական խաղերի մշակման գործընթացներում։
+
+### Երաշխիքների մերժում և պատասխանատվության սահմանափակում
 > [!IMPORTANT]
-> **OniAnvil** is distributed **free of charge** on an **"AS IS"** and **"AS AVAILABLE"** basis, without warranties or conditions of any kind, either express or implied.
-> 
-> Under no circumstances shall the author(s), copyright holders, or contributors be held liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, loss of data, file corruption, hardware failure, lost profits, or business interruption) arising in any way out of the use of or inability to use this software. You assume all responsibility and risk for using this program.
+> **OniAnvil**-ը տարածվում է **անվճար**, **«ԻՆՉՊԵՍ ԿԱ» («AS IS»)** և **«ՀԱՍԱՆԵԼԻՈՒԹՅԱՆ ՀԱՄԵՄԱՏ» («AS AVAILABLE»)** սկզբունքով՝ առանց որևէ ուղղակի կամ ենթադրյալ երաշխիքի։
+>
+> Ոչ մի դեպքում հեղինակները, հեղինակային իրավունքի սեփականատերերը կամ մասնակիցները պատասխանատվություն չեն կրում որևէ ուղղակի, անուղղակի, պատահական, հատուկ կամ հետևանքային վնասների համար (ներառյալ տվյալների կորուստը, ֆայլերի վնասումը, սարքավորումների խափանումը, կորցրած շահույթը կամ գործունեության ընդհատումը), որոնք առաջացել են այս ծրագրային ապահովումն օգտագործելու կամ օգտագործելու անհնարինության հետևանքով։ Ծրագրի օգտագործման հետ կապված բոլոր ռիսկերը կրում եք դուք։

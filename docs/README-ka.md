@@ -1,24 +1,24 @@
 <div align="center">
 
-<img src="assets/icon_256x256.jpg" alt="OniAnvil Logo" width="128" height="128" style="border-radius: 24px;" />
+<img src="assets/icon_256x256.jpg" alt="OniAnvil ლოგო" width="128" height="128" style="border-radius: 24px;" />
 
 # OniAnvil
 
-**პიქსელ-არტისა და ანიმაციის სტუდია თამაშის ატლასების ბაზაზე**
+**პიქსელ-სპრაიტებისა და კადრული ანიმაციის (Onion-Skinning) სტუდია თამაშების ატლასების ბაზაზე**
 
-[![Build & Release](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml/badge.svg)](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml)
-[![Downloads](https://img.shields.io/github/downloads/rbm13s/OniAnvil/total?logo=github&color=blue)](https://github.com/rbm13s/OniAnvil/releases)
+[![აწყობა და რელიზი](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml/badge.svg)](https://github.com/rbm13s/OniAnvil/actions/workflows/build.yml)
+[![ჩამოტვირთვები](https://img.shields.io/github/downloads/rbm13s/OniAnvil/total?logo=github&color=blue)](https://github.com/rbm13s/OniAnvil/releases)
 [![Rust](https://img.shields.io/badge/Rust-2021_Edition-orange?logo=rust)](https://www.rust-lang.org/)
-[![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.31-blue)](https://github.com/emilk/egui)
-[![Renderer](https://img.shields.io/badge/Renderer-wgpu-green)](https://wgpu.rs/)
-[![Languages](https://img.shields.io/badge/Languages-37_Locales-purple)](#localization)
-[![Platform](https://img.shields.io/badge/Platform-Windows_%7C_Linux_%7C_macOS_%7C_Web-0078D6)](#getting-started)
-[![Web Demo](https://img.shields.io/badge/Online_App-Try_in_Browser_(Experimental)-yellow?logo=webassembly)](https://rbm13s.github.io/OniAnvil/app/?lang=ka)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
+[![GUI](https://img.shields.io/badge/GUI-egui_%2F_eframe_0.37-blue)](https://github.com/emilk/egui)
+[![რენდერერი](https://img.shields.io/badge/Renderer-wgpu-green)](https://wgpu.rs/)
+[![ენები](https://img.shields.io/badge/ენები-37_ენა-purple)](#11-კლასიკური-ერგონომიკა-35-თემა-37-ენა-და-ავარიული-აღდგენა)
+[![პლატფორმები](https://img.shields.io/badge/პლატფორმები-Windows_%7C_Linux_%7C_macOS_%7C_Web-0078D6)](#სწრაფი-დაწყება)
+[![ვებ-ვერსია](https://img.shields.io/badge/ონლაინ_აპი-ბრაუზერში_(ექსპერიმენტული)-yellow?logo=webassembly)](https://rbm13s.github.io/OniAnvil/app/?lang=ka)
+[![ლიცენზია: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 
 <br/>
 
-👉 **[🚀 Try OniAnvil in Browser (WebAssembly)](https://rbm13s.github.io/OniAnvil/app/?lang=ka)** *(⚠️ Experimental build: may contain WebGL/WASM limitations and bugs)* • **[🌐 Official Documentation Website](https://rbm13s.github.io/OniAnvil/ka.html)**
+👉 **[🚀 OniAnvil-ის გაშვება ბრაუზერში (WebAssembly)](https://rbm13s.github.io/OniAnvil/app/?lang=ka)** *(⚠️ ექსპერიმენტული ვებ-ვერსია: შესაძლოა ჰქონდეს WebGL/WASM შეზღუდვები და ხარვეზები)* • **[🌐 დოკუმენტაციის ოფიციალური საიტი](https://rbm13s.github.io/OniAnvil/ka.html)**
 
 <br/>
 
@@ -65,116 +65,508 @@
 
 ---
 
-## პიქსელ-არტისა და ანიმაციის სტუდია თამაშის ატლასების ბაზაზე
+## სარჩევი
 
-მაღალი წარმადობის კროსპლატფორმული პიქსელ-არტის სამუშაო სადგური Rust-ზე. მრავალტრეკიანი ტაიმლაინი, მოქნილი კალკა (Onion Skinning), ესკიზის ფენა და ექსპორტი თამაშის ძრავებისთვის.
-
-### Visual Tour
-
-| Workspace | Timeline & Layers | Palette & Color Swaps |
-|:---:|:---:|:---:|
-| [![Workspace](screenshots/main.png)](screenshots/main.png) | [![Timeline](screenshots/timeline.png)](screenshots/timeline.png) | [![Palette](screenshots/palette_and_swaps.png)](screenshots/palette_and_swaps.png) |
-| **Workspace & Canvas** | **Multi-Track Studio Timeline** | **Palette Editor & Swaps** |
-
-| Sheet Slicer | 3x3 UI Margins | Rotation Pivot & Sockets |
-|:---:|:---:|:---:|
-| [![Slicer](screenshots/slicer.png)](screenshots/slicer.png) | [![3x3](screenshots/3x3.png)](screenshots/3x3.png) | [![Pivot](screenshots/pivot_and_action_points.png)](screenshots/pivot_and_action_points.png) |
-| **Automatic Sheet Slicer** | **9-Slice Scalable UI** | **Origin Pivot & Custom Sockets** |
-
----
-
-## Comprehensive Tools Reference
-
-| Icon | Tool | Shortcut | Options | Description |
-|:---:|:---|:---:|:---|:---|
-| `\u{f303}` | **Pencil** | <kbd>P</kbd> | 1–64 px, Pixel-Perfect | 1px precision raster drawing. Pixel-Perfect algorithm eliminates unwanted staircase corners. |
-| `\u{f12d}` | **Eraser** | <kbd>E</kbd> | 1–64 px | Removes pixel color data back to pure alpha transparency on active layer. |
-| `\u{f1fb}` | **Eyedropper** | <kbd>I</kbd> / <kbd>Alt</kbd> | Canvas / Sketch | Real-time pixel color sampling. Left-click sets Primary color; Right-click sets Secondary color. |
-| `\u{f576}` | **Paint Bucket** | <kbd>G</kbd> | Tolerance 0–255, 4/8-way | Flood fills connected color regions or all matching pixels on the canvas. |
-| `\u{f5c3}` | **Gradient** | <kbd>U</kbd> | Linear / Radial, Dither | Interactive two-point gradient interpolation with optional retro Bayer pattern dithering. |
-| `\u{f715}` | **Line** | <kbd>V</kbd> | 1–64 px, Shift-Snap | Bresenham straight line rasterizer with live rubber-banding preview. |
-| `\u{f55b}` | **Bézier Curve** | <kbd>C</kbd> | 1–64 px, 3-point | Three-point quadratic Bézier curve: start point, end point, and middle control node. |
-| `\u{f0c8}` | **Rectangle** | <kbd>R</kbd> | Outline / Solid / Both | Geometric box tool. Holding <kbd>Shift</kbd> constrains to a 1:1 square. |
-| `\u{f111}` | **Ellipse** | <kbd>O</kbd> | Outline / Solid / Both | Midpoint ellipse and circle rasterizer. Holding <kbd>Shift</kbd> forces an equidistant circle. |
-| `\u{f43c}` | **Dither Brush** | <kbd>D</kbd> | Bayer 2×2 / 4×4 / 8×8 | Authentic retro hardware shading alternating primary and secondary pixels. |
-| `\u{f042}` | **Shading** | <kbd>H</kbd> | Lighten / Darken | Steps pixel colors up or down within color ramps defined in the current palette. |
-| `\u{f5cb}` | **Rect Select** | <kbd>M</kbd> | Marching Ants, Clipboard | Defines rectangular pixel bounding boxes with animated marching ants boundary. |
-| `\u{f5ee}` | **Lasso Select** | <kbd>L</kbd> | Freehand Polygon | Freeform polygonal selection tool to isolate complex silhouettes. |
-| `\u{f0d0}` | **Magic Wand** | <kbd>W</kbd> | Tolerance 0–255 | Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color. |
-| `\u{f05b}` | **Pivot & Sockets** | <kbd>Y</kbd> | Center, Named Sockets | Sets frame rotation pivot center and assigns custom named socket points (`muzzle`, `grip`). |
+- [შესავალი](#შესავალი)
+- [ძირითადი საყრდენები](#ძირითადი-საყრდენები)
+- [სკრინშოტები და ვიზუალური ტური](#სკრინშოტები-და-ვიზუალური-ტური)
+- [ხელსაწყოების სრული ცნობარი (18 ხელსაწყო)](#ხელსაწყოების-სრული-ცნობარი-18-ხელსაწყო)
+- [ფუნქციური დოკუმენტაცია](#ფუნქციური-დოკუმენტაცია)
+  - [1. ატლასი როგორც ერთადერთი წყარო და ღია შენახვა](#1-ატლასი-როგორც-ერთადერთი-წყარო-და-ღია-შენახვა)
+  - [2. ფენების ჯგუფები, შერევის 16 რეჟიმი, კლიპინგ ნიღბები და თაიმლაინი](#2-ფენების-ჯგუფები-შერევის-16-რეჟიმი-კლიპინგ-ნიღბები-და-თაიმლაინი)
+  - [3. რეალურ დროში ცოცხალი გადახედვა და სრულეკრანიანი რეჟიმი](#3-რეალურ-დროში-ცოცხალი-გადახედვა-და-სრულეკრანიანი-რეჟიმი)
+  - [4. კალკა (Onion Skinning) და კადრების ინტერპოლაცია](#4-კალკა-onion-skinning-და-კადრების-ინტერპოლაცია)
+  - [5. რეფერენს-ფენა და ესკიზის სპრაიტად გამოცხობა](#5-რეფერენს-ფენა-და-ესკიზის-სპრაიტად-გამოცხობა)
+  - [6. პროცედურული VFX და ანიმაციის გენერატორები](#6-პროცედურული-vfx-და-ანიმაციის-გენერატორები)
+  - [7. ზუსტი მონიშვნა, RotSprite და Scale2x](#7-ზუსტი-მონიშვნა-rotsprite-და-scale2x)
+  - [8. პიქსელის ფილტრები, ცოცხალი ეფექტები და ექსპერიმენტული „კალამი“ მენიუ](#8-პიქსელის-ფილტრები-ცოცხალი-ეფექტები-და-ექსპერიმენტული-კალამი-მენიუ)
+  - [9. პალიტრის მართვა, პერსონაჟის სკინები და ფერის გრადიენტები](#9-პალიტრის-მართვა-პერსონაჟის-სკინები-და-ფერის-გრადიენტები)
+  - [10. ატლასის ჭკვიანი შეფუთვა, .aseprite და ექსპორტი თამაშის ძრავებში](#10-ატლასის-ჭკვიანი-შეფუთვა-aseprite-და-ექსპორტი-თამაშის-ძრავებში)
+  - [11. კლასიკური ერგონომიკა, 35 თემა, 37 ენა და ავარიული აღდგენა](#11-კლასიკური-ერგონომიკა-35-თემა-37-ენა-და-ავარიული-აღდგენა)
+- [მალსახმობები და მართვა](#მალსახმობები-და-მართვა)
+- [სწრაფი დაწყება](#სწრაფი-დაწყება)
+  - [მზა ბინარული ფაილები](#მზა-ბინარული-ფაილები)
+  - [აწყობა საწყისი კოდიდან](#აწყობა-საწყისი-კოდიდან)
+- [ფაილის ფორმატი და პროექტის არქიტექტურა](#ფაილის-ფორმატი-და-პროექტის-არქიტექტურა)
+- [მონაწილეობა და მადლიერება](#მონაწილეობა-და-მადლიერება)
+- [ლიცენზია და პასუხისმგებლობის უარყოფა](#ლიცენზია-და-პასუხისმგებლობის-უარყოფა)
 
 ---
 
-## Key Features
+## შესავალი
 
-1. **Dual Atlas-Centric Architecture**: The game sprite atlas texture is the single source of truth.
-2. **Multi-Track Layer Timeline**: Independent tracks (`V1, V2, V3...`), duration multipliers, linked frames, and loop tags.
-3. **Real-Time Live Preview**: Floating preview window with FPS control, playback loop, and zoom.
-4. **Configurable Onion Skinning**: Multi-frame ghosting with independent red/blue tinting and opacity falloff.
-5. **Reference Sketch Underlay**: Load PNG/JPEG/WebP concept art as an underlay with free pan, zoom, and eyedropper sampling.
-6. **Live FX & RotSprite**: HSV adjustment, automatic pixel outline generator, 3x3 convolution filters, and RotSprite rotation.
-7. **Palette Management & Skins**: Day/Night variants, team colors, and GPL/HEX palette import/export.
-8. **Sheet Slicer & 9-Slice UI**: Auto-detect sprite boundaries and configure 9-slice scalable UI margins.
-9. **Game Engine Ready Export**: Scaled PNGs with extruded borders, animated GIFs, and JSON metadata (Godot, Bevy, Raylib).
-10. **35 Retro & Modern Themes**: CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, PSX, and sleek studio dark/light themes with DaisyUI color dot swatches and compact scrollable menu.
-11. **9-Grid Canvas Resize**: Interactive 9-point directional anchor grid (Ctrl+Alt+C) to expand or crop canvas dimensions with pixel content pinned to any quadrant or center.
-12. **Animation Inbetweening (Experimental)**: Synthesize intermediate inbetween frames using 4 motion algorithms (Pixel Flow displacement, Coherent Motion, Dither Morphing, Cross Dissolve) with live playback preview.
-13. **Recent Projects History**: Quick access to recent .cf and .png projects from File -> Open Recent with 1-click clearing.
+**OniAnvil** (*სახელი შედგება **Oni**on-Skinning (კადრული კალკა) + **Anvil** (სპრაიტების გრდემლი)*) — Rust-ზე დაწერილი სწრაფი, ღია კოდის პიქსელ-არტისა და სპრაიტების ანიმაციის სტუდია. პროგრამა მუშაობს ნატიურად აპარატურული აჩქარებით (`wgpu`) Windows, Linux და macOS Universal სისტემებზე, ასევე ინსტალაციის გარეშე თანამედროვე ბრაუზერებში WebAssembly-ის (`glow`) საშუალებით.
+
+სპრაიტების რედაქტორების უმეტესობა ანიმაციას ინახავს იზოლირებულ ფენებად, რომელთა გაერთიანება, დაჭრა და ხელახლა შეფუთვაა საჭირო თამაშის ძრავაში გადატანამდე. **OniAnvil მუშაობს „ჯერ ატლასი“ პრინციპით:** სპრაიტ-ფურცლის ტექსტურა (`atlas_rgba`) არის ჭეშმარიტების მთავარი წყარო. კადრები, ფენების ჯგუფები, შერევის რეჟიმები, ანიმაციის ტეგები, 9-slice საზღვრები და სათამაშო წერტილები მუდმივად სინქრონიზებულია ატლასთან.
+
+## ძირითადი საყრდენები
+
+- **კლასიკური, ყურადღების არგამფანტავი ინტერფეისი**: ნაცნობი სამუშაო განლაგება (18 ხატულაზე დაფუძნებული ხელსაწყო მარცხნივ, ტილო ცენტრში, ცოცხალი გადახედვა და პალიტრა მარჯვნივ, მრავალბილიკიანი თაიმლაინი ქვემოთ), <kbd>Tab</kbd> ფოკუსის რეჟიმი, ძიებადი **ბრძანებების პალიტრა** და მალსახმობების სრული მორგება კონფლიქტების შემოწმებით.
+- **სწრაფი, მსუბუქი და ყველგან ხელმისაწვდომი**: Rust-ის მყისიერი ნატიური გაშვება, ინკრემენტული Pixel-Perfect ხატვა, **Windows / Linux (`.tar.gz` და `.deb`) / macOS Universal / ბრაუზერი (WASM)**, **37 ნატიური ენა** და **WCAG AA შემოწმებული 35 თემა**.
+- **კალკა (Onion Skinning) და კადრების ინტერპოლაცია**: მრავალკადრიანი გამჭვირვალე ჩვენება (წინა/შემდეგი კადრების შეფერადება, გამჭვირვალობის კლება, ციკლური გადასვლა) **ინტერპოლაციის 4 ალგორითმთან** ერთად (*Pixel Flow*, *Coherent Motion*, *Dither Morph*, *Cross Dissolve*).
+- **რეფერენს-ფენა და მოქნილი ესკიზის რასტერიზატორი**: გადაიხატეთ PNG/JPEG/WebP რეფერენსები (`1:1 პიქსელი`, მასშტაბი, ბრუნვა, გამჭვირვალობა) ან გარდაქმენით კონცეპტ/AI-არტი მკაფიო პიქსელ სპრაიტებად **7 სემპლინგის რეჟიმით**, **10 დიზერინგის ალგორითმით** და Chroma Key ფონის მოშორებით.
+- **პროცედურული VFX და ანიმაციის გენერატორები**: უწყვეტი ციკლური **ცეცხლის / VFX გენერატორი** (Action Point-ის თვალთვალით), **დარტყმის რკალის გენერატორი**, *დარტყმის ციმციმი*, *კვალი (Afterimage)*, *ავტო-მოლოდინი*, *ფერთა ციკლი*, *მიწის ჩრდილი* და **წანაცვლება შემოხვევით (Wrap)** ცოცხალი გადახედვით უწყვეტი ტაილებისთვის.
+- **პროფესიონალური ფენების სტეკი და `.aseprite` გაცვლა**: ჩადგმული **ფენების ჯგუფები**, **შერევის 16 რეჟიმი**, **კლიპინგ ნიღბები**, კადრული **უჯრედის გამჭვირვალობა (Cel Opacity)**, ბინარული `.aseprite` / `.ase` იმპორტი და ექსპორტი, ატლასის ჭკვიანი დედუპლიკაცია, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` და პაკეტური `.zip` ექსპორტი.
+- **ჩაშენებული საიმედოობა**: არამბლოკავი **45-წამიანი ფონური ავტოშენახვა** ავარიული აღდგენით, ატომური `.png` + `.onianvil.json` ჩაწერა, მრავალჩანართიანი დოკუმენტები და **ვიზუალური ისტორია** Undo/Redo.
 
 ---
 
-## Keyboard Shortcuts
+## სკრინშოტები და ვიზუალური ტური
+
+> 🎬 **უყურეთ ვიდეო დემოებს ონლაინ:** ყველა 8 სამუშაო პროცესის, ხელსაწყოსა და გენერატორის ინტერაქტიული HTML5 პლეერები ხელმისაწვდომია მისამართზე **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (ან პირდაპირ [`docs/video/`](video) საქაღალდეში):
+> [სამუშაო პროცესი და კალკა](video/demo_workflow.mp4) • [ესკიზის სპრაიტად გამოცხობა](video/demo_bake_sketch.mp4) • [კადრების ინტერპოლაცია](video/demo_inbetween.mp4) • [ცეცხლის / VFX გენერატორი](video/demo_vfx_generate_fire.mp4) • [დარტყმის რკალის გენერატორი](video/demo_vfx_generate_arc.mp4) • [პროცედურული ანიმაციები](video/demo_vfx_generate_procedural.mp4) • [3×3 ტაილინგი და სიმეტრია](video/demo_tiled_symmetry.mp4) • [ბეზიეს მრუდი](video/demo_curve.mp4)
+
+<div align="center">
+
+### 1. მთავარი ტილო და სტუდიის სამუშაო სივრცე
+*მაღალი წარმადობის პიქსელური სივრცე აპარატურული ვიუპორტით, მრავალბილიკიანი თაიმლაინით, ცოცხალი გადახედვით, პალიტრითა და ზუსტი პანელებით.*
+<img src="screenshots/main.png" alt="OniAnvil მთავარი სამუშაო სივრცე (მუქი თემა)" width="950" /><br/><br/>
+<img src="screenshots/main_light.png" alt="OniAnvil მთავარი სამუშაო სივრცე (ღია თემა)" width="950" />
+
+<br/><br/>
+
+### 2. მრავალბილიკიანი ანიმაციის თაიმლაინი
+*არახაზოვანი თაიმლაინი ფენების წყობით (`V1, V2...`), დაკავშირებული კადრებით (`🔗`), შეყოვნების მამრავლებით და ფერადი ანიმაციის ტეგებით.*
+<img src="screenshots/timeline.png" alt="OniAnvil მრავალბილიკიანი თაიმლაინი" width="950" />
+
+<br/><br/>
+
+### 3. ხელსაწყოების და სწრაფი პარამეტრების პანელი
+*ხატვის 18 ხელსაწყო 1- და 2-სვეტიანი დოკინგის რეჟიმებით (`34×28` ხატულები მინიშნებებით) და სუფთა კონტექსტური პანელით ფუნჯის ზომისთვის, Pixel-Perfect-ისთვის, ალფას დაბლოკვისთვის, სიმეტრიისთვის (ჰორიზ., ვერტ., კვადრო, დიაგონალი, 8×) და ხედვის რეჟიმებისთვის.*
+<p align="center">
+  <img src="screenshots/toolbar.png" alt="OniAnvil კონტექსტური პანელი" width="750" /><br/><br/>
+  <img src="screenshots/tools.png" alt="OniAnvil 2-სვეტიანი ხელსაწყოების პანელი" />
+</p>
+
+<br/><br/>
+
+### 4. ცოცხალი ანიმაცია და სრულეკრანიანი გადახედვა
+*ცალკე ცოცხალი დაკვრის პანელი ტეგების ფილტრით, უკუ/პინგ-პონგ რეჟიმებით, FPS კონტროლით, მასშტაბირებითა და სრულეკრანიანი გადახედვის ფანჯრით (`Fit` / მასშტაბი).*
+<p align="center">
+  <img src="screenshots/live_preview.png" alt="OniAnvil ცოცხალი გადახედვა" />
+  &nbsp;&nbsp;
+  <img src="screenshots/live_preview_scroll_test.png" alt="მასშტაბირება ცოცხალ გადახედვაში" />
+  &nbsp;&nbsp;
+  <img src="screenshots/fullscreen_preview.png" alt="სრულეკრანიანი გადახედვა" width="320" />
+</p>
+
+<br/><br/>
+
+### 5. პალიტრის მართვა, შეცვლა და ფერის გრადიენტები
+*ფერების მძლავრი ძრავა წინა/ფონის ფერების უჯრებით, ორწერტილიანი გრადიენტების ავტომატური გენერაციითა და პალიტრის სახელობითი სკინებით.*
+<img src="screenshots/palette_and_swaps.png" alt="OniAnvil პალიტრა და სკინები" />
+
+<br/><br/>
+
+### 6. რეფერენს ესკიზის გადახატვა და „ესკიზის სპრაიტად გამოცხობა“
+*ჩატვირთეთ კონცეპტ-არტი ან ფოტო ქვეშა/ზედა ფენად ტრანსფორმაციებით, პალიტრაზე მიბმული პიპეტითა და მრავალკადრიანი კალკით.*
+<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil ესკიზი და კალკა" />
+
+<br/>
+
+#### ესკიზის სპრაიტად გამოცხობა (კონცეპტ და AI-არტის რასტერიზატორი)
+*გარდაქმენით რეფერენსები და AI სურათები მკაფიო პიქსელ სპრაიტებად 7 სემპლინგის ალგორითმით (დომინანტური, მედიანური, კონტრასტის პრიორიტეტი, მაქს. ქრომა, გაუსი, არეალის საშუალო, ცენტრალური წერტილი), 10 დიზერინგის რეჟიმით (Bayer 2×2/4×4/8×8, ფლოიდ-შტაინბერგი, ატკინსონი, ბერკსი, სიერა ლაიტი, შტუკი, ლურჯი ხმაური, სკანლაინები) კონტურის დაცვით და Chroma Key ფონის მოშორებით (როგორც პიქსელიზებულ სპრაიტზე, ისე ორიგინალ ესკიზზე).*
+
+<p align="center">
+  <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="„ესკიზის სპრაიტად გამოცხობა“ ფანჯარა" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="ცოცხალი გადახედვა" />
+</p>
+
+<p align="center">
+  <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="სემპლინგის რეჟიმები" />
+  &nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 დიზერინგის რეჟიმი" />
+  &nbsp;&nbsp;
+  <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="ფონის მოშორება და ფერის კორექცია" />
+</p>
+
+<br/><br/>
+
+### 7. ღერძის წერტილები (Pivot) და მოქმედების წერტილები
+*განსაზღვრეთ სპრაიტის ბრუნვის ცენტრი და სახელობითი სათამაშო წერტილები (იარაღის სამაგრი, ჭურვის გაშვება, თავი, ნაბიჯი) ტილოზე ინტერაქტიული გიზმოებით.*
+<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil პივოტი და მოქმედების წერტილები" />
+
+<br/><br/>
+
+### 8. ფურცლის დამჭრელი, 9-Grid და ინტერაქტიული 9-Slice გადახედვა
+*სპრაიტების საზღვრების ავტომატური დაჭრა, 9-slice UI საზღვრების კონფიგურაცია და ინტერაქტიული 9-Slice ზომის შეცვლის ფანჯარა JSON-ის ერთი კლიკით კოპირებით.*
+<p align="center">
+  <img src="screenshots/slicer.png" alt="OniAnvil ფურცლის დამჭრელი" />
+  &nbsp;&nbsp;
+  <img src="screenshots/3x3.png" alt="OniAnvil 9-Slice რედაქტორი" />
+  &nbsp;&nbsp;
+  <img src="screenshots/nine_slice_preview.png" alt="ინტერაქტიული 9-Slice გადახედვა" width="300" />
+</p>
+
+<br/><br/>
+
+### 9. რეალურ დროში ეფექტები და პიქსელის ფილტრები
+*ყველა ეფექტის დიალოგს აქვს ცოცხალი გადახედვა ტილოზე, ინტერაქტიული პიპეტები, მრუდების/პოსტერიზაციის/გაუფერულების/წმენდის პიქსელის ფილტრები და არამავნებელი გაუქმება.*
+<p align="center">
+  <img src="screenshots/pixel_filters.png" alt="პიქსელის ფილტრები" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/outline_generator.png" alt="კონტურის გენერატორი" />
+</p>
+<p align="center">
+  <img src="screenshots/replace_color.png" alt="ფერის შეცვლა" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/hue_saturation_contrast.png" alt="ტონი, გაჯერებულობა და კონტრასტი" />
+</p>
+<p align="center">
+  <img src="screenshots/matrix_filter.png" alt="მატრიცული ფილტრი" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/remap_to_palette.png" alt="პალიტრაზე გადაბმა" />
+</p>
+
+<br/><br/>
+
+### 10. პროცედურული VFX და ანიმაციის გენერატორები
+*შექმენით უწყვეტი ციკლური ცეცხლი/კვამლი/პლაზმა Action Point-ის თვალთვალით, დარტყმის ციმციმი / კვალი / ავტო-მოლოდინი / ფერთა ციკლი / მიწის ჩრდილი, დარტყმის რკალები და წანაცვლება შემოხვევით (Wrap) ცოცხალი გადახედვით.*
+<p align="center">
+  <img src="screenshots/fire_generator.png" alt="ცეცხლის / VFX გენერატორი" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/proc_anim.png" alt="პროცედურული ანიმაციის გენერატორები" width="460" />
+</p>
+<p align="center">
+  <img src="screenshots/slash_arc.png" alt="დარტყმის რკალის გენერატორი" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/offset_wrap.png" alt="წანაცვლება შემოხვევით (Wrap)" width="460" />
+</p>
+
+<br/><br/>
+
+### 11. ტილოს ბადეები და ფონის რეჟიმები
+*მყისიერად გადართეთ პიქსელის ბადე, ტაილების ბადე, მუქი ჭადრაკი, ღია ჭადრაკი და სასურველი ერთფეროვანი ფონი.*
+<p align="center">
+  <img src="screenshots/grid_and_dark_checkerboard.png" alt="ბადე და მუქი ჭადრაკი" />
+  &nbsp;&nbsp;
+  <img src="screenshots/no_grid_light_checkerboard.png" alt="ღია ჭადრაკი" />
+  &nbsp;&nbsp;
+  <img src="screenshots/custom_solid_background.png" alt="ერთფეროვანი ფონი" />
+</p>
+
+<br/><br/>
+
+### 12. ახალი პროექტის შექმნის ოსტატი
+*მოარგეთ ტილოს ზომები, კადრების რაოდენობა, სვეტების ბადე და აირჩიეთ 20-ზე მეტი ავთენტური რეტრო პალიტრიდან.*
+<p align="center">
+  <img src="screenshots/new_project.png" alt="ახალი პროექტის ოსტატი" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/new_project_palettes.png" alt="ახალი პროექტის პალიტრები" />
+</p>
+
+<br/><br/>
+
+### 13. 35 ავთენტური რეტრო და თანამედროვე თემა
+*მოიცავს DaisyUI სტილის ფერად წერტილებს, კომპაქტურ გადასახვევ სიას, Studio Dark, Studio Light, CRT ქარვის/მწვანე/ცისფერ ფოსფორებს, რეტრო კონსოლებს (PlayStation 1, Game Boy, SNES, Dreamcast, Genesis) და დიზაინერულ თემებს.*
+<p align="center">
+  <img src="screenshots/themes.png" alt="თემების მენიუ" />
+  &nbsp;&nbsp;
+  <img src="screenshots/crt_orange_theme.png" alt="CRT ქარვის თემა" width="300" />
+  &nbsp;&nbsp;
+  <img src="screenshots/psx_theme.png" alt="PSX თემა" width="300" />
+</p>
+
+<br/><br/>
+
+### 14. მენიუს სისტემა, ბრძანებების პალიტრა და მალსახმობების მორგება
+*კომპაქტური ზედა მენიუები (`ფაილი`, `რედაქტირება`, `მონიშვნა`, `ფილტრები`, `კალამი`, `გენერაცია`, `ხედი`, `ენა`, `დახმარება`), ძიებადი ბრძანებების პალიტრა, მალსახმობების მორგება კონფლიქტების დაცვით და დაჯგუფებული მალსახმობების ცნობარი.*
+<p align="center">
+  <img src="screenshots/file_menu.png" alt="ფაილის მენიუ" />
+  <img src="screenshots/edit_menu.png" alt="რედაქტირების მენიუ" />
+  <img src="screenshots/select_menu.png" alt="მონიშვნის მენიუ" />
+  <img src="screenshots/filters_menu.png" alt="ფილტრების მენიუ" />
+  <img src="screenshots/pen_menu.png" alt="კალმის მენიუ (ექსპერიმენტული)" />
+  <img src="screenshots/generate_menu.png" alt="გენერაციის მენიუ" />
+  <img src="screenshots/view_menu.png" alt="ხედის მენიუ" />
+</p>
+<p align="center">
+  <img src="screenshots/command_palette.png" alt="ბრძანებების პალიტრა" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/configure_hotkeys.png" alt="მალსახმობების მორგება" width="460" />
+</p>
+<p align="center">
+  <img src="screenshots/help.png" alt="მალსახმობების დახმარების ფანჯარა" width="700" />
+</p>
+
+<br/><br/>
+
+### 15. 9-წერტილიანი ტილოს ზომის შეცვლა (მიმაგრება)
+*ინტერაქტიული 9-წერტილიანი ბადე (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>) ტილოს გასაფართოებლად ან მოსაჭრელად პიქსელების ნებისმიერ კუთხეში ან ცენტრში მიმაგრებით.*
+<p align="center">
+  <img src="screenshots/canvas_size.png" alt="9-წერტილიანი ტილოს ზომის შეცვლა" />
+</p>
+
+<br/><br/>
+
+### 16. ანიმაციის ინტერპოლაცია და მოძრაობის სინთეზი
+*შექმენით შუალედური კადრები 4 სპეციალიზებული მოძრაობის ალგორითმით (Pixel Flow, Coherent Motion, Dither Morphing, Cross Dissolve) ცოცხალი დაკვრის გადახედვით.*
+<p align="center">
+  <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="შუალედური კადრების გენერატორი" />
+</p>
+
+</div>
+
+---
+
+## ხელსაწყოების სრული ცნობარი (18 ხელსაწყო)
+
+OniAnvil მოიცავს ხატვის, ფუნჯის, ფიგურის, მონიშვნისა და მეტამონაცემების 18 ზუსტ ხელსაწყოს. ხატულები გამოსახულია ღია **Font Awesome Free** ნაკრებით *(ხატულები: CC BY 4.0, შრიფტები: SIL OFL 1.1)*.
+
+| ხელსაწყო | ხატულა | მალსახმობი | ზომა | Pixel Perfect | აღწერა |
+|:---|:---:|:---:|:---:|:---:|:---|
+| **ფანქარი** | ✏️ | <kbd>B</kbd> | 1..32 px | დიახ | ძირითადი სახატავი ხელსაწყო **Pixel-Perfect** კუთხის წმენდით, მონიშვნიდან შექმნილი შტამპებით (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>) და შტამპის ბრუნვით. |
+| **საშლელი** | 🧹 | <kbd>E</kbd> | 1..32 px | დიახ | შლის პიქსელებს გამჭვირვალობამდე (`[0, 0, 0, 0]`), აქვს Pixel-Perfect 1px-ზე და მარჯვენა ღილაკით ფერის ჩანაცვლება. |
+| **პიპეტი** | 💉 | <kbd>I</kbd> / <kbd>Alt</kbd> | 1 px | არა | მარცხენა კლიკი იღებს ძირითად ფერს; მარჯვენა კლიკი — ფონის ფერს ტილოდან, ფენებიდან ან ესკიზიდან. |
+| **შევსება** | 🪣 | <kbd>G</kbd> | — | არა | სწრაფი შევსება (BFS) ფერის დაშვებით (`0..=255`) და მონიშვნის საზღვრების გათვალისწინებით. |
+| **გრადიენტი** | 🌈 | <kbd>G</kbd> *(გადართ.)* | — | არა | წრფივი, რადიალური და კუთხური გრადიენტები ძირითად და ფონის ფერებს შორის პრესეტებითა და Bayer დიზერინგით. |
+| **ხაზი** | 📏 | <kbd>L</kbd> | 1..16 px | არა | ბრეზენჰემის სწორი ხაზი ცოცხალი გადახედვით და <kbd>Shift</kbd>-ით 45°/90° კუთხის ფიქსაციით. |
+| **მრუდი** | 〰️ | <kbd>C</kbd> | 1..16 px | დიახ | 3-კლიკიანი კვადრატული ბეზიეს მრუდი (Pixel-Perfect მხარდაჭერა 1px-ზე). |
+| **მართკუთხედი** | ⬜ | <kbd>U</kbd> | 1..16 px | არა | კონტურული ან შევსებული მართკუთხედები. 1:1 კვადრატისთვის დააჭირეთ <kbd>Shift</kbd>-ს. |
+| **ელიფსი** | ⭕ | <kbd>O</kbd> | 1..16 px | არა | ელიფსები და წრეები. იდეალური წრისთვის დააჭირეთ <kbd>Shift</kbd>-ს. |
+| **დიზერინგის ფუნჯი** | 🏁 | <kbd>D</kbd> | 1..32 px | არა | ხატავს ჭადრაკისებრი დიზერინგის შაბლონებით წინა და ფონის ფერებს შორის. |
+| **დაჩრდილვის ხელსაწყო** | 🌓 | <kbd>S</kbd> | 1..32 px | არა | ნაბიჯობრივი გაღიავება (Dodge) და გამუქება (Burn) აქტიური პალიტრის გრადიენტების გასწვრივ. |
+| **სპრეი** | 💨 | <kbd>Y</kbd> | 1..32 px | არა | შემთხვევითი პიქსელური სპრეი რეგულირებადი სიმკვრივით/რადიუსით და ტაილური გადატანით. |
+| **გადღაბნა** | 👆 | <kbd>K</kbd> | 1..32 px | არა | წინასწარ გამრავლებული ალფა-უსაფრთხო პიქსელების გადღაბნა მუქი ჰალოს გარეშე. |
+| **გაფანტვა** | ✨ | <kbd>J</kbd> | 1..32 px | არა | ფანტავს ფუნჯის ანაბეჭდებს ან შტამპებს გადახრითა და ბრუნვით. |
+| **მართკუთხა მონიშვნა** | ⬚ | <kbd>M</kbd> | — | არა | მართკუთხა არე ანიმაციური საზღვრით, დამატება/გამოკლება/თანაკვეთის რეჟიმებით და გადაადგილებით. |
+| **ლასო მონიშვნა** | ➰ | <kbd>Q</kbd> | — | არა | თავისუფალი მრავალკუთხა ლასო non-zero winding შევსებით თვითგადამკვეთ მარყუჟებშიც კი. |
+| **ჯადოსნური ჯოხი** | 🪄 | <kbd>W</kbd> | — | არა | მოსაზღვრე ან გლობალური მსგავსი ფერის პიქსელების მონიშვნა RGB დაშვებით. |
+| **ღერძის წერტილი (პივოტი)** | 🎯 | <kbd>P</kbd> | — | არა | სპრაიტის საწყისი წერტილის (`0..=fw`, `0..=fh`) და სახელობითი Action Points (`weapon`, `head`, `emitter` და სხვ.) განთავსება. |
+
+---
+
+## ფუნქციური დოკუმენტაცია
+
+### 1. ატლასი როგორც ერთადერთი წყარო და ღია შენახვა
+
+OniAnvil-ში მთავარი ტექსტურული ატლასი (`atlas_rgba`) წარმოადგენს რეალურ სპრაიტ-ფურცელს ისე, როგორც მას თქვენი თამაშის ძრავა ჩატვირთავს:
+- **კადრის რეჟიმი (`1`)**: ფოკუსირება ერთ აქტიურ კადრზე ატლასში მისი უჯრედის მყისიერი განახლებით.
+- **ატლასის რეჟიმი (`2`)**: მთელი სპრაიტ-ფურცლის ბადის ჩვენება მაკრო-გასწორებისა და პაკეტური რედაქტირებისთვის.
+- **ორმაგი ღია შენახვა**: პროექტები ინახება სტანდარტულ `.png` ფაილად და მსუბუქ `.onianvil.json` თანამგზავრ ფაილად, რომელიც ინახავს ფენების ჯგუფებს, შერევის რეჟიმებს, ტეგებს, შეყოვნებებს, პივოტებს, 9-slice საზღვრებსა და პალიტრის სკინებს.
+- **9-Grid ტილოს ზომის შეცვლა, ბადის შეცვლა და ავტო-მოჭრა**: გააფართოვეთ ან მოჭერით ტილო 9 წერტილიდან ნებისმიერზე მიმაგრებით (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>), შეცვალეთ კადრების ბადე ან მოჭერით ცარიელი არეები `რედაქტირება` მენიუდან.
+
+### 2. ფენების ჯგუფები, შერევის 16 რეჟიმი, კლიპინგ ნიღბები და თაიმლაინი
+
+ქვედა თაიმლაინი აერთიანებს ვიდეომონტაჟის სტილის ბილიკებს პროფესიონალურ კომპოზიტინგთან:
+- **ფენების ჯგუფები და იერარქია**: დააჯგუფეთ ფენები დასაკეც საქაღალდეებში ჩადგმის კონტროლით.
+- **შერევის 16 რეჟიმი, კლიპინგ ნიღბები და უჯრედის გამჭვირვალობა**: ჩვეულებრივი, გამრავლება, ეკრანი, გადაფარვა, გამუქება, გაღიავება, ფერის გაღიავება, ფერის გამუქება, მკვეთრი შუქი, რბილი შუქი, სხვაობა, გამორიცხვა, ტონი, გაჯერებულობა, ფერი და სიკაშკაშე; ქვედა ფენაზე მიბმა კლიპინგ ნიღბად; კადრული Cel Opacity რეგულირება.
+- **ბილიკებისა და კადრების მართვა**: ხილვადობა, დაბლოკვა, ქვემოთ შერწყმა, შეყოვნების მამრავლები (`2×`, `3×`), დაკავშირებული უჯრედები (`🔗`), ფერადი ტეგები (`idle`, `walk`, `attack`) და წინ / უკან / პინგ-პონგ დაკვრა (`1..=120` FPS).
+
+### 3. რეალურ დროში ცოცხალი გადახედვა და სრულეკრანიანი რეჟიმი
+
+- **ცოცხალი გადახედვის პანელი**: უკრავს ანიმაციას ძირითადი ტილოს მასშტაბისგან დამოუკიდებლად, ტეგების ფილტრით, ცვლადი სიჩქარით, ზუმით/გადახვევით და სინქრონიზებული ფონებით (მუქი/ღია ჭადრაკი, ერთფეროვანი ფერი ან მაჯენტა `#FF00FF`).
+- **სრულეკრანიანი სპრაიტის გადახედვა**: სუფთა ფანჯარა სილუეტისა და ანიმაციის ტაიმინგის შესამოწმებლად (`Fit` / მასშტაბი).
+
+### 4. კალკა (Onion Skinning) და კადრების ინტერპოლაცია
+
+- **გაუმჯობესებული კალკა**: წინა/შემდეგი კადრების დამოუკიდებელი შეფერადება, გამჭვირვალობის კლების მრუდები, ბოლო და პირველ კადრებს შორის ციკლური გადასვლა და სწრაფი შეხედვა <kbd>Space</kbd>-ით.
+- **კადრების ინტერპოლაცია (ექსპერიმენტული)**: შექმენით შუალედური კადრები ორ ძირითად პოზას შორის **4 მოძრაობის ალგორითმით**:
+  - **Pixel Flow** (ვექტორული პიქსელების წანაცვლება),
+  - **Coherent Motion** (სილუეტის შემნარჩუნებელი კლასტერების თვალთვალი),
+  - **Dither Morph** (Bayer მატრიცული გადასვლა),
+  - **Cross Dissolve** (გლუვი ალფა შერევა),
+  ორმხრივი / წინა / უკუ მიმართულებებით, აქტიური ან ყველა ფენის არეალით და ცოცხალი გადახედვით.
+
+### 5. რეფერენს-ფენა და ესკიზის სპრაიტად გამოცხობა
+
+- **ესკიზის ფენა**: ჩატვირთეთ PNG, JPEG ან WebP რეფერენსები ქვეშა ან ზედა ფენად მასშტაბით, წანაცვლებით, ბრუნვით, გამჭვირვალობით, `1:1 პიქსელი` გადამრთველით და პალიტრაზე მიბმული პიპეტით.
+- **ესკიზის სპრაიტად გამოცხობა**: გარდაქმენით კონცეპტ-არტი და AI სურათები პიქსელ სპრაიტებად **7 სემპლინგის რეჟიმით**, კონტურის დამცავი **10 დიზერინგის ალგორითმით**, Chroma Key ფონის მოშორებითა და კონტრასტის/გაჯერებულობის რეგულირებით.
+
+### 6. პროცედურული VFX და ანიმაციის გენერატორები
+
+- **ცეცხლის / VFX გენერატორი**: უწყვეტი ციკლური ცეცხლი, კვამლი და პლაზმა პრესეტებით, დიზერინგით, ქარის/ტურბულენტობის სლაიდერებით, `Action Point` თვალთვალით და ერთი კლიკით ახალ ფენაში გამოცხობით.
+- **პროცედურული ანიმაციები**: *დარტყმის ციმციმი*, *კვალი (Afterimage)*, *ავტო-მოლოდინი*, *ფერთა ციკლი* და *მიწის ჩრდილი* პირდაპირ ატლასში.
+- **დარტყმის რკალის გენერატორი**: იარაღის მოქნევის რკალები რეგულირებადი გაშლით, სისქითა და გაქრობით.
+- **წანაცვლება შემოხვევით (Wrap)**: ჰორიზონტალური/ვერტიკალური წანაცვლება კიდეების შემოხვევითა და ცოცხალი გადახედვით უწყვეტი ტაილებისთვის.
+
+### 7. ზუსტი მონიშვნა, RotSprite და Scale2x
+
+- **მონიშვნის ნაკრები**: მართკუთხა მონიშვნა, პოლიგონური ლასო (non-zero winding), ჯადოსნური ჯოხი, გაფართოება / შეკუმშვა / კონტური (წრე, კვადრატი, რომბი), ინვერსია, წაშლა და კადრთაშორისი ბუფერი.
+- **პიქსელ-უსაფრთხო ტრანსფორმაციები**: ნებისმიერ კუთხეზე ბრუნვა **RotSprite**-ით ან უახლოესი მეზობლით (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>) და **Scale2x** მასშტაბირება დაბინდვის გარეშე.
+- **ტილოს ერგონომიკა**: ალფას დაბლოკვა, დროებითი ჰორიზონტალური არეკვლა (<kbd>Alt</kbd>+<kbd>F</kbd>), სახაზავები და მიმმართველები (<kbd>Ctrl</kbd>+<kbd>R</kbd>), ასევე **8-მხრივი და დიაგონალური სიმეტრია** `3×3`, ჰორიზონტალური და ვერტიკალური ტაილინგით.
+
+### 8. პიქსელის ფილტრები, ცოცხალი ეფექტები და ექსპერიმენტული „კალამი“ მენიუ
+
+- **პიქსელის ფილტრები**: მრუდები (RGB და R/G/B არხები), პოსტერიზაცია, გაუფერულება (Luminance Rec.709) და წმენდა (Despeckle) ცოცხალი გადახედვით.
+- **ცოცხალი ეფექტები**: ფერის შეცვლა (<kbd>Shift</kbd>+<kbd>R</kbd>) პიპეტებით, HSV კორექცია (<kbd>Ctrl</kbd>+<kbd>U</kbd>), ავტო-კონტურის გენერატორი, 3×3 კონვოლუციის მატრიცები და ცალკეული პიქსელების ერთი კლიკით გასუფთავება.
+- **„კალამი“ მენიუ (ექსპერიმენტული)**: პლანშეტის წნევის დინამიკა (ზომა / გამჭვირვალობა), ფუნჯის სტაბილიზატორი და ფუნჯის პრესეტები.
+
+### 9. პალიტრის მართვა, პერსონაჟის სკინები და ფერის გრადიენტები
+
+- **25+ ჩაშენებული პალიტრა**: DawnBringer (DB8, DB16, DB32), Windows 95, Game Boy, PICO-8, C64, NES, Endesga 32, Solarized, Sweetie 16 და სხვ.
+- **იმპორტი და ექსპორტი**: `.gpl`, `.pal`, `.hex`, Adobe Color Table (`.act`) და `.png`.
+- **პერსონაჟის სკინები და გრადიენტები**: სახელობითი სკინები მთელი ატლასის მყისიერი გადაღებვით, პალიტრაზე გადაბმა დიზერინგით და 2-წერტილიანი ფერის გრადიენტების ავტოგენერაცია.
+
+### 10. ატლასის ჭკვიანი შეფუთვა, .aseprite და ექსპორტი თამაშის ძრავებში
+
+- **ჭკვიანი ატლასის შემფუთავი**: ცარიელი კიდეების მოჭრა, ორის ხარისხის (POT) ზომები, საზღვრის ექსტრუზია, **ცარიელი კადრების გამოტოვება** და **იდენტური კადრების დედუპლიკაცია** ტეგებისა და სლაისების ზუსტი გადათვლით.
+- **ბინარული `.aseprite` / `.ase` იმპორტი და ექსპორტი**: ფენების, ჯგუფების, დაკავშირებული უჯრედების, შერევის რეჟიმების, კადრის ხანგრძლივობების, ტეგებისა და სლაისების სრული გაცვლა.
+- **ძრავისა და რესურსების ექსპორტი**: Godot 4 `SpriteFrames` (`.tres`), Sprite Sheet JSON, ანიმაციური `GIF`, ანიმაციური `APNG`, Windows `.ico` / `.cur` (Pivot წერტილებით), PNG თანმიმდევრობის `.zip` და **პაკეტური ექსპორტი (.zip)** ტეგების, ფენების ან 9-slice ნაწილების მიხედვით.
+- **ფურცლის დამჭრელი და ინტერაქტიული 9-Slice**: სპრაიტების საზღვრების ავტომატური ამოცნობა და მასშტაბირებადი 9-slice UI ბლოკების ტესტირება 1-კლიკიანი JSON ექსპორტით.
+
+### 11. კლასიკური ერგონომიკა, 35 თემა, 37 ენა და ავარიული აღდგენა
+
+- **ბრძანებების პალიტრა და მალსახმობები**: იპოვეთ ნებისმიერი მოქმედება ბრძანებების პალიტრაში, შეცვალეთ მალსახმობები კონფლიქტებისგან დაცვით და იხილეთ დაჯგუფებული ცნობარი (<kbd>F1</kbd>).
+- **ფოკუსის რეჟიმი და ჩანართები**: დამალეთ პანელები <kbd>Tab</kbd>-ით, იმუშავეთ მრავალ პროექტზე ჩანართებში და გახსენით ბოლო ფაილები.
+- **35 თემა და 37 ენა**: Studio Dark/Light, სისტემური, CRT ტერმინალები და რეტრო კონსოლები — ყველა WCAG AA შემოწმებული — პლუს სრული თარგმანი **37 ენაზე**.
+- **ავტოშენახვა და ვიზუალური ისტორია**: 45-წამიანი ფონური ავტოშენახვა ავარიული აღდგენით, ატომური ჩაწერა და ვიზუალური ისტორია Undo/Redo.
+
+---
+
+## მალსახმობები და მართვა
 
 > [!NOTE]
-> On macOS, use **<kbd>Command (⌘)</kbd>** everywhere **<kbd>Ctrl</kbd>** is indicated below.
+> macOS-ზე ყველგან, სადაც ქვემოთ მითითებულია **<kbd>Ctrl</kbd>**, გამოიყენეთ **<kbd>Command (⌘)</kbd>**.
 
-| Shortcut | Tool / Action | Description |
-|:---:|:---|:---|
-| <kbd>P</kbd> | Pencil | 1px precision raster drawing |
-| <kbd>E</kbd> | Eraser | Clear pixels back to transparency |
-| <kbd>I</kbd> / <kbd>Alt</kbd> | Eyedropper | Sample color from canvas or sketch |
-| <kbd>G</kbd> | Paint Bucket | Flood fill contiguous color region |
-| <kbd>U</kbd> | Gradient | Linear and radial gradients |
-| <kbd>V</kbd> | Line | Straight lines with angle snapping |
-| <kbd>C</kbd> | Bézier Curve | Smooth 3-point quadratic spline |
-| <kbd>R</kbd> | Rectangle | Outlined or solid rectangular shapes |
-| <kbd>O</kbd> | Ellipse | Outlined or solid circles and ellipses |
-| <kbd>D</kbd> | Dither Brush | Pattern dither drawing |
-| <kbd>H</kbd> | Shading | Step lighter or darker through palette ramps |
-| <kbd>M</kbd> | Rectangular Select | Select region with marching ants |
-| <kbd>L</kbd> | Lasso Select | Freehand polygon selection |
-| <kbd>W</kbd> | Magic Wand | Select color-contiguous pixels |
-| <kbd>Y</kbd> | Pivot & Sockets | Rotation center and socket points |
-| <kbd>X</kbd> | Swap Swatches | Swap Primary and Secondary color swatches |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C / X / V</kbd> | Clipboard | Copy, cut, and paste pixel clusters |
-| <kbd>Space</kbd> | Play / Pause | Toggle animation playback |
-| <kbd>A / D</kbd> | Step Frames | Step to Previous / Next frame |
-| <kbd>Shift+R</kbd> | Replace Color | Interactive color replacement dialog |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd> | Color Adjust | HSV hue shift and contrast adjustment |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd> | Free Rotate | Arbitrary angle rotation via RotSprite |
-| <kbd>Space+Drag</kbd> | Pan Canvas | Smooth infinite panning |
-| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd> | Zoom | Pixel-crisp cursor-centered zoom |
+| მალსახმობი | ხელსაწყო / მოქმედება | აღწერა |
+|:---|:---|:---|
+| <kbd>B</kbd> | **ფანქარი** | 1px სიზუსტით ხატვა Pixel-Perfect რეჟიმით |
+| <kbd>E</kbd> | **საშლელი** | პიქსელების წაშლა გამჭვირვალობამდე |
+| <kbd>I</kbd> / <kbd>Alt</kbd> | **პიპეტი** | ფერის აღება ტილოდან ან რეფერენს ესკიზიდან |
+| <kbd>G</kbd> | **შევსება / გრადიენტი** | შევსებასა და დიზერინგის გრადიენტს შორის გადართვა |
+| <kbd>L</kbd> | **ხაზი** | სწორი ხაზები ცოცხალი გადახედვით და Shift ფიქსაციით |
+| <kbd>C</kbd> | **მრუდი** | 3-კლიკიანი კვადრატული ბეზიეს მრუდი |
+| <kbd>U</kbd> | **მართკუთხედი** | კონტურული ან შევსებული მართკუთხედი/კვადრატი |
+| <kbd>O</kbd> | **ელიფსი** | კონტურული ან შევსებული ელიფსი/წრე |
+| <kbd>D</kbd> | **დიზერინგის ფუნჯი** | ხატვა ჭადრაკისებრი დიზერინგის მატრიცებით |
+| <kbd>S</kbd> | **დაჩრდილვა** | გაღიავება/გამუქება პალიტრის გრადიენტის გასწვრივ |
+| <kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd> | **სპრეი / გადღაბნა / გაფანტვა** | გაფრქვევა, ალფა-უსაფრთხო გადღაბნა და შტამპების გაფანტვა |
+| <kbd>M</kbd> | **მართკუთხა მონიშვნა** | მართკუთხა არის მონიშვნა ანიმაციური საზღვრით |
+| <kbd>Q</kbd> | **ლასო** | თავისუფალი მრავალკუთხა მონიშვნა |
+| <kbd>W</kbd> | **ჯადოსნური ჯოხი** | მოსაზღვრე ფერადი არეების მონიშვნა |
+| <kbd>P</kbd> | **ღერძის წერტილი (პივოტი)** | ბრუნვის ცენტრისა და Action Points-ის განთავსება |
+| <kbd>Tab</kbd> / <kbd>Alt</kbd>+<kbd>F</kbd> | **ფოკუსის რეჟიმი / არეკვლა** | პანელების დამალვა (<kbd>Tab</kbd>) ან ხედის არეკვლა (<kbd>Alt</kbd>+<kbd>F</kbd>) |
+| <kbd>X</kbd> | **ფერების გაცვლა** | წინა და ფონის ფერების ადგილების შეცვლა |
+| <kbd>[</kbd> / <kbd>]</kbd> | **ფუნჯის ზომა** | ფუნჯის ზომის შემცირება / გაზრდა (`1..=32`) |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> | **კოპირება** | მონიშნული პიქსელების კოპირება გაცვლის ბუფერში |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>X</kbd> | **ამოჭრა** | მონიშნული პიქსელების ამოჭრა გაცვლის ბუფერში |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>V</kbd> | **ჩასმა** | ბუფერიდან პიქსელების ჩასმა აქტიურ კადრში |
+| <kbd>Delete</kbd> / <kbd>Backspace</kbd> | **წაშლა** | აქტიურ მონიშვნაში პიქსელების გასუფთავება |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>A</kbd> | **ყველას მონიშვნა** | აქტიურ კადრში ყველა პიქსელის მონიშვნა |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>D</kbd> / <kbd>Esc</kbd> | **მონიშვნის მოხსნა** | აქტიური მონიშვნის ნიღბის გასუფთავება |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> | **მონიშვნის ინვერსია** | აქტიური მონიშვნის ნიღბის შებრუნება |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> | **კადრის დუბლირება** | თაიმლაინში აქტიური კადრის დუბლირება |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd> | **ტილოს ზომა** | 9-Grid ტილოს ზომის შეცვლის ფანჯრის გახსნა |
+| <kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Space</kbd> | **დაკვრა / პაუზა** | ანიმაციის დაკვრის ჩართვა ან გაჩერება |
+| <kbd>Shift</kbd> + <kbd>R</kbd> | **ფერის შეცვლა** | ფერის შეცვლის ფანჯრის გახსნა ცოცხალი გადახედვით |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd> | **ფერის კორექცია** | HSV ტონის, გაჯერებულობისა და კონტრასტის ფანჯარა |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> | **თავისუფალი ბრუნვა** | ნებისმიერ კუთხეზე ბრუნვის ფანჯარა (RotSprite) |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Z</kbd> | **გაუქმება** | ბოლო მოქმედების გაუქმება |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Y</kbd> / <kbd>Ctrl</kbd>/<kbd>Command (⌘)</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | **გამეორება** | გაუქმებული მოქმედების დაბრუნება |
+| <kbd>Space</kbd> + გადათრევა / შუა ღილაკი | **გადაადგილება** | ტილოზე თავისუფალი გადაადგილება |
+| <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + ბორბალი / <kbd>+</kbd> / <kbd>-</kbd> | **მასშტაბი** | პიქსელ-ზუსტი ზუმი კურსორის გარშემო |
+| <kbd>1</kbd> / <kbd>2</kbd> | **ხედვის რეჟიმი** | კადრის რეჟიმსა (<kbd>1</kbd>) და ატლასის რეჟიმს (<kbd>2</kbd>) შორის გადართვა |
+| <kbd>F</kbd> | **ტილოს მორგება** | აქტიური კადრის ავტომატური ცენტრირება |
+| <kbd>F1</kbd> | **დახმარება** | მალსახმობების ფანჯრის გახსნა |
 
 ---
 
-## Getting Started
+## სწრაფი დაწყება
 
-### Standalone Binaries
-- **Windows**: Download `OniAnvil-1.4.0-windows-x86_64.zip`, extract, and launch `onianvil.exe`.
-- **Linux**: Download `OniAnvil-1.4.0-linux-x86_64.tar.gz` (portable) or install `onianvil_1.4.0_amd64.deb`.
-- **macOS**: Download `OniAnvil-1.4.0-macos-universal.zip`, extract, and drag `OniAnvil.app` to Applications.
-- **Web**: Run directly in your browser without installing anything: **[Launch WebAssembly App](https://rbm13s.github.io/OniAnvil/app/?lang=ka)**.
+### მზა ბინარული ფაილები
+
+ჩამოტვირთეთ მზა დამოუკიდებელი ფაილები **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)**-დან ან დააინსტალირეთ **[itch.io](https://rbm13s.itch.io/onianvil)**-დან:
+
+- **Windows**: ჩამოტვირთეთ `OniAnvil-1.4.0-windows-x86_64.zip`, ამოაარქივეთ და გაუშვით `OniAnvil.exe`.
+- **Linux**: ჩამოტვირთეთ პორტატული არქივი `OniAnvil-1.4.0-linux-x86_64.tar.gz` ან დააინსტალირეთ `onianvil_1.4.0_amd64.deb` პაკეტი Debian/Ubuntu-ზე:
+  ```bash
+  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  ```
+- **macOS**: ჩამოტვირთეთ `OniAnvil-1.4.0-macos-universal.zip`, ამოაარქივეთ და გადაიტანეთ `OniAnvil.app` Applications საქაღალდეში. უნივერსალური ბინარი ნატიურად მუშაობს Apple Silicon (M1/M2/M3/M4) და Intel Mac-ებზე.
+- **ვებ-ვერსია**: გაუშვით პირდაპირ ბრაუზერში ინსტალაციის გარეშე: **[WebAssembly აპის გაშვება](https://rbm13s.github.io/OniAnvil/app/?lang=ka)**.
   > [!WARNING]
-  > The WebAssembly (browser) build has an **Experimental** status. Due to browser sandbox constraints, WebGL/WebGPU differences, and clipboard limitations, you may encounter minor graphical glitches or performance bottlenecks. For production work, native desktop builds are strongly recommended.
+  > WebAssembly (ბრაუზერის) ვერსიას აქვს **ექსპერიმენტული** სტატუსი. ბრაუზერის შეზღუდვების, WebGL/WebGPU განსხვავებებისა და გაცვლის ბუფერის გამო შესაძლებელია მცირე გრაფიკული ხარვეზები ან წარმადობის კლება ნატიურ ვერსიასთან შედარებით. სერიოზული მუშაობისთვის რეკომენდებულია ნატიური დესკტოპ ვერსია.
 
 ---
 
-## License & Disclaimer
+### აწყობა საწყისი კოდიდან
 
-This project is licensed under the **[MIT License](../LICENSE)**.
+#### მოთხოვნები
+- **Rust ინსტრუმენტარიუმი**: დააინსტალირეთ Rust (რეკომენდებულია 1.88+) [rustup.rs](https://rustup.rs/)-დან:
+  ```bash
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  ```
+- **Linux-ის დამოკიდებულებები** (Debian/Ubuntu):
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y build-essential pkg-config libxcb-render0-dev libxcb-shape0-dev \
+    libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-dev libssl-dev libgtk-3-dev libgl1-mesa-dev
+  ```
 
-### Disclaimer of Warranty & Limitation of Liability
+#### 1. ნატიური დესკტოპ ვერსიის კომპილაცია და გაშვება
+```bash
+# რეპოზიტორიის კლონირება
+git clone https://github.com/rbm13s/OniAnvil.git
+cd OniAnvil
+
+# ტესტების გაშვება
+cargo test
+
+# ოპტიმიზებული რელიზ ვერსიის აწყობა და გაშვება
+cargo run --release
+```
+
+#### 2. WebAssembly ვერსიის კომპილაცია (Trunk-ით)
+```bash
+# wasm32 სამიზნისა და Trunk-ის დაინსტალირება
+rustup target add wasm32-unknown-unknown
+cargo install --locked trunk
+
+# ლოკალური დევ-სერვერის გაშვება
+trunk serve
+
+# ოპტიმიზებული რელიზის აწყობა docs/app/ საქაღალდეში
+./build_wasm.sh        # Linux/macOS-ზე
+./build_wasm.ps1       # Windows PowerShell-ზე
+```
+
+---
+
+## ფაილის ფორმატი და პროექტის არქიტექტურა
+
+OniAnvil თავს არიდებს დახურულ ბინარულ ფორმატებს. ყოველი პროექტი შედგება ორი სუფთა ფაილისგან, რომლებიც მარტივად კონტროლდება Git-ით:
+
+```
+my_character/
+├── my_character.png            # სტანდარტული PNG სპრაიტ-ფურცლის ატლასი (იხსნება ნებისმიერ ძრავაში)
+└── my_character.onianvil.json   # მეტამონაცემების თანამგზავრი ფაილი
+```
+
+`.onianvil.json` ფაილი ინახავს:
+- ტილოს ბადის კონფიგურაციას: კადრის ზომებს, სვეტებისა და კადრების რაოდენობას.
+- ფენების იერარქიას: ბილიკების სახელებს, ჯგუფებს, შერევის რეჟიმებს, კლიპინგ ნიღბებს, გამჭვირვალობას, ხილვადობას და დაბლოკვას.
+- ანიმაციის ტეგებს: სახელს, საწყის/საბოლოო კადრის ინდექსებს, დაკვრის მიმართულებას (წინ, უკან, პინგ-პონგი), კადრის ხანგრძლივობებს.
+- პალიტრას: აქტიურ ფერებს, პერსონაჟის სახელობით სკინებს, აქტიური სკინის ინდექსს.
+- რეფერენს ესკიზს: სურათის გზას, მასშტაბს, წანაცვლებას, ბრუნვას, გამჭვირვალობას, ფენის რეჟიმს.
+- ღერძის წერტილებს: ბრუნვის ცენტრს (Pivot), Action Points-ს, იარაღის და კოლიზიის წერტილებს.
+
+---
+
+## მონაწილეობა და მადლიერება
+
+წვლილის შეტანა, შეცდომების რეპორტები და ახალი ფუნქციების იდეები მისასალმებელია!
+1. გააკეთეთ რეპოზიტორიის Fork GitHub-ზე.
+2. შექმენით განშტოება: `git checkout -b feature/my-new-feature`.
+3. დააკომიტეთ ცვლილებები: `git commit -am 'Add new pixel tool'`.
+4. ატვირთეთ განშტოება: `git push origin feature/my-new-feature`.
+5. გახსენით Pull Request.
+
+### მადლიერება
+- სასტარტო დემო სპრაიტი **"Cat 2D Pixel Art"** შექმნილია **xzany**-ის მიერ ([itch.io გვერდი](https://xzany.itch.io/cat-2d-pixel-art)).
+- ინტერფეისი და გრაფიკა აგებულია შესანიშნავ **[egui](https://github.com/emilk/egui)** და **[wgpu](https://wgpu.rs/)** ბიბლიოთეკებზე.
+- ინტერფეისის ხატულები მოწოდებულია **[Font Awesome Free](https://fontawesome.com)**-ის მიერ (ხატულები: CC BY 4.0, შრიფტები: SIL OFL 1.1, კოდი: MIT License).
+- ჩაშენებული რეტრო პალიტრები მოიცავს **DB8**, **DB16** და **DB32** პალიტრებს **DawnBringer** (Richard Fhager)-ისგან ([DawnBringer Palettes](https://github.com/geoffb/dawnbringer-palettes)) და კლასიკურ **Windows 95 (256)** პალიტრას.
+
+---
+
+## ლიცენზია და პასუხისმგებლობის უარყოფა
+
+პროექტი ვრცელდება **[MIT License](../LICENSE)** ლიცენზიით. შეგიძლიათ თავისუფლად გამოიყენოთ, შეცვალოთ, გაავრცელოთ და ჩააშენოთ OniAnvil კომერციულ და პირად თამაშების დეველოპმენტში.
+
+### გარანტიების უარყოფა და პასუხისმგებლობის შეზღუდვა
 > [!IMPORTANT]
-> **OniAnvil** is distributed **free of charge** on an **"AS IS"** and **"AS AVAILABLE"** basis, without warranties or conditions of any kind, either express or implied.
-> 
-> Under no circumstances shall the author(s), copyright holders, or contributors be held liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, loss of data, file corruption, hardware failure, lost profits, or business interruption) arising in any way out of the use of or inability to use this software. You assume all responsibility and risk for using this program.
+> **OniAnvil** ვრცელდება **უფასოდ** **„როგორც არის“ („AS IS“)** და **„ხელმისაწვდომობის მიხედვით“ („AS AVAILABLE“)** პირობებით, ყოველგვარი პირდაპირი ან ნაგულისხმევი გარანტიის გარეშე.
+>
+> არავითარ შემთხვევაში ავტორები, საავტორო უფლებების მფლობელები ან მონაწილეები არ აგებენ პასუხს რაიმე პირდაპირ, არაპირდაპირ, შემთხვევით, სპეციალურ ან თანმდევ ზიანზე (მათ შორის მონაცემთა დაკარგვაზე, ფაილების დაზიანებაზე, აპარატურის გაუმართაობაზე, დაკარგულ მოგებაზე ან საქმიანობის შეწყვეტაზე), რომელიც წარმოიშვა ამ პროგრამული უზრუნველყოფის გამოყენების ან გამოუყენებლობის შედეგად. პროგრამის გამოყენებასთან დაკავშირებულ ყველა რისკს თავად იღებთ.

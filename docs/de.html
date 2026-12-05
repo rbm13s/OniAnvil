@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OniAnvil — Pixel-Art- & Onion-Skin-Animationsstudio für spielfertige Texturatlas-Dateien</title>
-  <meta name="description" content="Hochperformante plattformübergreifende Pixel-Art-Workstation in Rust. Mehrspurige Ebenen-Timeline, konfigurierbares Onion Skinning, Skizzen-Pauspause, Farbpaletten-Skins und Spiel-Engine-Export.">
+  <title>OniAnvil — Pixel-Sprite- &amp; Onion-Skin-Animationsstudio</title>
+  <meta name="description" content="Schneller, nativer Pixel-Art-Editor und Mehrspur-Animationsstudio in Rust mit spielbereiter Atlas-Synchronisation.">
   <link rel="icon" type="image/x-icon" href="assets/icon.ico">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -91,6 +91,7 @@
       <nav class="main-nav">
         <a href="#features">Funktionen</a>
         <a href="#tools">Werkzeuge</a>
+        <a href="#videos">Videos</a>
         <a href="#showcase">Galerie</a>
         <a href="#shortcuts">Tastenkürzel</a>
         <a href="#downloads">Downloads</a>
@@ -139,7 +140,7 @@
             <option value="ko.html">🇰🇷 한국어</option>
           </select>
         </div>
-        <a href="app/?lang=de" class="btn btn-primary btn-sm">Online</a>
+        <a href="app/?lang=de" class="btn btn-primary btn-sm">Online testen</a>
       </div>
     </div>
   </header>
@@ -149,25 +150,25 @@
     <div class="container">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span>v1.4.0 • Open Source MIT • Native Desktop &amp; WebAssembly</span>
+        <span>v1.4.0 Veröffentlicht • Open Source MIT • Nativer Desktop &amp; WebAssembly</span>
       </div>
 
       <h1 class="hero-title">
-        Pixel-Art- & Onion-Skin-Animationsstudio für spielfertige Texturatlas-Dateien
+        Pixel-Sprite- &amp; Onion-Skin-Animationsstudio<br/>für spielbereite Atlanten
       </h1>
 
       <p class="hero-subtitle">
-        Hochperformante plattformübergreifende Pixel-Art-Workstation in Rust. Mehrspurige Ebenen-Timeline, konfigurierbares Onion Skinning, Skizzen-Pauspause, Farbpaletten-Skins und Spiel-Engine-Export.
+        Schnelle, leichtgewichtige Pixel-Art- &amp; Animations-Workstation in Rust. Klassische Oberfläche, Mehrspur-Ebenen &amp; 16 Mischmodi, Zwiebelschalen &amp; Zwischenbilder, Referenzskizzen-Rasterizer, prozedurale VFX-Generatoren, 35 Themes, 37 Sprachen sowie Desktop- &amp; Browser-Builds.
       </p>
 
       <div class="hero-cta">
-        <a href="#downloads" class="btn btn-primary">Downloads</a>
-        <a href="app/?lang=de" class="btn btn-secondary">🚀 Launch in Browser (WASM, Experimental)</a>
-        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Star on GitHub</a>
+        <a href="#downloads" class="btn btn-primary">Kostenlos herunterladen</a>
+        <a href="app/?lang=de" class="btn btn-secondary">🚀 Im Browser testen (WASM, Experimentell)</a>
+        <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Stern auf GitHub</a>
       </div>
 
       <div class="hero-preview">
-        <img src="screenshots/main.png" alt="OniAnvil Studio Workspace">
+        <img src="screenshots/main.png" alt="OniAnvil Studio Arbeitsbereich">
       </div>
     </div>
   </section>
@@ -176,104 +177,80 @@
   <section id="features" class="features-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Funktionen</h2>
-        <p class="section-desc">Designed for Indie Game Developers &amp; Pixel Artists</p>
+        <h2 class="section-title">Entwickelt für Indie-Spieleentwickler &amp; Pixel-Artists</h2>
+        <p class="section-desc">Alles, was Sie von der ersten Skizze bis zu produktionsreifen Spritesheets, animierten GIFs und Engine-Metadaten brauchen.</p>
       </div>
 
       <div class="features-grid">
         <div class="card">
           <div class="card-icon">🎬</div>
-          <h3 class="card-title">Multi-Track Studio Timeline</h3>
+          <h3 class="card-title">Ebenengruppen, 16 Mischmodi &amp; Zeitleiste</h3>
           <p class="card-body">
-            Independent layer tracks (V1, V2, V3...), layer visibility/locking, merge down, variable frame duration multipliers, linked frames, and loop tags.
+            Einklappbare Ebenengruppen, 16 Mischmodi, Schnittmasken, bildweise Cel-Deckkraft, verknüpfte Einzelbilder, Halte-Multiplikatoren und Vorwärts-/Rückwärts-/Ping-Pong-Wiedergabe.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🧅</div>
-          <h3 class="card-title">Configurable Onion Skinning</h3>
+          <h3 class="card-title">Zwiebelschalen &amp; Zwischenbilder</h3>
           <p class="card-body">
-            Real-time multi-frame ghosting with independent previous and next frame tinting (red/blue), opacity falloff curves, and loop wrap-around support.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗺️</div>
-          <h3 class="card-title">Dual Atlas-Centric Architecture</h3>
-          <p class="card-body">
-            The game sprite atlas texture is the single source of truth. Edit individual frames or switch seamlessly to the global atlas view while keeping tiles synchronized.
+            Konfigurierbare Vorher-/Nachher-Geisterbilder mit Schleifenumbruch sowie experimentelle Zwischenbild-Erzeugung mit 4 Interpolationsmodi (Pixel Flow, Coherent Motion, Dither Morph, Cross Dissolve).
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📐</div>
-          <h3 class="card-title">Sketch &amp; Reference Layer</h3>
+          <h3 class="card-title">Referenzebene &amp; Skizzen-Rasterizer</h3>
           <p class="card-body">
-            Load concept art or reference photos (PNG, JPEG, WebP) as an underlay with free pan, zoom, opacity, and smart color sampling with palette snapping.
+            PNG/JPEG/WebP-Vorlagen mit Pan/Zoom/Drehung und <code>1:1 Pixel</code> nachzeichnen oder Konzept-/KI-Grafiken mit 7 Sampling-Modi, 10 Dithering-Algorithmen und Chroma-Key in Pixel-Sprites umwandeln.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">Prozedurale VFX- &amp; Animations-Generatoren</h3>
+          <p class="card-body">
+            Nahtloser Feuer-/VFX-Generator mit Aktionspunkt-Tracking, Schlagbogen, Trefferblitz, Nachbild, Auto-Idle, Farbzyklus, Bodenschatten und Versatz mit Umbruch mit Live-Vorschau.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✏️</div>
-          <h3 class="card-title">Precision Pixel Art Toolset</h3>
+          <h3 class="card-title">18 Werkzeuge, Symmetrie &amp; Pixelfilter</h3>
           <p class="card-body">
-            Pixel-perfect line mode, custom brush stamping from selection, 3-click quadratic Bézier curves, solid flood-fill lasso, magic wand, and marching ants.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3 class="card-title">Palette Swapping &amp; Skins</h3>
-          <p class="card-body">
-            Create character skin variants (Day/Night, Team colors, Elemental skins) with instant palette swapping. Import and export GPL, PAL, and HEX palette formats.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Live FX &amp; RotSprite</h3>
-          <p class="card-body">
-            Color replacement with canvas/palette eyedropper, HSV adjustments, automatic outline generator, 3x3 convolution filters, and RotSprite free rotation.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">✂️</div>
-          <h3 class="card-title">Sheet Slicer &amp; 9-Grid UI</h3>
-          <p class="card-body">
-            Auto-detect sprite boundaries from raw sheets, configure 9-slice scalable UI margins, and pack textures with power-of-two padding and border extrusion.
+            Inkrementelles Pixel-Perfect-Zeichnen, Sprühdose/Wischfinger/Streupinsel, Auswahl-Stempel, 8-fach- &amp; Diagonalsymmetrie, Pixelfilter (Kurven/Tontrennung/Entflecken), RotSprite, Scale2x und experimentelles Stift-Menü.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Game Engine Ready Export</h3>
+          <h3 class="card-title">Atlas-Zuerst, .aseprite &amp; Engine-Export</h3>
           <p class="card-body">
-            Export scaled PNGs with extruded borders to eliminate texture bleeding, generate animated GIFs, and produce standard sprite sheet JSON metadata.
+            Binärer <code>.aseprite</code>-Import &amp; -Export, intelligentes Atlas-Deduplizieren, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Stapel-<code>.zip</code>, Spritesheet-Slicer und interaktive 9-Slice-Vorschau.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">📺</div>
-          <h3 class="card-title">35 Retro &amp; Modern Themes</h3>
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Paletten-Swaps &amp; Charakter-Skins</h3>
           <p class="card-body">
-            Immerse yourself with authentic vintage hardware aesthetics including CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, Commodore 64, and PSX.
+            Tag-/Nacht- oder Elementar-Skins mit sofortiger Atlas-Neufärbung erstellen, Farbverlaufs-Generator, 25+ Retro-Paletten sowie GPL/PAL/HEX/ACT/PNG-Import &amp; -Export.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 class="card-title">Pivot &amp; Socket Action Points</h3>
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">Klassische UI, 35 Themes &amp; 37 Sprachen</h3>
           <p class="card-body">
-            Set custom origin rotation pivots and place named game socket points (e.g. muzzle flash, item grip, particle source) per frame with automatic metadata export.
+            Vertrautes, ablenkungsfreies Layout, <kbd>Tab</kbd> Fokus-Modus, durchsuchbare Befehlspalette, anpassbare Tastenkürzel, 35 WCAG-AA-geprüfte Themes und 37 native UI-Übersetzungen.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 class="card-title">Native Desktop &amp; WebAssembly</h3>
+          <h3 class="card-title">Schneller Rust-Kern, Desktop &amp; Browser</h3>
           <p class="card-body">
-            Written in Rust for blistering performance on Windows, Linux, and macOS. A zero-install browser build is also available via WebAssembly (experimental status).
+            Blitzschnelle native Builds für Windows, Linux und macOS Universal (<code>wgpu</code>), installationsfreie WebAssembly-App, 45s-Autosave mit Absturz-Wiederherstellung und visueller Verlauf.
           </p>
         </div>
       </div>
@@ -284,9 +261,9 @@
   <section id="tools" class="tools-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Werkzeuge</h2>
+        <h2 class="section-title">Umfassende Werkzeugreferenz</h2>
         <p class="section-desc">
-          Comprehensive 15-tool precision pixel art suite with 1-column / 2-column dock layouts and instant swatch swapping (<kbd>X</kbd>).
+          Die linke Leiste bietet 18 symbolbasierte Werkzeuge für Pixel-Art und Sprite-Animationen. Wechseln Sie mit <kbd>«</kbd> / <kbd>»</kbd> zwischen 1-spaltigem und 2-spaltigem Dock oder passen Sie Kürzel unter <strong>Tastenkürzel konfigurieren</strong> an. Mit <kbd>X</kbd> tauschen Sie Vorder- und Hintergrundfarbe.
         </p>
       </div>
 
@@ -294,10 +271,10 @@
         <table class="tools-table">
           <thead>
             <tr>
-              <th style="width: 220px;">Tool</th>
-              <th style="width: 100px;">Shortcut</th>
-              <th style="width: 200px;">Settings &amp; Options</th>
-              <th>Description &amp; Workflow</th>
+              <th style="width: 220px;">Werkzeug</th>
+              <th style="width: 100px;">Kürzel</th>
+              <th style="width: 200px;">Optionen</th>
+              <th>Beschreibung &amp; Workflow</th>
             </tr>
           </thead>
           <tbody>
@@ -306,17 +283,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-pencil"></i></span>
                   <div>
-                    <div>Pencil</div>
-                    <small style="color: var(--text-muted);">Pencil Tool</small>
+                    <div>Bleistift</div>
+                    <small style="color: var(--text-muted);">Pencil</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>P</kbd></td>
+              <td><kbd>B</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
+                <span class="tag-badge">1–32 px</span>
                 <span class="tag-badge">Pixel-Perfect</span>
               </td>
-              <td>The fundamental pixel art instrument. Pixel-Perfect mode algorithmically eliminates staircase corners and double pixels on diagonal strokes.</td>
+              <td>Das zentrale Pixel-Art-Werkzeug. Der Pixel-Perfect-Modus entfernt Treppenecken und Doppelpixel auf diagonalen Linien für saubere Konturen.</td>
             </tr>
 
             <tr>
@@ -324,17 +301,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eraser"></i></span>
                   <div>
-                    <div>Eraser</div>
-                    <small style="color: var(--text-muted);">Eraser Tool</small>
+                    <div>Radiergummi</div>
+                    <small style="color: var(--text-muted);">Eraser</small>
                   </div>
                 </div>
               </td>
               <td><kbd>E</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">Alpha Clear</span>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Alpha löschen</span>
               </td>
-              <td>Removes pixel data back to transparency on the active layer without altering adjacent locked or unlocked layers.</td>
+              <td>Löscht Pixel auf der aktiven Ebene zurück zu voller Transparenz, unterstützt Pixel-Perfect bei 1px und Farbersatz per Rechtsklick.</td>
             </tr>
 
             <tr>
@@ -342,17 +319,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-eye-dropper"></i></span>
                   <div>
-                    <div>Eyedropper</div>
-                    <small style="color: var(--text-muted);">Pipette</small>
+                    <div>Pipette</div>
+                    <small style="color: var(--text-muted);">Eyedropper</small>
                   </div>
                 </div>
               </td>
               <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
               <td>
-                <span class="tag-badge">Canvas / Sketch</span>
-                <span class="tag-badge">Palette Snap</span>
+                <span class="tag-badge">Leinwand / Skizze</span>
+                <span class="tag-badge">Paletten-Snap</span>
               </td>
-              <td>Samples pixel colors directly from the canvas or reference sketch. Left-click assigns Primary swatch; Right-click sets Secondary swatch.</td>
+              <td>Nimmt Pixel-Farben von Leinwand, Ebenen oder Referenzskizze auf. Linksklick setzt Primärfarbe, Rechtsklick setzt Sekundärfarbe.</td>
             </tr>
 
             <tr>
@@ -360,17 +337,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-fill-drip"></i></span>
                   <div>
-                    <div>Paint Bucket</div>
+                    <div>Füllwerkzeug</div>
                     <small style="color: var(--text-muted);">Flood Fill</small>
                   </div>
                 </div>
               </td>
               <td><kbd>G</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Toleranz 0–255</span>
+                <span class="tag-badge">Zusammenhängend</span>
               </td>
-              <td>Flood-fills contiguous color regions or replaces all matching color pixels across the frame with adjustable color tolerance.</td>
+              <td>Füllt zusammenhängende Farbbereiche oder ersetzt passende Farben im Bild mit einstellbarer Toleranz (0–255) und Auswahlbegrenzung.</td>
             </tr>
 
             <tr>
@@ -378,17 +355,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-brush"></i></span>
                   <div>
-                    <div>Gradient</div>
-                    <small style="color: var(--text-muted);">Linear &amp; Radial</small>
+                    <div>Farbverlauf</div>
+                    <small style="color: var(--text-muted);">Gradient</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>U</kbd></td>
+              <td><kbd>G</kbd></td>
               <td>
                 <span class="tag-badge">Linear / Radial</span>
                 <span class="tag-badge">Dithering</span>
               </td>
-              <td>Interactive two-point gradient interpolation between Primary and Secondary swatches with optional retro Bayer pattern dithering.</td>
+              <td>Interaktive Verläufe (Linear, Radial, Winklig) zwischen Primär- und Sekundärfarbe mit Presets und Bayer-/Dithering-Optionen.</td>
             </tr>
 
             <tr>
@@ -396,17 +373,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-slash"></i></span>
                   <div>
-                    <div>Line</div>
-                    <small style="color: var(--text-muted);">Bresenham Line</small>
+                    <div>Linie</div>
+                    <small style="color: var(--text-muted);">Bresenham-Linie</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>V</kbd></td>
+              <td><kbd>L</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
+                <span class="tag-badge">1–16 px</span>
                 <span class="tag-badge">Shift-Snap</span>
               </td>
-              <td>Draws straight pixel lines using Bresenham algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 0°, 45°, and 90°.</td>
+              <td>Zeichnet gerade Pixel-Linien per Bresenham-Algorithmus mit Live-Vorschau. <kbd>Umschalt</kbd> rastet auf 0°/45°/90° ein.</td>
             </tr>
 
             <tr>
@@ -414,17 +391,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-bezier-curve"></i></span>
                   <div>
-                    <div>Bézier Curve</div>
-                    <small style="color: var(--text-muted);">Quadratic Spline</small>
+                    <div>Kurve</div>
+                    <small style="color: var(--text-muted);">Quadratische Bézier</small>
                   </div>
                 </div>
               </td>
               <td><kbd>C</kbd></td>
               <td>
-                <span class="tag-badge">1–64 px</span>
-                <span class="tag-badge">3-Point Spline</span>
+                <span class="tag-badge">1–16 px</span>
+                <span class="tag-badge">3-Punkt-Spline</span>
               </td>
-              <td>Three-point quadratic Bézier curve: click to establish start point, drag to end point, and drag middle control node for silky organic curves.</td>
+              <td>Quadratische 3-Klick-Bézierkurve (unterstützt Pixel-Perfect bei 1px) für organische, geschwungene Konturen.</td>
             </tr>
 
             <tr>
@@ -432,17 +409,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-square"></i></span>
                   <div>
-                    <div>Rectangle</div>
-                    <small style="color: var(--text-muted);">Geometric Box</small>
+                    <div>Rechteck</div>
+                    <small style="color: var(--text-muted);">Geometrische Box</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>R</kbd></td>
+              <td><kbd>U</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Square</span>
+                <span class="tag-badge">Umriss / Gefüllt</span>
+                <span class="tag-badge">Shift-Quadrat</span>
               </td>
-              <td>Rasterizes boxes and rectangles. Toggle stroke outline, solid color fill, or filled with border. Holding <kbd>Shift</kbd> constrains to a square.</td>
+              <td>Zeichnet umrissene oder gefüllte Rechtecke. <kbd>Umschalt</kbd> gedrückt halten für ein exaktes 1:1-Quadrat.</td>
             </tr>
 
             <tr>
@@ -450,17 +427,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle"></i></span>
                   <div>
-                    <div>Ellipse</div>
-                    <small style="color: var(--text-muted);">Midpoint Circle</small>
+                    <div>Kreis / Ellipse</div>
+                    <small style="color: var(--text-muted);">Mittelpunkt-Kreis</small>
                   </div>
                 </div>
               </td>
               <td><kbd>O</kbd></td>
               <td>
-                <span class="tag-badge">Outline / Solid / Both</span>
-                <span class="tag-badge">Shift-Circle</span>
+                <span class="tag-badge">Umriss / Gefüllt</span>
+                <span class="tag-badge">Shift-Kreis</span>
               </td>
-              <td>Midpoint ellipse and circle rasterizer. Toggle outline or solid fill modes. Holding <kbd>Shift</kbd> forces an equidistant circle.</td>
+              <td>Mittelpunkt-Ellipse und -Kreis. <kbd>Umschalt</kbd> gedrückt halten erzwingt einen perfekten Kreis.</td>
             </tr>
 
             <tr>
@@ -468,17 +445,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-chess-board"></i></span>
                   <div>
-                    <div>Dither Brush</div>
-                    <small style="color: var(--text-muted);">Pattern Shader</small>
+                    <div>Dither-Pinsel</div>
+                    <small style="color: var(--text-muted);">Muster-Shader</small>
                   </div>
                 </div>
               </td>
               <td><kbd>D</kbd></td>
               <td>
                 <span class="tag-badge">Bayer 2×2 / 4×4 / 8×8</span>
-                <span class="tag-badge">Checker / Diagonal</span>
+                <span class="tag-badge">Schachbrett</span>
               </td>
-              <td>Authentic retro hardware shading alternating primary and secondary pixels according to classic Bayer and custom matrices.</td>
+              <td>Malt abwechselnde Schachbrett-Dither-Muster zwischen Vorder- und Hintergrundfarbe für klassische Retro-Schattierung.</td>
             </tr>
 
             <tr>
@@ -486,17 +463,71 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-circle-half-stroke"></i></span>
                   <div>
-                    <div>Shading</div>
-                    <small style="color: var(--text-muted);">Ramp Stepper</small>
+                    <div>Schattierung</div>
+                    <small style="color: var(--text-muted);">Farbverlauf-Stepper</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>H</kbd></td>
+              <td><kbd>S</kbd></td>
               <td>
-                <span class="tag-badge">Lighten / Darken</span>
-                <span class="tag-badge">Palette Ramps</span>
+                <span class="tag-badge">Aufhellen / Abdunkeln</span>
+                <span class="tag-badge">Palettenverläufe</span>
               </td>
-              <td>Steps pixel colors up or down within color ramps defined in the current palette. Ideal for non-destructive highlights and shadows.</td>
+              <td>Inkrementelles Aufhellen (Dodge) und Abdunkeln (Burn) entlang der definierten Farbverläufe der aktiven Palette.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-spray-can"></i></span>
+                  <div>
+                    <div>Sprühdose</div>
+                    <small style="color: var(--text-muted);">Pixel-Spray</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>Y</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Kachel-Umbruch</span>
+              </td>
+              <td>Zufälliges Pixelsprühen mit einstellbarem Radius und Dichte sowie nahtlosem Umbruch in Kachel-Vorschaumodi.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-hand-pointer"></i></span>
+                  <div>
+                    <div>Wischfinger</div>
+                    <small style="color: var(--text-muted);">Alpha-sicher</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>K</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Prämultipliziert</span>
+              </td>
+              <td>Prämultipliziertes Alpha-sicheres Pixelverwischen, das Farben sanft mischt, ohne dunkle Randhalos zu erzeugen.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-wand-sparkles"></i></span>
+                  <div>
+                    <div>Streupinsel</div>
+                    <small style="color: var(--text-muted);">Stempel-Streuung</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>J</kbd></td>
+              <td>
+                <span class="tag-badge">Eigene Stempel</span>
+                <span class="tag-badge">Drehung</span>
+              </td>
+              <td>Streut Pinselabdrücke oder erfasste benutzerdefinierte Auswahlstempel mit Jitter und Drehung entlang des Strichs.</td>
             </tr>
 
             <tr>
@@ -504,17 +535,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-vector-square"></i></span>
                   <div>
-                    <div>Rect Select</div>
-                    <small style="color: var(--text-muted);">Marquee Selection</small>
+                    <div>Rechteckauswahl</div>
+                    <small style="color: var(--text-muted);">Marquee</small>
                   </div>
                 </div>
               </td>
               <td><kbd>M</kbd></td>
               <td>
-                <span class="tag-badge">Marching Ants</span>
-                <span class="tag-badge">Clipboard</span>
+                <span class="tag-badge">Laufameisen</span>
+                <span class="tag-badge">Zwischenablage / Ziehen</span>
               </td>
-              <td>Defines rectangular pixel bounding boxes with animated marching ants boundary. Supports clipboard copy, cut, paste, and move.</td>
+              <td>Rechteckige Bereichsauswahl mit animierten Laufameisen, Hinzufügen/Abziehen/Schneiden-Modi und Drag-Verschieben.</td>
             </tr>
 
             <tr>
@@ -522,17 +553,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-draw-polygon"></i></span>
                   <div>
-                    <div>Lasso Select</div>
-                    <small style="color: var(--text-muted);">Polygonal Lasso</small>
+                    <div>Lasso-Auswahl</div>
+                    <small style="color: var(--text-muted);">Polygon-Lasso</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>L</kbd></td>
+              <td><kbd>Q</kbd></td>
               <td>
-                <span class="tag-badge">Freehand Polygon</span>
-                <span class="tag-badge">Auto-Close</span>
+                <span class="tag-badge">Freihand-Polygon</span>
+                <span class="tag-badge">Auto-Schließen</span>
               </td>
-              <td>Freeform polygonal selection tool. Draw organic boundaries around complex shapes, characters, and props for isolated manipulation.</td>
+              <td>Freihand-Polygonlasso mit bildbeschnittener Scanline-Füllung über sich selbst schneidende Schleifen.</td>
             </tr>
 
             <tr>
@@ -540,17 +571,17 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                   <div>
-                    <div>Magic Wand</div>
-                    <small style="color: var(--text-muted);">Color Selector</small>
+                    <div>Zauberstab</div>
+                    <small style="color: var(--text-muted);">Farbauswahl</small>
                   </div>
                 </div>
               </td>
               <td><kbd>W</kbd></td>
               <td>
-                <span class="tag-badge">Tolerance 0–255</span>
-                <span class="tag-badge">Contiguous / Global</span>
+                <span class="tag-badge">Toleranz 0–255</span>
+                <span class="tag-badge">Zusammenhängend / Global</span>
               </td>
-              <td>Selects color-contiguous or canvas-wide pixel clusters matching clicked pixel color within an adjustable RGB tolerance.</td>
+              <td>Wählt zusammenhängende oder globale Pixelbereiche derselben Farbe innerhalb einer einstellbaren RGB-Toleranz aus.</td>
             </tr>
 
             <tr>
@@ -558,319 +589,387 @@
                 <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-crosshairs"></i></span>
                   <div>
-                    <div>Pivot &amp; Sockets</div>
-                    <small style="color: var(--text-muted);">Action Points</small>
+                    <div>Drehpunkt</div>
+                    <small style="color: var(--text-muted);">Aktionspunkte</small>
                   </div>
                 </div>
               </td>
-              <td><kbd>Y</kbd></td>
+              <td><kbd>P</kbd></td>
               <td>
-                <span class="tag-badge">Rotation Pivot</span>
-                <span class="tag-badge">Named Sockets</span>
+                <span class="tag-badge">Sprite-Ursprung</span>
+                <span class="tag-badge">Benannte Punkte</span>
               </td>
-              <td>Defines frame rotation pivot center and assigns custom named socket points (e.g. <code>muzzle</code>, <code>grip</code>, <code>sparks</code>, <code>mount</code>).</td>
+              <td>Interaktive Platzierung von Sprite-Ursprung (<code>0..=fw</code>, <code>0..=fh</code>) und benannten Aktionspunkten (<code>weapon</code>, <code>head</code>, <code>emitter</code>) synchron mit Atlas-Metadaten.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
+
   <!-- Video Demos Section -->
   <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
+        <h2 class="section-title">Video-Demos</h2>
+        <p class="section-desc">Kurze Einblicke, die OniAnvil-Werkzeuge, Zwiebelschalen, Skizzen-Rasterisierung und prozedurale Generatoren in Aktion zeigen.</p>
       </div>
+
       <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'Workflow &amp; Zwiebelschalen')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_workflow.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Workflow &amp; Zwiebelschalen</strong> — Zeichnen mit Pixel-Perfect, Zwiebelschalen, Live-Vorschau und Fokus-Modus.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Skizze in Sprite einbacken')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Skizze in Sprite einbacken</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Skizze in Sprite umwandeln')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Skizze in Sprite umwandeln</strong> — Rasterisierung von Referenzskizzen mit Sampling, Dithering und Chroma-Key.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Zwischenbilder einfügen (Experimental)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Zwischenbilder einf&#252;gen (Experimental)</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Zwischenbilder-Erzeugung')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Zwischenbilder-Erzeugung</strong> — Automatische Erzeugung von Zwischenbildern zwischen Schlüsselposen.</div>
         </div>
         <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Feuer- / VFX-Generator')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Feuer- / VFX-Generator</strong></div>
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Feuer- / VFX-Generator</strong> — Nahtlos schleifendes Feuer &amp; Rauch mit Aktionspunkt-Tracking.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Hiebbogen-Generator')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Hiebbogen-Generator</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Schlagbogen-Generator')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Schlagbogen-Generator</strong> — Nahkampfwaffen-Schlagbögen direkt in den Atlas generieren.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Prozedurale Animationsgeneratoren')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Prozedurale Animationsgeneratoren</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Prozedurale Animationen')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Prozedurale Animationen</strong> — Trefferblitz, Nachbild, Auto-Idle, Farbzyklus &amp; Bodenschatten.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 Kacheln')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 Kacheln</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 Kacheln &amp; Symmetrie')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>3×3 Kacheln &amp; Symmetrie</strong> — Nahtloses Zeichnen über Kachelgrenzen hinweg.</div>
         </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Kurve')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Kurve</strong></div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Quadratische Bézierkurve')">
+          <div class="video-thumb-wrap">
+            <video muted loop playsinline preload="metadata">
+              <source src="video/demo_curve.mp4#t=0.5" type="video/mp4">
+            </video>
+            <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="caption"><strong>Quadratische Bézierkurve</strong> — 3-Klick-Kurve mit pixelgenauer Echtzeit-Krümmung.</div>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- Showcase Section -->
-  <!-- Video Demos Section -->
-  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Video Demos</h2>
-      </div>
-      <div class="screenshot-gallery">
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_workflow.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Skizze in Sprite einbacken')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_bake_sketch.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Skizze in Sprite einbacken</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Zwischenbilder einfügen (Experimental)')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_inbetween.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Zwischenbilder einf&#252;gen (Experimental)</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Feuer- / VFX-Generator')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_fire.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Feuer- / VFX-Generator</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Hiebbogen-Generator')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_arc.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Hiebbogen-Generator</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Prozedurale Animationsgeneratoren')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_vfx_generate_procedural.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Prozedurale Animationsgeneratoren</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', '3×3 Kacheln')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_tiled_symmetry.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>3&#215;3 Kacheln</strong></div>
-        </div>
-        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Kurve')">
-          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata"><source src="video/demo_curve.mp4#t=0.5" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
-          <div class="caption"><strong>Kurve</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="showcase" class="showcase-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Galerie</h2>
-        <p class="section-desc">A deep dive into the user interface and key creative modules.</p>
+        <h2 class="section-title">Visuelle Galerie</h2>
+        <p class="section-desc">Ein detaillierter Blick auf die Benutzeroberfläche und die zentralen Kreativmodule.</p>
       </div>
 
-      <!-- Tab 0: Workspace -->
+      <!-- 1. Workspace -->
       <div class="showcase-block">
         <h3 class="showcase-block-title">1. Arbeitsbereich</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/main.png" alt="OniAnvil Main Workspace">
-          <div class="caption">OniAnvil main workspace featuring multi-track studio timeline, viewport canvas with pixel grid, and dock panels.</div>
+          <img src="screenshots/main.png" alt="OniAnvil Hauptarbeitsbereich Dunkel">
+          <div class="caption">OniAnvil Studio-Arbeitsbereich (Dunkles Theme) mit Mehrspur-Zeitleiste, hardwarebeschleunigtem Canvas mit Pixelraster und Dock-Panels.</div>
+        </div>
+        <div class="screenshot-showcase" style="margin-top: 24px;">
+          <img src="screenshots/main_light.png" alt="OniAnvil Hauptarbeitsbereich Hell">
+          <div class="caption">OniAnvil Studio-Arbeitsbereich (Helles Theme).</div>
         </div>
       </div>
 
-      <!-- Tab 1: Tools & Toolbar -->
+      <!-- 2. Tools & Toolbar -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">2. Werkzeugleisten</h3>
+        <h3 class="showcase-block-title">2. Werkzeuge &amp; Aktionsleiste</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/tools.png" alt="Expanded 2-column tools panel">
-            <div class="caption">Expanded 2-column tools dock with icons, tool labels, and hotkeys.</div>
+            <img src="screenshots/tools.png" alt="Erweiterte 2-Spalten-Werkzeugleiste">
+            <div class="caption">Symbolbasiertes 2-Spalten-Werkzeugdock (18 Werkzeuge mit Tooltips und Tastenkürzeln).</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/toolbar.png" alt="Horizontal context toolbar">
-            <div class="caption">Top toolbar with tool options, brush size, pixel-perfect toggle, and view modes.</div>
+            <img src="screenshots/toolbar.png" alt="Horizontale Kontextleiste">
+            <div class="caption">Aufgeräumte Kontextleiste für Pinselgröße, Pixel-Perfect, Alpha sperren, Symmetrie und Ansichtsmodi.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 2: Timeline & Layers -->
+      <!-- 3. Timeline & Layers -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">3. Timeline & Ebenen</h3>
+        <h3 class="showcase-block-title">3. Zeitleiste &amp; Ebenen</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/timeline.png" alt="Studio Multi-Track Timeline">
-          <div class="caption">Studio multi-track timeline with independent layer tracks (V1, V2...), frame duration multipliers, visibility/lock toggles, and playback transport.</div>
+          <img src="screenshots/timeline.png" alt="Studio Mehrspur-Zeitleiste">
+          <div class="caption">Mehrspur-Zeitleiste mit Ebenengruppen, 16 Mischmodi, Schnittmasken, Cel-Deckkraft, Halte-Multiplikatoren, verknüpften Bildern und Wiedergabesteuerung.</div>
         </div>
       </div>
 
-      <!-- Tab 3: Live Preview -->
+      <!-- 4. Live Preview -->
       <div class="showcase-block">
         <h3 class="showcase-block-title">4. Live-Vorschau</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/live_preview.png" alt="Floating Live Animation Preview">
-            <div class="caption">Floating live playback preview window with real-time FPS counter and zoom controls.</div>
+            <img src="screenshots/live_preview.png" alt="Live-Animationsvorschau">
+            <div class="caption">Live-Wiedergabe-Dock mit Tag-Filterung, FPS-Geschwindigkeit und Zoom-Steuerung.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/live_preview_scroll_test.png" alt="Large Sprite Test in Preview">
-            <div class="caption">Preview window supporting smooth scrolling and zooming for large multi-frame animation sequences.</div>
+            <img src="screenshots/live_preview_scroll_test.png" alt="Großer Sprite-Test in Vorschau">
+            <div class="caption">Vorschaufenster mit flüssigem Scrollen und Zoomen für große Animationssequenzen.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fullscreen_preview.png" alt="Vollbild-Sprite-Vorschau">
+            <div class="caption">Vollbild-Sprite-Vorschau für ablenkungsfreie Silhouetten- und Timing-Prüfung.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 4: Palette & Swaps -->
+      <!-- 5. Palette & Swaps -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">5. Paletten & Farbtausch</h3>
+        <h3 class="showcase-block-title">5. Palette &amp; Swaps</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/palette_and_swaps.png" alt="Palette Editor and Color Swaps">
-            <div class="caption">Palette editor dock with HSV/RGB sliders, color swaps, and GPL/HEX import/export.</div>
+            <img src="screenshots/palette_and_swaps.png" alt="Paletten-Editor und Farb-Swaps">
+            <div class="caption">Paletten-Editor mit HSV/RGB-Reglern, Farb-Swaps und GPL/HEX-Import/-Export.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/remap_to_palette.png" alt="Palette Remapping Dialog">
-            <div class="caption">Global palette remapping dialog for snapping arbitrary sprite colors to index-constrained palettes.</div>
+            <img src="screenshots/remap_to_palette.png" alt="Auf Palette abbilden Dialog">
+            <div class="caption">Globaler Dialog zum Abbilden beliebiger Sprite-Farben auf indexierte Paletten.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 5: Pivot & Action Points -->
+      <!-- 6. Pivot & Action Points -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">6. Drehpunkte & Slots</h3>
+        <h3 class="showcase-block-title">6. Drehpunkt &amp; Aktionspunkte</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/pivot_and_action_points.png" alt="Pivot and Socket Action Points">
-          <div class="caption">Interactive rotation pivot point and named socket attachment points (muzzle, hand, mount) with coordinates export.</div>
+          <img src="screenshots/pivot_and_action_points.png" alt="Drehpunkt und Aktionspunkte">
+          <div class="caption">Interaktiver Rotations-Drehpunkt und benannte Aktionspunkte (Waffe, Hand, Emitter) mit Koordinatenexport.</div>
         </div>
       </div>
 
-      <!-- Tab 6: Sketch & Onion Skin -->
+      <!-- 7. Sketch & Onion Skin -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">7. Skizze & Onion Skin</h3>
+        <h3 class="showcase-block-title">7. Skizze &amp; Zwiebelschalen</h3>
         <div class="screenshot-showcase">
-          <img src="screenshots/sketch_and_onion_skin.png" alt="Sketch Underlay and Onion Skinning">
-          <div class="caption">Reference sketch tracing underlay with opacity slider, along with multi-frame onion skin ghosting.</div>
+          <img src="screenshots/sketch_and_onion_skin.png" alt="Skizzen-Unterlage und Zwiebelschalen">
+          <div class="caption">Referenzskizze als Unterlage mit Deckkraftregler sowie Mehrbild-Zwiebelschalen.</div>
+        </div>
+        <div class="screenshot-gallery" style="margin-top: 24px;">
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_1.png" alt="Skizze in Sprite umwandeln Dialog">
+            <div class="caption">Dialog „Skizze in Sprite umwandeln“ mit 7 Sampling-Modi und Paletten-Einrasten.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_2.png" alt="Skizze umwandeln Live-Vorschau">
+            <div class="caption">Echtzeit-Vorschau mit 10 Dithering-Mustern.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_sampling.png" alt="Sampling-Modi">
+            <div class="caption">7 Sampling-Modi: Dominant, Median, Kontrastpriorität, Max. Chroma, Gauß und mehr.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 Dithering-Algorithmen">
+            <div class="caption">10 Dithering-Modi: Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, Burkes, Sierra Lite, Stucki, Blaues Rauschen und Scanlines.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Hintergrundentfernung &amp; Farbfeinabstimmung">
+            <div class="caption">Chroma-Key-Hintergrundentfernung (Füllen oder Global auf pixelierter oder Originalskizze) und Farbabstimmung.</div>
+          </div>
         </div>
       </div>
 
-      <!-- Tab 7: Slicer & 9-Slice UI -->
+      <!-- 8. Slicer & 9-Slice UI -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">8. Sheet-Slicer & 9-Slice UI</h3>
+        <h3 class="showcase-block-title">8. Slicer &amp; 9-Slice-UI</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/slicer.png" alt="Sheet Slicer Tool">
-            <div class="caption">Automatic sprite boundary detection and interactive sheet slicer.</div>
+            <img src="screenshots/slicer.png" alt="Spritesheet-Slicer">
+            <div class="caption">Automatische Sprite-Grenzerkennung und interaktiver Spritesheet-Slicer.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/3x3.png" alt="9-Slice Scalable UI Margin Editor">
-            <div class="caption">9-slice scalable UI margin editor for buttons, dialog boxes, and HUD components.</div>
+            <img src="screenshots/3x3.png" alt="9-Slice-UI-Randeditor">
+            <div class="caption">Skalierbarer 9-Slice-UI-Randeditor für Buttons, Dialogboxen und HUD-Komponenten.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/nine_slice_preview.png" alt="Interaktive 9-Slice-Vorschau">
+            <div class="caption">Interaktive 9-Slice-Vorschau mit Live-Ziehgriffen und Ein-Klick-JSON-Export.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 8: Live FX & Filters -->
+      <!-- 9. Live FX & Filters -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">9. Live-Filter & Matrizen</h3>
+        <h3 class="showcase-block-title">9. Live-FX, Filter &amp; Prozedurale Generatoren</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/outline_generator.png" alt="Pixel Outline Generator Modal">
-            <div class="caption">Automatic pixel outline generator modal with customizable thickness and diagonal connection modes.</div>
+            <img src="screenshots/pixel_filters.png" alt="Pixelfilter">
+            <div class="caption">Pixelfilter: Kurven (RGB/R/G/B), Tontrennung, Entsättigen und Entflecken mit Live-Vorschau.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/replace_color.png" alt="Interactive Color Replacement Modal">
-            <div class="caption">Interactive color replacement modal with canvas dropper and live preview.</div>
+            <img src="screenshots/fire_generator.png" alt="Feuer- / VFX-Generator">
+            <div class="caption">Nahtloser Feuer-/VFX-Generator mit Presets, Dithering, Wind und Aktionspunkt-Tracking.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/hue_saturation_contrast.png" alt="HSV and Contrast Adjustment Dialog">
-            <div class="caption">Hue shift, saturation, and contrast adjustment dialog.</div>
+            <img src="screenshots/proc_anim.png" alt="Prozedurale Animations-Generatoren">
+            <div class="caption">Prozedurale Animations-Generatoren: Trefferblitz, Nachbild, Auto-Idle, Farbzyklus und Bodenschatten.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/matrix_filter.png" alt="3x3 Convolution Matrix Filter Modal">
-            <div class="caption">3x3 convolution matrix filter modal featuring sharpen, blur, emboss, and edge detection presets.</div>
+            <img src="screenshots/slash_arc.png" alt="Schlagbogen-Generator">
+            <div class="caption">Schlagbogen-Generator für scharfe Nahkampf-Waffenspuren direkt in den Atlas.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/offset_wrap.png" alt="Versatz mit Umbruch">
+            <div class="caption">Versatz mit Umbruch und Live-Vorschau für nahtlos kachelnde Texturen.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/outline_generator.png" alt="Umriss-Generator">
+            <div class="caption">Automatischer Pixel-Umriss-Generator mit einstellbarer Dicke und Diagonalverbindung.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/replace_color.png" alt="Farbe ersetzen">
+            <div class="caption">Interaktiver Dialog zum Ersetzen von Farben mit Leinwandpipette und Live-Vorschau.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/hue_saturation_contrast.png" alt="HSV und Kontrast">
+            <div class="caption">Dialog für Farbtonverschiebung, Sättigung und Kontrastanpassung.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/matrix_filter.png" alt="3x3-Faltungsmatrix-Filter">
+            <div class="caption">3×3-Faltungsmatrix-Filter mit Presets für Schärfen, Weichzeichnen, Prägen und Kantenerkennung.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 9: 35 Retro Themes -->
+      <!-- 10. 35 Retro Themes -->
       <div class="showcase-block">
         <h3 class="showcase-block-title">10. 35 Retro-Themes</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/themes.png" alt="Theme Selection Menu">
-            <div class="caption">Theme selection menu featuring 35 retro gaming and modern studio themes.</div>
+            <img src="screenshots/themes.png" alt="Theme-Auswahlmenü">
+            <div class="caption">Theme-Auswahlmenü mit 35 Retro-Gaming- und modernen Studio-Themes.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/crt_orange_theme.png" alt="Retro CRT Amber Phosphor Theme">
-            <div class="caption">Retro CRT Amber/Orange phosphor terminal theme.</div>
+            <img src="screenshots/crt_orange_theme.png" alt="Retro CRT Bernstein-Theme">
+            <div class="caption">Retro CRT Bernstein-/Orange-Phosphor-Terminal-Theme.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Aesthetic Theme">
-            <div class="caption">Classic 90s PlayStation (PSX) console aesthetic theme.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 10: Viewports & Backgrounds -->
-      <div class="showcase-block">
-        <h3 class="showcase-block-title">11. Raster & Hintergründe</h3>
-        <div class="screenshot-gallery">
-          <div class="gallery-item">
-            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Dark Checkerboard with Grid">
-            <div class="caption">High-contrast pixel grid over dark checkerboard pattern.</div>
-          </div>
-          <div class="gallery-item">
-            <img src="screenshots/no_grid_light_checkerboard.png" alt="Light Checkerboard without Grid">
-            <div class="caption">Clean borderless canvas over light checkerboard pattern.</div>
-          </div>
-          <div class="gallery-item">
-            <img src="screenshots/custom_solid_background.png" alt="Custom Solid Background Color">
-            <div class="caption">Custom solid color background for testing in-game sprite contrast.</div>
+            <img src="screenshots/psx_theme.png" alt="PlayStation Retro Theme">
+            <div class="caption">Klassisches 90er-PlayStation-(PSX)-Konsolen-Theme.</div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 11: Menus & Dialogs -->
+      <!-- 11. Viewports & Backgrounds -->
       <div class="showcase-block">
-        <h3 class="showcase-block-title">12. Menüs & Projekterstellung</h3>
+        <h3 class="showcase-block-title">11. Viewports &amp; Hintergründe</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
-            <img src="screenshots/file_menu.png" alt="File Menu">
-            <div class="caption">File menu: project management, format imports, and game engine exports.</div>
+            <img src="screenshots/grid_and_dark_checkerboard.png" alt="Dunkles Schachbrett mit Raster">
+            <div class="caption">Kontrastreiches Pixelraster über dunklem Schachbrettmuster.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/edit_menu.png" alt="Edit Menu">
-            <div class="caption">Edit menu: clipboard operations, undo/redo history, and color transforms.</div>
+            <img src="screenshots/no_grid_light_checkerboard.png" alt="Helles Schachbrett ohne Raster">
+            <div class="caption">Saubere, rahmenlose Leinwand über hellem Schachbrettmuster.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/select_menu.png" alt="Selection Menu">
-            <div class="caption">Selection menu: invert, clear, shrink, and expand selections.</div>
+            <img src="screenshots/custom_solid_background.png" alt="Benutzerdefinierter Vollton-Hintergrund">
+            <div class="caption">Benutzerdefinierter Vollton-Hintergrund zum Prüfen des Sprite-Kontrasts.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. Menus & Dialogs -->
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">12. Menüs &amp; Dialoge</h3>
+        <div class="screenshot-gallery">
+          <div class="gallery-item">
+            <img src="screenshots/file_menu.png" alt="Datei-Menü">
+            <div class="caption">Datei-Menü: Projektverwaltung, Formatimporte und Game-Engine-Exporte.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/view_menu.png" alt="View Menu">
-            <div class="caption">View menu: rulers, guides, checkerboards, and zoom presets.</div>
-          </div>
-          <div class="gallery-item"><img src="screenshots/filters_menu.png" alt="Filter"><div class="caption">Filter</div></div>
-          <div class="gallery-item"><img src="screenshots/pen_menu.png" alt="Stift"><div class="caption">Stift</div></div>
-          <div class="gallery-item"><img src="screenshots/generate_menu.png" alt="Generieren"><div class="caption">Generieren</div></div>
-          <div class="gallery-item"><img src="screenshots/command_palette.png" alt="Befehlspalette"><div class="caption">Befehlspalette</div></div>
-          <div class="gallery-item"><img src="screenshots/configure_hotkeys.png" alt="Tastenk&#252;rzel konfigurieren"><div class="caption">Tastenk&#252;rzel konfigurieren</div></div>
-          <div class="gallery-item">
-            <img src="screenshots/new_project.png" alt="New Project Modal">
-            <div class="caption">New project modal with standard retro and modern canvas size presets.</div>
+            <img src="screenshots/edit_menu.png" alt="Bearbeiten-Menü">
+            <div class="caption">Bearbeiten-Menü: Zwischenablage, Verlauf, Leinwandgröße, Atlas neu anordnen und Auto-Zuschneiden.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/new_project_palettes.png" alt="Built-in Palettes in New Project">
-            <div class="caption">Built-in retro palettes in project creation (PICO-8, Game Boy, NES, Commodore 64).</div>
+            <img src="screenshots/select_menu.png" alt="Auswahl-Menü">
+            <div class="caption">Auswahl-Menü: Umkehren, Aufheben, Verkleinern und Erweitern von Auswahlen.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/canvas_size.png" alt="9-Grid Canvas Resize Modal">
-            <div class="caption">9-Grid canvas resize dialog with directional anchor pinning (Ctrl+Alt+C).</div>
+            <img src="screenshots/filters_menu.png" alt="Filter-Menü">
+            <div class="caption">Filter-Menü: Pixelfilter, Faltungsmatrix, Umriss, Farbe ersetzen und Einzelpixel bereinigen.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Animation Inbetweening Modal">
-            <div class="caption">Experimental frame inbetweening modal with 4 motion algorithms and live preview.</div>
+            <img src="screenshots/pen_menu.png" alt="Stift-Menü (Experimentell)">
+            <div class="caption">Stift-Menü (Experimentell): Tablet-Druckdynamik, Pinsel-Stabilisator und Presets.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/help.png" alt="Help and Hotkeys Reference Window">
-            <div class="caption">Interactive Help dialog with full keyboard shortcuts and documentation.</div>
+            <img src="screenshots/generate_menu.png" alt="Generieren-Menü">
+            <div class="caption">Generieren-Menü: Feuer/VFX, Prozedurale Animationen, Schlagbogen, Zwischenbilder und Versatz mit Umbruch.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/view_menu.png" alt="Ansicht-Menü">
+            <div class="caption">Ansicht-Menü: Lineale, Hilfslinien, Kachelvorschau, Fokus-Modus, Vollbildvorschau und Themes.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/command_palette.png" alt="Befehlspalette">
+            <div class="caption">Durchsuchbare Befehlspalette für schnellen Zugriff auf jede Aktion oder Abkürzung.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/configure_hotkeys.png" alt="Tastenkürzel konfigurieren">
+            <div class="caption">Dialog „Tastenkürzel konfigurieren“ mit automatischer Konfliktlösung.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project.png" alt="Neues Projekt Dialog">
+            <div class="caption">Dialog für neues Projekt mit klassischen Retro- und modernen Leinwand-Presets.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/new_project_palettes.png" alt="Integrierte Paletten in Neues Projekt">
+            <div class="caption">Integrierte Retro-Paletten bei der Projekterstellung (PICO-8, Game Boy, NES, C64).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/canvas_size.png" alt="9-Grid-Leinwandgröße ändern">
+            <div class="caption">9-Grid-Leinwandgrößen-Dialog mit Richtungsanker-Fixierung (Strg+Alt+C).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/Generate_Inbetween_Frames_experimental.png" alt="Zwischenbilder-Erzeugung Dialog">
+            <div class="caption">Experimenteller Dialog zur Zwischenbild-Erzeugung mit 4 Bewegungsalgorithmen und Live-Vorschau.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/help.png" alt="Hilfe- und Tastenkürzel-Fenster">
+            <div class="caption">Interaktiver Hilfe-Dialog mit vollständiger Übersicht der Tastenkürzel.</div>
           </div>
         </div>
       </div>
@@ -882,143 +981,143 @@
   <section id="shortcuts" class="shortcuts-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Tastenkürzel</h2>
-        <p class="section-desc">Optimized for rapid one-handed muscle memory (use <kbd>Command (⌘)</kbd> on macOS in place of <kbd>Ctrl</kbd>).</p>
+        <h2 class="section-title">Tastenkürzel-Referenz</h2>
+        <p class="section-desc">Optimiert für schnelles einhändiges Arbeiten (unter macOS <kbd>Command (⌘)</kbd> statt <kbd>Strg</kbd> verwenden).</p>
       </div>
 
       <table class="shortcuts-table">
         <thead>
           <tr>
-            <th>Shortcut</th>
-            <th>Tool / Action</th>
-            <th>Description</th>
+            <th>Tastenkürzel</th>
+            <th>Werkzeug / Aktion</th>
+            <th>Beschreibung</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><kbd>P</kbd></td>
-            <td>Pencil</td>
-            <td>1px precision drawing with optional Pixel-Perfect mode</td>
+            <td><kbd>B</kbd></td>
+            <td>Bleistift</td>
+            <td>1px Präzisionszeichnen mit optionalem Pixel-Perfect-Modus</td>
           </tr>
           <tr>
             <td><kbd>E</kbd></td>
-            <td>Eraser</td>
-            <td>Clear pixels back to transparency on active layer</td>
+            <td>Radiergummi</td>
+            <td>Pixel auf der aktiven Ebene zurück zu Transparenz löschen</td>
           </tr>
           <tr>
             <td><kbd>I</kbd> / <kbd>Alt</kbd></td>
-            <td>Eyedropper</td>
-            <td>Sample color from active canvas or reference sketch</td>
+            <td>Pipette</td>
+            <td>Farbe von aktiver Leinwand oder Referenzskizze aufnehmen</td>
           </tr>
           <tr>
             <td><kbd>G</kbd></td>
-            <td>Paint Bucket</td>
-            <td>Flood fill contiguous or global color region with tolerance</td>
-          </tr>
-          <tr>
-            <td><kbd>U</kbd></td>
-            <td>Gradient</td>
-            <td>Linear and radial gradients with dithering support</td>
-          </tr>
-          <tr>
-            <td><kbd>V</kbd></td>
-            <td>Line</td>
-            <td>Straight lines with <kbd>Shift</kbd> angle constraint</td>
-          </tr>
-          <tr>
-            <td><kbd>C</kbd></td>
-            <td>Bézier Curve</td>
-            <td>Smooth 3-point quadratic spline curve</td>
-          </tr>
-          <tr>
-            <td><kbd>R</kbd></td>
-            <td>Rectangle</td>
-            <td>Outlined or solid rectangular shapes (<kbd>Shift</kbd> for square)</td>
-          </tr>
-          <tr>
-            <td><kbd>O</kbd></td>
-            <td>Ellipse</td>
-            <td>Outlined or solid ellipses (<kbd>Shift</kbd> for perfect circle)</td>
-          </tr>
-          <tr>
-            <td><kbd>D</kbd></td>
-            <td>Dither Brush</td>
-            <td>Pattern dither drawing with Bayer and checker matrices</td>
-          </tr>
-          <tr>
-            <td><kbd>H</kbd></td>
-            <td>Shading</td>
-            <td>Step lighter or darker through palette color ramps</td>
-          </tr>
-          <tr>
-            <td><kbd>M</kbd></td>
-            <td>Rectangular Select</td>
-            <td>Select rectangular region with marching ants boundary</td>
+            <td>Füllwerkzeug / Farbverlauf</td>
+            <td>Zwischen Füllwerkzeug und Dither-Farbverlauf umschalten</td>
           </tr>
           <tr>
             <td><kbd>L</kbd></td>
-            <td>Lasso Select</td>
-            <td>Freehand polygonal selection with auto-closing loop</td>
+            <td>Linie</td>
+            <td>Gerade Linien mit <kbd>Umschalt</kbd>-Winkelrastung</td>
+          </tr>
+          <tr>
+            <td><kbd>C</kbd></td>
+            <td>Kurve</td>
+            <td>Glatte quadratische 3-Punkt-Bézierkurve</td>
+          </tr>
+          <tr>
+            <td><kbd>U</kbd></td>
+            <td>Rechteck</td>
+            <td>Umrissene oder gefüllte Rechtecke (<kbd>Umschalt</kbd> für Quadrat)</td>
+          </tr>
+          <tr>
+            <td><kbd>O</kbd></td>
+            <td>Kreis / Ellipse</td>
+            <td>Umrissene oder gefüllte Ellipsen (<kbd>Umschalt</kbd> für Kreis)</td>
+          </tr>
+          <tr>
+            <td><kbd>D</kbd></td>
+            <td>Dither-Pinsel</td>
+            <td>Muster-Dithering mit Bayer- und Schachbrettmatrizen</td>
+          </tr>
+          <tr>
+            <td><kbd>S</kbd></td>
+            <td>Schattierung</td>
+            <td>Entlang von Palettenverläufen aufhellen oder abdunkeln</td>
+          </tr>
+          <tr>
+            <td><kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd></td>
+            <td>Sprühdose / Wischfinger / Streupinsel</td>
+            <td>Textur-Spray, Alpha-sicheres Verwischen und Stempel-Streuung</td>
+          </tr>
+          <tr>
+            <td><kbd>M</kbd></td>
+            <td>Rechteckauswahl</td>
+            <td>Rechteckigen Bereich mit Laufameisen auswählen</td>
+          </tr>
+          <tr>
+            <td><kbd>Q</kbd></td>
+            <td>Lasso-Auswahl</td>
+            <td>Freihand-Polygonauswahl mit automatischem Schließen</td>
           </tr>
           <tr>
             <td><kbd>W</kbd></td>
-            <td>Magic Wand</td>
-            <td>Select color-contiguous pixel regions within tolerance</td>
+            <td>Zauberstab</td>
+            <td>Zusammenhängende Farbbereiche innerhalb der Toleranz auswählen</td>
           </tr>
           <tr>
-            <td><kbd>Y</kbd></td>
-            <td>Pivot &amp; Sockets</td>
-            <td>Place rotation pivot point and named attachment sockets</td>
+            <td><kbd>P</kbd></td>
+            <td>Drehpunkt</td>
+            <td>Rotations-Drehpunkt und benannte Aktionspunkte platzieren</td>
+          </tr>
+          <tr>
+            <td><kbd>Tab</kbd> / <kbd>Alt</kbd> + <kbd>F</kbd></td>
+            <td>Fokus-Modus / Ansicht spiegeln</td>
+            <td>Seitenleisten ausblenden (<kbd>Tab</kbd>) oder Leinwand spiegeln (<kbd>Alt</kbd>+<kbd>F</kbd>)</td>
           </tr>
           <tr>
             <td><kbd>X</kbd></td>
-            <td>Swap Swatches</td>
-            <td>Swap Primary and Secondary active color swatches</td>
+            <td>Farben tauschen</td>
+            <td>Primär- und Sekundärfarbe tauschen</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
-            <td>Clipboard</td>
-            <td>Copy, Cut, and Paste selected pixel clusters across frames</td>
+            <td><kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
+            <td>Zwischenablage</td>
+            <td>Ausgewählte Pixel über Bilder hinweg kopieren, ausschneiden und einfügen</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (вЊ)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
-            <td>Canvas Resize</td>
-            <td>Open 9-point directional anchor canvas resize dialog</td>
+            <td><kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
+            <td>Leinwandgröße</td>
+            <td>9-Punkt-Richtungsanker-Dialog zum Ändern der Leinwandgröße öffnen</td>
           </tr>
           <tr>
-            <td><kbd>Space</kbd></td>
-            <td>Play / Pause</td>
-            <td>Toggle real-time animation playback in timeline</td>
+            <td><kbd>Enter</kbd> / <kbd>Strg</kbd> + <kbd>Leertaste</kbd></td>
+            <td>Wiedergabe / Pause</td>
+            <td>Echtzeit-Animationswiedergabe in der Zeitleiste umschalten</td>
           </tr>
           <tr>
-            <td><kbd>A / D</kbd></td>
-            <td>Step Frames</td>
-            <td>Step to Previous or Next animation frame</td>
+            <td><kbd>Umschalt</kbd> + <kbd>R</kbd></td>
+            <td>Farbe ersetzen</td>
+            <td>Dialog zum Farbersatz mit Live-Vorschau und Pipette</td>
           </tr>
           <tr>
-            <td><kbd>Shift+R</kbd></td>
-            <td>Replace Color</td>
-            <td>Modal to swap colors with live preview and pipette</td>
+            <td><kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd></td>
+            <td>Farbanpassung</td>
+            <td>HSV-Farbton, Sättigung und Kontrast anpassen</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd></td>
-            <td>Color Adjust</td>
-            <td>HSV hue shift, saturation, and contrast adjustment</td>
+            <td><kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Umschalt</kbd> + <kbd>R</kbd></td>
+            <td>Freie Drehung</td>
+            <td>Beliebige Winkeldrehung mit RotSprite-Algorithmus</td>
           </tr>
           <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>R</kbd></td>
-            <td>Free Rotate</td>
-            <td>Arbitrary angle rotation using RotSprite algorithm</td>
+            <td><kbd>Leertaste</kbd> + <kbd>Ziehen</kbd></td>
+            <td>Leinwand verschieben</td>
+            <td>Stufenloses Verschieben über die Leinwand</td>
           </tr>
           <tr>
-            <td><kbd>Space+Drag</kbd></td>
-            <td>Pan Canvas</td>
-            <td>Smooth infinite panning across canvas coordinates</td>
-          </tr>
-          <tr>
-            <td><kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Wheel</kbd></td>
+            <td><kbd>Strg</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Mausrad</kbd></td>
             <td>Zoom</td>
-            <td>Pixel-crisp zoom centered around mouse cursor</td>
+            <td>Pixelscharfer Zoom um den Mauszeiger zentriert</td>
           </tr>
         </tbody>
       </table>
@@ -1029,37 +1128,37 @@
   <section id="downloads" class="download-section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Downloads</h2>
-        <p class="section-desc">Standalone zero-dependency desktop binaries and web client.</p>
+        <h2 class="section-title">Herunterladen &amp; Starten</h2>
+        <p class="section-desc">Eigenständige Desktop-Binärdateien ohne Abhängigkeiten und Web-Client.</p>
       </div>
 
       <div class="download-grid">
         <div class="dl-card">
           <div class="dl-icon">🪟</div>
           <h3 class="dl-platform">Windows</h3>
-          <p class="dl-desc">Windows 10 / 11 (64-bit)<br/>Standalone portable executable</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Windows 10 / 11 (64-Bit)<br/>Eigenständige portable EXE</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">.zip herunterladen</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🐧</div>
           <h3 class="dl-platform">Linux</h3>
-          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portable .tar.gz &amp; Debian .deb</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .deb / .tar.gz</a>
+          <p class="dl-desc">Ubuntu, Debian, Fedora, Arch<br/>Portables .tar.gz &amp; Debian .deb</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">.deb / .tar.gz laden</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🍏</div>
           <h3 class="dl-platform">macOS</h3>
-          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur or later</p>
-          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">Download .zip</a>
+          <p class="dl-desc">Universal Binary (ARM64 M1-M4 + Intel x86_64)<br/>macOS 11.0 Big Sur oder neuer</p>
+          <a href="https://github.com/rbm13s/OniAnvil/releases/latest" class="btn btn-primary btn-sm">.zip herunterladen</a>
         </div>
 
         <div class="dl-card">
           <div class="dl-icon">🌐</div>
-          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Experimental</span></h3>
-          <p class="dl-desc">Run directly in Chrome, Firefox, Safari, Edge<br/>Zero installation required.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Note: Web build is experimental and may contain browser-specific bugs.</span></p>
-          <a href="app/?lang=de" class="btn btn-secondary btn-sm">Open in Browser</a>
+          <h3 class="dl-platform">WebAssembly <span style="font-size:0.75rem; vertical-align: middle; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px;">Experimentell</span></h3>
+          <p class="dl-desc">Direkt in Chrome, Firefox, Safari, Edge starten<br/>Keine Installation nötig.<br/><span style="color: #f59e0b; font-size: 0.82rem;">⚠️ Hinweis: Die Web-Version ist experimentell und kann browserspezifische Fehler enthalten.</span></p>
+          <a href="app/?lang=de" class="btn btn-secondary btn-sm">Im Browser öffnen</a>
         </div>
       </div>
     </div>
@@ -1068,11 +1167,11 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <p>OniAnvil is an open-source project released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.</p>
-      <p style="margin-top: 8px;">Icons provided by <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
-      <p style="margin-top: 8px;">Built with ❤️ in Rust using <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> and <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repository: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
+      <p>OniAnvil ist ein Open-Source-Projekt unter der <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT-Lizenz</a>.</p>
+      <p style="margin-top: 8px;">Icons bereitgestellt von <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a> unter <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> / <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL OFL 1.1</a>.</p>
+      <p style="margin-top: 8px;">Mit ❤️ in Rust entwickelt mit <a href="https://github.com/emilk/egui" target="_blank" rel="noopener">egui</a> und <a href="https://wgpu.rs/" target="_blank" rel="noopener">wgpu</a>. Repository: <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">github.com/rbm13s/OniAnvil</a></p>
       <p style="margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); max-width: 860px; margin-left: auto; margin-right: auto; line-height: 1.45;">
-        <strong>Disclaimer:</strong> OniAnvil is distributed free of charge on an "AS IS" basis without warranties of any kind. The authors and copyright holders bear no liability for any direct, indirect, or incidental damages or loss of data resulting from the use of this software.
+        <strong>Haftungsausschluss:</strong> OniAnvil wird kostenlos „WIE BESEHEN“ ohne jegliche Gewährleistung bereitgestellt. Die Autoren und Urheberrechtsinhaber übernehmen keine Haftung für direkte, indirekte oder zufällige Schäden oder Datenverluste, die aus der Nutzung dieser Software entstehen.
       </p>
     </div>
   </footer>
@@ -1083,7 +1182,7 @@
     <div class="video-modal">
       <div class="video-modal-header">
         <span id="videoModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeVideoModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Schließen" onclick="closeVideoModal()">&times;</button>
       </div>
       <video id="videoModalPlayer" class="video-modal-player" controls autoplay loop playsinline></video>
     </div>
@@ -1094,10 +1193,10 @@
     <div class="image-modal">
       <div class="video-modal-header">
         <span id="imageModalTitle" class="video-modal-title"></span>
-        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeImageModal()">&times;</button>
+        <button type="button" class="video-modal-close" aria-label="Schließen" onclick="closeImageModal()">&times;</button>
       </div>
       <div class="image-modal-body">
-        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Click to toggle 1:1 / Fit">
+        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Klicken für 1:1 / Einpassen">
       </div>
     </div>
   </div>
