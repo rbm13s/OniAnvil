@@ -135,9 +135,7 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 *Full 18-tool drawing suite with icon-first 1-column and 2-column docking modes (`34×28` icon buttons with hover tooltips), paired with a clean contextual toolbar for brush size, pixel-perfect, lock alpha, symmetry (Horiz, Vert, Quad, Diagonal, 8×), and view toggles.*
 <p align="center">
   <img src="docs/screenshots/toolbar.png" alt="OniAnvil Action Toolbar" width="750" /><br/><br/>
-  <img src="docs/screenshots/tools.png" alt="OniAnvil Tools 2-Column" width="120" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/screenshots/tools_compact.png" alt="OniAnvil Tools 1-Column" width="70" />
+  <img src="docs/screenshots/tools.png" alt="OniAnvil Tools 2-Column" />
 </p>
 
 <br/><br/>
@@ -145,9 +143,9 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 ### 4. Real-Time Live Animation & Fullscreen Preview
 *Dedicated live playback dock with tag filtering, Reverse/Ping-Pong modes, variable FPS, zoom/scroll controls, and a clipped Fullscreen Sprite Preview modal (`Fit` / zoom).*
 <p align="center">
-  <img src="docs/screenshots/live_preview.png" alt="OniAnvil Live Preview" width="320" />
+  <img src="docs/screenshots/live_preview.png" alt="OniAnvil Live Preview" />
   &nbsp;&nbsp;
-  <img src="docs/screenshots/live_preview_scroll_test.png" alt="OniAnvil Live Preview Zoom" width="320" />
+  <img src="docs/screenshots/live_preview_scroll_test.png" alt="OniAnvil Live Preview Zoom" />
   &nbsp;&nbsp;
   <img src="docs/screenshots/fullscreen_preview.png" alt="Fullscreen Sprite Preview" width="320" />
 </p>
@@ -156,13 +154,13 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 
 ### 5. Palette Management, Swapping & Color Ramps
 *Comprehensive color engine with Foreground/Background swatch boxes, automated two-point color ramp generation, and named palette skin swaps.*
-<img src="docs/screenshots/palette_and_swaps.png" alt="OniAnvil Palette and Swaps" width="950" />
+<img src="docs/screenshots/palette_and_swaps.png" alt="OniAnvil Palette and Swaps" />
 
 <br/><br/>
 
 ### 6. Reference Sketch Tracing & Advanced "Bake Sketch to Sprite"
 *Load concept sketches or photographs as an underlay/overlay with transform controls, smart color sampling with palette snap, and multi-frame onion skin ghosting.*
-<img src="docs/screenshots/sketch_and_onion_skin.png" alt="OniAnvil Sketch and Onion Skin" width="950" />
+<img src="docs/screenshots/sketch_and_onion_skin.png" alt="OniAnvil Sketch and Onion Skin" />
 
 <br/>
 
@@ -170,33 +168,33 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 *Convert reference sketches and AI art directly into crisp pixel sprites with 7 precision sampling algorithms (Dominant, Median, Contrast Priority, Max Chroma, Gaussian, Area Average, Center Point), 10 dithering modes (Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, Burkes, Sierra Lite, Stucki, Blue Noise, Scanlines) with outline edge protection, and Chroma Key background removal (supporting both pixelated sprite and original sketch sampling).*
 
 <p align="center">
-  <img src="docs/screenshots/Bake_sketch_to_sprite_1.png" alt="Bake Sketch to Sprite Modal" width="460" />
+  <img src="docs/screenshots/Bake_sketch_to_sprite_1.png" alt="Bake Sketch to Sprite Modal" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/screenshots/Bake_sketch_to_sprite_2.png" alt="Bake Sketch Live Preview" width="460" />
+  <img src="docs/screenshots/Bake_sketch_to_sprite_2.png" alt="Bake Sketch Live Preview" />
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/Bake_sketch_to_sprite_sampling.png" alt="Sampling Modes" width="300" />
+  <img src="docs/screenshots/Bake_sketch_to_sprite_sampling.png" alt="Sampling Modes" />
   &nbsp;&nbsp;
-  <img src="docs/screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 Dithering Modes" width="300" />
+  <img src="docs/screenshots/Bake_sketch_to_sprite_dithering.png" alt="10 Dithering Modes" />
   &nbsp;&nbsp;
-  <img src="docs/screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Background Removal & Color Tuning" width="300" />
+  <img src="docs/screenshots/Bake_sketch_to_sprite_background_removal_and_clolor_tuning.png" alt="Background Removal & Color Tuning" />
 </p>
 
 <br/><br/>
 
 ### 7. Pivot Points & Collision Action Points
 *Define sprite origin center and custom named gameplay points (weapon anchors, projectile emitters, head, footstep) with interactive canvas gizmos.*
-<img src="docs/screenshots/pivot_and_action_points.png" alt="OniAnvil Pivot and Action Points" width="950" />
+<img src="docs/screenshots/pivot_and_action_points.png" alt="OniAnvil Pivot and Action Points" />
 
 <br/><br/>
 
 ### 8. Sprite Sheet Slicer, 9-Grid Scaler & Interactive 9-Slice Preview
 *Automated sprite boundary autocorrelation slicing, 9-slice UI margin configuration, and Interactive 9-Slice resizing preview with one-click JSON copy.*
 <p align="center">
-  <img src="docs/screenshots/slicer.png" alt="OniAnvil Sheet Slicer" width="300" />
+  <img src="docs/screenshots/slicer.png" alt="OniAnvil Sheet Slicer" />
   &nbsp;&nbsp;
-  <img src="docs/screenshots/3x3.png" alt="OniAnvil 9-Slice Sizer" width="300" />
+  <img src="docs/screenshots/3x3.png" alt="OniAnvil 9-Slice Sizer" />
   &nbsp;&nbsp;
   <img src="docs/screenshots/nine_slice_preview.png" alt="Interactive 9-Slice Preview" width="300" />
 </p>
@@ -208,17 +206,17 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 <p align="center">
   <img src="docs/screenshots/pixel_filters.png" alt="Pixel Filters" width="460" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/screenshots/outline_generator.png" alt="Outline Generator" width="460" />
+  <img src="docs/screenshots/outline_generator.png" alt="Outline Generator" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/replace_color.png" alt="Replace Color" width="460" />
+  <img src="docs/screenshots/replace_color.png" alt="Replace Color" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/screenshots/hue_saturation_contrast.png" alt="Hue Saturation Contrast" width="460" />
+  <img src="docs/screenshots/hue_saturation_contrast.png" alt="Hue Saturation Contrast" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/matrix_filter.png" alt="Matrix Filter" width="460" />
+  <img src="docs/screenshots/matrix_filter.png" alt="Matrix Filter" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/screenshots/remap_to_palette.png" alt="Remap to Palette" width="460" />
+  <img src="docs/screenshots/remap_to_palette.png" alt="Remap to Palette" />
 </p>
 
 <br/><br/>
@@ -241,11 +239,11 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 ### 10. Canvas Grid & Background Modes
 *Switch seamlessly between pixel grids, tile grids, dark checkerboard, light checkerboard, and custom solid backdrop colors.*
 <p align="center">
-  <img src="docs/screenshots/grid_and_dark_checkerboard.png" alt="Grid and Dark Checkerboard" width="300" />
+  <img src="docs/screenshots/grid_and_dark_checkerboard.png" alt="Grid and Dark Checkerboard" />
   &nbsp;&nbsp;
-  <img src="docs/screenshots/no_grid_light_checkerboard.png" alt="Light Checkerboard" width="300" />
+  <img src="docs/screenshots/no_grid_light_checkerboard.png" alt="Light Checkerboard" />
   &nbsp;&nbsp;
-  <img src="docs/screenshots/custom_solid_background.png" alt="Custom Solid Background" width="300" />
+  <img src="docs/screenshots/custom_solid_background.png" alt="Custom Solid Background" />
 </p>
 
 <br/><br/>
@@ -253,9 +251,9 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 ### 11. New Project Creation Wizard
 *Configure project canvas dimensions, frames, column grid layout, and pick from over 20 authentic retro palettes on project startup.*
 <p align="center">
-  <img src="docs/screenshots/new_project.png" alt="New Project Wizard" width="460" />
+  <img src="docs/screenshots/new_project.png" alt="New Project Wizard" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/screenshots/new_project_palettes.png" alt="New Project Palettes" width="460" />
+  <img src="docs/screenshots/new_project_palettes.png" alt="New Project Palettes" />
 </p>
 
 <br/><br/>
@@ -263,7 +261,7 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 ### 12. 35 Authentic Retro & Modern Themes
 *Includes DaisyUI-style visual color dot swatches, compact scrollable dropdown, Studio Dark, Studio Light, CRT Amber/Green/Cyan phosphors, refined retro consoles (PlayStation 1, Game Boy, SNES, Dreamcast, Genesis), and designer themes.*
 <p align="center">
-  <img src="docs/screenshots/themes.png" alt="Themes Menu" width="300" />
+  <img src="docs/screenshots/themes.png" alt="Themes Menu" />
   &nbsp;&nbsp;
   <img src="docs/screenshots/crt_orange_theme.png" alt="CRT Amber Theme" width="300" />
   &nbsp;&nbsp;
@@ -275,13 +273,13 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 ### 13. Menu System, Command Palette & Configurable Hotkeys
 *Compact icon-aligned top menus (`File`, `Edit`, `Select`, `Filters`, `Pen`, `Generate`, `View`, `Language`, `Help`), searchable Command Palette, full hotkey customization with conflict protection, and a grouped single-screen Shortcuts cheat sheet.*
 <p align="center">
-  <img src="docs/screenshots/file_menu.png" alt="File Menu" width="140" />
-  <img src="docs/screenshots/edit_menu.png" alt="Edit Menu" width="140" />
-  <img src="docs/screenshots/select_menu.png" alt="Select Menu" width="140" />
-  <img src="docs/screenshots/filters_menu.png" alt="Filters Menu" width="140" />
-  <img src="docs/screenshots/pen_menu.png" alt="Pen Menu (Experimental)" width="140" />
-  <img src="docs/screenshots/generate_menu.png" alt="Generate Menu" width="140" />
-  <img src="docs/screenshots/view_menu.png" alt="View Menu" width="140" />
+  <img src="docs/screenshots/file_menu.png" alt="File Menu" />
+  <img src="docs/screenshots/edit_menu.png" alt="Edit Menu" />
+  <img src="docs/screenshots/select_menu.png" alt="Select Menu" />
+  <img src="docs/screenshots/filters_menu.png" alt="Filters Menu" />
+  <img src="docs/screenshots/pen_menu.png" alt="Pen Menu (Experimental)" />
+  <img src="docs/screenshots/generate_menu.png" alt="Generate Menu" />
+  <img src="docs/screenshots/view_menu.png" alt="View Menu" />
 </p>
 <p align="center">
   <img src="docs/screenshots/command_palette.png" alt="Command Palette" width="460" />
@@ -297,7 +295,7 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 ### 14. 9-Grid Canvas Resize (Anchor Pinning)
 *Interactive 9-point directional anchor grid (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>) to expand or crop canvas dimensions with pixel content pinned to any quadrant or center.*
 <p align="center">
-  <img src="docs/screenshots/canvas_size.png" alt="9-Grid Canvas Resize Modal" width="550" />
+  <img src="docs/screenshots/canvas_size.png" alt="9-Grid Canvas Resize Modal" />
 </p>
 
 <br/><br/>
@@ -305,7 +303,7 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 ### 15. Animation Inbetweening & Motion Synthesis
 *Synthesize intermediate inbetween frames using 4 specialized motion algorithms (Pixel Flow vector displacement, Coherent Motion cluster tracking, Dither Morphing, Cross Dissolve) with live playback preview.*
 <p align="center">
-  <img src="docs/screenshots/Generate_Inbetween_Frames_experimental.png" alt="Inbetweening Generator Modal" width="700" />
+  <img src="docs/screenshots/Generate_Inbetween_Frames_experimental.png" alt="Inbetweening Generator Modal" />
 </p>
 
 </div>

@@ -9,16 +9,28 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script>
-    function switchTab(idx) {
-      var btns = document.querySelectorAll('.tab-btn');
-      var contents = document.querySelectorAll('.tab-content');
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].classList.remove('active');
-        contents[i].classList.remove('active');
-      }
-      btns[idx].classList.add('active');
-      contents[idx].classList.add('active');
+    function openVideoModal(src, title) {
+      var modal = document.getElementById('videoModal');
+      var player = document.getElementById('videoModalPlayer');
+      var heading = document.getElementById('videoModalTitle');
+      if (!modal || !player) return;
+      heading.textContent = title || '';
+      player.src = src;
+      modal.classList.add('open');
+      player.play().catch(function() {});
     }
+    function closeVideoModal() {
+      var modal = document.getElementById('videoModal');
+      var player = document.getElementById('videoModalPlayer');
+      if (!modal || !player) return;
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      modal.classList.remove('open');
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeVideoModal();
+    });
   </script>
 </head>
 <body>
@@ -519,8 +531,94 @@
       </div>
     </div>
   </section>
+  <!-- Video Demos Section -->
+  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Video Demos</h2>
+      </div>
+      <div class="screenshot-gallery">
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/main.png"><source src="video/demo_workflow.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+        </div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Convertir le croquis en sprite')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/Bake_sketch_to_sprite_1.png"><source src="video/demo_bake_sketch.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>Convertir le croquis en sprite</strong></div>
+        </div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Insérer des images intermédiaires (Experimental)')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/Generate_Inbetween_Frames_experimental.png"><source src="video/demo_inbetween.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>Ins&#233;rer des images interm&#233;diaires (Experimental)</strong></div>
+        </div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Générateur de feu / VFX')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/fire_generator.png"><source src="video/demo_vfx_generate_fire.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>G&#233;n&#233;rateur de feu / VFX</strong></div>
+        </div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Générateur d\'arc d\'entaille')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/slash_arc.png"><source src="video/demo_vfx_generate_arc.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>G&#233;n&#233;rateur d&#39;arc d&#39;entaille</strong></div>
+        </div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Générateurs d\'animation procédurale')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/proc_anim.png"><source src="video/demo_vfx_generate_procedural.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>G&#233;n&#233;rateurs d&#39;animation proc&#233;durale</strong></div>
+        </div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', 'Grille 3×3')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/3x3.png"><source src="video/demo_tiled_symmetry.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>Grille 3&#215;3</strong></div>
+        </div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Courbe')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/tools.png"><source src="video/demo_curve.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>Courbe</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 
   <!-- Showcase Section -->
+  <!-- Video Demos Section -->
+  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Video Demos</h2>
+      </div>
+      <div class="screenshot-gallery">
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_workflow.mp4', 'OniAnvil Workflow & Onion Skin')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/main.png"><source src="video/demo_workflow.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>OniAnvil Workflow &amp; Onion Skin</strong></div>
+        </div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_bake_sketch.mp4', 'Convertir le croquis en sprite')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/Bake_sketch_to_sprite_1.png"><source src="video/demo_bake_sketch.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>Convertir le croquis en sprite</strong></div>
+        </div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_inbetween.mp4', 'Insérer des images intermédiaires (Experimental)')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/Generate_Inbetween_Frames_experimental.png"><source src="video/demo_inbetween.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>Ins&#233;rer des images interm&#233;diaires (Experimental)</strong></div>
+        </div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_fire.mp4', 'Générateur de feu / VFX')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/fire_generator.png"><source src="video/demo_vfx_generate_fire.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>G&#233;n&#233;rateur de feu / VFX</strong></div>
+        </div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_arc.mp4', 'Générateur d\'arc d\'entaille')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/slash_arc.png"><source src="video/demo_vfx_generate_arc.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>G&#233;n&#233;rateur d&#39;arc d&#39;entaille</strong></div>
+        </div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_vfx_generate_procedural.mp4', 'Générateurs d\'animation procédurale')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/proc_anim.png"><source src="video/demo_vfx_generate_procedural.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>G&#233;n&#233;rateurs d&#39;animation proc&#233;durale</strong></div>
+        </div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_tiled_symmetry.mp4', 'Grille 3×3')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/3x3.png"><source src="video/demo_tiled_symmetry.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>Grille 3&#215;3</strong></div>
+        </div>
+        <div class="gallery-item video-card" onclick="openVideoModal('video/demo_curve.mp4', 'Courbe')">
+          <div class="video-thumb-wrap"><video muted loop playsinline preload="metadata" poster="screenshots/tools.png"><source src="video/demo_curve.mp4" type="video/mp4"></video><div class="video-play-btn"><i class="fa-solid fa-play"></i></div></div>
+          <div class="caption"><strong>Courbe</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="showcase" class="showcase-section">
     <div class="container">
       <div class="section-head">
@@ -528,23 +626,9 @@
         <p class="section-desc">A deep dive into the user interface and key creative modules.</p>
       </div>
 
-      <div class="tabs-nav">
-        <button class="tab-btn active" onclick="switchTab(0)">1. Espace de travail</button>
-        <button class="tab-btn" onclick="switchTab(1)">2. Barres d'outils</button>
-        <button class="tab-btn" onclick="switchTab(2)">3. Chronologie & Calques</button>
-        <button class="tab-btn" onclick="switchTab(3)">4. Aperçu en direct</button>
-        <button class="tab-btn" onclick="switchTab(4)">5. Palettes & Remplacement</button>
-        <button class="tab-btn" onclick="switchTab(5)">6. Pivots & Points d'action</button>
-        <button class="tab-btn" onclick="switchTab(6)">7. Croquis & Pelure d'oignon</button>
-        <button class="tab-btn" onclick="switchTab(7)">8. Découpeur & UI 9-Slice</button>
-        <button class="tab-btn" onclick="switchTab(8)">9. Filtres & Matrice 3x3</button>
-        <button class="tab-btn" onclick="switchTab(9)">10. 35 Thèmes rétro</button>
-        <button class="tab-btn" onclick="switchTab(10)">11. Grilles & Arrière-plans</button>
-        <button class="tab-btn" onclick="switchTab(11)">12. Menus & Création de projet</button>
-      </div>
-
       <!-- Tab 0: Workspace -->
-      <div class="tab-content active">
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">1. Espace de travail</h3>
         <div class="screenshot-showcase">
           <img src="screenshots/main.png" alt="OniAnvil Main Workspace">
           <div class="caption">OniAnvil main workspace featuring multi-track studio timeline, viewport canvas with pixel grid, and dock panels.</div>
@@ -552,7 +636,8 @@
       </div>
 
       <!-- Tab 1: Tools & Toolbar -->
-      <div class="tab-content">
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">2. Barres d'outils</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
             <img src="screenshots/tools.png" alt="Expanded 2-column tools panel">
@@ -566,7 +651,8 @@
       </div>
 
       <!-- Tab 2: Timeline & Layers -->
-      <div class="tab-content">
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">3. Chronologie & Calques</h3>
         <div class="screenshot-showcase">
           <img src="screenshots/timeline.png" alt="Studio Multi-Track Timeline">
           <div class="caption">Studio multi-track timeline with independent layer tracks (V1, V2...), frame duration multipliers, visibility/lock toggles, and playback transport.</div>
@@ -574,7 +660,8 @@
       </div>
 
       <!-- Tab 3: Live Preview -->
-      <div class="tab-content">
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">4. Aperçu en direct</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
             <img src="screenshots/live_preview.png" alt="Floating Live Animation Preview">
@@ -588,7 +675,8 @@
       </div>
 
       <!-- Tab 4: Palette & Swaps -->
-      <div class="tab-content">
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">5. Palettes & Remplacement</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
             <img src="screenshots/palette_and_swaps.png" alt="Palette Editor and Color Swaps">
@@ -602,7 +690,8 @@
       </div>
 
       <!-- Tab 5: Pivot & Action Points -->
-      <div class="tab-content">
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">6. Pivots & Points d'action</h3>
         <div class="screenshot-showcase">
           <img src="screenshots/pivot_and_action_points.png" alt="Pivot and Socket Action Points">
           <div class="caption">Interactive rotation pivot point and named socket attachment points (muzzle, hand, mount) with coordinates export.</div>
@@ -610,7 +699,8 @@
       </div>
 
       <!-- Tab 6: Sketch & Onion Skin -->
-      <div class="tab-content">
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">7. Croquis & Pelure d'oignon</h3>
         <div class="screenshot-showcase">
           <img src="screenshots/sketch_and_onion_skin.png" alt="Sketch Underlay and Onion Skinning">
           <div class="caption">Reference sketch tracing underlay with opacity slider, along with multi-frame onion skin ghosting.</div>
@@ -618,7 +708,8 @@
       </div>
 
       <!-- Tab 7: Slicer & 9-Slice UI -->
-      <div class="tab-content">
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">8. Découpeur & UI 9-Slice</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
             <img src="screenshots/slicer.png" alt="Sheet Slicer Tool">
@@ -632,7 +723,8 @@
       </div>
 
       <!-- Tab 8: Live FX & Filters -->
-      <div class="tab-content">
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">9. Filtres & Matrice 3x3</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
             <img src="screenshots/outline_generator.png" alt="Pixel Outline Generator Modal">
@@ -654,7 +746,8 @@
       </div>
 
       <!-- Tab 9: 35 Retro Themes -->
-      <div class="tab-content">
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">10. 35 Thèmes rétro</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
             <img src="screenshots/themes.png" alt="Theme Selection Menu">
@@ -672,7 +765,8 @@
       </div>
 
       <!-- Tab 10: Viewports & Backgrounds -->
-      <div class="tab-content">
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">11. Grilles & Arrière-plans</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
             <img src="screenshots/grid_and_dark_checkerboard.png" alt="Dark Checkerboard with Grid">
@@ -690,7 +784,8 @@
       </div>
 
       <!-- Tab 11: Menus & Dialogs -->
-      <div class="tab-content">
+      <div class="showcase-block">
+        <h3 class="showcase-block-title">12. Menus & Création de projet</h3>
         <div class="screenshot-gallery">
           <div class="gallery-item">
             <img src="screenshots/file_menu.png" alt="File Menu">
@@ -708,10 +803,11 @@
             <img src="screenshots/view_menu.png" alt="View Menu">
             <div class="caption">View menu: rulers, guides, checkerboards, and zoom presets.</div>
           </div>
-          <div class="gallery-item">
-            <img src="screenshots/project_menu.png" alt="Project Menu">
-            <div class="caption">Project menu: canvas resizing, sprite trimming, and atlas sync.</div>
-          </div>
+          <div class="gallery-item"><img src="screenshots/filters_menu.png" alt="Filtres"><div class="caption">Filtres</div></div>
+          <div class="gallery-item"><img src="screenshots/pen_menu.png" alt="Stylet"><div class="caption">Stylet</div></div>
+          <div class="gallery-item"><img src="screenshots/generate_menu.png" alt="G&#233;n&#233;rer"><div class="caption">G&#233;n&#233;rer</div></div>
+          <div class="gallery-item"><img src="screenshots/command_palette.png" alt="Palette de commandes"><div class="caption">Palette de commandes</div></div>
+          <div class="gallery-item"><img src="screenshots/configure_hotkeys.png" alt="Configurer les raccourcis"><div class="caption">Configurer les raccourcis</div></div>
           <div class="gallery-item">
             <img src="screenshots/new_project.png" alt="New Project Modal">
             <div class="caption">New project modal with standard retro and modern canvas size presets.</div>
@@ -937,5 +1033,16 @@
     </div>
   </footer>
 
+
+  <!-- Video Lightbox Modal -->
+  <div id="videoModal" class="video-modal-backdrop" onclick="if (event.target === this) closeVideoModal()">
+    <div class="video-modal">
+      <div class="video-modal-header">
+        <span id="videoModalTitle" class="video-modal-title"></span>
+        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeVideoModal()">&times;</button>
+      </div>
+      <video id="videoModalPlayer" class="video-modal-player" controls autoplay loop playsinline></video>
+    </div>
+  </div>
 </body>
 </html>
