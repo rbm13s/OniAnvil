@@ -114,20 +114,26 @@ Väčšina editorov spritov zaobchádza s animáciou ako s izolovanými vrstvami
 ## Snímky obrazovky a vizuálna prehliadka
 
 > 🎬 **Sledujte video ukážky online:** Interaktívne HTML5 prehrávače všetkých 8 ukážok pracovných postupov, nástrojov a generátorov sú dostupné na **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (alebo priamo v [`docs/video/`](video)):
-> [Pracovný postup a Onion Skin](video/demo_workflow.mp4) • [Prevod skice na sprite](video/demo_bake_sketch.mp4) • [Medzisnímky](video/demo_inbetween.mp4) • [Oheň / VFX](video/demo_vfx_generate_fire.mp4) • [Oblúk seku](video/demo_vfx_generate_arc.mp4) • [Procedurálne animácie](video/demo_vfx_generate_procedural.mp4) • [Dlaždice 3×3 a symetria](video/demo_tiled_symmetry.mp4) • [Bézierova krivka](video/demo_curve.mp4)
+> [Pracovný postup a Onion Skin](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Prevod skice na sprite](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Medzisnímky](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Oheň / VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Oblúk seku](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Procedurálne animácie](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [Dlaždice 3×3 a symetria](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bézierova krivka](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Hlavné plátno a pracovná plocha
 *Výkonné prostredie pre pixel art s hardvérovo akcelerovaným náhľadom, viacstopovou časovou osou, živým náhľadom, vzorkami palety a presnými panelmi nástrojov.*
-<img src="screenshots/main.png" alt="Hlavná pracovná plocha OniAnvil Tmavá" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="Hlavná pracovná plocha OniAnvil Tmavá" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="Hlavná pracovná plocha OniAnvil Svetlá" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Viacstopová časová os animácie
 *Nelineárna viacstopová časová os s vrstvenými stopami (`V1, V2...`), prepojenými inštanciami buniek (`🔗`), násobiteľmi trvania a farebne odlíšenými animačnými značkami.*
-<img src="screenshots/timeline.png" alt="Viacstopová časová os OniAnvil" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="Viacstopová časová os OniAnvil" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ Väčšina editorov spritov zaobchádza s animáciou ako s izolovanými vrstvami
 
 ### 5. Správa palety, zámena farieb a farebné prechody
 *Komplexný farebný engine so vzorkami Popredia/Pozadia, automatickým generovaním dvojbodových farebných prechodov a pomenovanými variantmi palety.*
-<img src="screenshots/palette_and_swaps.png" alt="Paleta a zámeny OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="Paleta a zámeny OniAnvil" />
+</p>
 
 <br/><br/>
 
 ### 6. Obkresľovanie referenčnej skice a pokročilý prevod „Skica na sprite“
 *Načítajte konceptové skice alebo fotografie ako podklad či prekrytie s ovládaním transformácie, inteligentným vzorkovaním s prichytením k palete a viacsnímkovým Onion Skinningom.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="Skica a Onion Skin OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="Skica a Onion Skin OniAnvil" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ Väčšina editorov spritov zaobchádza s animáciou ako s izolovanými vrstvami
 
 ### 7. Kotviace body (Pivot) a kolízne akčné body
 *Definujte stred otáčania spritu a pomenované herné body (úchyty zbraní, emitory projektilov, hlava, kroky) pomocou interaktívnych prvkov priamo na plátne.*
-<img src="screenshots/pivot_and_action_points.png" alt="Kotviaci bod a akčné body OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="Kotviaci bod a akčné body OniAnvil" />
+</p>
 
 <br/><br/>
 

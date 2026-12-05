@@ -114,20 +114,26 @@ Die meisten Sprite-Editoren behandeln Animationen als isolierte Ebenen, die vor 
 ## Screenshots & Visuelle Tour
 
 > 🎬 **Video-Demos online ansehen:** Interaktive HTML5-Player für alle 8 Workflow-, Werkzeug- und Generator-Demos sind unter **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** verfügbar (oder direkt im Ordner [`video/`](video)):
-> [Workflow & Zwiebelschalen](video/demo_workflow.mp4) • [Skizze in Sprite umwandeln](video/demo_bake_sketch.mp4) • [Zwischenbilder](video/demo_inbetween.mp4) • [Feuer-VFX](video/demo_vfx_generate_fire.mp4) • [Schlagbogen](video/demo_vfx_generate_arc.mp4) • [Prozedurale Animationen](video/demo_vfx_generate_procedural.mp4) • [3×3 Kacheln & Symmetrie](video/demo_tiled_symmetry.mp4) • [Bézier-Kurve](video/demo_curve.mp4)
+> [Workflow & Zwiebelschalen](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Skizze in Sprite umwandeln](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Zwischenbilder](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Feuer-VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Schlagbogen](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Prozedurale Animationen](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 Kacheln & Symmetrie](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bézier-Kurve](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Hauptleinwand & Studio-Arbeitsbereich
 *Hochleistungsfähiger Pixel-Arbeitsbereich mit hardwarebeschleunigtem Viewport, Mehrspur-Zeitleiste, Echtzeit-Live-Vorschau, Palettenfeldern und präzisen Werkzeugleisten.*
-<img src="screenshots/main.png" alt="OniAnvil Hauptarbeitsbereich Dunkel" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil Hauptarbeitsbereich Dunkel" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil Hauptarbeitsbereich Hell" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Mehrspur-Animationszeitleiste
 *Nichtlineare Mehrspur-Zeitleiste mit gestapelten Ebenenreihen (`V1, V2...`), verknüpften Einzelbild-Cels (`🔗`), Halte-Multiplikatoren und farbcodierten Animations-Tags.*
-<img src="screenshots/timeline.png" alt="OniAnvil Mehrspur-Zeitleiste" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil Mehrspur-Zeitleiste" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ Die meisten Sprite-Editoren behandeln Animationen als isolierte Ebenen, die vor 
 
 ### 5. Palettenverwaltung, Swaps & Farbverläufe
 *Umfassende Farb-Engine mit Vordergrund-/Hintergrund-Farbfeldern, automatischer Zweipunkt-Farbverlaufserstellung und benannten Paletten-Skins.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palette und Swaps" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palette und Swaps" />
+</p>
 
 <br/><br/>
 
 ### 6. Referenzskizze nachzeichnen & „Skizze in Sprite umwandeln“
 *Konzeptskizzen oder Fotos als Unter-/Überlagerung laden – mit Transformationssteuerung, intelligentem Farb-Sampling mit Paletten-Einrasten und Mehrbild-Zwiebelschalen.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Skizze und Zwiebelschalen" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Skizze und Zwiebelschalen" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ Die meisten Sprite-Editoren behandeln Animationen als isolierte Ebenen, die vor 
 
 ### 7. Drehpunkte & Aktionspunkte
 *Legen Sie den Sprite-Ursprung und benannte Gameplay-Punkte (Waffenanker, Projektil-Emitter, Kopf, Fußschritt) mit interaktiven Leinwand-Gizmos fest.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Drehpunkt und Aktionspunkte" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Drehpunkt und Aktionspunkte" />
+</p>
 
 <br/><br/>
 

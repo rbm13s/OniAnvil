@@ -114,20 +114,26 @@
 ## Скриншоттар және көрнекі шолу
 
 > 🎬 **Бейне демонстрацияларды онлайн көріңіз:** Барлық 8 жұмыс процесі, құралдар және генератор демонстрацияларының интерактивті HTML5 ойнатқыштары **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** сайтында (немесе тікелей [`docs/video/`](video) қалтасында) қолжетімді:
-> [Жұмыс процесі және калька](video/demo_workflow.mp4) • [Эскизді спрайтқа пісіру](video/demo_bake_sketch.mp4) • [Кадр интерполяциясы](video/demo_inbetween.mp4) • [От / VFX генераторы](video/demo_vfx_generate_fire.mp4) • [Соққы доғасы генераторы](video/demo_vfx_generate_arc.mp4) • [Процедуралық анимациялар](video/demo_vfx_generate_procedural.mp4) • [3×3 тайлинг және симметрия](video/demo_tiled_symmetry.mp4) • [Безье қисығы](video/demo_curve.mp4)
+> [Жұмыс процесі және калька](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Эскизді спрайтқа пісіру](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Кадр интерполяциясы](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [От / VFX генераторы](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Соққы доғасы генераторы](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Процедуралық анимациялар](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 тайлинг және симметрия](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Безье қисығы](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Негізгі жұмыс кеңістігі және кенеп
 *Аппараттық үдетілген вьюпорты, көпжолақты таймлайны, нақты уақыттағы алдын ала қарауы, палитрасы және дәл құралдар панелі бар жоғары өнімді пиксельдік орта.*
-<img src="screenshots/main.png" alt="OniAnvil негізгі жұмыс кеңістігі (Қараңғы тақырып)" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil негізгі жұмыс кеңістігі (Қараңғы тақырып)" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil негізгі жұмыс кеңістігі (Жарық тақырып)" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Көпжолақты анимация таймлайны
 *Қабаттар бумасы (`V1, V2...`), байланыстырылған кадр ұяшықтары (`🔗`), ұстап тұру көбейткіштері және атаулы түрлі-түсті анимация тегтері бар бейсызық таймлайн.*
-<img src="screenshots/timeline.png" alt="OniAnvil көпжолақты таймлайны" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil көпжолақты таймлайны" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@
 
 ### 5. Палитраны басқару, алмастыру және түс градиенттері
 *Негізгі/фондық түстер ұяшықтары, екі нүктелі түс градиентін автоматты генерациялау және атаулы палитра скиндері бар кешенді түс қозғалтқышы.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil палитрасы және скиндері" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil палитрасы және скиндері" />
+</p>
 
 <br/><br/>
 
 ### 6. Референс эскизін бастыру және кеңейтілген «Эскизді спрайтқа пісіру»
 *Концепт-арттар мен фотосуреттерді трансформациялау басқаруы, палитраға байланған тамызғыш және көпкадрлы калькасы бар астар/қабат ретінде жүктеңіз.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil эскизі және калькасы" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil эскизі және калькасы" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@
 
 ### 7. Тірек нүктелері (Pivot) және соқтығыс Action Points
 *Кенептегі интерактивті гизмолар арқылы спрайттың айналу центрін және атаулы ойын нүктелерін (қару бекіткіштері, снаряд шығуы, бас, қадам) орнатыңыз.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil тірек және әрекет нүктелері" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil тірек және әрекет нүктелері" />
+</p>
 
 <br/><br/>
 

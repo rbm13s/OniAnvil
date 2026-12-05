@@ -114,20 +114,26 @@
 ## სკრინშოტები და ვიზუალური ტური
 
 > 🎬 **უყურეთ ვიდეო დემოებს ონლაინ:** ყველა 8 სამუშაო პროცესის, ხელსაწყოსა და გენერატორის ინტერაქტიული HTML5 პლეერები ხელმისაწვდომია მისამართზე **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (ან პირდაპირ [`docs/video/`](video) საქაღალდეში):
-> [სამუშაო პროცესი და კალკა](video/demo_workflow.mp4) • [ესკიზის სპრაიტად გამოცხობა](video/demo_bake_sketch.mp4) • [კადრების ინტერპოლაცია](video/demo_inbetween.mp4) • [ცეცხლის / VFX გენერატორი](video/demo_vfx_generate_fire.mp4) • [დარტყმის რკალის გენერატორი](video/demo_vfx_generate_arc.mp4) • [პროცედურული ანიმაციები](video/demo_vfx_generate_procedural.mp4) • [3×3 ტაილინგი და სიმეტრია](video/demo_tiled_symmetry.mp4) • [ბეზიეს მრუდი](video/demo_curve.mp4)
+> [სამუშაო პროცესი და კალკა](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [ესკიზის სპრაიტად გამოცხობა](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [კადრების ინტერპოლაცია](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [ცეცხლის / VFX გენერატორი](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [დარტყმის რკალის გენერატორი](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [პროცედურული ანიმაციები](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 ტაილინგი და სიმეტრია](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [ბეზიეს მრუდი](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. მთავარი ტილო და სტუდიის სამუშაო სივრცე
 *მაღალი წარმადობის პიქსელური სივრცე აპარატურული ვიუპორტით, მრავალბილიკიანი თაიმლაინით, ცოცხალი გადახედვით, პალიტრითა და ზუსტი პანელებით.*
-<img src="screenshots/main.png" alt="OniAnvil მთავარი სამუშაო სივრცე (მუქი თემა)" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil მთავარი სამუშაო სივრცე (მუქი თემა)" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil მთავარი სამუშაო სივრცე (ღია თემა)" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. მრავალბილიკიანი ანიმაციის თაიმლაინი
 *არახაზოვანი თაიმლაინი ფენების წყობით (`V1, V2...`), დაკავშირებული კადრებით (`🔗`), შეყოვნების მამრავლებით და ფერადი ანიმაციის ტეგებით.*
-<img src="screenshots/timeline.png" alt="OniAnvil მრავალბილიკიანი თაიმლაინი" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil მრავალბილიკიანი თაიმლაინი" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@
 
 ### 5. პალიტრის მართვა, შეცვლა და ფერის გრადიენტები
 *ფერების მძლავრი ძრავა წინა/ფონის ფერების უჯრებით, ორწერტილიანი გრადიენტების ავტომატური გენერაციითა და პალიტრის სახელობითი სკინებით.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil პალიტრა და სკინები" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil პალიტრა და სკინები" />
+</p>
 
 <br/><br/>
 
 ### 6. რეფერენს ესკიზის გადახატვა და „ესკიზის სპრაიტად გამოცხობა“
 *ჩატვირთეთ კონცეპტ-არტი ან ფოტო ქვეშა/ზედა ფენად ტრანსფორმაციებით, პალიტრაზე მიბმული პიპეტითა და მრავალკადრიანი კალკით.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil ესკიზი და კალკა" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil ესკიზი და კალკა" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@
 
 ### 7. ღერძის წერტილები (Pivot) და მოქმედების წერტილები
 *განსაზღვრეთ სპრაიტის ბრუნვის ცენტრი და სახელობითი სათამაშო წერტილები (იარაღის სამაგრი, ჭურვის გაშვება, თავი, ნაბიჯი) ტილოზე ინტერაქტიული გიზმოებით.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil პივოტი და მოქმედების წერტილები" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil პივოტი და მოქმედების წერტილები" />
+</p>
 
 <br/><br/>
 

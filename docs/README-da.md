@@ -114,20 +114,26 @@ De fleste sprite-editorer behandler animation som isolerede lag, man først skal
 ## Skærmbilleder & visuel rundvisning
 
 > 🎬 **Se videodemonstrationer online:** Interaktive HTML5-afspillere til alle 8 arbejdsgangs-, værktøjs- & generatordemoer findes på **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (eller direkte i [`docs/video/`](video)):
-> [Arbejdsgang & Onion Skin](video/demo_workflow.mp4) • [Konverter skitse til sprite](video/demo_bake_sketch.mp4) • [Mellembilleder](video/demo_inbetween.mp4) • [Ild VFX](video/demo_vfx_generate_fire.mp4) • [Hugbue](video/demo_vfx_generate_arc.mp4) • [Procedurelle animationer](video/demo_vfx_generate_procedural.mp4) • [3×3 Fliser & Symmetri](video/demo_tiled_symmetry.mp4) • [Bézier-kurve](video/demo_curve.mp4)
+> [Arbejdsgang & Onion Skin](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Konverter skitse til sprite](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Mellembilleder](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Ild VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Hugbue](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Procedurelle animationer](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 Fliser & Symmetri](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bézier-kurve](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Hovedlærred & Studie-arbejdsområde
 *Højtydende pixel-arbejdsområde med hardwareaccelereret visning, flersporet tidslinje, live forhåndsvisning i realtid, paletfarver og præcisionsværktøjslinjer.*
-<img src="screenshots/main.png" alt="OniAnvil Hovedarbejdsområde Mørkt" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil Hovedarbejdsområde Mørkt" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil Hovedarbejdsområde Lyst" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Flersporet Animationstidslinje
 *Ikke-lineær flersporet tidslinje med stablede lagrækker (`V1, V2...`), forbundne billedceller (`🔗`), varighedsmultiplikatorer og navngivne farvekodede animationsmærker.*
-<img src="screenshots/timeline.png" alt="OniAnvil Flersporet Tidslinje" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil Flersporet Tidslinje" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ De fleste sprite-editorer behandler animation som isolerede lag, man først skal
 
 ### 5. Paletstyring, Temaer & Farveovergange
 *Omfattende farvemotor med Forgrunds-/Baggrundsfarvefelter, automatisk topunkts farveovergangsgenerator og navngivne paletvarianter.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palet og Varianter" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palet og Varianter" />
+</p>
 
 <br/><br/>
 
 ### 6. Kalkering af referenceskitse & Avanceret "Konverter skitse til sprite"
 *Indlæs konceptskitser eller fotos som underlag/overlay med transformeringskontroller, smart farveprøvetagning med paletfastgørelse og flerbilleds onion skinning.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Skitse og Onion Skin" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Skitse og Onion Skin" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ De fleste sprite-editorer behandler animation som isolerede lag, man først skal
 
 ### 7. Drejepunkter & Handlingspunkter til kollision
 *Definer sprite-origo og brugerdefinerede navngivne gameplay-punkter (våbenankre, projektil-emittere, hoved, fodtrin) med interaktive lærreds-gizmos.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Drejepunkt og Handlingspunkter" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Drejepunkt og Handlingspunkter" />
+</p>
 
 <br/><br/>
 

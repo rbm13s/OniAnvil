@@ -114,20 +114,26 @@
 ## スクリーンショット＆ビジュアルツアー
 
 > 🎬 **オンラインで動画デモを見る：** ワークフロー、ツール、ジェネレーターの全8本のインタラクティブ HTML5 プレーヤーは **[rbm13s.github.io/OniAnvil/ja.html#videos](https://rbm13s.github.io/OniAnvil/ja.html#videos)**（または [`video/`](video) フォルダ）で視聴できます：
-> [ワークフロー＆オニオンスキン](video/demo_workflow.mp4) • [下絵をスプライトにベイク](video/demo_bake_sketch.mp4) • [中割フレーム生成](video/demo_inbetween.mp4) • [炎 VFX](video/demo_vfx_generate_fire.mp4) • [斬撃アーク](video/demo_vfx_generate_arc.mp4) • [プロシージャルアニメーション](video/demo_vfx_generate_procedural.mp4) • [3×3 タイル＆対称描画](video/demo_tiled_symmetry.mp4) • [ベジェ曲線](video/demo_curve.mp4)
+> [ワークフロー＆オニオンスキン](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [下絵をスプライトにベイク](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [中割フレーム生成](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [炎 VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [斬撃アーク](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [プロシージャルアニメーション](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 タイル＆対称描画](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [ベジェ曲線](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. メインキャンバス＆スタジオワークスペース
 *ハードウェアアクセラレーション対応ビューポート、マルチトラックタイムライン、リアルタイムライブプレビュー、パレットスウォッチ、高精度ツールバーを備えた高パフォーマンスなピクセルワークスペース。*
-<img src="screenshots/main.png" alt="OniAnvil メインワークスペース ダーク" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil メインワークスペース ダーク" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil メインワークスペース ライト" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. マルチトラック・アニメーションタイムライン
 *階層化されたレイヤートラック（`V1, V2...`）、リンクフレームセル（`🔗`）、保持倍率、色分けされたアニメーションタグを備えたノンリニア・マルチトラックタイムライン。*
-<img src="screenshots/timeline.png" alt="OniAnvil マルチトラックタイムライン" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil マルチトラックタイムライン" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@
 
 ### 5. パレット管理、スワップ＆カラーランプ
 *前景色/背景色スウォッチ、2点間の自動カラーランプ生成、名前付きパレットスキンの切り替えを備えた包括的なカラーエンジン。*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil パレットとスワップ" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil パレットとスワップ" />
+</p>
 
 <br/><br/>
 
 ### 6. リファレンス下絵トレース＆高度な「下絵をスプライトにベイク」
 *変形コントロール、パレットスナップ付きスマートカラーサンプリング、マルチフレームのオニオンスキン表示を備えたコンセプトスケッチ・写真の下絵/オーバーレイ機能。*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil 下絵とオニオンスキン" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil 下絵とオニオンスキン" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@
 
 ### 7. ピボットポイント＆コリジョン・アクションポイント
 *インタラクティブなキャンバスギズモを使用して、スプライトの原点中心やカスタムの名前付きゲームプレイ座標（武器アンカー、発射口、頭部、足元など）を定義します。*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil ピボットとアクションポイント" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil ピボットとアクションポイント" />
+</p>
 
 <br/><br/>
 

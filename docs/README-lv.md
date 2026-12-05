@@ -114,20 +114,26 @@ Lielākā daļa spraitu redaktoru apstrādā animācijas kā atsevišķus slāņ
 ## Ekrānuzņēmumi un vizuālā tūre
 
 > 🎬 **Skatieties video demonstrācijas tiešsaistē:** Interaktīvie HTML5 atskaņotāji visām 8 darba plūsmas, rīku un ģeneratoru demonstrācijām ir pieejami vietnē **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (vai tieši mapē [`docs/video/`](video)):
-> [Darba plūsma un sīpola miza](video/demo_workflow.mp4) • [Iecepināt skici spraitā](video/demo_bake_sketch.mp4) • [Starpkadru ģenerēšana](video/demo_inbetween.mp4) • [Uguns VFX](video/demo_vfx_generate_fire.mp4) • [Cirtiena loks](video/demo_vfx_generate_arc.mp4) • [Procedurālās animācijas](video/demo_vfx_generate_procedural.mp4) • [3×3 mozaīka un simetrija](video/demo_tiled_symmetry.mp4) • [Bezjē līkne](video/demo_curve.mp4)
+> [Darba plūsma un sīpola miza](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Iecepināt skici spraitā](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Starpkadru ģenerēšana](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Uguns VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Cirtiena loks](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Procedurālās animācijas](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 mozaīka un simetrija](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bezjē līkne](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Galvenais audekls un studijas darba vieta
 *Augstas veiktspējas pikseļu darba vide ar aparatūras paātrinātu skatu, vairākceliņu laika joslu, reāllaika tiešskatu, paletes paraugiem un precīzām rīkjoslām.*
-<img src="screenshots/main.png" alt="OniAnvil galvenā darba vieta (tumšā)" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil galvenā darba vieta (tumšā)" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil galvenā darba vieta (gaišā)" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Vairākceliņu animācijas laika josla
 *Nelineāra vairākceliņu laika josla ar sakrautām slāņu joslām (`V1, V2...`), saistītām kadru šūnām (`🔗`), ilguma reizinātājiem un krāsu kodētām animācijas birkām.*
-<img src="screenshots/timeline.png" alt="OniAnvil vairākceliņu laika josla" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil vairākceliņu laika josla" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ Lielākā daļa spraitu redaktoru apstrādā animācijas kā atsevišķus slāņ
 
 ### 5. Palešu pārvaldība, apmaiņa un krāsu pārejas
 *Visaptverošs krāsu dzinējs ar priekšplāna/fona krāsu laukumiem, automātisku divpunktu krāsu pāreju ģenerēšanu un nosauktām palešu ādu maiņām.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil palete un krāsu maiņa" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil palete un krāsu maiņa" />
+</p>
 
 <br/><br/>
 
 ### 6. Atsauces skices pārzīmēšana un uzlabotais "Iecepināt skici spraitā"
 *Ielādējiet konceptskices vai fotogrāfijas kā apakšslāni/virsslāni ar transformācijas vadību, viedo paletei piesaistīto krāsu paraugu un vairākkadru sīpola mizu.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil skice un sīpola miza" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil skice un sīpola miza" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ Lielākā daļa spraitu redaktoru apstrādā animācijas kā atsevišķus slāņ
 
 ### 7. Enkura un sadursmju darbības punkti
 *Nosakiet spraita rotācijas centru un pielāgotus spēles punktus (ieroču enkuri, šāviņu izmetēji, galva, soļi) ar interaktīviem audekla marķieriem.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil enkura un darbības punkti" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil enkura un darbības punkti" />
+</p>
 
 <br/><br/>
 

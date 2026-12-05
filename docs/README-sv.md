@@ -114,20 +114,26 @@ De flesta sprite-redigerare behandlar animation som isolerade lager du måste sl
 ## Skärmbilder & visuell rundtur
 
 > 🎬 **Se videodemonstrationer online:** Interaktiva HTML5-spelare för alla 8 arbetsflödes-, verktygs- & generatordemos finns på **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (eller direkt i [`docs/video/`](video)):
-> [Arbetsflöde & Onion Skin](video/demo_workflow.mp4) • [Rastrisera skiss till sprite](video/demo_bake_sketch.mp4) • [Mellanbilder](video/demo_inbetween.mp4) • [Eld VFX](video/demo_vfx_generate_fire.mp4) • [Huggbåge](video/demo_vfx_generate_arc.mp4) • [Procedurella animationer](video/demo_vfx_generate_procedural.mp4) • [3×3 Rutupprepning & Symmetri](video/demo_tiled_symmetry.mp4) • [Bézier-kurva](video/demo_curve.mp4)
+> [Arbetsflöde & Onion Skin](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Rastrisera skiss till sprite](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Mellanbilder](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Eld VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Huggbåge](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Procedurella animationer](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 Rutupprepning & Symmetri](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bézier-kurva](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Huvudduk & Studio-arbetsyta
 *Högpresterande pixelarbetsyta med hårdvaruaccelererad vy, flerspårs tidslinje, realtidsförhandsvisning, palettfärger och precisionsverktygsfält.*
-<img src="screenshots/main.png" alt="OniAnvil Huvudarbetsyta Mörk" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil Huvudarbetsyta Mörk" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil Huvudarbetsyta Ljus" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Flerspårs Animationstidslinje
 *Icke-linjär flerspårs tidslinje med staplade lagerrader (`V1, V2...`), länkade bildruteceller (`🔗`), varaktighetsmultiplikatorer och namngivna färgkodade animationstaggar.*
-<img src="screenshots/timeline.png" alt="OniAnvil Flerspårs Tidslinje" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil Flerspårs Tidslinje" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ De flesta sprite-redigerare behandlar animation som isolerade lager du måste sl
 
 ### 5. Paletthantering, Skal & Färgövertoningar
 *Omfattande färgmotor med Förgrunds-/Bakgrundsfärgfält, automatisk tvåpunkts färgövertoningsgenerator och namngivna palettskal.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palett och Skal" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palett och Skal" />
+</p>
 
 <br/><br/>
 
 ### 6. Kalkering av referensskiss & Avancerad "Rastrisera skiss till sprite"
 *Läs in konceptskisser eller foton som underlag/överlägg med transformeringskontroller, smart färgprovtagning med palettsnäppning och onion skinning över flera bildrutor.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Skiss och Onion Skin" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Skiss och Onion Skin" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ De flesta sprite-redigerare behandlar animation som isolerade lager du måste sl
 
 ### 7. Fästpunkter & Åtgärdspunkter för kollision
 *Definiera sprite-origo och anpassade namngivna spelpunkter (vapenankare, projektil-emitters, huvud, fotsteg) med interaktiva duk-gizmos.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Fästpunkt och Åtgärdspunkter" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Fästpunkt och Åtgärdspunkter" />
+</p>
 
 <br/><br/>
 

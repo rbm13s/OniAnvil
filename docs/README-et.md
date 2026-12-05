@@ -114,20 +114,26 @@ Enamik spraidiredaktoreid käsitleb animatsioone eraldiseisvate kihtidena, mida 
 ## Ekraanipildid ja visuaalne ringkäik
 
 > 🎬 **Vaata videodemosid veebis:** Kõigi 8 töövoo, tööriista ja generaatori demo interaktiivsed HTML5-mängijad on saadaval aadressil **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (või otse kaustas [`docs/video/`](video)):
-> [Töövoog ja sibulakoor](video/demo_workflow.mp4) • [Küpseta eskiis spraidiks](video/demo_bake_sketch.mp4) • [Vahekaadrite loomine](video/demo_inbetween.mp4) • [Tule VFX](video/demo_vfx_generate_fire.mp4) • [Löögi kaar](video/demo_vfx_generate_arc.mp4) • [Protseduurilised animatsioonid](video/demo_vfx_generate_procedural.mp4) • [3×3 paanimine ja sümmeetria](video/demo_tiled_symmetry.mp4) • [Bézier kõver](video/demo_curve.mp4)
+> [Töövoog ja sibulakoor](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Küpseta eskiis spraidiks](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Vahekaadrite loomine](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Tule VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Löögi kaar](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Protseduurilised animatsioonid](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 paanimine ja sümmeetria](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bézier kõver](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Põhilõuend ja stuudio tööruum
 *Kõrge jõudlusega pikslitööruum riistvarakiirendusega vaateava, mitmerajalise ajajoone, reaalajas eelvaate, paletivärvide ja täpsete tööriistaribadega.*
-<img src="screenshots/main.png" alt="OniAnvil põhitööruum (tume)" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil põhitööruum (tume)" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil põhitööruum (hele)" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Mitmerajaline animatsiooni ajajoon
 *Mittelineaarne mitmerajaline ajajoon virnastatud kihiradadega (`V1, V2...`), lingitud kaadrilahtritega (`🔗`), kestuskordajatega ja värvikoodiga animatsioonisiltidega.*
-<img src="screenshots/timeline.png" alt="OniAnvil mitmerajaline ajajoon" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil mitmerajaline ajajoon" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ Enamik spraidiredaktoreid käsitleb animatsioone eraldiseisvate kihtidena, mida 
 
 ### 5. Paletihaldus, vahetused ja värvigradientid
 *Põhjalik värvimootor esi-/taustavärvide kastide, automaatse kahepunktilise värvigradienti loomise ja nimetatud paletinahkade vahetusega.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil palett ja värvivahetused" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil palett ja värvivahetused" />
+</p>
 
 <br/><br/>
 
 ### 6. Viiteeskiisi jälgimine ja täiustatud „Küpseta eskiis spraidiks”
 *Laadi kontseptsioonieskiise või fotosid alus-/pealiskihina teisendusjuhtide, nutika paletile lukustuva värvivaliku ja mitmekaadrilise sibulakoore kihiga.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil eskiis ja sibulakoor" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil eskiis ja sibulakoor" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ Enamik spraidiredaktoreid käsitleb animatsioone eraldiseisvate kihtidena, mida 
 
 ### 7. Pöörde- ja kokkupõrke tegevuspunktid
 *Määra spraidi pöördepunkt ja kohandatud nimetatud mängupunktid (relvaankrud, mürsu lähtekohad, pea, sammud) interaktiivsete lõuendikäepidemete abil.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil pöörde- ja tegevuspunktid" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil pöörde- ja tegevuspunktid" />
+</p>
 
 <br/><br/>
 

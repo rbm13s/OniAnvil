@@ -114,20 +114,26 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 ## Screenshots & Visual Tour
 
 > 🎬 **Watch Video Demos Online:** Interactive HTML5 players for all 8 workflow, tool & generator demos are available at **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (or directly in [`docs/video/`](docs/video)):
-> [Workflow & Onion Skin](docs/video/demo_workflow.mp4) • [Bake Sketch to Sprite](docs/video/demo_bake_sketch.mp4) • [Inbetweening](docs/video/demo_inbetween.mp4) • [Fire VFX](docs/video/demo_vfx_generate_fire.mp4) • [Slash Arc](docs/video/demo_vfx_generate_arc.mp4) • [Procedural Animations](docs/video/demo_vfx_generate_procedural.mp4) • [Tiled 3×3 & Symmetry](docs/video/demo_tiled_symmetry.mp4) • [Bézier Curve](docs/video/demo_curve.mp4)
+> [Workflow & Onion Skin](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Bake Sketch to Sprite](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Inbetweening](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Fire VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Slash Arc](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Procedural Animations](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [Tiled 3×3 & Symmetry](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bézier Curve](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Main Canvas & Studio Workspace
 *High-performance pixel workspace featuring hardware-accelerated viewport, multi-track timeline, real-time live preview, palette swatches, and precision toolbars.*
-<img src="docs/screenshots/main.png" alt="OniAnvil Main Workspace Dark" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="docs/screenshots/main.png" alt="OniAnvil Main Workspace Dark" width="950" /><br/><br/>
 <img src="docs/screenshots/main_light.png" alt="OniAnvil Main Workspace Light" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Multi-Track Animation Timeline
 *Non-linear multi-track timeline with stacked layer rows (`V1, V2...`), linked frame cel instances (`🔗`), hold multipliers, and named color-coded animation tags.*
-<img src="docs/screenshots/timeline.png" alt="OniAnvil Multi-Track Timeline" width="950" />
+
+<p align="center">
+  <img src="docs/screenshots/timeline.png" alt="OniAnvil Multi-Track Timeline" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 
 ### 5. Palette Management, Swapping & Color Ramps
 *Comprehensive color engine with Foreground/Background swatch boxes, automated two-point color ramp generation, and named palette skin swaps.*
-<img src="docs/screenshots/palette_and_swaps.png" alt="OniAnvil Palette and Swaps" />
+
+<p align="center">
+  <img src="docs/screenshots/palette_and_swaps.png" alt="OniAnvil Palette and Swaps" />
+</p>
 
 <br/><br/>
 
 ### 6. Reference Sketch Tracing & Advanced "Bake Sketch to Sprite"
 *Load concept sketches or photographs as an underlay/overlay with transform controls, smart color sampling with palette snap, and multi-frame onion skin ghosting.*
-<img src="docs/screenshots/sketch_and_onion_skin.png" alt="OniAnvil Sketch and Onion Skin" />
+
+<p align="center">
+  <img src="docs/screenshots/sketch_and_onion_skin.png" alt="OniAnvil Sketch and Onion Skin" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 
 ### 7. Pivot Points & Collision Action Points
 *Define sprite origin center and custom named gameplay points (weapon anchors, projectile emitters, head, footstep) with interactive canvas gizmos.*
-<img src="docs/screenshots/pivot_and_action_points.png" alt="OniAnvil Pivot and Action Points" />
+
+<p align="center">
+  <img src="docs/screenshots/pivot_and_action_points.png" alt="OniAnvil Pivot and Action Points" />
+</p>
 
 <br/><br/>
 

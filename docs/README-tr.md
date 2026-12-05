@@ -114,20 +114,26 @@
 ## Ekran Görüntüleri ve Görsel Tur
 
 > 🎬 **Video Demoları Çevrimiçi İzleyin:** 8 iş akışı, araç ve üreteç demosunun etkileşimli HTML5 oynatıcıları **[rbm13s.github.io/OniAnvil/tr.html#videos](https://rbm13s.github.io/OniAnvil/tr.html#videos)** adresinde (veya doğrudan [`video/`](video) klasöründe) mevcuttur:
-> [İş Akışı ve Soğan Zarı](video/demo_workflow.mp4) • [Eskizi Piksellere Dönüştür](video/demo_bake_sketch.mp4) • [Ara Kare Oluşturma](video/demo_inbetween.mp4) • [Ateş VFX](video/demo_vfx_generate_fire.mp4) • [Darbe Yayı](video/demo_vfx_generate_arc.mp4) • [Prosedürel Animasyonlar](video/demo_vfx_generate_procedural.mp4) • [3×3 Döşeli Boyama ve Simetri](video/demo_tiled_symmetry.mp4) • [Bézier Eğrisi](video/demo_curve.mp4)
+> [İş Akışı ve Soğan Zarı](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Eskizi Piksellere Dönüştür](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Ara Kare Oluşturma](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Ateş VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Darbe Yayı](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Prosedürel Animasyonlar](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 Döşeli Boyama ve Simetri](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bézier Eğrisi](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Ana Tuval ve Stüdyo Çalışma Alanı
 *Donanım hızlandırmalı görünüm penceresi, çok kanallı zaman çizelgesi, gerçek zamanlı canlı önizleme, palet örnekleri ve hassas araç çubukları içeren yüksek performanslı piksel çalışma alanı.*
-<img src="screenshots/main.png" alt="OniAnvil Ana Çalışma Alanı Koyu" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil Ana Çalışma Alanı Koyu" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil Ana Çalışma Alanı Açık" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Çok Kanallı Animasyon Zaman Çizelgesi
 *Yığılmış katman izleri (`V1, V2...`), bağlantılı kare hücre örnekleri (`🔗`), bekleme çarpanları ve adlandırılmış renk kodlu animasyon etiketleri içeren doğrusal olmayan çok kanallı zaman çizelgesi.*
-<img src="screenshots/timeline.png" alt="OniAnvil Çok Kanallı Zaman Çizelgesi" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil Çok Kanallı Zaman Çizelgesi" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@
 
 ### 5. Palet Yönetimi, Değiştirme ve Renk Geçişleri
 *Ön Plan/Arka Plan renk kutuları, otomatik iki noktalı renk geçişi (ramp) oluşturma ve adlandırılmış palet görünümü değişimleri içeren kapsamlı renk motoru.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palet ve Görünümler" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palet ve Görünümler" />
+</p>
 
 <br/><br/>
 
 ### 6. Referans Eskiz Takibi ve Gelişmiş "Eskizi Piksellere Dönüştür"
 *Dönüştürme kontrolleri, palete tutturmalı akıllı renk örnekleme ve çok kareli soğan zarı hayalet görünümü ile konsept eskizleri veya fotoğrafları alt/üst katman olarak yükleyin.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Eskiz ve Soğan Zarı" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Eskiz ve Soğan Zarı" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@
 
 ### 7. Dayanak (Pivot) ve Çarpışma Eylem Noktaları
 *Etkileşimli tuval gizmoleri ile sprite başlangıç merkezini ve özel adlandırılmış oynanış noktalarını (silah çapası, mermi çıkışı, baş, ayak izi) tanımlayın.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Dayanak ve Eylem Noktaları" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Dayanak ve Eylem Noktaları" />
+</p>
 
 <br/><br/>
 

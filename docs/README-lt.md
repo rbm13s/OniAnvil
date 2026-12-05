@@ -114,20 +114,26 @@ Dauguma spraitų redaktorių animacijas traktuoja kaip atskirus sluoksnius, kuri
 ## Ekrano nuotraukos ir vizualinė apžvalga
 
 > 🎬 **Žiūrėkite vaizdo demonstracijas internete:** Interaktyvūs HTML5 grotuvai visoms 8 darbo eigos, įrankių ir generatorių demonstracijoms pasiekiami adresu **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (arba tiesiogiai aplanke [`docs/video/`](video)):
-> [Darbo eiga ir svogūno lukštas](video/demo_workflow.mp4) • [Iškepti eskizą į spraitą](video/demo_bake_sketch.mp4) • [Tarpinių kadrų kūrimas](video/demo_inbetween.mp4) • [Ugnies VFX](video/demo_vfx_generate_fire.mp4) • [Kirčio lankas](video/demo_vfx_generate_arc.mp4) • [Procedūrinės animacijos](video/demo_vfx_generate_procedural.mp4) • [3×3 mozaika ir simetrija](video/demo_tiled_symmetry.mp4) • [Bezjė kreivė](video/demo_curve.mp4)
+> [Darbo eiga ir svogūno lukštas](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Iškepti eskizą į spraitą](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Tarpinių kadrų kūrimas](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Ugnies VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Kirčio lankas](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Procedūrinės animacijos](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 mozaika ir simetrija](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bezjė kreivė](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Pagrindinė drobė ir studijos darbo sritis
 *Didelio našumo pikselių darbo aplinka su aparatūriniu spartinimu, kelių takelių laiko juosta, tiesiogine peržiūra, paletės spalvomis ir tiksliomis įrankių juostomis.*
-<img src="screenshots/main.png" alt="OniAnvil pagrindinė darbo sritis (tamsi)" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil pagrindinė darbo sritis (tamsi)" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil pagrindinė darbo sritis (šviesi)" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Kelių takelių animacijos laiko juosta
 *Netiesinė kelių takelių laiko juosta su sukrautais sluoksnių takeliais (`V1, V2...`), susietais kadrų langeliais (`🔗`), trukmės daugikliais ir spalvomis pažymėtomis animacijos žymomis.*
-<img src="screenshots/timeline.png" alt="OniAnvil kelių takelių laiko juosta" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil kelių takelių laiko juosta" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ Dauguma spraitų redaktorių animacijas traktuoja kaip atskirus sluoksnius, kuri
 
 ### 5. Palečių valdymas, keitimas ir spalvų perėjimai
 *Išsamus spalvų variklis su priekinės/fono spalvos langeliais, automatiniu dviejų taškų spalvų perėjimo generavimu ir įvardytų palečių išvaizdų keitimu.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil paletė ir spalvų keitimas" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil paletė ir spalvų keitimas" />
+</p>
 
 <br/><br/>
 
 ### 6. Pavyzdinio eskizo piešimas ir pažangus „Iškepti eskizą į spraitą“
 *Įkelkite koncepcinius eskizus ar nuotraukas kaip pagrindo arba viršutinį sluoksnį su transformacijos valdikliais, išmaniuoju spalvų parinkimu pagal paletę ir kelių kadrų svogūno lukštu.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil eskizas ir svogūno lukštas" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil eskizas ir svogūno lukštas" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ Dauguma spraitų redaktorių animacijas traktuoja kaip atskirus sluoksnius, kuri
 
 ### 7. Atramos ir susidūrimo veiksmo taškai
 *Nustatykite spraito sukimosi centrą ir pasirinktinius žaidimo taškus (ginklo inkarai, sviedinių šaltiniai, galva, žingsniai) su interaktyviais drobės žymekliais.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil atramos ir veiksmo taškai" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil atramos ir veiksmo taškai" />
+</p>
 
 <br/><br/>
 

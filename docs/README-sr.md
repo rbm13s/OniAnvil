@@ -114,20 +114,26 @@
 ## Снимци екрана и визуелни преглед
 
 > 🎬 **Гледајте видео демонстрације на мрежи:** Интерактивни HTML5 плејери за свих 8 демонстрација тока рада, алата и генератора доступни су на **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (или директно у [`docs/video/`](video)):
-> [Ток рада и лукова кожа](video/demo_workflow.mp4) • [Претварање скице у спрајт](video/demo_bake_sketch.mp4) • [Међукадрови](video/demo_inbetween.mp4) • [Ватра VFX](video/demo_vfx_generate_fire.mp4) • [Лук замаха](video/demo_vfx_generate_arc.mp4) • [Процедуралне анимације](video/demo_vfx_generate_procedural.mp4) • [Плочице 3×3 и симетрија](video/demo_tiled_symmetry.mp4) • [Безјеова крива](video/demo_curve.mp4)
+> [Ток рада и лукова кожа](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Претварање скице у спрајт](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Међукадрови](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Ватра VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Лук замаха](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Процедуралне анимације](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [Плочице 3×3 и симетрија](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Безјеова крива](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Главно платно и студијски радни простор
 *Високоперформантни пиксел радни простор са хардверски убрзаним приказом, вишетрачном временском линијом, прегледом уживо у реалном времену, узорцима палете и прецизним тракама алата.*
-<img src="screenshots/main.png" alt="OniAnvil главни радни простор - тамна тема" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil главни радни простор - тамна тема" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil главни радни простор - светла тема" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Вишетрачна временска линија анимације
 *Нелинеарна вишетрачна временска линија са сложеним редовима слојева (`V1, V2...`), повезаним инстанцама ћелија кадрова (`🔗`), множиоцима трајања и именованим ознакама анимација у боји.*
-<img src="screenshots/timeline.png" alt="OniAnvil вишетрачна временска линија" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil вишетрачна временска линија" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@
 
 ### 5. Управљање палетом, варијације и прелази боја
 *Свеобухватни мотор боја са пољима за основну/позадинску боју, аутоматским генерисањем прелаза између две тачке и именованим варијацијама палете (скиновима).*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil палета и варијације" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil палета и варијације" />
+</p>
 
 <br/><br/>
 
 ### 6. Прецртавање референцне скице и напредно „Претварање скице у спрајт“
 *Учитајте концепт скице или фотографије као подлогу или прекривање уз контроле трансформације, паметно узорковање боја са привлачењем палети и вишекадровно приказивање лукове коре.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil скица и лукова кожа" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil скица и лукова кожа" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@
 
 ### 7. Тачке ослонца и тачке дејства за колизију
 *Дефинишите исходиште спрајта и прилагођене именоване тачке за игру (сидра оружја, емитери пројектила, глава, кораци) помоћу интерактивних гизмоа на платну.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil ослонац и тачке дејства" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil ослонац и тачке дејства" />
+</p>
 
 <br/><br/>
 

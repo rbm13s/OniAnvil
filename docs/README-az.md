@@ -114,20 +114,26 @@
 ## Skrinşotlar və Vizual Tur
 
 > 🎬 **Video Demoları Onlayn İzləyin:** Bütün 8 iş prosesi, alət və generator demosu üçün interaktiv HTML5 pleyerlər **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** ünvanında (və ya birbaşa [`video/`](video) qovluğunda) mövcuddur:
-> [İş Prosesi və Kalka](video/demo_workflow.mp4) • [Eskizi Spryta Çevirmə](video/demo_bake_sketch.mp4) • [Aralıq Kadrlar](video/demo_inbetween.mp4) • [Alov VFX](video/demo_vfx_generate_fire.mp4) • [Zərbə Qövsü](video/demo_vfx_generate_arc.mp4) • [Prosedur Animasiyalar](video/demo_vfx_generate_procedural.mp4) • [3×3 Mozaika və Simmetriya](video/demo_tiled_symmetry.mp4) • [Bezye Əyrisi](video/demo_curve.mp4)
+> [İş Prosesi və Kalka](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Eskizi Spryta Çevirmə](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Aralıq Kadrlar](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Alov VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Zərbə Qövsü](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Prosedur Animasiyalar](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 Mozaika və Simmetriya](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bezye Əyrisi](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Əsas Kətan və Studiya İş Sahəsi
 *Aparat sürətləndirməli baxış sahəsi, çoxcığırlı zaman xətti, real-vaxt canlı önizləmə, palitra nümunələri və dəqiq alətlər paneli ilə yüksək məhsuldarlıqlı piksel iş sahəsi.*
-<img src="screenshots/main.png" alt="OniAnvil Əsas İş Sahəsi Qaranlıq" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil Əsas İş Sahəsi Qaranlıq" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil Əsas İş Sahəsi İşıqlı" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Çoxcığırlı Animasiya Zaman Xətti
 *Üst-üstə düzülmüş qat cığırları (`V1, V2...`), əlaqəli kadr nüsxələri (`🔗`), saxlama çarpanları və rənglə kodlanmış animasiya teqləri olan qeyri-xətti çoxcığırlı zaman xətti.*
-<img src="screenshots/timeline.png" alt="OniAnvil Çoxcığırlı Zaman Xətti" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil Çoxcığırlı Zaman Xətti" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@
 
 ### 5. Palitra İdarəetməsi, Dəyişdirmə və Rəng Qradasiyaları
 *Ön/Arxa plan rəng qutuları, avtomatik iki nöqtəli rəng qradasiyası yaratma və adlandırılmış palitra dəriləri ilə hərtərəfli rəng mühərriki.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palitra və Dəyişdirmə" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palitra və Dəyişdirmə" />
+</p>
 
 <br/><br/>
 
 ### 6. İstinad Eskizi İzələmə və Təkmilləşdirilmiş «Eskizi Spryta Çevirmə»
 *Transformasiya idarəetməsi, palitraya yapışmalı ağıllı rəng nümunəsi və çoxkadrlı kalka kölgələməsi ilə konsept eskizlərini və ya fotoları altlıq/üstlük kimi yükləyin.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Eskiz və Kalka" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Eskiz və Kalka" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@
 
 ### 7. Dayaq Nöqtələri və Toqquşma Fəaliyyət Nöqtələri
 *İnteraktiv kətan qizmoları ilə sprytın mərkəzi dayağını və xüsusi adlandırılmış oyun nöqtələrini (silah dayağı, mərmi çıxışı, baş, addım) təyin edin.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Dayaq və Fəaliyyət Nöqtələri" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Dayaq və Fəaliyyət Nöqtələri" />
+</p>
 
 <br/><br/>
 

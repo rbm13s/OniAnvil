@@ -114,20 +114,26 @@ Večina urejevalnikov spritov obravnava animacijo kot ločene plasti, ki jih mor
 ## Posnetki zaslona in vizualni ogled
 
 > 🎬 **Oglejte si video predstavitve na spletu:** Interaktivni predvajalniki HTML5 za vseh 8 predstavitev poteka dela, orodij in generatorjev so na voljo na **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (ali neposredno v [`docs/video/`](video)):
-> [Potek dela in Onion Skin](video/demo_workflow.mp4) • [Pretvorba skice v sprite](video/demo_bake_sketch.mp4) • [Vmesne sličice](video/demo_inbetween.mp4) • [Ogenj / VFX](video/demo_vfx_generate_fire.mp4) • [Lok zamaha](video/demo_vfx_generate_arc.mp4) • [Postopkovne animacije](video/demo_vfx_generate_procedural.mp4) • [Ploščice 3×3 in simetrija](video/demo_tiled_symmetry.mp4) • [Bézierova krivulja](video/demo_curve.mp4)
+> [Potek dela in Onion Skin](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Pretvorba skice v sprite](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Vmesne sličice](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Ogenj / VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Lok zamaha](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Postopkovne animacije](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [Ploščice 3×3 in simetrija](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bézierova krivulja](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Glavno platno in delovni prostor
 *Zmogljivo delovno okolje za slikovno umetnost s strojno pospešenim pogledom, večstezno časovnico, predogledom v živo, vzorci palete in natančnimi orodnimi vrsticami.*
-<img src="screenshots/main.png" alt="Glavni delovni prostor OniAnvil Temni" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="Glavni delovni prostor OniAnvil Temni" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="Glavni delovni prostor OniAnvil Svetli" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Večstezna časovnica animacije
 *Nelinearna večstezna časovnica z zloženimi stezami plasti (`V1, V2...`), povezanimi celicami (`🔗`), množitelji trajanja in barvno označenimi animacijskimi oznakami.*
-<img src="screenshots/timeline.png" alt="Večstezna časovnica OniAnvil" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="Večstezna časovnica OniAnvil" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ Večina urejevalnikov spritov obravnava animacijo kot ločene plasti, ki jih mor
 
 ### 5. Upravljanje palet, zamenjave in barvni prelivi
 *Celovit barvni pogon z vzorci Ospedja/Ozadja, samodejnim ustvarjanjem dvotočkovnih barvnih prelivov in poimenovanimi različicami palete.*
-<img src="screenshots/palette_and_swaps.png" alt="Paleta in zamenjave OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="Paleta in zamenjave OniAnvil" />
+</p>
 
 <br/><br/>
 
 ### 6. Prerisovanje referenčne skice in napredna pretvorba »Skica v sprite«
 *Naložite konceptualne skice ali fotografije kot podlago/prekrivni sloj z nadzorom preoblikovanja, pametnim vzorčenjem s pripenjanjem na paleto in večsličičnim Onion Skinningom.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="Skica in Onion Skin OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="Skica in Onion Skin OniAnvil" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ Večina urejevalnikov spritov obravnava animacijo kot ločene plasti, ki jih mor
 
 ### 7. Točke vrtišča (Pivot) in akcijske točke trkov
 *Določite izhodišče vrtenja sprita in poimenovane igralne točke (sidra orožja, oddajniki izstrelkov, glava, koraki) z interaktivnimi pripomočki na platnu.*
-<img src="screenshots/pivot_and_action_points.png" alt="Točke vrtišča in akcijske točke OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="Točke vrtišča in akcijske točke OniAnvil" />
+</p>
 
 <br/><br/>
 

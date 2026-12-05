@@ -114,20 +114,26 @@ Većina uređivača spriteova tretira animaciju kao izolirane slojeve koje morat
 ## Snimke zaslona i vizualni pregled
 
 > 🎬 **Pogledajte video demonstracije na mreži:** Interaktivni HTML5 reproduktori za svih 8 demonstracija tijeka rada, alata i generatora dostupni su na **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (ili izravno u [`docs/video/`](video)):
-> [Tijek rada i lukova koža](video/demo_workflow.mp4) • [Pretvaranje skice u sprite](video/demo_bake_sketch.mp4) • [Međukadrovi](video/demo_inbetween.mp4) • [Vatra VFX](video/demo_vfx_generate_fire.mp4) • [Luk zamaha](video/demo_vfx_generate_arc.mp4) • [Proceduralne animacije](video/demo_vfx_generate_procedural.mp4) • [Pločice 3×3 i simetrija](video/demo_tiled_symmetry.mp4) • [Bézierova krivulja](video/demo_curve.mp4)
+> [Tijek rada i lukova koža](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Pretvaranje skice u sprite](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Međukadrovi](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Vatra VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Luk zamaha](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Proceduralne animacije](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [Pločice 3×3 i simetrija](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bézierova krivulja](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Glavno platno i studijski radni prostor
 *Visokoučinkoviti piksel radni prostor s hardverski ubrzanim prikazom, višestaznom vremenskom crtom, pretpregledom uživo u stvarnom vremenu, uzorcima palete i preciznim alatnim trakama.*
-<img src="screenshots/main.png" alt="OniAnvil glavni radni prostor - tamna tema" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil glavni radni prostor - tamna tema" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil glavni radni prostor - svijetla tema" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Višestazna vremenska crta animacije
 *Nelinearna višestazna vremenska crta sa složenim redovima slojeva (`V1, V2...`), povezanim instancama ćelija okvira (`🔗`), množiteljima trajanja i imenovanim oznakama animacija u boji.*
-<img src="screenshots/timeline.png" alt="OniAnvil višestazna vremenska crta" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil višestazna vremenska crta" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ Većina uređivača spriteova tretira animaciju kao izolirane slojeve koje morat
 
 ### 5. Upravljanje paletom, inačice i prijelazi boja
 *Sveobuhvatni sustav boja s poljima za prednju/pozadinsku boju, automatskim generiranjem prijelaza između dviju točaka i imenovanim inačicama palete (skinovima).*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil paleta i inačice" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil paleta i inačice" />
+</p>
 
 <br/><br/>
 
 ### 6. Precrtavanje referentne skice i napredno „Pretvori skicu u sprite“
 *Učitajte koncept skice ili fotografije kao podlogu ili prekrivanje uz kontrole transformacije, pametno uzorkovanje boja s privlačenjem paleti i višeokvirno prikazivanje lukove kože.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil skica i lukova koža" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil skica i lukova koža" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ Većina uređivača spriteova tretira animaciju kao izolirane slojeve koje morat
 
 ### 7. Točke sidra i točke radnje za koliziju
 *Definirajte ishodište spritea i prilagođene imenovane točke za igru (sidra oružja, emiteri projektila, glava, koraci) pomoću interaktivnih gizmoa na platnu.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil sidro i točke radnje" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil sidro i točke radnje" />
+</p>
 
 <br/><br/>
 

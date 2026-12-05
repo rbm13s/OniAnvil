@@ -114,20 +114,26 @@
 ## Էկրանակադրեր և տեսողական ուղեցույց
 
 > 🎬 **Դիտեք տեսադեմոները օնլայն.** Բոլոր 8 աշխատանքային գործընթացների, գործիքների և գեներատորների ինտերակտիվ HTML5 նվագարկիչները հասանելի են **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** հասցեում (կամ ուղղակիորեն [`docs/video/`](video) պանակում)՝
-> [Աշխատանքային գործընթաց և կալկա](video/demo_workflow.mp4) • [Թխել էսքիզը սփրայթի մեջ](video/demo_bake_sketch.mp4) • [Կադրերի ինտերպոլյացիա](video/demo_inbetween.mp4) • [Կրակի / VFX գեներատոր](video/demo_vfx_generate_fire.mp4) • [Հարվածի աղեղի գեներատոր](video/demo_vfx_generate_arc.mp4) • [Ընթացակարգային անիմացիաներ](video/demo_vfx_generate_procedural.mp4) • [3×3 սալիկավորում և համաչափություն](video/demo_tiled_symmetry.mp4) • [Բեզյեի կոր](video/demo_curve.mp4)
+> [Աշխատանքային գործընթաց և կալկա](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Թխել էսքիզը սփրայթի մեջ](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Կադրերի ինտերպոլյացիա](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Կրակի / VFX գեներատոր](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Հարվածի աղեղի գեներատոր](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Ընթացակարգային անիմացիաներ](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 սալիկավորում և համաչափություն](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Բեզյեի կոր](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Հիմնական կտավ և ստուդիայի աշխատանքային տարածք
 *Բարձր արտադրողականությամբ փիքսելային տարածք՝ ապարատային դիտման դաշտով, բազմաուղի ժամանակացույցով, կենդանի դիտմամբ, ներկապնակով և ճշգրիտ վահանակներով։*
-<img src="screenshots/main.png" alt="OniAnvil հիմնական աշխատանքային տարածք (Մուգ թեմա)" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil հիմնական աշխատանքային տարածք (Մուգ թեմա)" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil հիմնական աշխատանքային տարածք (Բաց թեմա)" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Բազմաուղի անիմացիայի ժամանակացույց
 *Ոչ գծային ժամանակացույց՝ շերտերի դասավորությամբ (`V1, V2...`), կապակցված կադրերով (`🔗`), պահման բազմապատկիչներով և գունավոր անիմացիայի թեգերով։*
-<img src="screenshots/timeline.png" alt="OniAnvil բազմաուղի ժամանակացույց" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil բազմաուղի ժամանակացույց" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@
 
 ### 5. Ներկապնակների կառավարում, փոխարինում և գունային գրադիենտներ
 *Գունային հզոր շարժիչ՝ առաջնապլանի/ետնապլանի գույների բջիջներով, երկու կետով գրադիենտների ավտոմատ գեներացմամբ և ներկապնակի անվանված սքիններով։*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil ներկապնակ և սքիններ" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil ներկապնակ և սքիններ" />
+</p>
 
 <br/><br/>
 
 ### 6. Հենակետային էսքիզի գծագրում և «Թխել էսքիզը սփրայթի մեջ»
 *Բեռնեք կոնցեպտ-արտ կամ լուսանկար որպես տակդիր կամ վերադիր շերտ՝ փոխակերպումներով, ներկապնակին կապված կաթոցիկով և բազմակադր կալկայով։*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil էսքիզ և կալկա" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil էսքիզ և կալկա" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@
 
 ### 7. Առանցքային կետեր (Pivot) և գործողության կետեր
 *Սահմանեք սփրայթի պտտման կենտրոնը և անվանված խաղային կետերը (զենքի ամրակ, արկի ելք, գլուխ, քայլ) կտավի վրա ինտերակտիվ գիզմոներով։*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil առանցքային և գործողության կետեր" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil առանցքային և գործողության կետեր" />
+</p>
 
 <br/><br/>
 

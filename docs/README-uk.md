@@ -114,20 +114,26 @@
 ## Скріншоти та візуальний тур
 
 > 🎬 **Дивіться відеодемонстрації онлайн:** Інтерактивні HTML5-плеєри всіх 8 демонстрацій робочого процесу, інструментів та генераторів доступні на **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (або безпосередньо у [`docs/video/`](video)):
-> [Робочий процес і калька](video/demo_workflow.mp4) • [Запікання ескізу у спрайт](video/demo_bake_sketch.mp4) • [Інтерполяція кадрів](video/demo_inbetween.mp4) • [Генератор вогню / VFX](video/demo_vfx_generate_fire.mp4) • [Генератор дуги удару](video/demo_vfx_generate_arc.mp4) • [Процедурні анімації](video/demo_vfx_generate_procedural.mp4) • [Тайлінг 3×3 і симетрія](video/demo_tiled_symmetry.mp4) • [Крива Безьє](video/demo_curve.mp4)
+> [Робочий процес і калька](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Запікання ескізу у спрайт](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Інтерполяція кадрів](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Генератор вогню / VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Генератор дуги удару](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Процедурні анімації](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [Тайлінг 3×3 і симетрія](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Крива Безьє](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Головне робоче середовище та полотно
 *Високопродуктивне піксельне робоче середовище з апаратним в'юпортом, багатодоріжковим таймлайном, живим попереднім переглядом, палітрою та точними панелями інструментів.*
-<img src="screenshots/main.png" alt="Головне робоче середовище OniAnvil (Темна тема)" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="Головне робоче середовище OniAnvil (Темна тема)" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="Головне робоче середовище OniAnvil (Світла тема)" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Багатодоріжковий таймлайн анімації
 *Нелінійний багатодоріжковий таймлайн зі стопкою шарів (`V1, V2...`), пов'язаними комірками кадрів (`🔗`), множниками утримання та іменованими кольоровими тегами анімації.*
-<img src="screenshots/timeline.png" alt="Багатодоріжковий таймлайн OniAnvil" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="Багатодоріжковий таймлайн OniAnvil" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@
 
 ### 5. Керування палітрами, скіни та колірні рампи
 *Потужний рушій кольорів з комірками основного/фонового кольорів, автоматичною генерацією двоточкових колірних рамп та іменованими скінами палітри.*
-<img src="screenshots/palette_and_swaps.png" alt="Палітра та скіни OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="Палітра та скіни OniAnvil" />
+</p>
 
 <br/><br/>
 
 ### 6. Обведення референсів та просунуте «Запекти ескіз у спрайт»
 *Завантажуйте концепт-арти або фотографії як підкладку чи накладання з трансформаціями, розумним вибором кольору з прив'язкою до палітри та багатокадровою калькою.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="Ескіз і калька OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="Ескіз і калька OniAnvil" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@
 
 ### 7. Точки опори (Pivot) та ігрові Action Points
 *Задавайте центр обертання спрайту та іменовані ігрові точки (кріплення зброї, виліт снарядів, голова, кроки) за допомогою інтерактивних гизмо на полотні.*
-<img src="screenshots/pivot_and_action_points.png" alt="Точки опори та дії OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="Точки опори та дії OniAnvil" />
+</p>
 
 <br/><br/>
 

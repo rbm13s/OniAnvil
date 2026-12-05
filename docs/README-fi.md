@@ -114,20 +114,26 @@ Useimmat sprite-editorit käsittelevät animaatioita erillisinä tasoina, jotka 
 ## Kuvakaappaukset ja visuaalinen kierros
 
 > 🎬 **Katso videodemot verkossa:** Kaikkien 8 työnkulku-, työkalu- ja generaattoridemon interaktiiviset HTML5-soittimet ovat saatavilla osoitteessa **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (tai suoraan kansiossa [`docs/video/`](video)):
-> [Työnkulku ja sipulinkuori](video/demo_workflow.mp4) • [Polta luonnos spriteksi](video/demo_bake_sketch.mp4) • [Välikuvien luonti](video/demo_inbetween.mp4) • [Tuli-VFX](video/demo_vfx_generate_fire.mp4) • [Iskukaari](video/demo_vfx_generate_arc.mp4) • [Proseduraaliset animaatiot](video/demo_vfx_generate_procedural.mp4) • [3×3 Ruudukko ja symmetria](video/demo_tiled_symmetry.mp4) • [Bézier-käyrä](video/demo_curve.mp4)
+> [Työnkulku ja sipulinkuori](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Polta luonnos spriteksi](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Välikuvien luonti](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Tuli-VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Iskukaari](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Proseduraaliset animaatiot](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 Ruudukko ja symmetria](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bézier-käyrä](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Pääpiirtoalue ja studion työtila
 *Huippusuorituskykyinen pikselityötila laitteistokiihdytetyllä näkymällä, moniraitaisella aikajanalla, reaaliaikaisella live-esikatselulla, palettiväreillä ja tarkoilla työkalupalkeilla.*
-<img src="screenshots/main.png" alt="OniAnvilin päätyötila (tumma)" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvilin päätyötila (tumma)" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvilin päätyötila (vaalea)" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Moniraitainen animaation aikajana
 *Epälineaarinen moniraitainen aikajana pinotuilla tasoraidoilla (`V1, V2...`), linkitetyillä ruutujen soluilla (`🔗`), keston kertoimilla ja nimetyillä värikoodatuilla animaatiotunnisteilla.*
-<img src="screenshots/timeline.png" alt="OniAnvilin moniraitainen aikajana" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvilin moniraitainen aikajana" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ Useimmat sprite-editorit käsittelevät animaatioita erillisinä tasoina, jotka 
 
 ### 5. Paletinhallinta, värienhaku ja väriliu'ut
 *Monipuolinen värimoottori etu-/taustaväriruuduilla, automaattisella kahden pisteen väriliu'un luonnilla ja nimetyillä palettiulkoasujen vaihdoilla.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvilin paletti ja värivaihdot" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvilin paletti ja värivaihdot" />
+</p>
 
 <br/><br/>
 
 ### 6. Malliluonnoksen piirtäminen ja edistynyt "Polta luonnos spriteksi"
 *Lataa konseptiluonnoksia tai valokuvia taustakerrokseksi/päällyskerrokseksi muunnosohjaimilla, älykkäällä palettiin kohdistuvalla värinpoiminnalla ja moniruutuisella sipulinkuorella.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvilin luonnoskerros ja sipulinkuori" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvilin luonnoskerros ja sipulinkuori" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ Useimmat sprite-editorit käsittelevät animaatioita erillisinä tasoina, jotka 
 
 ### 7. Nivel- ja toimintopisteet
 *Määritä spriten kiintopiste ja mukautetut nimetyt pelipisteet (aseankkurit, ammuksen lähtöpisteet, pää, askel) interaktiivisilla piirtoalueen kahvoilla.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvilin nivel- ja toimintopisteet" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvilin nivel- ja toimintopisteet" />
+</p>
 
 <br/><br/>
 

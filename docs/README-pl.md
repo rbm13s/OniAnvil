@@ -114,20 +114,26 @@ Większość edytorów sprite'ów traktuje animację jako odizolowane warstwy, k
 ## Zrzuty ekranu i przegląd wizualny
 
 > 🎬 **Obejrzyj demonstracje wideo online:** Interaktywne odtwarzacze HTML5 dla wszystkich 8 prezentacji przepływu pracy, narzędzi i generatorów są dostępne na stronie **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (lub bezpośrednio w [`docs/video/`](video)):
-> [Przepływ pracy i Onion Skin](video/demo_workflow.mp4) • [Konwersja szkicu na sprite](video/demo_bake_sketch.mp4) • [Klatki pośrednie](video/demo_inbetween.mp4) • [Ogień / VFX](video/demo_vfx_generate_fire.mp4) • [Łuk cięcia](video/demo_vfx_generate_arc.mp4) • [Animacje proceduralne](video/demo_vfx_generate_procedural.mp4) • [Kafelki 3×3 i symetria](video/demo_tiled_symmetry.mp4) • [Krzywa Béziera](video/demo_curve.mp4)
+> [Przepływ pracy i Onion Skin](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Konwersja szkicu na sprite](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Klatki pośrednie](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Ogień / VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Łuk cięcia](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Animacje proceduralne](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [Kafelki 3×3 i symetria](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Krzywa Béziera](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Główne płótno i przestrzeń robocza
 *Wydajne środowisko pixel art z akcelerowanym sprzętowo widokiem, wielościeżkową osią czasu, podglądem na żywo, próbkami palety i precyzyjnymi paskami narzędzi.*
-<img src="screenshots/main.png" alt="Główny obszar roboczy OniAnvil Ciemny" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="Główny obszar roboczy OniAnvil Ciemny" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="Główny obszar roboczy OniAnvil Jasny" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Wielościeżkowa oś czasu animacji
 *Nieliniowa wielościeżkowa oś czasu z ułożonymi warstwami (`V1, V2...`), połączonymi instancjami klatek (`🔗`), mnożnikami czasu trwania i kolorowymi tagami animacji.*
-<img src="screenshots/timeline.png" alt="Wielościeżkowa oś czasu OniAnvil" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="Wielościeżkowa oś czasu OniAnvil" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ Większość edytorów sprite'ów traktuje animację jako odizolowane warstwy, k
 
 ### 5. Zarządzanie paletą, zamiana kolorów i gradienty barwne
 *Kompleksowy silnik kolorów z próbkami Pierwszoplanowym/Tła, automatycznym generowaniem przejść między dwoma kolorami i nazwanymi wariantami palety.*
-<img src="screenshots/palette_and_swaps.png" alt="Paleta i zamiana kolorów OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="Paleta i zamiana kolorów OniAnvil" />
+</p>
 
 <br/><br/>
 
 ### 6. Odrysowywanie szkicu referencyjnego i zaawansowana konwersja „Szkic na sprite”
 *Wczytuj szkice koncepcyjne lub zdjęcia jako podkład/nakładkę z kontrolą transformacji, inteligentnym próbkowaniem z przyciąganiem do palety i wieloklatkowym Onion Skinningiem.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="Szkic i Onion Skin OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="Szkic i Onion Skin OniAnvil" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ Większość edytorów sprite'ów traktuje animację jako odizolowane warstwy, k
 
 ### 7. Punkty obrotu i punkty akcji kolizji
 *Definiuj środek obrotu sprite'a oraz nazwane punkty rozgrywki (uchwyty broni, emitery pocisków, głowa, kroki) z interaktywnymi uchwytami na płótnie.*
-<img src="screenshots/pivot_and_action_points.png" alt="Punkty obrotu i akcji OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="Punkty obrotu i akcji OniAnvil" />
+</p>
 
 <br/><br/>
 

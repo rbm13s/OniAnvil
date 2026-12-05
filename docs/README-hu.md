@@ -114,20 +114,26 @@ A legtöbb sprite-szerkesztő az animációkat elszigetelt rétegekként kezeli,
 ## Képernyőképek és vizuális bemutató
 
 > 🎬 **Nézd meg a videóbemutatókat online:** Mind a 8 munkafolyamat-, eszköz- és generátorbemutató interaktív HTML5 lejátszója elérhető a **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** címen (vagy közvetlenül a [`docs/video/`](video) mappában):
-> [Munkafolyamat és hagymahéj](video/demo_workflow.mp4) • [Vázlat besütése sprite-tá](video/demo_bake_sketch.mp4) • [Köztes képkockák](video/demo_inbetween.mp4) • [Tűz VFX](video/demo_vfx_generate_fire.mp4) • [Csapásív](video/demo_vfx_generate_arc.mp4) • [Procedurális animációk](video/demo_vfx_generate_procedural.mp4) • [3×3 csempézés és szimmetria](video/demo_tiled_symmetry.mp4) • [Bézier-görbe](video/demo_curve.mp4)
+> [Munkafolyamat és hagymahéj](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Vázlat besütése sprite-tá](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Köztes képkockák](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Tűz VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Csapásív](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Procedurális animációk](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 csempézés és szimmetria](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bézier-görbe](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Fő vászon és stúdió munkaterület
 *Nagy teljesítményű pixelmunkaterület hardveresen gyorsított nézettel, többsávos idővonallal, valós idejű előnézettel, palettaszínekkel és precíz eszköztárakkal.*
-<img src="screenshots/main.png" alt="OniAnvil fő munkaterület (sötét)" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil fő munkaterület (sötét)" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil fő munkaterület (világos)" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Többsávos animációs idővonal
 *Nemlineáris többsávos idővonal rétegsávokkal (`V1, V2...`), összekapcsolt képkockacellákkal (`🔗`), időtartam-szorzókkal és színkódolt animációs címkékkel.*
-<img src="screenshots/timeline.png" alt="OniAnvil többsávos idővonal" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil többsávos idővonal" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ A legtöbb sprite-szerkesztő az animációkat elszigetelt rétegekként kezeli,
 
 ### 5. Palettakezelés, színcserék és színátmenetek
 *Átfogó színmotor előtér/háttér színmezőkkel, automatikus kétpontos színátmenet-generálással és elnevezett palettakinézet-cserékkel.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil paletta és színcserék" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil paletta és színcserék" />
+</p>
 
 <br/><br/>
 
 ### 6. Referenciavázlat követése és fejlett „Vázlat besütése sprite-tá”
 *Tölts be koncepcióvázlatokat vagy fotókat alátét-/fedőrétegként transzformációs vezérlőkkel, palettához igazított okos színmintavételezéssel és többkockás hagymahéjjal.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil vázlat és hagymahéj" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil vázlat és hagymahéj" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ A legtöbb sprite-szerkesztő az animációkat elszigetelt rétegekként kezeli,
 
 ### 7. Forgáspontok és ütközési akciópontok
 *Határozd meg a sprite origóját és egyedi elnevezett játékpontokat (fegyverhorgonyok, lövedékkibocsátók, fej, lépés) interaktív vászonfogantyúkkal.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil forgáspontok és akciópontok" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil forgáspontok és akciópontok" />
+</p>
 
 <br/><br/>
 

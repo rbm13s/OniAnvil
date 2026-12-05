@@ -114,20 +114,26 @@
 ## 스크린샷 및 비주얼 투어
 
 > 🎬 **온라인 비디오 데모 감상하기:** 8가지 워크플로우, 도구 및 생성기 데모의 대화형 HTML5 플레이어를 **[rbm13s.github.io/OniAnvil/ko.html#videos](https://rbm13s.github.io/OniAnvil/ko.html#videos)**(또는 [`video/`](video) 폴더)에서 확인하세요:
-> [워크플로우 및 어니언 스킨](video/demo_workflow.mp4) • [스케치를 스프라이트로 굽기](video/demo_bake_sketch.mp4) • [중간 프레임 생성](video/demo_inbetween.mp4) • [불꽃 VFX](video/demo_vfx_generate_fire.mp4) • [베기 궤적](video/demo_vfx_generate_arc.mp4) • [절차적 애니메이션](video/demo_vfx_generate_procedural.mp4) • [3×3 타일 및 대칭](video/demo_tiled_symmetry.mp4) • [베지어 곡선](video/demo_curve.mp4)
+> [워크플로우 및 어니언 스킨](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [스케치를 스프라이트로 굽기](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [중간 프레임 생성](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [불꽃 VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [베기 궤적](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [절차적 애니메이션](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 타일 및 대칭](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [베지어 곡선](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. 메인 캔버스 및 스튜디오 작업 공간
 *하드웨어 가속 뷰포트, 멀티 트랙 타임라인, 실시간 미리보기, 팔레트 견본 및 정밀 도구 모음을 갖춘 고성능 픽셀 작업 공간.*
-<img src="screenshots/main.png" alt="OniAnvil 메인 작업 공간 다크 테마" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil 메인 작업 공간 다크 테마" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil 메인 작업 공간 라이트 테마" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. 멀티 트랙 애니메이션 타임라인
 *스택형 레이어 트랙(`V1, V2...`), 연결된 프레임 셀 인스턴스(`🔗`), 유지 시간 배율, 색상으로 구분된 애니메이션 태그를 갖춘 비선형 멀티 트랙 타임라인.*
-<img src="screenshots/timeline.png" alt="OniAnvil 멀티 트랙 타임라인" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil 멀티 트랙 타임라인" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@
 
 ### 5. 팔레트 관리, 스왑 및 컬러 램프
 *전경/배경 색상 견본 상자, 자동 2점 컬러 램프 생성 및 이름 지정 팔레트 스킨 교체를 갖춘 포괄적인 컬러 엔진.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil 팔레트 및 스킨 교체" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil 팔레트 및 스킨 교체" />
+</p>
 
 <br/><br/>
 
 ### 6. 참조 스케치 트레이싱 및 고급 "스케치를 스프라이트로 굽기"
 *변환 제어, 팔레트 스냅이 적용된 스마트 색상 샘플링, 다중 프레임 어니언 스킨 고스트와 함께 컨셉 스케치나 사진을 밑그림/오버레이로 불러옵니다.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil 스케치 및 어니언 스킨" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil 스케치 및 어니언 스킨" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@
 
 ### 7. 피벗 포인트 및 충돌 액션 포인트
 *대화형 캔버스 기즈모로 스프라이트 기준 원점과 사용자 지정 이름의 게임플레이 포인트(무기 앵커, 발사체 방출기, 머리, 발자국)를 정의합니다.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil 피벗 및 액션 포인트" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil 피벗 및 액션 포인트" />
+</p>
 
 <br/><br/>
 

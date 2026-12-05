@@ -114,20 +114,26 @@
 ## Στιγμιότυπα Οθόνης & Οπτική Περιήγηση
 
 > 🎬 **Παρακολουθήστε Βίντεο Επίδειξης Online:** Διαδραστικοί αναπαραγωγείς HTML5 για και τα 8 βίντεο ροής εργασίας, εργαλείων & γεννητριών είναι διαθέσιμοι στο **[rbm13s.github.io/OniAnvil/el.html#videos](https://rbm13s.github.io/OniAnvil/el.html#videos)** (ή απευθείας στον φάκελο [`video/`](video)):
-> [Ροή Εργασίας & Onion Skin](video/demo_workflow.mp4) • [Μετατροπή Σχεδίου σε Sprite](video/demo_bake_sketch.mp4) • [Παρεμβολή Καρέ](video/demo_inbetween.mp4) • [Φωτιά VFX](video/demo_vfx_generate_fire.mp4) • [Τόξο Χτυπήματος](video/demo_vfx_generate_arc.mp4) • [Διαδικαστικές Κινήσεις](video/demo_vfx_generate_procedural.mp4) • [Πλακίδια 3×3 & Συμμετρία](video/demo_tiled_symmetry.mp4) • [Καμπύλη Bézier](video/demo_curve.mp4)
+> [Ροή Εργασίας & Onion Skin](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Μετατροπή Σχεδίου σε Sprite](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Παρεμβολή Καρέ](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Φωτιά VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Τόξο Χτυπήματος](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Διαδικαστικές Κινήσεις](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [Πλακίδια 3×3 & Συμμετρία](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Καμπύλη Bézier](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Κύριος Καμβάς & Χώρος Εργασίας Στούντιο
 *Χώρος εργασίας pixel υψηλής απόδοσης με παράθυρο προβολής επιταχυνόμενο από υλικό, χρονολόγιο πολλαπλών καναλιών, ζωντανή προεπισκόπηση σε πραγματικό χρόνο, δείγματα παλέτας και γραμμές εργαλείων ακριβείας.*
-<img src="screenshots/main.png" alt="Κύριος Χώρος Εργασίας OniAnvil Σκούρο" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="Κύριος Χώρος Εργασίας OniAnvil Σκούρο" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="Κύριος Χώρος Εργασίας OniAnvil Ανοιχτό" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Χρονολόγιο Κίνησης Πολλαπλών Καναλιών
 *Μη γραμμικό χρονολόγιο πολλαπλών καναλιών με στοιβαγμένες γραμμές επιπέδων (`V1, V2...`), συνδεδεμένες παρουσίες κελιών καρέ (`🔗`), πολλαπλασιαστές διάρκειας και επώνυμες χρωματικά κωδικοποιημένες ετικέτες κίνησης.*
-<img src="screenshots/timeline.png" alt="Χρονολόγιο Πολλαπλών Καναλιών OniAnvil" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="Χρονολόγιο Πολλαπλών Καναλιών OniAnvil" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@
 
 ### 5. Διαχείριση Παλέτας, Εναλλαγές & Διαβαθμίσεις Χρωμάτων
 *Ολοκληρωμένη μηχανή χρωμάτων με πλαίσια δειγμάτων Προσκηνίου/Φόντου, αυτόματη δημιουργία διαβάθμισης δύο σημείων και επώνυμες εναλλαγές εμφανίσεων παλέτας.*
-<img src="screenshots/palette_and_swaps.png" alt="Παλέτα και Εμφανίσεις OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="Παλέτα και Εμφανίσεις OniAnvil" />
+</p>
 
 <br/><br/>
 
 ### 6. Ιχνηλάτηση Σχεδίου Αναφοράς & Προηγμένη «Μετατροπή Σχεδίου σε Sprite»
 *Φορτώστε σχέδια concept ή φωτογραφίες ως υπόστρωμα/επικάλυψη με ελέγχους μετασχηματισμού, έξυπνη δειγματοληψία χρωμάτων με προσκόλληση παλέτας και διαφάνεια onion skin πολλαπλών καρέ.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="Σχέδιο και Onion Skin OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="Σχέδιο και Onion Skin OniAnvil" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@
 
 ### 7. Σημεία Περιστροφής & Σημεία Δράσης Σύγκρουσης
 *Ορίστε το κέντρο προέλευσης sprite και προσαρμοσμένα επώνυμα σημεία παιχνιδιού (άγκυρες όπλων, εκπομπούς βλημάτων, κεφάλι, βήματα) με διαδραστικά gizmos καμβά.*
-<img src="screenshots/pivot_and_action_points.png" alt="Σημεία Περιστροφής και Δράσης OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="Σημεία Περιστροφής και Δράσης OniAnvil" />
+</p>
 
 <br/><br/>
 

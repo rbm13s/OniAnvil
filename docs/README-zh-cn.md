@@ -114,20 +114,26 @@
 ## 截图与视觉导览
 
 > 🎬 **在线观看视频演示：** 全部 8 个工作流、工具与生成器演示的交互式 HTML5 播放器位于 **[rbm13s.github.io/OniAnvil/zh-cn.html#videos](https://rbm13s.github.io/OniAnvil/zh-cn.html#videos)**（或直接查看 [`video/`](video) 目录）：
-> [工作流与洋葱皮](video/demo_workflow.mp4) • [草图烘焙为像素画](video/demo_bake_sketch.mp4) • [过渡帧插值](video/demo_inbetween.mp4) • [火焰特效](video/demo_vfx_generate_fire.mp4) • [斩击弧线](video/demo_vfx_generate_arc.mp4) • [程序化动画](video/demo_vfx_generate_procedural.mp4) • [3×3 平铺与对称](video/demo_tiled_symmetry.mp4) • [贝塞尔曲线](video/demo_curve.mp4)
+> [工作流与洋葱皮](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [草图烘焙为像素画](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [过渡帧插值](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [火焰特效](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [斩击弧线](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [程序化动画](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 平铺与对称](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [贝塞尔曲线](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. 主画布与工作室工作区
 *高性能像素工作区，具备硬件加速视口、多轨时间轴、实时动画预览、调色板色块以及精准工具栏。*
-<img src="screenshots/main.png" alt="OniAnvil 主工作区深色主题" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil 主工作区深色主题" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil 主工作区浅色主题" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. 多轨动画时间轴
 *非线性多轨时间轴，支持堆叠图层轨（`V1, V2...`）、链接帧实例（`🔗`）、停留时长倍率以及带颜色标记的命名动画标签。*
-<img src="screenshots/timeline.png" alt="OniAnvil 多轨时间轴" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil 多轨时间轴" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@
 
 ### 5. 调色板管理、换色与色阶渐变
 *完善的色彩引擎，提供前景色/背景色块、自动两点色阶渐变生成以及命名调色板皮肤切换。*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil 调色板与换肤" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil 调色板与换肤" />
+</p>
 
 <br/><br/>
 
 ### 6. 参考草图临摹与高级“将草图烘焙为像素画”
 *将概念草图或照片作为垫底/覆盖层加载，支持变换控制、调色板吸附智能取色以及多帧洋葱皮重影。*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil 参考草图与洋葱皮" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil 参考草图与洋葱皮" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@
 
 ### 7. 轴心点与碰撞动作点
 *通过交互式画布手柄定义精灵原点中心及自定义命名游戏动作点（武器挂点、弹道发射口、头部、脚步等）。*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil 轴心点与动作点" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil 轴心点与动作点" />
+</p>
 
 <br/><br/>
 

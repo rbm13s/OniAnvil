@@ -114,20 +114,26 @@ La maggior parte degli editor di sprite tratta l'animazione come livelli isolati
 ## Screenshot e tour visivo
 
 > 🎬 **Guarda le demo video online:** I player HTML5 interattivi per tutte le 8 demo di flusso di lavoro, strumenti e generatori sono disponibili su **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (o direttamente in [`video/`](video)):
-> [Flusso e Onion Skin](video/demo_workflow.mp4) • [Converti bozzetto in sprite](video/demo_bake_sketch.mp4) • [Interpolazione](video/demo_inbetween.mp4) • [Fuoco VFX](video/demo_vfx_generate_fire.mp4) • [Arco di taglio](video/demo_vfx_generate_arc.mp4) • [Animazioni procedurali](video/demo_vfx_generate_procedural.mp4) • [Mosaico 3×3 e Simmetria](video/demo_tiled_symmetry.mp4) • [Curva di Bézier](video/demo_curve.mp4)
+> [Flusso e Onion Skin](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Converti bozzetto in sprite](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Interpolazione](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Fuoco VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Arco di taglio](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Animazioni procedurali](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [Mosaico 3×3 e Simmetria](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Curva di Bézier](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Area di disegno principale e spazio di lavoro Studio
 *Spazio di lavoro pixel ad alte prestazioni con viewport accelerato via hardware, timeline multitraccia, anteprima live in tempo reale, campioni della tavolozza e barre degli strumenti di precisione.*
-<img src="screenshots/main.png" alt="OniAnvil Spazio di lavoro Scuro" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil Spazio di lavoro Scuro" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil Spazio di lavoro Chiaro" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Timeline di animazione multitraccia
 *Timeline multitraccia non lineare con righe di livelli impilate (`V1, V2...`), istanze di celle collegate (`🔗`), moltiplicatori di durata e tag di animazione codificati per colore.*
-<img src="screenshots/timeline.png" alt="OniAnvil Timeline Multitraccia" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil Timeline Multitraccia" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ La maggior parte degli editor di sprite tratta l'animazione come livelli isolati
 
 ### 5. Gestione tavolozze, scambi e sfumature di colore
 *Motore colore completo con riquadri Primo piano/Sfondo, generazione automatica di sfumature a due punti e skin di tavolozza con nome.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil Tavolozza e Scambi" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil Tavolozza e Scambi" />
+</p>
 
 <br/><br/>
 
 ### 6. Ricalco bozzetto di riferimento e «Converti bozzetto in sprite» avanzato
 *Carica bozzetti o fotografie come livello sottostante/soprastante con controlli di trasformazione, campionamento intelligente con aggancio alla tavolozza e onion skinning multifotogramma.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Bozzetto e Onion Skin" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Bozzetto e Onion Skin" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ La maggior parte degli editor di sprite tratta l'animazione come livelli isolati
 
 ### 7. Punti di ancoraggio (Pivot) e punti di azione collisione
 *Definisci l'origine dello sprite e punti di gioco personalizzati con nome (ancoraggio arma, emettitore proiettili, testa, passo) tramite gizmo interattivi.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Pivot e Punti di azione" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Pivot e Punti di azione" />
+</p>
 
 <br/><br/>
 

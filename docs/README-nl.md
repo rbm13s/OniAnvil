@@ -114,20 +114,26 @@ De meeste sprite-editors behandelen animatie als losse lagen die je eerst moet s
 ## Screenshots & visuele rondleiding
 
 > 🎬 **Bekijk videodemo's online:** Interactieve HTML5-spelers voor alle 8 workflow-, gereedschap- & generatordemo's zijn beschikbaar op **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (of direct in [`docs/video/`](video)):
-> [Workflow & Uienschil](video/demo_workflow.mp4) • [Schets naar sprite bakken](video/demo_bake_sketch.mp4) • [Tussenframes](video/demo_inbetween.mp4) • [Vuur VFX](video/demo_vfx_generate_fire.mp4) • [Houwboog](video/demo_vfx_generate_arc.mp4) • [Procedurele animaties](video/demo_vfx_generate_procedural.mp4) • [3×3 Tegels & Symmetrie](video/demo_tiled_symmetry.mp4) • [Bézier-curve](video/demo_curve.mp4)
+> [Workflow & Uienschil](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Schets naar sprite bakken](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Tussenframes](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Vuur VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Houwboog](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Procedurele animaties](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 Tegels & Symmetrie](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bézier-curve](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Hoofdcanvas & Studio-werkruimte
 *Krachtige pixelwerkruimte met hardwareversnelde weergave, meertracks tijdlijn, realtime live voorvertoning, paletstalen en nauwkeurige werkbalken.*
-<img src="screenshots/main.png" alt="OniAnvil Hoofdwerkruimte Donker" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil Hoofdwerkruimte Donker" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil Hoofdwerkruimte Licht" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Meertracks Animatietijdlijn
 *Niet-lineaire meertracks tijdlijn met gestapelde laagsporen (`V1, V2...`), gekoppelde framecellen (`🔗`), duurvermenigvuldigers en benoemde kleurgecodeerde animatielabels.*
-<img src="screenshots/timeline.png" alt="OniAnvil Meertracks Tijdlijn" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil Meertracks Tijdlijn" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ De meeste sprite-editors behandelen animatie als losse lagen die je eerst moet s
 
 ### 5. Paletbeheer, Skins & Kleurverlopen
 *Uitgebreide kleurenmotor met Voorgrond-/Achtergrondkleurvakjes, automatische tweepunts-kleurverloopgenerator en benoemde palet-skins.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palet en Skins" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palet en Skins" />
+</p>
 
 <br/><br/>
 
 ### 6. Referentieschets overtrekken & Geavanceerd "Schets naar sprite bakken"
 *Laad conceptschetsen of foto's als onderlaag/overlay met transformatieregelaars, slimme kleurbemonstering met paletuitlijning en uienschil over meerdere frames.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Schets en Uienschil" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Schets en Uienschil" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ De meeste sprite-editors behandelen animatie als losse lagen die je eerst moet s
 
 ### 7. Draaipunten & Actiepunten voor Botsingen
 *Definieer het sprite-nulpunt en benoemde gameplay-actiepunten (wapenankers, projectiel-emitters, hoofd, voetstap) met interactieve canvas-gizmo's.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Draaipunt en Actiepunten" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Draaipunt en Actiepunten" />
+</p>
 
 <br/><br/>
 

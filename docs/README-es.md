@@ -114,20 +114,26 @@ La mayoría de los editores de sprites tratan la animación como capas aisladas 
 ## Capturas de pantalla y recorrido visual
 
 > 🎬 **Ver demos en vídeo en línea:** Los reproductores HTML5 interactivos para las 8 demos de flujo de trabajo, herramientas y generadores están disponibles en **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (o directamente en [`video/`](video)):
-> [Flujo y Papel cebolla](video/demo_workflow.mp4) • [Convertir boceto en sprite](video/demo_bake_sketch.mp4) • [Interpolación](video/demo_inbetween.mp4) • [Fuego VFX](video/demo_vfx_generate_fire.mp4) • [Arco de corte](video/demo_vfx_generate_arc.mp4) • [Animaciones procedurales](video/demo_vfx_generate_procedural.mp4) • [Mosaico 3×3 y Simetría](video/demo_tiled_symmetry.mp4) • [Curva Bézier](video/demo_curve.mp4)
+> [Flujo y Papel cebolla](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Convertir boceto en sprite](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Interpolación](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Fuego VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Arco de corte](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Animaciones procedurales](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [Mosaico 3×3 y Simetría](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Curva Bézier](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Lienzo principal y espacio de trabajo Studio
 *Espacio de trabajo de píxeles de alto rendimiento con vista acelerada por hardware, línea de tiempo multipista, vista previa en tiempo real, muestras de paleta y barras de herramientas de precisión.*
-<img src="screenshots/main.png" alt="OniAnvil Espacio de trabajo Oscuro" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil Espacio de trabajo Oscuro" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil Espacio de trabajo Claro" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Línea de tiempo de animación multipista
 *Línea de tiempo multipista no lineal con filas de capas apiladas (`V1, V2...`), instancias de celdas enlazadas (`🔗`), multiplicadores de duración y etiquetas de animación codificadas por color.*
-<img src="screenshots/timeline.png" alt="OniAnvil Línea de tiempo Multipista" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil Línea de tiempo Multipista" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ La mayoría de los editores de sprites tratan la animación como capas aisladas 
 
 ### 5. Gestión de paletas, intercambios y rampas de color
 *Motor de color integral con cuadros de Primer plano/Fondo, generación automática de rampas de color entre dos puntos y aspectos de paleta con nombre.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil Paleta e Intercambios" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil Paleta e Intercambios" />
+</p>
 
 <br/><br/>
 
 ### 6. Calco de boceto de referencia y «Convertir boceto en sprite»
 *Carga bocetos conceptuales o fotografías como capa inferior/superior con controles de transformación, muestreo inteligente con ajuste a paleta y papel cebolla multifotograma.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Boceto y Papel cebolla" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Boceto y Papel cebolla" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ La mayoría de los editores de sprites tratan la animación como capas aisladas 
 
 ### 7. Puntos de pivote y puntos de acción de colisión
 *Define el origen del sprite y puntos de juego personalizados con nombre (anclaje de arma, emisor de proyectiles, cabeza, pisada) mediante gizmos interactivos en el lienzo.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Pivote y Puntos de acción" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Pivote y Puntos de acción" />
+</p>
 
 <br/><br/>
 

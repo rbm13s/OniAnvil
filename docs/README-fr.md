@@ -114,20 +114,26 @@ La plupart des éditeurs de sprites traitent l'animation comme des calques isol�
 ## Captures d'écran et visite visuelle
 
 > 🎬 **Regarder les démos vidéo en ligne :** Les lecteurs HTML5 interactifs pour les 8 démos de flux de travail, d'outils et de générateurs sont disponibles sur **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (ou directement dans [`video/`](video)) :
-> [Flux & Pelure d'oignon](video/demo_workflow.mp4) • [Convertir croquis en sprite](video/demo_bake_sketch.mp4) • [Interpolation](video/demo_inbetween.mp4) • [Feu VFX](video/demo_vfx_generate_fire.mp4) • [Arc d'attaque](video/demo_vfx_generate_arc.mp4) • [Animations procédurales](video/demo_vfx_generate_procedural.mp4) • [Mosaïque 3×3 & Symétrie](video/demo_tiled_symmetry.mp4) • [Courbe de Bézier](video/demo_curve.mp4)
+> [Flux & Pelure d'oignon](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Convertir croquis en sprite](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Interpolation](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Feu VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Arc d'attaque](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Animations procédurales](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [Mosaïque 3×3 & Symétrie](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Courbe de Bézier](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Toile principale et espace de travail Studio
 *Espace de travail pixel haute performance avec vue accélérée matériellement, chronologie multipiste, aperçu en direct, nuancier de palette et barres d'outils précises.*
-<img src="screenshots/main.png" alt="OniAnvil Espace de travail Sombre" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil Espace de travail Sombre" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil Espace de travail Clair" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Chronologie d'animation multipiste
 *Chronologie multipiste non linéaire avec rangées de calques empilées (`V1, V2...`), instances de cellules liées (`🔗`), multiplicateurs de maintien et balises d'animation colorées.*
-<img src="screenshots/timeline.png" alt="OniAnvil Chronologie Multipiste" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil Chronologie Multipiste" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ La plupart des éditeurs de sprites traitent l'animation comme des calques isol�
 
 ### 5. Gestion des palettes, variantes et dégradés
 *Moteur colorimétrique complet avec sélecteurs Premier plan / Arrière-plan, génération automatique de dégradés à deux points et variantes nommées de palette.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palette et Variantes" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palette et Variantes" />
+</p>
 
 <br/><br/>
 
 ### 6. Calque de croquis et « Convertir croquis en sprite » avancé
 *Chargez des croquis de concept ou des photos en calque inférieur/supérieur avec contrôles de transformation, échantillonnage intelligent avec alignement sur la palette et pelure d'oignon multi-images.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Croquis et Pelure d'oignon" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Croquis et Pelure d'oignon" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ La plupart des éditeurs de sprites traitent l'animation comme des calques isol�
 
 ### 7. Points de pivot et points d'action
 *Définissez l'origine du sprite et des points de jeu nommés personnalisés (ancrage d'arme, émetteur de projectile, tête, pas) avec gizmos interactifs sur la toile.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Pivot et Points d'action" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Pivot et Points d'action" />
+</p>
 
 <br/><br/>
 

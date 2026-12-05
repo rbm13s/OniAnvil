@@ -114,20 +114,26 @@
 ## 螢幕截圖與視覺導覽
 
 > 🎬 **線上觀看影片示範：** 全部 8 個工作流、工具與生成器示範的互動式 HTML5 播放器位於 **[rbm13s.github.io/OniAnvil/zh-tw.html#videos](https://rbm13s.github.io/OniAnvil/zh-tw.html#videos)**（或直接檢視 [`video/`](video) 目錄）：
-> [工作流與描圖紙](video/demo_workflow.mp4) • [草圖烘焙為像素畫](video/demo_bake_sketch.mp4) • [過渡影格補間](video/demo_inbetween.mp4) • [火焰特效](video/demo_vfx_generate_fire.mp4) • [斬擊弧線](video/demo_vfx_generate_arc.mp4) • [程序化動畫](video/demo_vfx_generate_procedural.mp4) • [3×3 平鋪與對稱](video/demo_tiled_symmetry.mp4) • [貝茲曲線](video/demo_curve.mp4)
+> [工作流與描圖紙](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [草圖烘焙為像素畫](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [過渡影格補間](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [火焰特效](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [斬擊弧線](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [程序化動畫](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 平鋪與對稱](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [貝茲曲線](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. 主畫布與工作室工作區
 *高效能像素工作區，具備硬體加速檢視區、多軌時間軸、即時動畫預覽、調色盤色票與精準工具列。*
-<img src="screenshots/main.png" alt="OniAnvil 主工作區深色主題" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil 主工作區深色主題" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil 主工作區淺色主題" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. 多軌動畫時間軸
 *非線性多軌時間軸，支援堆疊圖層軌道（`V1, V2...`）、連結幀實例（`🔗`）、延遲倍率以及帶色彩標記的命名動畫標籤。*
-<img src="screenshots/timeline.png" alt="OniAnvil 多軌時間軸" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil 多軌時間軸" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@
 
 ### 5. 調色盤管理、換色與色階漸層
 *完善的色彩引擎，提供前景色/背景色票、自動兩點色階漸層生成以及命名調色盤造型切換。*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil 調色盤與造型" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil 調色盤與造型" />
+</p>
 
 <br/><br/>
 
 ### 6. 參考草圖臨摹與進階「將草圖烘焙為像素畫」
 *將概念草圖或相片作為底圖/覆蓋層載入，支援變形控制、調色盤貼齊智慧取色以及多影格描圖紙殘影。*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil 參考草圖與描圖紙" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil 參考草圖與描圖紙" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@
 
 ### 7. 軸心點與碰撞動作點
 *透過互動式畫布控點定義精靈原點中心及自訂命名遊戲動作點（武器掛點、彈道發射口、頭部、腳步等）。*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil 軸心點與動作點" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil 軸心點與動作點" />
+</p>
 
 <br/><br/>
 

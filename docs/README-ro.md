@@ -114,20 +114,26 @@ Majoritatea editoarelor de sprite-uri tratează animația ca pe straturi izolate
 ## Capturi de ecran și tur vizual
 
 > 🎬 **Urmăriți demonstrațiile video online:** Playerele HTML5 interactive pentru toate cele 8 demonstrații de flux de lucru, instrumente și generatoare sunt disponibile la **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (sau direct în [`docs/video/`](video)):
-> [Flux de lucru și Onion Skin](video/demo_workflow.mp4) • [Coace schița în sprite](video/demo_bake_sketch.mp4) • [Cadre intermediare](video/demo_inbetween.mp4) • [Foc VFX](video/demo_vfx_generate_fire.mp4) • [Arc de lovitură](video/demo_vfx_generate_arc.mp4) • [Animații procedurale](video/demo_vfx_generate_procedural.mp4) • [Mozaic 3×3 și simetrie](video/demo_tiled_symmetry.mp4) • [Curbă Bézier](video/demo_curve.mp4)
+> [Flux de lucru și Onion Skin](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Coace schița în sprite](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Cadre intermediare](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Foc VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Arc de lovitură](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Animații procedurale](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [Mozaic 3×3 și simetrie](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Curbă Bézier](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Pânza principală și spațiul de lucru
 *Spațiu de lucru de înaltă performanță cu zonă de vizualizare accelerată hardware, cronologie multipistă, previzualizare live în timp real, paletă de culori și bare de instrumente de precizie.*
-<img src="screenshots/main.png" alt="Spațiu de lucru OniAnvil (Întunecat)" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="Spațiu de lucru OniAnvil (Întunecat)" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="Spațiu de lucru OniAnvil (Luminos)" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Cronologie de animație multipistă
 *Cronologie multipistă neliniară cu piste de straturi suprapuse (`V1, V2...`), celule de cadre legate (`🔗`), multiplicatori de durată și etichete de animație codificate pe culori.*
-<img src="screenshots/timeline.png" alt="Cronologie multipistă OniAnvil" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="Cronologie multipistă OniAnvil" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ Majoritatea editoarelor de sprite-uri tratează animația ca pe straturi izolate
 
 ### 5. Gestionarea paletelor, schimburi și degradeuri
 *Motor complet de culoare cu casete Prim-plan/Fundal, generare automată de degradeuri în două puncte și schimburi de skin-uri de paletă cu nume.*
-<img src="screenshots/palette_and_swaps.png" alt="Paletă și schimburi OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="Paletă și schimburi OniAnvil" />
+</p>
 
 <br/><br/>
 
 ### 6. Trasare schiță de referință și „Coace schița în sprite”
 *Încărcați schițe conceptuale sau fotografii ca strat de bază/suprapus cu controale de transformare, eșantionare inteligentă cu aliniere la paletă și onion skinning multi-cadru.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="Schiță și Onion Skin OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="Schiță și Onion Skin OniAnvil" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ Majoritatea editoarelor de sprite-uri tratează animația ca pe straturi izolate
 
 ### 7. Puncte de pivot și puncte de acțiune
 *Definiți originea sprite-ului și puncte de joc personalizate cu nume (ancore de armă, emițătoare de proiectile, cap, pași) cu ghidaje interactive pe pânză.*
-<img src="screenshots/pivot_and_action_points.png" alt="Puncte de pivot și acțiune OniAnvil" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="Puncte de pivot și acțiune OniAnvil" />
+</p>
 
 <br/><br/>
 

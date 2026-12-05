@@ -114,20 +114,26 @@ Koʻpchilik sprayt muharrirlari animatsiyani oʻyin dvigateliga yuborishdan oldi
 ## Skrinshotlar va Vizual Sayohat
 
 > 🎬 **Video Demolarni Onlayn Tomosha Qiling:** Barcha 8 ta ish jarayoni, asbob va generator demosi uchun interaktiv HTML5 pleyerlar **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** manzilida (yoki toʻgʻridan-toʻgʻri [`video/`](video) papkasida) mavjud:
-> [Ish Jarayoni va Kalka](video/demo_workflow.mp4) • [Eskizni Spraytga Aylantirish](video/demo_bake_sketch.mp4) • [Oraliq Kadrlar](video/demo_inbetween.mp4) • [Olov VFX](video/demo_vfx_generate_fire.mp4) • [Zarba Yoyi](video/demo_vfx_generate_arc.mp4) • [Protsedurali Animatsiyalar](video/demo_vfx_generate_procedural.mp4) • [3×3 Plitka va Simmetriya](video/demo_tiled_symmetry.mp4) • [Bezye Egri Chizigʻi](video/demo_curve.mp4)
+> [Ish Jarayoni va Kalka](https://rbm13s.github.io/OniAnvil/video/demo_workflow.mp4) • [Eskizni Spraytga Aylantirish](https://rbm13s.github.io/OniAnvil/video/demo_bake_sketch.mp4) • [Oraliq Kadrlar](https://rbm13s.github.io/OniAnvil/video/demo_inbetween.mp4) • [Olov VFX](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_fire.mp4) • [Zarba Yoyi](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_arc.mp4) • [Protsedurali Animatsiyalar](https://rbm13s.github.io/OniAnvil/video/demo_vfx_generate_procedural.mp4) • [3×3 Plitka va Simmetriya](https://rbm13s.github.io/OniAnvil/video/demo_tiled_symmetry.mp4) • [Bezye Egri Chizigʻi](https://rbm13s.github.io/OniAnvil/video/demo_curve.mp4)
 
 <div align="center">
 
 ### 1. Asosiy Xolst va Studiya Ish Maydoni
 *Apparat tezlatishli koʻrish maydoni, koʻp yoʻlakli vaqt shkalasi, real vaqtda jonli koʻrish, palitra namunalari va aniq asboblar paneliga ega yuqori unumdorlikli piksel ish maydoni.*
-<img src="screenshots/main.png" alt="OniAnvil Asosiy Ish Maydoni Qorongʻi" width="950" /><br/><br/>
+
+<p align="center">
+  <img src="screenshots/main.png" alt="OniAnvil Asosiy Ish Maydoni Qorongʻi" width="950" /><br/><br/>
 <img src="screenshots/main_light.png" alt="OniAnvil Asosiy Ish Maydoni Yorugʻ" width="950" />
+</p>
 
 <br/><br/>
 
 ### 2. Koʻp Yoʻlakli Animatsiya Vaqt Shkalasi
 *Ustma-ust qatlam yoʻlaklari (`V1, V2...`), bogʻlangan kadr nusxalari (`🔗`), ushlab turish koʻpaytirgichlari va rangli animatsiya teglariga ega nochiziqli koʻp yoʻlakli vaqt shkalasi.*
-<img src="screenshots/timeline.png" alt="OniAnvil Koʻp Yoʻlakli Vaqt Shkalasi" width="950" />
+
+<p align="center">
+  <img src="screenshots/timeline.png" alt="OniAnvil Koʻp Yoʻlakli Vaqt Shkalasi" width="950" />
+</p>
 
 <br/><br/>
 
@@ -154,13 +160,19 @@ Koʻpchilik sprayt muharrirlari animatsiyani oʻyin dvigateliga yuborishdan oldi
 
 ### 5. Palitra Boshqaruvi, Almashtirish va Rang Gradiyentlari
 *Asosiy/Fon rang katakchalari, avtomatik ikki nuqtali rang gradiyenti yaratish va nomlangan palitra koʻrinishlariga ega keng qamrovli rang dvigateli.*
-<img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palitra va Almashtirish" />
+
+<p align="center">
+  <img src="screenshots/palette_and_swaps.png" alt="OniAnvil Palitra va Almashtirish" />
+</p>
 
 <br/><br/>
 
 ### 6. Namunaviy Eskiz Chizish va Kengaytirilgan «Eskizni Spraytga Aylantirish»
 *Oʻzgartirish boshqaruvlari, palitraga yopishuvchi aqlli rang tanlash va koʻp kadrli kalka soyasi bilan konsept eskizlar yoki fotosuratlarni taglik/ustlik sifatida yuklang.*
-<img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Eskiz va Kalka" />
+
+<p align="center">
+  <img src="screenshots/sketch_and_onion_skin.png" alt="OniAnvil Eskiz va Kalka" />
+</p>
 
 <br/>
 
@@ -185,7 +197,10 @@ Koʻpchilik sprayt muharrirlari animatsiyani oʻyin dvigateliga yuborishdan oldi
 
 ### 7. Tayanch Nuqtalari va Toʻqnashuv Harakat Nuqtalari
 *Interaktiv xolst gizmolar bilan sprayt markazi va maxsus nomlangan oʻyin nuqtalarini (qurol tayanchi, oʻq chiqish joyi, bosh, qadam) belgilang.*
-<img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Tayanch va Harakat Nuqtalari" />
+
+<p align="center">
+  <img src="screenshots/pivot_and_action_points.png" alt="OniAnvil Tayanch va Harakat Nuqtalari" />
+</p>
 
 <br/><br/>
 
