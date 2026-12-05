@@ -28,8 +28,52 @@
       player.load();
       modal.classList.remove('open');
     }
+    function openImageModal(src, title) {
+      var modal = document.getElementById('imageModal');
+      var img = document.getElementById('imageModalImg');
+      var heading = document.getElementById('imageModalTitle');
+      if (!modal || !img) return;
+      heading.textContent = title || '';
+      img.classList.remove('native-size');
+      img.src = src;
+      modal.classList.add('open');
+    }
+    function closeImageModal() {
+      var modal = document.getElementById('imageModal');
+      var img = document.getElementById('imageModalImg');
+      if (!modal || !img) return;
+      img.removeAttribute('src');
+      img.classList.remove('native-size');
+      modal.classList.remove('open');
+    }
+    function toggleImageNativeSize() {
+      var img = document.getElementById('imageModalImg');
+      if (img) img.classList.toggle('native-size');
+    }
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeVideoModal();
+      if (e.key === 'Escape') {
+        closeVideoModal();
+        closeImageModal();
+      }
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+      var imgs = document.querySelectorAll('.hero-preview img, .screenshot-showcase img, .gallery-item img');
+      imgs.forEach(function(img) {
+        function checkZoomable() {
+          if (img.naturalWidth > 800 || (img.clientWidth > 0 && img.clientWidth < img.naturalWidth - 20)) {
+            if (!img.classList.contains('zoomable-img')) {
+              img.classList.add('zoomable-img');
+              img.addEventListener('click', function() {
+                var cap = img.parentElement ? img.parentElement.querySelector('.caption') : null;
+                var title = (cap && cap.textContent) ? cap.textContent.trim() : (img.alt || '');
+                openImageModal(img.src, title);
+              });
+            }
+          }
+        }
+        if (img.complete) checkZoomable();
+        img.addEventListener('load', checkZoomable);
+      });
     });
   </script>
 </head>
@@ -1042,6 +1086,19 @@
         <button type="button" class="video-modal-close" aria-label="Close" onclick="closeVideoModal()">&times;</button>
       </div>
       <video id="videoModalPlayer" class="video-modal-player" controls autoplay loop playsinline></video>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="imageModal" class="video-modal-backdrop" onclick="if (event.target === this) closeImageModal()">
+    <div class="image-modal">
+      <div class="video-modal-header">
+        <span id="imageModalTitle" class="video-modal-title"></span>
+        <button type="button" class="video-modal-close" aria-label="Close" onclick="closeImageModal()">&times;</button>
+      </div>
+      <div class="image-modal-body">
+        <img id="imageModalImg" class="image-modal-img" alt="" onclick="toggleImageNativeSize()" title="Click to toggle 1:1 / Fit">
+      </div>
     </div>
   </div>
 </body>

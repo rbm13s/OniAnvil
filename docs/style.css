@@ -559,6 +559,54 @@ header.site-header {
   display: block;
 }
 
+/* Image Lightbox Modal */
+.zoomable-img {
+  cursor: zoom-in;
+  transition: opacity 0.15s;
+}
+
+.zoomable-img:hover {
+  opacity: 0.92;
+}
+
+.image-modal {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-highlight);
+  border-radius: var(--radius-md);
+  max-width: 95vw;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+
+.image-modal-body {
+  overflow: auto;
+  background: #0b0d12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  max-height: calc(92vh - 58px);
+}
+
+.image-modal-img {
+  max-width: calc(95vw - 24px);
+  max-height: calc(92vh - 82px);
+  width: auto;
+  height: auto;
+  display: block;
+  cursor: zoom-in;
+  border-radius: var(--radius-sm);
+}
+
+.image-modal-img.native-size {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
 .caption {
   font-size: 0.88rem;
   color: var(--text-secondary);
