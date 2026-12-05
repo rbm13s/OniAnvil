@@ -409,7 +409,8 @@ header.site-header {
   border-color: var(--border-highlight);
 }
 
-.gallery-item img {
+.gallery-item img,
+.gallery-item video {
   width: 100%;
   height: auto;
   border-radius: var(--radius-sm);

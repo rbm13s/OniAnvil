@@ -68,22 +68,21 @@
 ## Table of Contents
 
 - [Introduction](#introduction)
+- [Core Pillars at a Glance](#core-pillars-at-a-glance)
 - [Screenshots & Visual Tour](#screenshots--visual-tour)
-- [Comprehensive Tools Reference](#comprehensive-tools-reference)
+- [Comprehensive Tools Reference (18 Tools)](#comprehensive-tools-reference-18-tools)
 - [Functional Documentation](#functional-documentation)
-  - [1. Dual Atlas-Centric Architecture](#1-dual-atlas-centric-architecture)
-  - [2. Multi-Track Layer Timeline](#2-multi-track-layer-timeline)
-  - [3. Real-Time Animation Live Preview](#3-real-time-animation-live-preview)
-  - [4. Advanced Onion Skinning Engine](#4-advanced-onion-skinning-engine)
-  - [5. Smart Reference & Sketch Tracing Layer](#5-smart-reference--sketch-tracing-layer)
-  - [6. Precision Selection Suite & Marching Ants](#6-precision-selection-suite--marching-ants)
-  - [7. Live FX, Filters & RotSprite](#7-live-fx-filters--rotsprite)
-  - [8. Palette Management, Swapping & Character Skins](#8-palette-management-swapping--character-skins)
-  - [9. Sheet Slicer, 9-Grid UI & Game Engine Export](#9-sheet-slicer-9-grid-ui--game-engine-export)
-  - [10. 35 Ergonomic Themes & Multilingual Localization](#10-35-ergonomic-themes-draggable-dialogs--multilingual-localization)
-  - [11. 9-Grid Canvas Resize & Anchor Pinning](#11-9-grid-canvas-resize--anchor-pinning)
-  - [12. Frame Inbetweening & Motion Interpolation](#12-frame-inbetweening--motion-interpolation-experimental)
-  - [13. Recent Projects History & Workflow Ergonomics](#13-recent-projects-history--workflow-ergonomics)
+  - [1. Atlas-First Architecture & Zero-Lock-In Storage](#1-atlas-first-architecture--zero-lock-in-storage)
+  - [2. Layer Groups, 16 Blend Modes, Clipping Masks & Timeline](#2-layer-groups-16-blend-modes-clipping-masks--timeline)
+  - [3. Real-Time Animation Live Preview & Fullscreen Mode](#3-real-time-animation-live-preview--fullscreen-mode)
+  - [4. Onion Skinning & Frame Inbetweening](#4-onion-skinning--frame-inbetweening)
+  - [5. Reference Underlay & Bake Sketch to Sprite](#5-reference-underlay--bake-sketch-to-sprite)
+  - [6. Procedural VFX & Animation Generators](#6-procedural-vfx--animation-generators)
+  - [7. Precision Selection, RotSprite & Scale2x](#7-precision-selection-rotsprite--scale2x)
+  - [8. Pixel Filters, Live FX & Experimental Pen Menu](#8-pixel-filters-live-fx--experimental-pen-menu)
+  - [9. Palette Management, Character Skins & Color Ramps](#9-palette-management-character-skins--color-ramps)
+  - [10. Smart Atlas Packing, .aseprite Roundtrip & Game Engine Export](#10-smart-atlas-packing-aseprite-roundtrip--game-engine-export)
+  - [11. Classical Ergonomics, 35 Themes, 37 Languages & Crash Recovery](#11-classical-ergonomics-35-themes-37-languages--crash-recovery)
 - [Controls & Keyboard Shortcuts](#controls--keyboard-shortcuts)
 - [Getting Started](#getting-started)
   - [Standalone Binaries](#standalone-binaries)
@@ -96,20 +95,26 @@
 
 ## Introduction
 
-**OniAnvil** (*from **Oni**on-Skinning + **Anvil** Sprite Forge*) is an open-source, high-performance pixel art editor and animation suite built in Rust. It runs natively with hardware-accelerated rendering on Windows, Linux, and macOS, and as a zero-installation WebAssembly application directly inside modern web browsers.
+**OniAnvil** (*from **Oni**on-Skinning + **Anvil** Sprite Forge*) is a fast, open-source pixel art and sprite animation studio written in Rust. It runs natively with hardware acceleration (`wgpu`) on Windows, Linux, and macOS Universal, as well as zero-install inside modern browsers via WebAssembly (`glow`).
 
-Most existing sprite editors treat animation as a stack of disconnected image files, forcing developers into tedious export, slicing, and repackaging steps. **OniAnvil flips this paradigm:** the game sprite sheet atlas texture (`atlas_rgba`) is the primary source of truth. Frame cells, layer tracks, animation tags, and collision pivots are non-destructively maintained in sync with the atlas at all times.
+Most sprite editors treat animation as isolated layers you have to flatten, slice, and repack before they ever reach a game engine. **OniAnvil works atlas-first:** the sprite sheet texture (`atlas_rgba`) is the primary source of truth. Frames, layer groups, blend modes, animation tags, 9-slice margins, and gameplay sockets stay synchronized with the atlas at all times.
 
-### Why OniAnvil?
-- 🚀 **Blazing Fast Native Rust Performance**: Instant sub-millisecond startup, crisp rendering powered by `wgpu` and `egui 0.37`, zero lag when scrubbing long timelines.
-- 🎬 **Multi-Track Layer Timeline**: NLE-inspired layer tracks (`V1, V2, V3...`) with top-over-bottom compositing, merge down, linked frames, and variable hold durations.
-- 🧅 **First-Class Onion Skinning**: Multi-frame ghosting with independent forward/backward tinting, customizable opacity curves, and loop wrap-around.
-- 🎨 **Instant Character Palette Skins**: Create day/night variants, team colors, or elemental skins with live atlas remapping and GPL/PAL/HEX import and export.
-- 📦 **Direct Engine Export**: Export scaled PNGs with extruded borders to eliminate texture bleeding in 2D engines (Godot, Bevy, Raylib, Defold), along with standard sprite sheet JSON metadata and animated GIFs.
+## Core Pillars at a Glance
+
+- **Classical, Distraction-Free Interface**: Familiar workspace layout (18 icon-first tools on the left, canvas in the center, live preview & palette on the right, multi-track timeline below), <kbd>Tab</kbd> Focus Mode, searchable **Command Palette**, and full hotkey rebinding with conflict detection.
+- **Fast, Lightweight & Everywhere**: Instant native Rust startup, incremental Pixel-Perfect rendering, **Windows / Linux (`.tar.gz` & `.deb`) / macOS Universal / Browser (WASM)**, **37 native languages**, and **35 WCAG AA-checked themes**.
+- **Onion Skinning & Inbetweening**: Multi-frame ghosting (previous/next tinting, opacity falloff, loop wrap-around) paired with **4 frame interpolation modes** (*Pixel Flow*, *Coherent Motion*, *Dither Morph*, *Cross Dissolve*).
+- **Reference Underlay & Flexible Sketch Rasterizer**: Trace over PNG/JPEG/WebP references (`1:1 Pixels`, scale, rotation, opacity) or rasterize concept/AI art directly into crisp pixel sprites using **7 sampling modes**, **10 dithering algorithms**, and Chroma Key background removal.
+- **Procedural VFX & Animation Generators**: Seamless looping **Fire / VFX Generator** (with Action Point tracking), **Slash Arc**, *Hit Flash*, *Afterimage*, *Auto-Idle*, *Colour Cycling*, *Ground Shadow*, and live-preview **Offset Canvas with Wrap** for seamless tiles.
+- **Pro Layer Stack & `.aseprite` Roundtrip**: Nested **layer groups**, **16 blend modes**, **clipping masks**, per-frame **cel opacity**, plus binary `.aseprite` / `.ase` **import & export** alongside smart atlas deduplication, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur`, and Batch `.zip` export.
+- **Built-In Safety**: Non-blocking **45-second background autosave** with crash recovery, atomic `.png` + `.onianvil.json` saves, multi-tab documents, and **Visual History** Undo/Redo.
 
 ---
 
 ## Screenshots & Visual Tour
+
+> 🎬 **Watch Video Demos Online:** Interactive HTML5 players for all 7 workflow & generator demos are available at **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (or directly in [`docs/video/`](docs/video)):
+> [Workflow & Onion Skin](docs/video/demo_workflow.mp4) • [Bake Sketch to Sprite](docs/video/demo_bake_sketch.mp4) • [Inbetweening](docs/video/demo_inbetween.mp4) • [Fire VFX](docs/video/demo_vfx_generate_fire.mp4) • [Slash Arc](docs/video/demo_vfx_generate_arc.mp4) • [Procedural Animations](docs/video/demo_vfx_generate_procedural.mp4) • [Tiled 3×3 & Symmetry](docs/video/demo_tiled_symmetry.mp4)
 
 <div align="center">
 
@@ -127,20 +132,24 @@ Most existing sprite editors treat animation as a stack of disconnected image fi
 <br/><br/>
 
 ### 3. Precision Tools & Action Toolbar
-*Full 15-tool drawing suite with standard and compact docking modes, alongside the top quick-action toolbar for brush size, symmetry, wrap-around, and pixel-perfect toggles.*
+*Full 18-tool drawing suite with icon-first 1-column and 2-column docking modes (`34×28` icon buttons with hover tooltips), paired with a clean contextual toolbar for brush size, pixel-perfect, lock alpha, symmetry (Horiz, Vert, Quad, Diagonal, 8×), and view toggles.*
 <p align="center">
-  <img src="docs/screenshots/toolbar.png" alt="OniAnvil Action Toolbar" width="600" /><br/><br/>
-  <img src="docs/screenshots/tools.png" alt="OniAnvil Tools Standard" width="300" />
+  <img src="docs/screenshots/toolbar.png" alt="OniAnvil Action Toolbar" width="750" /><br/><br/>
+  <img src="docs/screenshots/tools.png" alt="OniAnvil Tools 2-Column" width="120" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/screenshots/tools_compact.png" alt="OniAnvil Tools 1-Column" width="70" />
 </p>
 
 <br/><br/>
 
-### 4. Real-Time Live Animation Preview
-*Dedicated live playback dock with tag filtering, variable FPS speed controls, zoom slider, and viewport background toggles (checkerboard, solid dark, solid light).*
+### 4. Real-Time Live Animation & Fullscreen Preview
+*Dedicated live playback dock with tag filtering, Reverse/Ping-Pong modes, variable FPS, zoom/scroll controls, and a clipped Fullscreen Sprite Preview modal (`Fit` / zoom).*
 <p align="center">
-  <img src="docs/screenshots/live_preview.png" alt="OniAnvil Live Preview" width="460" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/screenshots/live_preview_scroll_test.png" alt="OniAnvil Live Preview Zoom" width="460" />
+  <img src="docs/screenshots/live_preview.png" alt="OniAnvil Live Preview" width="320" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/live_preview_scroll_test.png" alt="OniAnvil Live Preview Zoom" width="320" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/fullscreen_preview.png" alt="Fullscreen Sprite Preview" width="320" />
 </p>
 
 <br/><br/>
@@ -182,30 +191,49 @@ Most existing sprite editors treat animation as a stack of disconnected image fi
 
 <br/><br/>
 
-### 8. Sprite Sheet Slicer & 9-Grid (9-Slice) Scaler
-*Automated sprite boundary autocorrelation slicing (e.g. cat walk cycle) alongside scalable 9-slice UI box margin configuration.*
+### 8. Sprite Sheet Slicer, 9-Grid Scaler & Interactive 9-Slice Preview
+*Automated sprite boundary autocorrelation slicing, 9-slice UI margin configuration, and Interactive 9-Slice resizing preview with one-click JSON copy.*
 <p align="center">
-  <img src="docs/screenshots/slicer.png" alt="OniAnvil Sheet Slicer" width="460" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/screenshots/3x3.png" alt="OniAnvil 9-Slice Sizer" width="460" />
+  <img src="docs/screenshots/slicer.png" alt="OniAnvil Sheet Slicer" width="300" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/3x3.png" alt="OniAnvil 9-Slice Sizer" width="300" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/nine_slice_preview.png" alt="Interactive 9-Slice Preview" width="300" />
 </p>
 
 <br/><br/>
 
-### 9. Real-Time Image FX & Filter Modals (with Live Preview)
-*All effect dialogs feature live canvas preview, interactive eyedroppers, and non-destructive cancellation.*
+### 9. Real-Time Image FX & Pixel Filters (with Live Preview)
+*All effect dialogs feature live canvas preview, interactive eyedroppers, Curves/Posterize/Desaturate/Despeckle Pixel Filters, and non-destructive cancellation.*
 <p align="center">
+  <img src="docs/screenshots/pixel_filters.png" alt="Pixel Filters" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
   <img src="docs/screenshots/outline_generator.png" alt="Outline Generator" width="460" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
+</p>
+<p align="center">
   <img src="docs/screenshots/replace_color.png" alt="Replace Color" width="460" />
-</p>
-<p align="center">
-  <img src="docs/screenshots/hue_saturation_contrast.png" alt="Hue Saturation Contrast" width="460" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/screenshots/matrix_filter.png" alt="Matrix Filter" width="460" />
+  <img src="docs/screenshots/hue_saturation_contrast.png" alt="Hue Saturation Contrast" width="460" />
 </p>
 <p align="center">
+  <img src="docs/screenshots/matrix_filter.png" alt="Matrix Filter" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
   <img src="docs/screenshots/remap_to_palette.png" alt="Remap to Palette" width="460" />
+</p>
+
+<br/><br/>
+
+### 10. Procedural VFX & Animation Generators
+*Generate seamless looping fire/smoke/plasma with Action Point tracking, Hit Flash / Afterimage / Auto-Idle / Colour Cycling / Ground Shadow, Slash Arcs, and live-preview Offset Canvas with Wrap.*
+<p align="center">
+  <img src="docs/screenshots/fire_generator.png" alt="Fire / VFX Generator" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/screenshots/proc_anim.png" alt="Procedural Animation Generators" width="460" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/slash_arc.png" alt="Slash Arc Generator" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/screenshots/offset_wrap.png" alt="Offset Canvas with Wrap" width="460" />
 </p>
 
 <br/><br/>
@@ -244,14 +272,21 @@ Most existing sprite editors treat animation as a stack of disconnected image fi
 
 <br/><br/>
 
-### 13. Menu System, Recent Projects & In-App Keyboard Help
-*Quick access to recently opened projects via `File -> Open Recent` (up to 10 entries with 1-click clear), comprehensive submenus, and instant keyboard reference modal.*
+### 13. Menu System, Command Palette & Configurable Hotkeys
+*Compact icon-aligned top menus (`File`, `Edit`, `Select`, `Filters`, `Pen`, `Generate`, `View`, `Language`, `Help`), searchable Command Palette, full hotkey customization with conflict protection, and a grouped single-screen Shortcuts cheat sheet.*
 <p align="center">
-  <img src="docs/screenshots/file_menu.png" alt="File Menu" width="180" />
-  <img src="docs/screenshots/edit_menu.png" alt="Edit Menu" width="180" />
-  <img src="docs/screenshots/select_menu.png" alt="Select Menu" width="180" />
-  <img src="docs/screenshots/view_menu.png" alt="View Menu" width="180" />
-  <img src="docs/screenshots/project_menu.png" alt="Project Menu" width="180" />
+  <img src="docs/screenshots/file_menu.png" alt="File Menu" width="140" />
+  <img src="docs/screenshots/edit_menu.png" alt="Edit Menu" width="140" />
+  <img src="docs/screenshots/select_menu.png" alt="Select Menu" width="140" />
+  <img src="docs/screenshots/filters_menu.png" alt="Filters Menu" width="140" />
+  <img src="docs/screenshots/pen_menu.png" alt="Pen Menu (Experimental)" width="140" />
+  <img src="docs/screenshots/generate_menu.png" alt="Generate Menu" width="140" />
+  <img src="docs/screenshots/view_menu.png" alt="View Menu" width="140" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/command_palette.png" alt="Command Palette" width="460" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/screenshots/configure_hotkeys.png" alt="Configure Hotkeys" width="460" />
 </p>
 <p align="center">
   <img src="docs/screenshots/help.png" alt="Keyboard Shortcuts Help Modal" width="700" />
@@ -277,147 +312,108 @@ Most existing sprite editors treat animation as a stack of disconnected image fi
 
 ---
 
-## Comprehensive Tools Reference
+## Comprehensive Tools Reference (18 Tools)
 
-OniAnvil includes 15 precision drawing, shape, selection, and metadata tools. Icons are rendered using the open-source **Font Awesome Free** icon suite *(Icons: CC BY 4.0, Fonts: SIL OFL 1.1)*.
+OniAnvil includes 18 precision drawing, brush, shape, selection, and metadata tools. Icons are rendered using the open-source **Font Awesome Free** icon suite *(Icons: CC BY 4.0, Fonts: SIL OFL 1.1)*.
 
 | Tool | Icon | Hotkey | Brush Size | Pixel Perfect | Description |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **Pencil** | ✏️ | <kbd>B</kbd> | 1..32 px | Yes | Primary drawing tool. 1px mode supports **Pixel-Perfect** drawing (automatically eliminates ugly staircase L-corners). Supports custom selection stamp brushes (<kbd>Ctrl</kbd> on Windows/Linux, <kbd>Command (⌘)</kbd> on macOS + <kbd>B</kbd>). |
-| **Eraser** | 🧹 | <kbd>E</kbd> | 1..32 px | Yes | Erases pixels back to transparent (`[0, 0, 0, 0]`). Supports Pixel-Perfect mode at 1px and right-click color replacement. Bounded by selection mask if active. |
-| **Eyedropper** | 💉 | <kbd>I</kbd> / <kbd>Alt</kbd> | 1 px | No | Left-click samples color to Primary (Foreground); Right-click samples to Secondary (Background). Can sample from canvas pixels, layers, or reference sketch. |
-| **Flood Fill** | 🪣 | <kbd>G</kbd> | N/A | No | High-speed queue-based BFS fill with configurable Color Tolerance (`0..=255`). Supports selection bounding. |
-| **Gradient** | 🌈 | <kbd>G</kbd> *(toggle)* | N/A | No | Linear and Radial gradients between Primary and Secondary colors. Supports None, Bayer (4×4, 8×8), and Dither 50% dithering. |
-| **Line** | 📏 | <kbd>L</kbd> | 1..16 px | No | Bresenham line algorithm with live drag preview. Hold <kbd>Shift</kbd> to lock angles to 45°/90° increments. |
-| **Curve** | 〰️ | <kbd>C</kbd> | 1..16 px | Yes | 3-click quadratic Bézier curve (Pixel-Perfect supported at 1px). Click 1 sets Start Point, Click 2 sets End Point, mouse motion bends curvature, Click 3 commits the curve. |
-| **Rectangle** | ⬜ | <kbd>U</kbd> | 1..16 px | No | Outlined or Filled geometric rectangles. Hold <kbd>Shift</kbd> to constrain to a 1:1 square. |
-| **Ellipse** | ⭕ | <kbd>O</kbd> | 1..16 px | No | Outlined or Filled ellipses using midpoint rasterization. Hold <kbd>Shift</kbd> to constrain to a perfect circle. |
-| **Dither Brush** | 🏁 | <kbd>D</kbd> | 1..32 px | No | Paints alternating checkerboard dither patterns between Foreground and Background colors without introducing extra palette entries. |
-| **Shading Brush** | 🌓 | <kbd>S</kbd> | 1..32 px | No | Incremental Dodge (lighten) and Burn (darken) shading based on active palette swatch ordering. |
-| **Rect Select** | ⬚ | <kbd>M</kbd> | N/A | No | Rectangular marquee selection with animated marching ants boundary. Supports Add (<kbd>Shift</kbd>), Subtract (<kbd>Alt</kbd>+<kbd>Shift</kbd> / RMB), and Intersect (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>). |
-| **Lasso Select** | ➰ | <kbd>Q</kbd> | N/A | No | Freehand polygon lasso using frame-clipped scanline non-zero winding polygon fill, guaranteeing solid selections across arbitrary and self-intersecting loops. Supports Add (<kbd>Shift</kbd>), Subtract (<kbd>Alt</kbd>+<kbd>Shift</kbd> / RMB), and Intersect (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>). |
-| **Magic Wand** | 🪄 | <kbd>W</kbd> | N/A | No | Selects contiguous (or global) regions of matching color with adjustable tolerance threshold. Supports Add (<kbd>Shift</kbd>), Subtract (<kbd>Alt</kbd>+<kbd>Shift</kbd> / RMB), and Intersect (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>). |
-| **Pivot & Action** | 🎯 | <kbd>P</kbd> | N/A | No | Interactive canvas placement of Sprite Origin (`0..=fw`, `0..=fh`) and custom gameplay Action Points (`weapon`, `head`, `feet`, `hitbox`) exported to JSON metadata. |
+| **Pencil** | ✏️ | <kbd>B</kbd> | 1..32 px | Yes | Primary drawing tool with incremental **Pixel-Perfect** corner cleanup, custom selection stamp brushes (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>), and stamp rotation. |
+| **Eraser** | 🧹 | <kbd>E</kbd> | 1..32 px | Yes | Erases pixels back to transparency (`[0, 0, 0, 0]`), supports Pixel-Perfect at 1px and right-click color replacement. |
+| **Eyedropper** | 💉 | <kbd>I</kbd> / <kbd>Alt</kbd> | 1 px | No | Left-click samples Primary color; Right-click samples Secondary color from canvas, layers, or reference sketch. |
+| **Flood Fill** | 🪣 | <kbd>G</kbd> | N/A | No | Queue-based BFS fill with configurable Color Tolerance (`0..=255`) and selection bounds. |
+| **Gradient** | 🌈 | <kbd>G</kbd> *(toggle)* | N/A | No | Linear, Radial, and Angular gradients between Primary and Secondary colors with presets and Bayer/dither options. |
+| **Line** | 📏 | <kbd>L</kbd> | 1..16 px | No | Bresenham line tool with live drag preview and <kbd>Shift</kbd> 45°/90° axis lock. |
+| **Curve** | 〰️ | <kbd>C</kbd> | 1..16 px | Yes | 3-click quadratic Bézier curve (Pixel-Perfect supported at 1px). |
+| **Rectangle** | ⬜ | <kbd>U</kbd> | 1..16 px | No | Outlined or Filled rectangles. Hold <kbd>Shift</kbd> for 1:1 square. |
+| **Ellipse** | ⭕ | <kbd>O</kbd> | 1..16 px | No | Midpoint ellipses and circles. Hold <kbd>Shift</kbd> for a perfect circle. |
+| **Dither Brush** | 🏁 | <kbd>D</kbd> | 1..32 px | No | Paints alternating checkerboard dither patterns between Foreground and Background colors. |
+| **Shading Brush** | 🌓 | <kbd>S</kbd> | 1..32 px | No | Incremental Dodge (lighten) and Burn (darken) shading along active palette ramps. |
+| **Spray** | 💨 | <kbd>Y</kbd> | 1..32 px | No | Randomized pixel spray with adjustable density/radius and tiled wrap support. |
+| **Smudge** | 👆 | <kbd>K</kbd> | 1..32 px | No | Premultiplied alpha-safe pixel smudging without dark edge halos. |
+| **Scatter** | ✨ | <kbd>J</kbd> | 1..32 px | No | Scatters brush dabs or captured custom stamps with jitter and rotation. |
+| **Rect Select** | ⬚ | <kbd>M</kbd> | N/A | No | Rectangular marquee with animated marching ants, Add/Subtract/Intersect modifiers, and drag move. |
+| **Lasso Select** | ➰ | <kbd>Q</kbd> | N/A | No | Freehand polygon lasso with frame-clipped scanline non-zero winding fill across self-intersecting loops. |
+| **Magic Wand** | 🪄 | <kbd>W</kbd> | N/A | No | Contiguous or global matching-color selection with adjustable RGB tolerance. |
+| **Pivot & Action** | 🎯 | <kbd>P</kbd> | N/A | No | Interactive placement of Sprite Origin (`0..=fw`, `0..=fh`) and named gameplay Action Points (`weapon`, `head`, `emitter`, etc.). |
 
 ---
 
 ## Functional Documentation
 
-### 1. Dual Atlas-Centric Architecture
+### 1. Atlas-First Architecture & Zero-Lock-In Storage
 
-In OniAnvil, the master texture atlas (`atlas_rgba`) represents the true sprite sheet texture as loaded by your game engine.
-- **Frame Mode**: Centers on a single active animation frame, providing a distraction-free pixel canvas. Edits immediately update the corresponding cell in the atlas texture.
-- **Atlas Mode**: Displays the entire sprite sheet grid, enabling macro adjustments, cross-frame alignment checks, and batch editing.
-- **Companion File**: Projects save clean `.png` sprite sheets accompanied by a lightweight `.onianvil.json` companion file containing frame layouts, layer hierarchies, tags, hold multipliers, and palette skins.
+In OniAnvil, the master texture atlas (`atlas_rgba`) represents the true sprite sheet texture as loaded by your game engine:
+- **Frame Mode (`1`)**: Focuses on a single active animation frame while updating its cell in the atlas immediately.
+- **Atlas Mode (`2`)**: Displays the entire sprite sheet grid for macro alignment checks and batch edits.
+- **Dual Companion Storage**: Projects save as a standard lossless `.png` sprite sheet plus a lightweight `.onianvil.json` sidecar storing layer groups, blend modes, tags, hold multipliers, pivots, 9-slice margins, and palette skins.
+- **9-Grid Canvas Resize, Re-Grid & Auto-Crop**: Expand or crop canvas dimensions anchored to any of 9 quadrants (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>), re-slice grid dimensions, or auto-trim empty borders from `Edit`.
 
-### 2. Multi-Track Layer Timeline
+### 2. Layer Groups, 16 Blend Modes, Clipping Masks & Timeline
 
-The bottom timeline is modeled after professional non-linear video editing software:
-- **Layer Tracks (`V1, V2, V3...`)**: Layers stack visually from top to bottom. The track placed higher in the timeline (`V1`) renders on top in the frame canvas.
-- **Track Controls**:
-  - Click `V1` / `V2` badges to quickly switch the active drawing layer.
-  - Toggle layer visibility (Eye icon) and layer editing lock (Lock icon).
-  - Adjust individual layer opacity (`0%..=100%`).
-  - Move layer up/down in hierarchy, duplicate layer, and merge layer down into the track below.
-  - Delete layer with confirmation dialog.
-- **Frame Clips**:
-  - Hold multiplier: assign custom frame durations (e.g. `2×`, `3×` hold for pauses or impact frames).
-  - Linked frames: link repetitive frames across the animation so editing one automatically updates all linked instances.
-  - Tag looping: organize animations into named tags (`idle`, `walk`, `attack`) and loop specific tags during playback.
-  - Playback controls: Forward, Reverse, Ping-Pong, and Loop playback with adjustable FPS (`1..=120`).
+The bottom timeline combines NLE-style frame tracks with pro compositing controls:
+- **Layer Groups & Hierarchy**: Organize layers into collapsible folders with indent/outdent controls.
+- **16 Blend Modes, Clipping Masks & Cel Opacity**: Composite with Normal, Multiply, Screen, Overlay, Darken, Lighten, Color Dodge, Color Burn, Hard Light, Soft Light, Difference, Exclusion, Hue, Saturation, Color, and Luminosity; clip layers to the layer below; and dial per-frame Cel Opacity without duplicating tracks.
+- **Track & Frame Controls**: Visibility, editing lock, merge down, hold multipliers (`2×`, `3×`), linked frame cels (`🔗`), color-coded animation tags (`idle`, `walk`, `attack`), and Forward / Reverse / Ping-Pong playback (`1..=120` FPS).
 
-### 3. Real-Time Animation Live Preview
+### 3. Real-Time Animation Live Preview & Fullscreen Mode
 
-The right-hand Preview dock plays your animations in real time, completely independent of your canvas zoom or pan position:
-- **Tag Filtering**: Isolate playback to specific tags (`walk`, `jump`) or preview the entire animation sequence.
-- **Playback Controls**: Play, Pause, Step Previous, Step Next, Loop toggle, and custom playback speeds (`0.25x..=4.0x`).
-- **Display Modes**: Toggle between dark checkerboard, light checkerboard, pure white, pure black, or custom canvas backgrounds.
+- **Live Preview Dock**: Plays animations independently of canvas zoom/pan, with tag filtering, variable speeds, Zoom/Scroll controls, and synced viewport backgrounds (Dark/Light Checkerboard, Custom Solid Color, or Magenta `#FF00FF`).
+- **Fullscreen Sprite Preview**: Dedicated distraction-free modal for inspecting silhouette and animation timing at full screen with `Fit` / zoom scaling.
 
-### 4. Advanced Onion Skinning Engine
+### 4. Onion Skinning & Frame Inbetweening
 
-Sculpt fluid animations using the dedicated onion skinning system:
-- **Custom Tinting**: Independent tint colors for previous frames (default: Red) and next frames (default: Blue).
-- **Opacity Falloff**: Configurable base opacity and step-by-step opacity attenuation curves.
-- **Loop Wrap-Around**: Enable ghosting across the first and last frames of looping animations.
-- **Quick-Peek**: Hold <kbd>Space</kbd> without dragging to instantly preview adjacent frames.
+- **Advanced Onion Skinning**: Independent previous/next frame tinting, configurable opacity falloff curves, loop wrap-around across frame 1 and the last frame, and <kbd>Space</kbd> quick-peek.
+- **Frame Inbetweening (Experimental)**: Synthesize intermediate frames between two key poses using **4 motion algorithms**:
+  - **Pixel Flow** (vector displacement trajectories),
+  - **Coherent Motion** (rigid cluster tracking preserving solid silhouettes),
+  - **Dither Morph** (ordered Bayer transition),
+  - **Cross Dissolve** (smooth alpha blend),
+  with Bidirectional / Forward / Reverse direction modes, active-layer or all-layer scope, and interactive playback preview.
 
-### 5. Smart Reference & Sketch Tracing Layer
+### 5. Reference Underlay & Bake Sketch to Sprite
 
-Accelerate your workflow by tracing hand-drawn sketches or reference photographs:
-- **Formats**: Load PNG, JPEG, and WebP reference images.
-- **Blending Modes**: Underlay (beneath your pixel layers) or Overlay (above your pixel layers).
-- **Transform Controls**: Independent zoom, position offset, rotation, and opacity slider.
-- **Smart Color Sampling**: Use the Eyedropper on the sketch layer with optional automatic snapping to the nearest color in your active project palette.
-- **Advanced Sketch Baking**: The dedicated **Bake Sketch** dialog allows baking concept art and AI-generated imagery into clean pixel art frames, featuring preset retro palette quantization, configurable dithering (Floyd-Steinberg, Atkinson, Bayer Ordered), and pixel precision controls to preserve crisp lines.
-- **1-Click Bake**: Flatten the scaled reference image directly into pixel art on the active frame.
+- **Reference Layer**: Load PNG, JPEG, or WebP references as an Underlay or Overlay with zoom, offset, rotation, opacity, `1:1 Pixels` toggle, and palette-snapped eyedropper sampling.
+- **Bake Sketch to Sprite**: Convert concept art or AI images into crisp pixel sprites using **7 sampling modes** (*Dominant*, *Median*, *Contrast Priority*, *Max Chroma*, *Gaussian*, *Area Average*, *Center Point*), **10 dithering algorithms** (*Bayer 2×2/4×4/8×8*, *Floyd-Steinberg*, *Atkinson*, *Burkes*, *Sierra Lite*, *Stucki*, *Blue Noise*, *Scanlines*) with outline edge protection, Chroma Key background removal (flood-fill or global on original or pixelated source), and Contrast/Saturation tuning.
 
-### 6. Precision Selection Suite & Marching Ants
+### 6. Procedural VFX & Animation Generators
 
-- **Animated Marching Ants**: Active selections display animated high-visibility dual-tone dashed perimeters.
-- **Scanline Polygon Lasso Selection**: Unlike naive exterior flood-fill rasterizers that stall or zero out on far out-of-bounds strokes, OniAnvil's lasso uses frame-clipped scanline non-zero winding polygon fill strictly inside the active frame bounds, guaranteeing solid selections across arbitrary and self-intersecting loops.
-- **Selection Operations**: Expand, Contract, Border (with Circle, Square, and Diamond kernel shapes), Translate, Invert, Delete, Free Rotate, and System Clipboard Copy/Cut/Paste.
-- **Cross-Frame Copy & Paste**: Select regions on one frame, press <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd>, switch frames, and press <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>V</kbd> to paste at identical relative coordinates across any keyboard layout.
+- **Fire / VFX Generator**: Seamless looping fire, smoke, and plasma with presets, dithering, wind/turbulence sliders, `Action Point` emitter tracking, and one-click baking into a new layer.
+- **Procedural Animation Generators**: Create *Hit Flash*, *Afterimage*, *Auto-Idle*, *Colour Cycling*, and *Ground Shadow* animations directly into the atlas.
+- **Slash Arc Generator**: Synthesize swooshing melee weapon arcs with customizable sweep, thickness, and fade.
+- **Offset Canvas with Wrap**: Shift canvas pixels horizontally/vertically with wrap-around and live preview to build seamless tiles.
 
-### 7. Live FX, Filters & RotSprite
+### 7. Precision Selection, RotSprite & Scale2x
 
-All image effects include a real-time **Live Preview** checkbox that previews modifications on the canvas and allows seamless cancellation without polluting the undo history stack:
-- **Color Replace (`Shift+R`)**:
-  - Interactive Eyedropper: click the pipette icon and pick colors directly from frame pixels or the palette dock.
-  - Quick-pick palette strip: left-click to pick "From" color, right-click to pick "To" color.
-  - Tolerance slider and batch replacement across all animation frames.
-- **Color Adjust (<kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>U</kbd>)**: Real-time HSV Hue shift, Saturation, Value brightness, and Contrast adjustment.
-- **Auto-Outline Generator**: Create pixel-crisp character outlines (Outside, Inside) with Circle, Square, or Diamond corner joins.
-- **3×3 Convolution Filters**: Blur, Sharpen, Edge Detect, and Emboss filters with preserve-alpha toggle.
-- **Arbitrary Rotation (<kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>)**: Rotate selected regions or full frames by any degree using the classic **RotSprite** or **Nearest Neighbor** algorithms.
-- **Remap to Palette**: Dither canvas colors into active palette using Bayer 2x2, 4x4, 8x8, or Blue Noise.
+- **Selection Suite**: Rectangular marquee, scanline non-zero winding Polygon Lasso, Magic Wand, Expand / Contract / Border (Circle, Square, Diamond), Invert, Delete, and cross-frame Clipboard Copy/Cut/Paste.
+- **Pixel-Safe Transforms**: Arbitrary-angle rotation via **RotSprite** or Nearest Neighbor (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>) plus **Scale2x** upscaling without blurring.
+- **Canvas Ergonomics**: Lock Alpha, temporary horizontal view flip (<kbd>Alt</kbd>+<kbd>F</kbd>), rulers & guides (<kbd>Ctrl</kbd>+<kbd>R</kbd>), and **8-way / diagonal symmetry** alongside `3×3`, Horizontal, and Vertical tiled wrap-around painting.
 
-### 8. Palette Management, Swapping & Character Skins
+### 8. Pixel Filters, Live FX & Experimental Pen Menu
 
-- **Built-in Palettes**: 25+ authentic retro palettes including DawnBringer (DB8, DB16, DB32), Windows 95 (256), Game Boy, PICO-8, Commodore 64, NES, Endesga 32, Solarized, and Sweetie 16.
-- **Import & Export**: Support for GIMP Palette (`.gpl`), PAL (`.pal`), Hex palette (`.hex`), and image swatches (`.png`).
-- **Palette Swapping (Skins)**: Define multiple palette skin variants for a single character (e.g., Default, Golden Armor, Shadow, Frozen). Swapping skins instantly remaps all frame colors across the atlas.
-- **Color Ramp Generator**: Automatically interpolate smooth color gradients between two chosen hues with configurable intermediate step count.
+- **Pixel Filters**: Curves (RGB + R/G/B channels), Posterize, Desaturate (Luminance Rec.709), and Despeckle with real-time canvas preview.
+- **Live FX**: Color Replace (<kbd>Shift</kbd>+<kbd>R</kbd>) with canvas/palette eyedroppers, HSV Color Adjust (<kbd>Ctrl</kbd>+<kbd>U</kbd>), Auto-Outline Generator (Outside/Inside, Circle/Square/Diamond joins), 3×3 Convolution Kernels (Blur, Sharpen, Edge Detect, Emboss), and 1-click Stray-Pixel Cleanup.
+- **Pen Menu (Experimental)**: Cleanly separated top menu for tablet pressure dynamics (Size / Opacity), brush stabilizer slider + numeric input, and brush presets.
 
-### 9. Sheet Slicer, 9-Grid UI & Game Engine Export
+### 9. Palette Management, Character Skins & Color Ramps
 
-- **Sheet Slicer**: Autocorrelation boundary detection automatically slices raw sprite sheets into uniform or tightly bounded animation frames.
-- **9-Grid (9-Slice) Scaling**: Set customizable slice margins (top, bottom, left, right) to preview scalable UI boxes and button panels.
-- **Extruded Border PNG Export**: Extrudes edge pixel colors into transparent margins, eliminating texture filtering seams and bleeding in OpenGL, DirectX, Vulkan, and 2D game engines (such as Godot).
-- **Direct Godot 4 SpriteFrames Export (`.tres`)**: Exports animations directly into Godot's native `SpriteFrames` resource format with frame delays and autoplay.
-- **Direct Aseprite Binary Export (`.aseprite` / `.ase`)**: Direct binary export fully compatible with Aseprite and game engine pipelines.
-- **Animated GIF Export**: Generate optimized animated GIFs with custom loop counts, frame delays, and transparent backgrounds.
-- **Standard Sprite Sheet JSON**: Exports frame slices, tags, durations, and pivot coordinates matching the standard sprite sheet JSON schema used across modern 2D game engines.
+- **25+ Built-In Palettes**: DawnBringer (DB8, DB16, DB32), Windows 95, Game Boy, PICO-8, C64, NES, Endesga 32, Solarized, Sweetie 16, and more.
+- **Import & Export**: `.gpl`, `.pal`, `.hex`, Adobe Color Table (`.act`), and `.png` swatches.
+- **Character Skins (Palette Swaps) & Ramps**: Define named skins (Default, Gold, Shadow, etc.) with instant atlas-wide remapping, Remap to Palette with dithering, and automatic 2-point Color Ramp generation.
 
-### 10. 35 Ergonomic Themes, Draggable Dialogs & Multilingual Localization
+### 10. Smart Atlas Packing, .aseprite Roundtrip & Game Engine Export
 
-- **Curated Themes**: Studio Dark, Studio Light, System, Cyberpunk Neon, Synthwave, Nord Frost, Dracula, Tokyo Night, Catppuccin Mocha, Gruvbox Dark, Monokai Pro, Solarized Dark, Solarized Light, Amber CRT, Green CRT, Cyan CRT, Retro Consoles (Game Boy, Game Boy Light, Super Game Boy, NES/Famicom, SNES, Genesis/Mega Drive, PlayStation 1, PlayStation 2, Dreamcast), and Retro Computers (C64, ZX Spectrum, Amiga Workbench, Atari ST, MSX, Apple II, DOS CGA, Mac Classic, Windows 98) with full high-contrast optimization.
-- **DaisyUI Swatches & Compact Selector**: 4-color dot swatches in the theme dropdown menu with a compact scrollable list.
-- **Draggable Modals**: All popup windows and tool settings dialogs can be freely dragged across the canvas by their title bars.
-- **37 Languages**: Comprehensive native UI localization across 37 languages with 100% dictionary key parity.
+- **Smart Atlas Packer**: Trim empty margins, Power-of-Two (POT) sizing, border extrusion (eliminating texture bleeding), **skip empty frames**, and **store identical frames once** while remapping tags and slices accurately.
+- **Binary `.aseprite` / `.ase` Import & Export**: Roundtrip layers, groups, linked cels, blend modes, frame durations, tags, and slices (8-bit indexed and RGBA).
+- **Engine & Asset Exports**: Godot 4 `SpriteFrames` (`.tres`), standard Sprite Sheet JSON, animated `GIF` (background disposal), animated `APNG`, Windows `.ico` / `.cur` (with Pivot hotspots), PNG sequence `.zip`, and **Batch Export (.zip)** per animation tag, layer, or 9-slice parts.
+- **Sheet Slicer & Interactive 9-Slice**: Auto-detect frame bounds from raw sheets and test scalable 9-slice UI boxes with 1-click JSON export.
 
-### 11. 9-Grid Canvas Resize & Anchor Pinning
+### 11. Classical Ergonomics, 35 Themes, 37 Languages & Crash Recovery
 
-Resize canvas dimensions or frame resolutions with precision directional anchoring:
-- **Interactive 9-Point Anchor Grid**: Pin existing pixel art to Top-Left, Top-Center, Top-Right, Middle-Left, Center, Middle-Right, Bottom-Left, Bottom-Center, or Bottom-Right.
-- **Smart Expansion & Trimming**: Expanding dimensions pads transparent margins symmetrically around the anchor, while reducing dimensions crops content predictably without distorting coordinates.
-- **Hotkeys**: Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd> (or <kbd>Command (⌘)</kbd> + <kbd>Option (⌥)</kbd> + <kbd>C</kbd> on macOS) to instantly summon the resize modal.
-
-### 12. Frame Inbetweening & Motion Interpolation (Experimental)
-
-Generate smooth sub-frame animations between keyframes directly on the timeline:
-- **4 Motion Algorithms**:
-  - **Pixel Flow (Displacement)**: Motion vector field tracking pixel trajectories between adjacent frames.
-  - **Coherent Motion**: Rigid cluster tracking maintaining solid shapes and outlines during movement.
-  - **Dither Morph**: Bayer matrix dither transition between source and target color states.
-  - **Cross Dissolve**: Smooth alpha transparency cross-fading.
-- **Direction Modes**: Bidirectional (Balance), Forward (Motion / Contraction), and Reverse (Explosions / Growth).
-- **Scope & Duration Controls**: Choose between all layers (preserving layer separation) or active layer only. Supports auto-looping back to frame 1 and splitting frame durations proportionally.
-- **Embedded Animation Preview**: Real-time interactive playback scrubbing window with custom preview FPS and frame indicator.
-
-### 13. Recent Projects History & Workflow Ergonomics
-
-- **File → Open Recent**: Quick access to the last 10 opened `.onianvil.json` and `.png` projects.
-- **Automatic Pruning**: Detects moved or deleted files and provides a one-click "Clear Recent Projects" action.
+- **Command Palette & Custom Hotkeys**: Search any action via Command Palette, rebind shortcuts with conflict protection, and check all bindings in the grouped single-screen Shortcuts modal (<kbd>F1</kbd>).
+- **Focus Mode & Multi-Tab**: Hide all docks with <kbd>Tab</kbd>, work across multiple open projects in tabs, and access recent files from the Start Screen or `File → Open Recent`.
+- **35 Themes & 37 Languages**: Studio Dark/Light, System (auto-syncing Light timeline), CRT terminals, and retro console/PC themes — all WCAG AA contrast-checked — plus full native UI translations in **37 languages**.
+- **Autosave & Visual History**: 45-second non-blocking background autosave with crash recovery, atomic companion writes, and Visual History Undo/Redo.
 
 ---
 
@@ -438,10 +434,12 @@ Generate smooth sub-frame animations between keyframes directly on the timeline:
 | <kbd>O</kbd> | **Ellipse** | Geometric ellipse and circle outline/fill |
 | <kbd>D</kbd> | **Dither Brush** | Paint checkerboard dither matrix patterns |
 | <kbd>S</kbd> | **Shading Brush** | Incremental Dodge / Burn shading across palette ramp |
+| <kbd>Y</kbd> / <kbd>K</kbd> / <kbd>J</kbd> | **Spray / Smudge / Scatter** | Texture spray, premultiplied smudge, and custom stamp scatter |
 | <kbd>M</kbd> | **Rect Select** | Rectangular area selection with marching ants |
 | <kbd>Q</kbd> | **Lasso Select** | Freehand solid polygon selection |
 | <kbd>W</kbd> | **Magic Wand** | Select contiguous color regions |
 | <kbd>P</kbd> | **Pivot Points** | Position sprite origin and action points |
+| <kbd>Tab</kbd> / <kbd>Alt</kbd>+<kbd>F</kbd> | **Focus Mode / Flip View** | Hide side panels (<kbd>Tab</kbd>) or mirror canvas view (<kbd>Alt</kbd>+<kbd>F</kbd>) |
 | <kbd>X</kbd> | **Swap Colors** | Swap Primary and Secondary colors |
 | <kbd>[</kbd> / <kbd>]</kbd> | **Brush Size** | Decrease / Increase brush size (`1..=32`) |
 | <kbd>Ctrl</kbd> / <kbd>Command (⌘)</kbd> + <kbd>C</kbd> | **Copy** | Copy selected pixels to system clipboard |

@@ -35,6 +35,7 @@
       <nav class="main-nav">
         <a href="#features">Features</a>
         <a href="#tools">Tools</a>
+        <a href="#videos">Videos</a>
         <a href="#showcase">Showcase</a>
         <a href="#shortcuts">Shortcuts</a>
         <a href="#downloads">Downloads</a>
@@ -101,7 +102,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        High-performance cross-platform pixel art workstation written in Rust. Multi-track layer timeline, configurable onion skinning, sketch tracing underlay, palette skin swapper, and game engine export.
+        Fast, lightweight pixel art &amp; animation workstation in Rust. Classic interface, multi-track layers &amp; 16 blend modes, onion skinning &amp; frame inbetweening, reference sketch rasterizing, procedural VFX generators, 35 themes, 37 languages, and native + browser builds.
       </p>
 
       <div class="hero-cta">
@@ -127,97 +128,73 @@
       <div class="features-grid">
         <div class="card">
           <div class="card-icon">🎬</div>
-          <h3 class="card-title">Multi-Track Studio Timeline</h3>
+          <h3 class="card-title">Layer Groups, 16 Blend Modes &amp; Timeline</h3>
           <p class="card-body">
-            Multi-track timeline with independent layer tracks (<code>V1, V2, V3...</code>), layer visibility/locking, merge down, variable frame duration multipliers, linked frames, and loop tags.
+            Collapsible layer groups, 16 blend modes, clipping masks, per-frame cel opacity, linked cels, frame hold multipliers, and Forward / Reverse / Ping-Pong playback.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🧅</div>
-          <h3 class="card-title">Configurable Onion Skinning</h3>
+          <h3 class="card-title">Onion Skinning &amp; Frame Inbetweening</h3>
           <p class="card-body">
-            Real-time multi-frame ghosting with independent previous and next frame tinting (red/blue), opacity falloff curves, and animation loop wrap-around support.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🗺️</div>
-          <h3 class="card-title">Dual Atlas-Centric Architecture</h3>
-          <p class="card-body">
-            The game sprite atlas texture is the single source of truth. Edit individual frames or switch seamlessly to the global atlas view while keeping texture tiles synchronized.
+            Configurable previous/next frame ghosting with loop wrap-around, plus experimental Frame Inbetweening with 4 interpolation modes (Pixel Flow, Coherent Motion, Dither Morph, Cross Dissolve).
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📐</div>
-          <h3 class="card-title">Sketch &amp; Reference Layer</h3>
+          <h3 class="card-title">Reference Layer &amp; Sketch Rasterizer</h3>
           <p class="card-body">
-            Load concept art or reference photos (PNG, JPEG, WebP) as an underlay or overlay with free pan, zoom, opacity, and smart color sampling with automatic palette snapping.
+            Trace PNG/JPEG/WebP references with pan/zoom/rotation and <code>1:1 Pixels</code>, or convert concept/AI art into pixel sprites using 7 sampling modes, 10 dithering algorithms, and Chroma Key removal.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 class="card-title">Procedural VFX &amp; Animation Generators</h3>
+          <p class="card-body">
+            Seamless Fire / VFX Generator with Action Point tracking, Slash Arc, Hit Flash, Afterimage, Auto-Idle, Colour Cycling, Ground Shadow, and live-preview Offset Canvas with Wrap.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✏️</div>
-          <h3 class="card-title">Precision Pixel Art Toolset</h3>
+          <h3 class="card-title">18 Tools, Symmetry &amp; Pixel Filters</h3>
           <p class="card-body">
-            Pixel-perfect line mode, custom brush stamping from selection, 3-click quadratic Bézier curves, solid flood-fill lasso, magic wand, and animated marching ants.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3 class="card-title">Palette Swapping &amp; Skins</h3>
-          <p class="card-body">
-            Create character skin variants (Day/Night, Team colors, Elemental skins) with instant palette swapping. Import and export GPL, PAL, and HEX palette formats.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Live FX &amp; RotSprite</h3>
-          <p class="card-body">
-            Color replacement with canvas/palette eyedropper, HSV adjustments, automatic outline generator, 3x3 convolution filters, and RotSprite free rotation with live preview.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">✂️</div>
-          <h3 class="card-title">Sheet Slicer &amp; 9-Grid UI</h3>
-          <p class="card-body">
-            Auto-detect sprite boundaries from raw sheets, configure 9-slice scalable UI margins, and pack textures with power-of-two padding and border extrusion.
+            Incremental Pixel-Perfect strokes, Spray/Smudge/Scatter, custom selection stamps, 8-way &amp; diagonal symmetry, Curves/Posterize/Despeckle Pixel Filters, RotSprite, Scale2x, and experimental Pen menu.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Game Engine Ready Export</h3>
+          <h3 class="card-title">Atlas-First, .aseprite &amp; Engine Export</h3>
           <p class="card-body">
-            Export scaled PNGs with extruded borders to eliminate texture bleeding, generate animated GIFs, and produce standard sprite sheet JSON metadata for game engines (Godot, Bevy, Raylib, and custom frameworks).
+            Binary <code>.aseprite</code> import &amp; export, smart atlas deduplication/skip-empty, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Batch <code>.zip</code>, Sheet Slicer, and Interactive 9-Slice preview.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">📺</div>
-          <h3 class="card-title">35 Retro &amp; Modern Themes</h3>
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Palette Swapping &amp; Character Skins</h3>
           <p class="card-body">
-            Immerse yourself with authentic vintage hardware aesthetics including CRT Amber, CRT Green, Famicom, Mega Drive, Game Boy, Commodore 64, PSX, and sleek modern studio themes.
+            Create day/night or elemental skins with live atlas remapping, color ramp generator, 25+ retro palettes, and GPL/PAL/HEX/ACT/PNG palette import &amp; export.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 class="card-title">Pivot &amp; Socket Action Points</h3>
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">Classical UI, 35 Themes &amp; 37 Languages</h3>
           <p class="card-body">
-            Set custom origin rotation pivots and place named game socket points (e.g. muzzle flash, item grip, particle source) per frame with automatic metadata export.
+            Familiar distraction-free layout, <kbd>Tab</kbd> Focus Mode, searchable Command Palette, rebindable hotkeys, 35 WCAG AA-checked themes, and 37 native UI translations.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 class="card-title">Native Desktop &amp; WebAssembly</h3>
+          <h3 class="card-title">Fast Rust Core, Desktop &amp; Browser</h3>
           <p class="card-body">
-            Written in Rust for blistering performance on Windows, Linux, and macOS. A zero-install browser build is also available via WebAssembly (experimental status, subject to browser sandboxing and limitations).
+            Blazing-fast native builds for Windows, Linux, and macOS Universal (<code>wgpu</code>), zero-install WebAssembly browser app, 45s background autosave with crash recovery, and Visual History Undo.
           </p>
         </div>
       </div>
@@ -230,7 +207,7 @@
       <div class="section-head">
         <h2 class="section-title">Comprehensive Tools Reference</h2>
         <p class="section-desc">
-          The left dock features 15 specialized tools tailored for pixel art and sprite animation. Toggle between a slim 1-column layout and an expanded 2-column dock with the <kbd>«</kbd> / <kbd>»</kbd> switch. Swap Primary and Secondary colors instantly with <kbd>X</kbd>.
+          The left dock features 18 icon-first tools tailored for pixel art and sprite animation. Toggle between a slim 1-column layout and an expanded 2-column dock with the <kbd>«</kbd> / <kbd>»</kbd> switch, or rebind any shortcut in <strong>Configure Hotkeys</strong>. Swap Primary and Secondary colors instantly with <kbd>X</kbd>.
         </p>
       </div>
 
@@ -255,7 +232,7 @@
                   </div>
                 </div>
               </td>
-              <td><kbd>P</kbd></td>
+              <td><kbd>B</kbd></td>
               <td>
                 <span class="tag-badge">1–64 px</span>
                 <span class="tag-badge">Pixel-Perfect</span>
@@ -447,6 +424,60 @@
             <tr>
               <td>
                 <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-spray-can"></i></span>
+                  <div>
+                    <div>Spray</div>
+                    <small style="color: var(--text-muted);">Pixel Spray</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>P</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Tiled Wrap</span>
+              </td>
+              <td>Randomized pixel spray with adjustable radius/density and seamless wrap-around support in tiled preview modes.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-hand-pointer"></i></span>
+                  <div>
+                    <div>Smudge</div>
+                    <small style="color: var(--text-muted);">Alpha-Safe Smudge</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>K</kbd></td>
+              <td>
+                <span class="tag-badge">1–32 px</span>
+                <span class="tag-badge">Premultiplied</span>
+              </td>
+              <td>Premultiplied alpha-safe pixel smudging that blends colors smoothly without introducing dark edge halos.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
+                  <span class="tool-icon-badge"><i class="fa-solid fa-wand-sparkles"></i></span>
+                  <div>
+                    <div>Scatter</div>
+                    <small style="color: var(--text-muted);">Stamp Scatter</small>
+                  </div>
+                </div>
+              </td>
+              <td><kbd>J</kbd></td>
+              <td>
+                <span class="tag-badge">Custom Stamps</span>
+                <span class="tag-badge">Rotation</span>
+              </td>
+              <td>Scatters brush dabs or captured custom selection stamps across strokes with jitter and rotation.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-identity">
                   <span class="tool-icon-badge"><i class="fa-solid fa-vector-square"></i></span>
                   <div>
                     <div>Rect Select</div>
@@ -473,7 +504,7 @@
                   </div>
                 </div>
               </td>
-              <td><kbd>L</kbd></td>
+              <td><kbd>Q</kbd></td>
               <td>
                 <span class="tag-badge">Freehand Polygon</span>
                 <span class="tag-badge">Auto-Close</span>
@@ -509,7 +540,7 @@
                   </div>
                 </div>
               </td>
-              <td><kbd>Y</kbd></td>
+              <td><kbd>P</kbd></td>
               <td>
                 <span class="tag-badge">Rotation Pivot</span>
                 <span class="tag-badge">Named Sockets</span>
@@ -518,6 +549,61 @@
             </tr>
           </tbody>
         </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Demos Section -->
+  <section id="videos" class="showcase-section" style="padding-bottom: 24px;">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Video Demos</h2>
+        <p class="section-desc">Short walkthroughs showing OniAnvil tools, onion skinning, sketch rasterization, and procedural generators in action.</p>
+      </div>
+
+      <div class="screenshot-gallery">
+        <div class="gallery-item">
+          <video controls muted loop playsinline preload="metadata" poster="screenshots/main.png">
+            <source src="video/demo_workflow.mp4" type="video/mp4">
+          </video>
+          <div class="caption"><strong>Workflow &amp; Onion Skinning</strong> — Drawing with Pixel-Perfect, Onion Skinning, Live Preview, and Focus Mode.</div>
+        </div>
+        <div class="gallery-item">
+          <video controls muted loop playsinline preload="metadata" poster="screenshots/Bake_sketch_to_sprite_1.png">
+            <source src="video/demo_bake_sketch.mp4" type="video/mp4">
+          </video>
+          <div class="caption"><strong>Bake Sketch to Sprite</strong> — Reference underlay rasterization with sampling, dithering, and Chroma Key removal.</div>
+        </div>
+        <div class="gallery-item">
+          <video controls muted loop playsinline preload="metadata" poster="screenshots/Generate_Inbetween_Frames_experimental.png">
+            <source src="video/demo_inbetween.mp4" type="video/mp4">
+          </video>
+          <div class="caption"><strong>Frame Inbetweening</strong> — Generating intermediate animation frames between key poses.</div>
+        </div>
+        <div class="gallery-item">
+          <video controls muted loop playsinline preload="metadata" poster="screenshots/fire_generator.png">
+            <source src="video/demo_vfx_generate_fire.mp4" type="video/mp4">
+          </video>
+          <div class="caption"><strong>Fire / VFX Generator</strong> — Seamless looping fire &amp; smoke with Action Point tracking.</div>
+        </div>
+        <div class="gallery-item">
+          <video controls muted loop playsinline preload="metadata" poster="screenshots/slash_arc.png">
+            <source src="video/demo_vfx_generate_arc.mp4" type="video/mp4">
+          </video>
+          <div class="caption"><strong>Slash Arc Generator</strong> — Generating melee weapon arc animations straight into the atlas.</div>
+        </div>
+        <div class="gallery-item">
+          <video controls muted loop playsinline preload="metadata" poster="screenshots/proc_anim.png">
+            <source src="video/demo_vfx_generate_procedural.mp4" type="video/mp4">
+          </video>
+          <div class="caption"><strong>Procedural Animations</strong> — Hit Flash, Afterimage, Auto-Idle, Colour Cycling &amp; Ground Shadow.</div>
+        </div>
+        <div class="gallery-item">
+          <video controls muted loop playsinline preload="metadata" poster="screenshots/3x3.png">
+            <source src="video/demo_tiled_symmetry.mp4" type="video/mp4">
+          </video>
+          <div class="caption"><strong>3×3 Tiled Painting &amp; Symmetry</strong> — Seamless wrap-around drawing across tile boundaries.</div>
+        </div>
       </div>
     </div>
   </section>
@@ -562,11 +648,15 @@
         <div class="screenshot-gallery">
           <div class="gallery-item">
             <img src="screenshots/tools.png" alt="Expanded 2-column tools panel">
-            <div class="caption">Expanded 2-column tools dock with icons, tool labels, and hotkeys.</div>
+            <div class="caption">Icon-first 2-column tools dock (18 tools with hover tooltips and hotkeys).</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tools_compact.png" alt="Compact 1-column tools panel">
+            <div class="caption">Compact 1-column tools dock for slim workspaces.</div>
           </div>
           <div class="gallery-item">
             <img src="screenshots/toolbar.png" alt="Horizontal context toolbar">
-            <div class="caption">Top toolbar with tool options, brush size, pixel-perfect toggle, and view modes.</div>
+            <div class="caption">Clean top contextual toolbar with brush size, Pixel-Perfect, Lock Alpha, symmetry, and view modes.</div>
           </div>
         </div>
       </div>
@@ -575,7 +665,7 @@
       <div class="tab-content">
         <div class="screenshot-showcase">
           <img src="screenshots/timeline.png" alt="Studio Multi-Track Timeline">
-          <div class="caption">Studio multi-track timeline with independent layer tracks (V1, V2...), frame duration multipliers, visibility/lock toggles, and playback transport.</div>
+          <div class="caption">Studio multi-track timeline with layer groups, 16 blend modes, clipping masks, cel opacity, hold multipliers, linked frames, and playback transport.</div>
         </div>
       </div>
 
@@ -584,11 +674,15 @@
         <div class="screenshot-gallery">
           <div class="gallery-item">
             <img src="screenshots/live_preview.png" alt="Floating Live Animation Preview">
-            <div class="caption">Floating live playback preview window with real-time FPS counter and zoom controls.</div>
+            <div class="caption">Live playback preview dock with tag filtering, FPS speed, and zoom controls.</div>
           </div>
           <div class="gallery-item">
             <img src="screenshots/live_preview_scroll_test.png" alt="Large Sprite Test in Preview">
             <div class="caption">Preview window supporting smooth scrolling and zooming for large multi-frame animation sequences.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fullscreen_preview.png" alt="Fullscreen Sprite Preview">
+            <div class="caption">Fullscreen Sprite Preview modal for distraction-free silhouette and timing checks.</div>
           </div>
         </div>
       </div>
@@ -656,12 +750,36 @@
             <img src="screenshots/3x3.png" alt="9-Slice Scalable UI Margin Editor">
             <div class="caption">9-slice scalable UI margin editor for buttons, dialog boxes, and HUD components.</div>
           </div>
+          <div class="gallery-item">
+            <img src="screenshots/nine_slice_preview.png" alt="Interactive 9-Slice Preview">
+            <div class="caption">Interactive 9-Slice preview with live resize handles and 1-click JSON export.</div>
+          </div>
         </div>
       </div>
 
       <!-- Tab 8: Live FX & Filters -->
       <div class="tab-content">
         <div class="screenshot-gallery">
+          <div class="gallery-item">
+            <img src="screenshots/pixel_filters.png" alt="Pixel Filters">
+            <div class="caption">Pixel Filters: Curves (RGB/R/G/B), Posterize, Desaturate, and Despeckle with live preview.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/fire_generator.png" alt="Fire / VFX Generator">
+            <div class="caption">Seamless Fire / VFX Generator with presets, dithering, wind, and Action Point tracking.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/proc_anim.png" alt="Procedural Animation Generators">
+            <div class="caption">Procedural Animation Generators: Hit Flash, Afterimage, Auto-Idle, Colour Cycling, and Ground Shadow.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/slash_arc.png" alt="Slash Arc Generator">
+            <div class="caption">Slash Arc generator for crisp melee weapon trails baked straight into the atlas.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/offset_wrap.png" alt="Offset Canvas with Wrap">
+            <div class="caption">Offset Canvas with Wrap and live preview for seamless tileable textures.</div>
+          </div>
           <div class="gallery-item">
             <img src="screenshots/outline_generator.png" alt="Pixel Outline Generator Modal">
             <div class="caption">Automatic pixel outline generator modal with customizable thickness and diagonal connection modes.</div>
@@ -726,19 +844,35 @@
           </div>
           <div class="gallery-item">
             <img src="screenshots/edit_menu.png" alt="Edit Menu">
-            <div class="caption">Edit menu: clipboard operations, undo/redo history, and color transforms.</div>
+            <div class="caption">Edit menu: clipboard, undo history, Canvas Size, Re-Grid, and Auto-Crop.</div>
           </div>
           <div class="gallery-item">
             <img src="screenshots/select_menu.png" alt="Selection Menu">
             <div class="caption">Selection menu: invert, clear, shrink, and expand selections.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/view_menu.png" alt="View Menu">
-            <div class="caption">View menu: rulers, guides, checkerboards, and zoom presets.</div>
+            <img src="screenshots/filters_menu.png" alt="Filters Menu">
+            <div class="caption">Filters menu: Pixel Filters, Convolution Matrix, Outline, Color Replace, and Stray-Pixel Cleanup.</div>
           </div>
           <div class="gallery-item">
-            <img src="screenshots/project_menu.png" alt="Project Menu">
-            <div class="caption">Project menu: canvas resizing, sprite trimming, and atlas sync.</div>
+            <img src="screenshots/pen_menu.png" alt="Pen Menu (Experimental)">
+            <div class="caption">Pen menu (Experimental): tablet pressure dynamics, brush stabilizer, and presets.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/generate_menu.png" alt="Generate Menu">
+            <div class="caption">Generate menu: Fire/VFX, Procedural Animations, Slash Arc, Inbetweening, and Offset Wrap.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/view_menu.png" alt="View Menu">
+            <div class="caption">View menu: rulers, guides, tiled preview, Focus Mode, Fullscreen Preview, and themes.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/command_palette.png" alt="Command Palette">
+            <div class="caption">Searchable Command Palette for quick access to any action or shortcut.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/configure_hotkeys.png" alt="Configure Hotkeys">
+            <div class="caption">Configure Hotkeys modal with automatic conflict resolution.</div>
           </div>
           <div class="gallery-item">
             <img src="screenshots/new_project.png" alt="New Project Modal">
