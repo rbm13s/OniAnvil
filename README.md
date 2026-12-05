@@ -113,8 +113,8 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 
 ## Screenshots & Visual Tour
 
-> 🎬 **Watch Video Demos Online:** Interactive HTML5 players for all 7 workflow & generator demos are available at **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (or directly in [`docs/video/`](docs/video)):
-> [Workflow & Onion Skin](docs/video/demo_workflow.mp4) • [Bake Sketch to Sprite](docs/video/demo_bake_sketch.mp4) • [Inbetweening](docs/video/demo_inbetween.mp4) • [Fire VFX](docs/video/demo_vfx_generate_fire.mp4) • [Slash Arc](docs/video/demo_vfx_generate_arc.mp4) • [Procedural Animations](docs/video/demo_vfx_generate_procedural.mp4) • [Tiled 3×3 & Symmetry](docs/video/demo_tiled_symmetry.mp4)
+> 🎬 **Watch Video Demos Online:** Interactive HTML5 players for all 8 workflow, tool & generator demos are available at **[rbm13s.github.io/OniAnvil/#videos](https://rbm13s.github.io/OniAnvil/#videos)** (or directly in [`docs/video/`](docs/video)):
+> [Workflow & Onion Skin](docs/video/demo_workflow.mp4) • [Bake Sketch to Sprite](docs/video/demo_bake_sketch.mp4) • [Inbetweening](docs/video/demo_inbetween.mp4) • [Fire VFX](docs/video/demo_vfx_generate_fire.mp4) • [Slash Arc](docs/video/demo_vfx_generate_arc.mp4) • [Procedural Animations](docs/video/demo_vfx_generate_procedural.mp4) • [Tiled 3×3 & Symmetry](docs/video/demo_tiled_symmetry.mp4) • [Bézier Curve](docs/video/demo_curve.mp4)
 
 <div align="center">
 
