@@ -665,11 +665,21 @@ Overhaul of the theme selector in `src/theme.rs` and `src/ui/top_bar.rs`:
 - **Stage 4 Performance, Minor Fixes & CI (`63c466c`):**
   - Added Marching Ants viewport culling (`overlays.rs`), `128 MB` `HistoryStack` memory cap (`command.rs`), `O(1)` `HashMap` palette swaps, async desktop autosave layer encoding, cached desktop system fonts (`OnceLock`), genuine void-and-cluster `BLUE_NOISE_8X8`, one-shot startup min-window sizing, stable `CollapsingHeader` `.id_salt`s, checked `.ttc` parser math, synced `cat_walk.onianvil.json`, and `wasm32` Clippy gating in `.github/workflows/build.yml`.
 
+### 17.4. v1.4.0 Release, 37-Language Docs Refresh & Post-Release Polish (`70c05c6..4786d7a`)
+- **Pre-Release 4-Stage Audit (`70c05c6`):** Hardened import/export/packer bounds (`8192×8192`, ZIP32 overflow checks, GIF background disposal, `.cur` hotspots), incremental O(1) Pixel-Perfect strokes, empty-buffer avoidance on `is_group` layers, async background autosave & settings writes, WCAG AA contrast across all 35 themes (including System Light timeline sync), and genuine native translations across all 37 locales (`1,096` keys).
+- **v1.4.0 Release & Deploy (`d722147`, `4c39a85`):** Published all 5 desktop/web packages on GitHub Releases (`v1.4.0`), 5 channels on itch.io via Butler, and updated the live WASM build in `docs/app/`.
+- **37-Language Docs & Website Refresh (`9db76d5..ce51c09`):** Synced all 37 `README` files and 37 `docs/*.html` pages to `v1.4.0` parity (18 tools, accurate hotkeys, sequential `.showcase-block` HTML layout replacing tabs, 1:1 small screenshot rendering, `#imageModal` click-to-zoom lightbox, 8 demo videos in `docs/video/` with `#videoModal` lightbox).
+- **Post-Release UI & Theme Polish (`109e7d5`, `4786d7a`):**
+  - `InbetweenModalState`: widened modal (`760px`), fixed height/status row (`20px`) preventing layout jitter, enlarged `260×260` preview, multi-row wrapped filmstrip with vertical scroll, `0.7s` open delay, `inbetween.large_batch_warning` across all 37 locales, and `8192×8192` atlas auto-reflow + group skip in `project.rs`.
+  - `Canvas Size`: removed `.small()` on `modal.resize9.crop_warning` for full readability.
+  - `FireGenModalState`: compact auto-sized modal (`max_width(740.0)`) with large `380×380` preview and `310px` `Layout::top_down` controls column, `Reset` button, style/physics `Randomize`, and headless layout test `test_fire_modal_layout_compact_and_vertical`.
+  - `AppTheme`: tuned `DosCga` (Norton Commander deep blue/teal/yellow), `Windows98` (`#008080` teal backdrop), and `ZxSpectrum` hover/active states.
+
 ---
 
-## 18. Planned Roadmap — v1.4.0+ Procedural Animation & Game-Dev FX Suite
+## 18. Planned Roadmap — v1.5.0+ Procedural Animation & Game-Dev FX Suite
 
-*Status: In Active Development toward `v1.4.0` — Phase 1 & Phase 2 Waves 1, 2A, and 2B complete (`191` passing native tests, `0` native/WASM Clippy warnings).*
+*Status: `v1.4.0` Released + Post-Release Polish (`207` passing native tests, `0` native/WASM Clippy warnings) — Phase 1 & Phase 2 Waves 1, 2A, and 2B complete.*
 
 ### 18.1. Phase 1 — v1.4.0 Core Workflow, UX & 1-Click Animation Generators
 - [x] **8-Way Diagonal Symmetry (`╲`/`╱`/`8×`) & Quick Selections (`Select Layer Content`, `Select Primary Color`) & `Cleanup Stray Pixels` (`a59548d`):**

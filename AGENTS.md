@@ -27,7 +27,7 @@ Never commit or push code changes without passing local native `cargo test` and 
 
 ## Project Architecture & Context
 
-- Read `PROJECT_CONTEXT.md` as the architectural and roadmap source of truth (18 tools, 16 layer blend modes, clipping masks, layer groups, per-frame cel opacity, binary `.aseprite` import/export, 37 locales, 35 themes; Phase 1 + Phase 2 Waves 1/2A/2B complete).
+- Read `PROJECT_CONTEXT.md` as the architectural and roadmap source of truth (v1.4.0 released, 207 native tests; 18 tools, 16 layer blend modes, clipping masks, layer groups, per-frame cel opacity, binary `.aseprite` import/export, 37 locales, 35 themes; Phase 1 + Phase 2 Waves 1/2A/2B complete).
 
 ## Localization Rules (`assets/locales/*.json`)
 
