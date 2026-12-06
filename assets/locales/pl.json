@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Źródłowa",
     "inbetween.frame_target":  "Docelowa",
     "inbetween.frames_unit":  "klatek",
+    "inbetween.large_batch_warning":  "Duży sprite i wiele klatek: generowanie może potrwać dłużej i zająć więcej pamięci.",
     "inbetween.loop_to_first":  "Zapętl do klatki 1 na ostatniej klatce",
     "inbetween.new_frame":  "Pośrednia",
     "inbetween.pause":  "Pauza",

@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Ելակետային",
     "inbetween.frame_target":  "Թիրախային",
     "inbetween.frames_unit":  "կադր",
+    "inbetween.large_batch_warning":  "Մեծ սպրայտ և շատ կադրեր. գեներացիան կարող է ժամանակ խլել և ավելի շատ հիշողություն պահանջել։",
     "inbetween.loop_to_first":  "Վերջին կադրից ցիկլ անել 1-ին կադրին",
     "inbetween.new_frame":  "Միջանկյալ",
     "inbetween.pause":  "Դադար",

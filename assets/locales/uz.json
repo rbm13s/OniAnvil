@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Manba",
     "inbetween.frame_target":  "Nishon",
     "inbetween.frames_unit":  "kadr",
+    "inbetween.large_batch_warning":  "Katta sprayt va koʻp kadr: generatsiya biroz vaqt olishi va koʻproq xotira talab qilishi mumkin.",
     "inbetween.loop_to_first":  "Oxirgi kadrdan 1-kadrga sikl qilish",
     "inbetween.new_frame":  "Oraliq kadr",
     "inbetween.pause":  "Pauza",

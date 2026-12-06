@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Zdroj",
     "inbetween.frame_target":  "Cieľ",
     "inbetween.frames_unit":  "snímok",
+    "inbetween.large_batch_warning":  "Veľký sprite a veľa snímok: generovanie môže trvať dlhšie a vyžadovať viac pamäte.",
     "inbetween.loop_to_first":  "Slučka na 1. snímku na poslednej snímke",
     "inbetween.new_frame":  "Medzisnímka",
     "inbetween.pause":  "Pozastaviť",

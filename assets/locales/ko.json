@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "시작",
     "inbetween.frame_target":  "대상",
     "inbetween.frames_unit":  "프레임",
+    "inbetween.large_batch_warning":  "스프라이트가 크고 프레임 수가 많아 생성에 시간이 걸리고 메모리를 더 많이 사용할 수 있습니다.",
     "inbetween.loop_to_first":  "마지막 프레임에서 1번 프레임으로 루프",
     "inbetween.new_frame":  "중간 프레임",
     "inbetween.pause":  "일시정지",

@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Origen",
     "inbetween.frame_target":  "Destino",
     "inbetween.frames_unit":  "fotogramas",
+    "inbetween.large_batch_warning":  "Sprite grande y muchos fotogramas: la generación puede tardar y usar más memoria.",
     "inbetween.loop_to_first":  "Volver al fotograma 1 en el último",
     "inbetween.new_frame":  "Intermedio",
     "inbetween.pause":  "Pausa",

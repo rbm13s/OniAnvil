@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Πηγή",
     "inbetween.frame_target":  "Στόχος",
     "inbetween.frames_unit":  "καρέ",
+    "inbetween.large_batch_warning":  "Μεγάλο sprite και πολλά καρέ: η δημιουργία μπορεί να καθυστερήσει και να απαιτήσει περισσότερη μνήμη.",
     "inbetween.loop_to_first":  "Επανάληψη στο καρέ 1 στο τελευταίο καρέ",
     "inbetween.new_frame":  "Ενδιάμεσο καρέ",
     "inbetween.pause":  "Παύση",

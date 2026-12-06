@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Izvorni",
     "inbetween.frame_target":  "Ciljni",
     "inbetween.frames_unit":  "kadrova",
+    "inbetween.large_batch_warning":  "Veliki sprite i puno sličica: generiranje može potrajati i zauzeti više memorije.",
     "inbetween.loop_to_first":  "Petlja na 1. kadar na zadnjem kadru",
     "inbetween.new_frame":  "Međukadar",
     "inbetween.pause":  "Pauza",

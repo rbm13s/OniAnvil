@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Avots",
     "inbetween.frame_target":  "Mērķis",
     "inbetween.frames_unit":  "kadri",
+    "inbetween.large_batch_warning":  "Liels spraits un daudz kadru: ģenerēšana var aizņemt laiku un prasīt vairāk atmiņas.",
     "inbetween.loop_to_first":  "Cikls uz 1. kadru pēdējā kadrā",
     "inbetween.new_frame":  "Starpkadrs",
     "inbetween.pause":  "Pauze",

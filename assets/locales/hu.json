@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Forrás",
     "inbetween.frame_target":  "Cél",
     "inbetween.frames_unit":  "képkocka",
+    "inbetween.large_batch_warning":  "Nagy sprite és sok képkocka: a generálás tovább tarthat és több memóriát igényelhet.",
     "inbetween.loop_to_first":  "Hurok az 1. képkockára az utolsó után",
     "inbetween.new_frame":  "Köztes képkocka",
     "inbetween.pause":  "Szünet",

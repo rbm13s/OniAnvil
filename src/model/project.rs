@@ -2501,6 +2501,10 @@ impl Project {
 
         let mut all_layer_frames: Vec<Vec<RgbaImage>> = Vec::with_capacity(self.metadata.layers.len());
         for (l_idx, layer) in self.metadata.layers.iter().enumerate() {
+            if layer.is_group {
+                all_layer_frames.push(Vec::new());
+                continue;
+            }
             let buf = layer.layer_rgba.as_ref().unwrap_or(&self.atlas_rgba);
             let mut frames = self.extract_frames_from_atlas(buf);
             let src_img = frames.get(safe_src).cloned().unwrap_or_else(|| {
@@ -2592,10 +2596,28 @@ impl Project {
         }
 
         sync_cel_opacities_insert(&mut self.metadata.layers, insert_pos, n, Some(safe_src));
+        let fw = self.metadata.frame_width.max(1);
+        let fh = self.metadata.frame_height.max(1);
+        let cols = self.metadata.columns.max(1);
+        let target_frame_count = all_layer_frames.get(active_layer_idx).map(|v| v.len()).unwrap_or(0) as u32;
+        let rows = target_frame_count.div_ceil(cols);
+        if rows.saturating_mul(fh) > 8192 {
+            let max_rows = (8192 / fh).max(1);
+            let min_cols = target_frame_count.div_ceil(max_rows);
+            let max_cols = (8192 / fw).max(1);
+            self.metadata.columns = min_cols.min(max_cols);
+        }
+
         if let Some(active_frames) = all_layer_frames.get(active_layer_idx) {
             self.rebuild_atlas_from_frames(active_frames);
         }
         for (idx, frames) in all_layer_frames.into_iter().enumerate() {
+            if let Some(layer) = self.metadata.layers.get_mut(idx) {
+                if layer.is_group {
+                    layer.layer_rgba = None;
+                    continue;
+                }
+            }
             let packed = self.pack_frames_into_atlas(&frames);
             if let Some(layer) = self.metadata.layers.get_mut(idx) {
                 layer.layer_rgba = Some(packed);
@@ -2632,6 +2654,10 @@ impl Project {
 
         let mut all_layer_frames: Vec<Vec<RgbaImage>> = Vec::with_capacity(self.metadata.layers.len());
         for (l_idx, layer) in self.metadata.layers.iter().enumerate() {
+            if layer.is_group {
+                all_layer_frames.push(Vec::new());
+                continue;
+            }
             let buf = layer.layer_rgba.as_ref().unwrap_or(&self.atlas_rgba);
             let frames = self.extract_frames_from_atlas(buf);
             let mut new_frames = Vec::with_capacity(total * (n + 1));
@@ -2737,10 +2763,28 @@ impl Project {
                 layer.cel_opacities = new_cels;
             }
         }
+        let fw = self.metadata.frame_width.max(1);
+        let fh = self.metadata.frame_height.max(1);
+        let cols = self.metadata.columns.max(1);
+        let target_frame_count = all_layer_frames.get(active_layer_idx).map(|v| v.len()).unwrap_or(0) as u32;
+        let rows = target_frame_count.div_ceil(cols);
+        if rows.saturating_mul(fh) > 8192 {
+            let max_rows = (8192 / fh).max(1);
+            let min_cols = target_frame_count.div_ceil(max_rows);
+            let max_cols = (8192 / fw).max(1);
+            self.metadata.columns = min_cols.min(max_cols);
+        }
+
         if let Some(active_frames) = all_layer_frames.get(active_layer_idx) {
             self.rebuild_atlas_from_frames(active_frames);
         }
         for (idx, frames) in all_layer_frames.into_iter().enumerate() {
+            if let Some(layer) = self.metadata.layers.get_mut(idx) {
+                if layer.is_group {
+                    layer.layer_rgba = None;
+                    continue;
+                }
+            }
             let packed = self.pack_frames_into_atlas(&frames);
             if let Some(layer) = self.metadata.layers.get_mut(idx) {
                 layer.layer_rgba = Some(packed);

@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Sursă",
     "inbetween.frame_target":  "Țintă",
     "inbetween.frames_unit":  "cadre",
+    "inbetween.large_batch_warning":  "Sprite mare și multe cadre: generarea poate dura mai mult și consuma mai multă memorie.",
     "inbetween.loop_to_first":  "Buclează la cadrul 1 pe ultimul cadru",
     "inbetween.new_frame":  "Cadru intermediar",
     "inbetween.pause":  "Pauză",

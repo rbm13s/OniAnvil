@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Бастапқы",
     "inbetween.frame_target":  "Мақсатты",
     "inbetween.frames_unit":  "кадр",
+    "inbetween.large_batch_warning":  "Спрайт өлшемі үлкен және кадр саны көп: генерация уақыт алуы және көбірек жад қажет етуі мүмкін.",
     "inbetween.loop_to_first":  "Соңғы кадрдан 1-кадрға тұйықтау",
     "inbetween.new_frame":  "Аралық",
     "inbetween.pause":  "Кідірту",

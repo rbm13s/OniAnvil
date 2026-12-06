@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Origem",
     "inbetween.frame_target":  "Destino",
     "inbetween.frames_unit":  "quadros",
+    "inbetween.large_batch_warning":  "Sprite grande e muitos quadros: a geração pode demorar e usar mais memória.",
     "inbetween.loop_to_first":  "Repetir para o quadro 1 no último quadro",
     "inbetween.new_frame":  "Intermediário",
     "inbetween.pause":  "Pausar",

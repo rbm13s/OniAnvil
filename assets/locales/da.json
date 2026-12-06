@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Kilde",
     "inbetween.frame_target":  "Mål",
     "inbetween.frames_unit":  "billeder",
+    "inbetween.large_batch_warning":  "Stor sprite og mange frames: generering kan tage tid og bruge mere hukommelse.",
     "inbetween.loop_to_first":  "Gå i sløjfe til billede 1 ved sidste billede",
     "inbetween.new_frame":  "Mellembillede",
     "inbetween.pause":  "Sæt på pause",

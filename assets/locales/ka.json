@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "საწყისი",
     "inbetween.frame_target":  "სამიზნე",
     "inbetween.frames_unit":  "კადრი",
+    "inbetween.large_batch_warning":  "დიდი სპრაიტი და ბევრი კადრი: გენერაციას შეიძლება დრო და მეტი მეხსიერება დასჭირდეს.",
     "inbetween.loop_to_first":  "ბოლო კადრიდან 1-ლ კადრზე ციკლი",
     "inbetween.new_frame":  "შუალედური",
     "inbetween.pause":  "პაუზა",

@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Vir",
     "inbetween.frame_target":  "Cilj",
     "inbetween.frames_unit":  "sličic",
+    "inbetween.large_batch_warning":  "Velik sprite in veliko sličic: generiranje lahko traja dlje in porabi več pomnilnika.",
     "inbetween.loop_to_first":  "Zanka na 1. sličico na zadnji sličici",
     "inbetween.new_frame":  "Vmesna sličica",
     "inbetween.pause":  "Premor",

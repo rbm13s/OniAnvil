@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Source",
     "inbetween.frame_target":  "Target",
     "inbetween.frames_unit":  "frames",
+    "inbetween.large_batch_warning":  "Large sprite \u0026 frame count: generation may take a while and use more memory.",
     "inbetween.loop_to_first":  "Loop to Frame 1 on last frame",
     "inbetween.new_frame":  "Inbetween",
     "inbetween.pause":  "Pause",

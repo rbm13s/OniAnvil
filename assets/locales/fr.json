@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Origine",
     "inbetween.frame_target":  "Cible",
     "inbetween.frames_unit":  "images",
+    "inbetween.large_batch_warning":  "Grand sprite et nombreux cadres : la génération peut prendre du temps et consommer plus de mémoire.",
     "inbetween.loop_to_first":  "Boucler sur l\u0027image 1 à la dernière image",
     "inbetween.new_frame":  "Intermédiaire",
     "inbetween.pause":  "Suspendre",

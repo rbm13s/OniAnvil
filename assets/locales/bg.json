@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Изходен",
     "inbetween.frame_target":  "Целеви",
     "inbetween.frames_unit":  "кадъра",
+    "inbetween.large_batch_warning":  "Голям спрайт и много кадри: генерирането може да отнеме време и повече памет.",
     "inbetween.loop_to_first":  "Зацикляне към кадър 1 при последния кадър",
     "inbetween.new_frame":  "Междинен",
     "inbetween.pause":  "Пауза",

@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "元のコマ",
     "inbetween.frame_target":  "次のコマ",
     "inbetween.frames_unit":  "フレーム",
+    "inbetween.large_batch_warning":  "スプライトが大きくフレーム数が多いため、生成に時間がかかりメモリを多く消費する場合があります。",
     "inbetween.loop_to_first":  "最終フレームから第1フレームへループ",
     "inbetween.new_frame":  "中割コマ",
     "inbetween.pause":  "一時停止",

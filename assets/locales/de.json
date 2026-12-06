@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Quelle",
     "inbetween.frame_target":  "Ziel",
     "inbetween.frames_unit":  "Bilder",
+    "inbetween.large_batch_warning":  "Großes Sprite \u0026 viele Frames: Die Generierung kann etwas dauern und mehr Speicher benötigen.",
     "inbetween.loop_to_first":  "Auf letztem Bild zu Bild 1 schleifen",
     "inbetween.new_frame":  "Zwischenbild",
     "inbetween.pause":  "Anhalten",

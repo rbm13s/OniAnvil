@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "源帧",
     "inbetween.frame_target":  "目标帧",
     "inbetween.frames_unit":  "帧",
+    "inbetween.large_batch_warning":  "精灵尺寸较大且帧数较多：生成可能需要较长时间并占用更多内存。",
     "inbetween.loop_to_first":  "最后一帧循环至第1帧",
     "inbetween.new_frame":  "过渡帧",
     "inbetween.pause":  "暂停",

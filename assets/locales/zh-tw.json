@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "來源影格",
     "inbetween.frame_target":  "目標影格",
     "inbetween.frames_unit":  "格",
+    "inbetween.large_batch_warning":  "精靈尺寸較大且影格較多：產生可能需要較長時間並佔用更多記憶體。",
     "inbetween.loop_to_first":  "最後一格循環至第1格",
     "inbetween.new_frame":  "過渡影格",
     "inbetween.pause":  "暫停",

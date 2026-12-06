@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Вихідний",
     "inbetween.frame_target":  "Цільовий",
     "inbetween.frames_unit":  "кадр(ів)",
+    "inbetween.large_batch_warning":  "Великий розмір спрайта і багато кадрів: генерація може тривати довше та потребувати більше пам\u0027яті.",
     "inbetween.loop_to_first":  "Зациклити до кадру 1 на останньому кадрі",
     "inbetween.new_frame":  "Проміжний",
     "inbetween.pause":  "Пауза",

@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Исходный",
     "inbetween.frame_target":  "Целевой",
     "inbetween.frames_unit":  "кадр(ов)",
+    "inbetween.large_batch_warning":  "Большой размер спрайта и много кадров: генерация может занять время и потребовать больше памяти.",
     "inbetween.loop_to_first":  "Зациклить к кадру 1 на последнем кадре",
     "inbetween.new_frame":  "Промежуточный",
     "inbetween.pause":  "Пауза",

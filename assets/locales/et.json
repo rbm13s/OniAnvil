@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Allikas",
     "inbetween.frame_target":  "Sihtmärk",
     "inbetween.frames_unit":  "kaadrit",
+    "inbetween.large_batch_warning":  "Suur sprait ja palju kaadreid: genereerimine võib võtta aega ja rohkem mälu.",
     "inbetween.loop_to_first":  "Korda viimaselt kaadrilt kaadrile 1",
     "inbetween.new_frame":  "Vahekaader",
     "inbetween.pause":  "Paus",

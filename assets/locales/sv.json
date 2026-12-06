@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Källa",
     "inbetween.frame_target":  "Mål",
     "inbetween.frames_unit":  "bildrutor",
+    "inbetween.large_batch_warning":  "Stor sprite och många rutor: genereringen kan ta tid och kräva mer minne.",
     "inbetween.loop_to_first":  "Loopa till bildruta 1 vid sista bildrutan",
     "inbetween.new_frame":  "Mellanbild",
     "inbetween.pause":  "Pausa",

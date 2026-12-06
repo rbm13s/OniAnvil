@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Изворни",
     "inbetween.frame_target":  "Циљни",
     "inbetween.frames_unit":  "кадрова",
+    "inbetween.large_batch_warning":  "Велики спрајт и много фрејмова: генерисање може потрајати и заузети више меморије.",
     "inbetween.loop_to_first":  "Петља ка кадру 1 на последњем кадру",
     "inbetween.new_frame":  "Међукадар",
     "inbetween.pause":  "Пауза",

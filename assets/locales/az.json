@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Mənbə",
     "inbetween.frame_target":  "Hədəf",
     "inbetween.frames_unit":  "kadr",
+    "inbetween.large_batch_warning":  "Böyük sprayt və çoxlu kadr: generasiya vaxt apara və daha çox yaddaş tələb edə bilər.",
     "inbetween.loop_to_first":  "Son kadrdan 1-ci kadra dövr et",
     "inbetween.new_frame":  "Aralıq kadr",
     "inbetween.pause":  "Fasilə",

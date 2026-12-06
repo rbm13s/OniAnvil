@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Lähde",
     "inbetween.frame_target":  "Kohde",
     "inbetween.frames_unit":  "kuvaa",
+    "inbetween.large_batch_warning":  "Suuri sprite ja paljon ruutuja: generointi voi kestää ja käyttää enemmän muistia.",
     "inbetween.loop_to_first":  "Silmukoi kuvaan 1 viimeisestä kuvasta",
     "inbetween.new_frame":  "Välikuva",
     "inbetween.pause":  "Tauko",

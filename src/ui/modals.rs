@@ -833,14 +833,13 @@ impl Resize9GridModalState {
                                 .fill(Color32::from_rgb(55, 25, 25))
                                 .stroke(Stroke::new(1.0, Color32::from_rgb(200, 70, 70)))
                                 .corner_radius(4.0)
-                                .inner_margin(egui::Margin::same(6))
+                                .inner_margin(egui::Margin::same(8))
                                 .show(ui, |ui| {
                                     ui.horizontal_wrapped(|ui| {
                                         ui.label(RichText::new("⚠").color(Color32::from_rgb(255, 120, 80)).strong());
                                         ui.label(
                                             RichText::new(i18n.tr("modal.resize9.crop_warning"))
-                                                .color(Color32::from_rgb(255, 190, 180))
-                                                .small(),
+                                                .color(Color32::from_rgb(255, 190, 180)),
                                         );
                                     });
                                 });
@@ -6288,6 +6287,7 @@ impl InbetweenModalState {
         self.source_frame = source_frame;
         self.config.mode = InbetweenMode::SinglePair;
         self.cache_dirty = true;
+        self.dirty_since = Some(-1.0);
         self.gen_in_progress = false;
         self.current_preview_index = 0;
         self.playback_playing = true;
@@ -6298,6 +6298,7 @@ impl InbetweenModalState {
         self.open = true;
         self.config.mode = InbetweenMode::AllFrames;
         self.cache_dirty = true;
+        self.dirty_since = Some(-1.0);
         self.gen_in_progress = false;
         self.current_preview_index = 0;
         self.playback_playing = true;
@@ -6326,7 +6327,11 @@ impl InbetweenModalState {
             safe_src
         };
 
-        // Regenerate cached frames incrementally when parameters changed (debounced during active slider drag)
+        // Regenerate cached frames incrementally when parameters changed (debounced 0.7s on open, 0.15s on slider drag)
+        if self.cache_dirty && self.dirty_since == Some(-1.0) {
+            self.dirty_since = Some(ctx.input(|i| i.time) + 0.55);
+            ctx.request_repaint_after(std::time::Duration::from_millis(710));
+        }
         let is_pointer_down = ctx.input(|i| i.pointer.any_down());
         let debounce_elapsed = self
             .dirty_since
@@ -6520,12 +6525,12 @@ impl InbetweenModalState {
             .open(&mut window_open)
             .collapsible(false)
             .resizable(false)
-            .default_width(580.0)
+            .default_width(760.0)
             .pivot(egui::Align2::CENTER_CENTER)
             .default_pos(ctx.viewport_rect().center())
             .constrain(true)
             .show(ctx, |ui| {
-                ui.set_width(580.0);
+                ui.set_width(760.0);
 
                 let mut params_changed = false;
 
@@ -6556,6 +6561,7 @@ impl InbetweenModalState {
                 ui.columns(2, |cols| {
                     // Left Column: Parameters
                     let ui = &mut cols[0];
+                    ui.set_min_height(410.0);
 
                     match self.config.mode {
                         InbetweenMode::SinglePair => {
@@ -6700,14 +6706,33 @@ impl InbetweenModalState {
 
                     ui.checkbox(&mut self.config.subdivide_duration, i18n.tr("inbetween.subdivide_duration"));
 
+                    let est_frames = match self.config.mode {
+                        InbetweenMode::SinglePair => total + self.config.frame_count,
+                        InbetweenMode::AllFrames => {
+                            let pairs = if self.config.loop_to_first { total } else { total.saturating_sub(1) };
+                            total + pairs * self.config.frame_count
+                        }
+                    };
+                    let est_pixels = (project.metadata.frame_width as usize)
+                        .saturating_mul(project.metadata.frame_height as usize)
+                        .saturating_mul(est_frames);
+                    if est_pixels >= 1_000_000 {
+                        ui.add_space(4.0);
+                        ui.colored_label(
+                            ui.visuals().warn_fg_color,
+                            RichText::new(format!("⚠ {}", i18n.tr("inbetween.large_batch_warning"))).small(),
+                        );
+                    }
+
                     // Right Column: Live Animated Preview
                     let ui = &mut cols[1];
+                    ui.set_min_height(410.0);
                     ui.vertical_centered(|ui| {
                         ui.label(RichText::new(i18n.tr("inbetween.preview_title")).strong());
                         ui.add_space(2.0);
 
                         // Viewport box
-                        let preview_size = vec2(170.0, 170.0);
+                        let preview_size = vec2(260.0, 260.0);
                         let (rect, _response) = ui.allocate_exact_size(preview_size, Sense::hover());
 
                         // Background matching active viewport mode
@@ -6785,54 +6810,60 @@ impl InbetweenModalState {
                             );
                         }
 
-                        // Badge label / spinner row
+                        // Badge label / spinner row (fixed 20px height so filmstrip never shifts)
                         ui.add_space(2.0);
-                        if self.cache_dirty || self.gen_in_progress {
-                            let total_p = self.gen_total_pairs.max(1);
-                            let done_p = self.gen_pair_index.min(total_p);
-                            ui.horizontal(|ui| {
-                                ui.add(egui::Spinner::new().size(12.0));
-                                ui.label(
-                                    RichText::new(format!(
-                                        "{} ({}/{})",
-                                        i18n.tr("inbetween.new_frame"),
-                                        done_p,
-                                        total_p
-                                    ))
-                                    .small()
-                                    .color(if ui.visuals().dark_mode {
-                                        Color32::from_rgb(0, 200, 255)
-                                    } else {
-                                        Color32::from_rgb(0, 110, 175)
-                                    }),
-                                );
-                            });
-                        } else {
-                            let badge_text =
-                                if let Some((_, is_gen, orig_idx)) = self.cached_frames.get(cur_idx)
-                                {
-                                    if *is_gen {
-                                        format!(
-                                            "{} #{} (g)",
-                                            i18n.tr("inbetween.new_frame"),
-                                            cur_idx + 1
-                                        )
-                                    } else {
-                                        format!(
-                                            "{} #{}",
-                                            i18n.tr("inbetween.frame_source"),
-                                            orig_idx
-                                        )
-                                    }
+                        ui.allocate_ui_with_layout(
+                            vec2(260.0, 20.0),
+                            egui::Layout::centered_and_justified(egui::Direction::LeftToRight),
+                            |ui| {
+                                if self.cache_dirty || self.gen_in_progress {
+                                    let total_p = self.gen_total_pairs.max(1);
+                                    let done_p = self.gen_pair_index.min(total_p);
+                                    ui.horizontal(|ui| {
+                                        ui.add(egui::Spinner::new().size(12.0));
+                                        ui.label(
+                                            RichText::new(format!(
+                                                "{} ({}/{})",
+                                                i18n.tr("inbetween.new_frame"),
+                                                done_p,
+                                                total_p
+                                            ))
+                                            .small()
+                                            .color(if ui.visuals().dark_mode {
+                                                Color32::from_rgb(0, 200, 255)
+                                            } else {
+                                                Color32::from_rgb(0, 110, 175)
+                                            }),
+                                        );
+                                    });
                                 } else {
-                                    String::new()
-                                };
-                            ui.label(
-                                RichText::new(badge_text)
-                                    .small()
-                                    .color(ui.visuals().weak_text_color()),
-                            );
-                        }
+                                    let badge_text =
+                                        if let Some((_, is_gen, orig_idx)) = self.cached_frames.get(cur_idx)
+                                        {
+                                            if *is_gen {
+                                                format!(
+                                                    "{} #{} (g)",
+                                                    i18n.tr("inbetween.new_frame"),
+                                                    cur_idx + 1
+                                                )
+                                            } else {
+                                                format!(
+                                                    "{} #{}",
+                                                    i18n.tr("inbetween.frame_source"),
+                                                    orig_idx
+                                                )
+                                            }
+                                        } else {
+                                            String::new()
+                                        };
+                                    ui.label(
+                                        RichText::new(badge_text)
+                                            .small()
+                                            .color(ui.visuals().weak_text_color()),
+                                    );
+                                }
+                            },
+                        );
 
                         // Transport controls
                         ui.horizontal(|ui| {
@@ -6858,15 +6889,17 @@ impl InbetweenModalState {
 
                         ui.add_space(4.0);
 
-                        // Mini filmstrip thumbnails (scrollable)
-                        egui::ScrollArea::horizontal()
+                        // Mini filmstrip thumbnails (multi-row with vertical scroll)
+                        egui::ScrollArea::vertical()
                             .id_salt("inbetween_filmstrip_scroll")
-                            .max_height(34.0)
+                            .min_scrolled_height(96.0)
+                            .max_height(96.0)
                             .show(ui, |ui| {
-                                ui.horizontal(|ui| {
+                                ui.spacing_mut().item_spacing = vec2(4.0, 4.0);
+                                ui.horizontal_wrapped(|ui| {
                                     for (i, (tex, (_, is_gen, _))) in self.cached_textures.iter().zip(&self.cached_frames).enumerate() {
                                         let is_active = i == self.current_preview_index;
-                                        let thumb_size = vec2(22.0, 22.0);
+                                        let thumb_size = vec2(26.0, 26.0);
                                         let (th_rect, th_resp) = ui.allocate_exact_size(thumb_size, Sense::click());
                                         draw_preview_background(ui.painter(), th_rect, bg.0, bg.1, 4.0);
                                         ui.painter().image(

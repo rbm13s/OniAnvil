@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Bron",
     "inbetween.frame_target":  "Doel",
     "inbetween.frames_unit":  "beeldjes",
+    "inbetween.large_batch_warning":  "Grote sprite en veel frames: genereren kan even duren en meer geheugen gebruiken.",
     "inbetween.loop_to_first":  "Teruglopen naar frame 1 bij laatste frame",
     "inbetween.new_frame":  "Tussenframe",
     "inbetween.pause":  "Pauze",

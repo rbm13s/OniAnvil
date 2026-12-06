@@ -161,6 +161,7 @@
     "inbetween.frame_source":  "Kaynak",
     "inbetween.frame_target":  "Hedef",
     "inbetween.frames_unit":  "kare",
+    "inbetween.large_batch_warning":  "Büyük sprite ve çok kare: oluşturma biraz zaman alabilir ve daha fazla bellek kullanabilir.",
     "inbetween.loop_to_first":  "Son karede 1. kareye döngü yap",
     "inbetween.new_frame":  "Ara Kare",
     "inbetween.pause":  "Duraklat",
