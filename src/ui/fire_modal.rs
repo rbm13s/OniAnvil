@@ -244,8 +244,8 @@ impl FireGenModalState {
         Window::new(i18n.tr("modal.fire_gen.title"))
             .open(&mut window_open)
             .collapsible(false)
-            .resizable(false)
-            .default_width(640.0)
+            .auto_sized()
+            .max_width(740.0)
             .pivot(egui::Align2::CENTER_CENTER)
             .default_pos(ctx.viewport_rect().center())
             .constrain(true)
@@ -293,9 +293,9 @@ impl FireGenModalState {
                     }
                 }
 
-                ui.columns(2, |cols| {
-                    cols[0].vertical(|ui| {
-                        let canvas_sz = Vec2::splat(236.0);
+                ui.horizontal_top(|ui| {
+                    ui.vertical(|ui| {
+                        let canvas_sz = Vec2::splat(380.0);
                         let (rect, resp) = ui.allocate_exact_size(canvas_sz, Sense::click_and_drag());
                         let img_rect = if let Some(tex) = &self.texture {
                             let r = fit_texture_rect(rect, tex);
@@ -371,15 +371,61 @@ impl FireGenModalState {
                             ui.label(format!("{}/{}", self.preview_idx + 1, len));
                             ui.separator();
                             if ui.button(i18n.tr("modal.fire_gen.randomize")).clicked() {
-                                self.config.seed = self.config.seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                                let mut rng = self.config.seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                                fn next_u32(s: &mut u32) -> u32 {
+                                    *s = s.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                                    *s
+                                }
+                                fn next_f32(s: &mut u32, lo: f32, hi: f32) -> f32 {
+                                    let t = (next_u32(s) >> 8) as f32 / ((1u32 << 24) as f32);
+                                    lo + (hi - lo) * t
+                                }
+
+                                let keep_origin = self.config.origin;
+                                let keep_width = self.config.base_width;
+                                let keep_len = self.config.flame_length;
+                                let keep_dir = self.config.direction_deg;
+
+                                let preset = FirePreset::ALL[(next_u32(&mut rng) as usize) % FirePreset::ALL.len()];
+                                preset.apply_to(&mut self.config);
+                                self.selected_preset = Some(preset);
+
+                                self.config.origin = keep_origin;
+                                self.config.base_width = keep_width;
+                                self.config.flame_length = keep_len;
+                                self.config.direction_deg = keep_dir;
+                                self.config.seed = next_u32(&mut rng);
+                                self.config.emitter = match next_u32(&mut rng) % 3 {
+                                    0 => FireEmitterShape::Point,
+                                    1 => FireEmitterShape::Line,
+                                    _ => FireEmitterShape::Circle,
+                                };
+                                self.config.taper = (next_f32(&mut rng, 0.40, 1.15) * 20.0).round() / 20.0;
+                                self.config.turbulence = (next_f32(&mut rng, 0.15, 0.95) * 20.0).round() / 20.0;
+                                self.config.wind = (next_f32(&mut rng, -0.65, 0.65) * 20.0).round() / 20.0;
+                                self.config.flicker = (next_f32(&mut rng, 0.10, 0.75) * 20.0).round() / 20.0;
+                                self.config.ember_density = (next_f32(&mut rng, 0.0, 0.85) * 20.0).round() / 20.0;
+                                self.config.smoke_enabled = (next_u32(&mut rng) & 1) == 0;
+                                self.config.dither = match next_u32(&mut rng) % 3 {
+                                    0 => FireDitherMode::None,
+                                    1 => FireDitherMode::Bayer4x4,
+                                    _ => FireDitherMode::Checker,
+                                };
                             }
                         });
                         ui.small(i18n.tr("modal.fire_gen.hint"));
                     });
 
-                    cols[1].vertical(|ui| {
-                        egui::ScrollArea::vertical()
-                            .max_height(335.0)
+                    ui.add_space(10.0);
+
+                    let max_scroll_h = (ctx.viewport_rect().height() - 140.0).clamp(540.0, 660.0);
+                    ui.allocate_ui_with_layout(
+                        egui::vec2(310.0, max_scroll_h),
+                        egui::Layout::top_down(egui::Align::LEFT),
+                        |ui| {
+                            egui::ScrollArea::vertical()
+                                .auto_shrink([true, true])
+                                .max_height(max_scroll_h)
                             .show(ui, |ui| {
                                 ui.horizontal(|ui| {
                                     ui.label(i18n.tr("panel.palette.preset"));
@@ -551,10 +597,77 @@ impl FireGenModalState {
                     {
                         close_requested = true;
                     }
+                    if ui.button(i18n.tr("modal.configure_hotkeys.reset")).clicked() {
+                        self.config = FireGenConfig::default();
+                        self.initialized_dims = None;
+                        self.selected_preset = None;
+                        self.bake_to_new_layer = true;
+                        self.append_frames = false;
+                        self.sync_with_frames = false;
+                    }
                 });
             });
 
         self.open = window_open && !close_requested;
         action
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::model::metadata::ProjectMetadata;
+
+    #[test]
+    fn test_fire_modal_layout_compact_and_vertical() {
+        let ctx = egui::Context::default();
+        let i18n = I18n::new(crate::i18n::Language::En);
+        let meta = ProjectMetadata::new_config("fire_test".to_string(), 64, 64, 4, 2, None);
+        let project = Project::new(meta);
+        let mut modal = FireGenModalState::default();
+        modal.open_fresh(4, 64, 64);
+
+        let raw_input = egui::RawInput {
+            screen_rect: Some(egui::Rect::from_min_size(
+                egui::Pos2::ZERO,
+                egui::vec2(1280.0, 720.0),
+            )),
+            ..Default::default()
+        };
+
+        let mut win_rect = egui::Rect::NOTHING;
+        for _ in 0..2 {
+            let mut output = ctx.run_ui(raw_input.clone(), |ui| {
+                modal.show(
+                    ui.ctx(),
+                    &i18n,
+                    &project,
+                    (BackgroundMode::DarkCheckerboard, [40, 40, 48, 255]),
+                    None,
+                );
+            });
+            win_rect = egui::Rect::NOTHING;
+            let mut best_area = 0.0_f32;
+            for s in &output.shapes {
+                let r = s.shape.visual_bounding_rect();
+                let area = if r.is_positive() { r.width() * r.height() } else { 0.0 };
+                if area > best_area {
+                    best_area = area;
+                    win_rect = r;
+                }
+            }
+            output.textures_delta.clear();
+        }
+
+        assert!(
+            win_rect.width() >= 600.0 && win_rect.width() <= 765.0,
+            "Expected compact Fire modal width in 600..=765, got {}",
+            win_rect.width()
+        );
+        assert!(
+            win_rect.height() >= 450.0 && win_rect.height() <= 700.0,
+            "Expected vertical Fire modal height in 450..=700, got {}",
+            win_rect.height()
+        );
     }
 }
