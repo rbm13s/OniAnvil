@@ -1225,79 +1225,136 @@ pub fn show_right_dock(
                         )
                         .on_hover_text(i18n.tr("tooltip.sketch_bilinear"));
 
-                        let w_half = (ui.available_width() - ui.spacing().item_spacing.x) / 2.0;
-                        ui.columns(2, |cols| {
-                            cols[0].set_max_width(w_half);
-                            cols[0].selectable_value(
-                                &mut project.metadata.sketch.layer_mode,
-                                SketchLayerMode::Underlay,
-                                i18n.tr("panel.sketch.underlay"),
-                            )
-                            .on_hover_text(i18n.tr("tooltip.sketch_underlay"));
-
-                            cols[1].set_max_width(w_half);
-                            cols[1].selectable_value(
-                                &mut project.metadata.sketch.layer_mode,
-                                SketchLayerMode::Overlay,
-                                i18n.tr("panel.sketch.overlay"),
-                            )
-                            .on_hover_text(i18n.tr("tooltip.sketch_overlay"));
-                        });
-
                         ui.horizontal(|ui| {
-                            ui.small(i18n.tr("panel.sketch.opacity"));
-                            let slider_w = (ui.available_width() - 4.0).clamp(40.0, 110.0);
-                            ui.add_sized(
-                                [slider_w, 20.0],
-                                egui::Slider::new(
-                                    &mut project.metadata.sketch.opacity,
-                                    0.0..=1.0,
-                                ),
-                            );
-                        });
-
-                        ui.horizontal(|ui| {
-                            ui.small(i18n.tr("panel.sketch.scale"));
-                            let slider_w = (ui.available_width() - 4.0).clamp(40.0, 110.0);
-                            ui.add_sized(
-                                [slider_w, 20.0],
-                                egui::Slider::new(&mut project.metadata.sketch.scale, 0.1..=10.0)
-                                    .logarithmic(true),
-                            );
-                        });
-
-                        ui.horizontal(|ui| {
-                            ui.small(i18n.tr("panel.sketch.rotation"));
-                            let slider_w = (ui.available_width() - 4.0).clamp(40.0, 110.0);
-                            ui.add_sized(
-                                [slider_w, 20.0],
-                                egui::Slider::new(
-                                    &mut project.metadata.sketch.rotation_deg,
-                                    -180.0..=180.0,
+                            let is_underlay =
+                                project.metadata.sketch.layer_mode == SketchLayerMode::Underlay;
+                            if ui
+                                .add(
+                                    egui::Button::new(i18n.tr("panel.sketch.underlay"))
+                                        .selected(is_underlay),
                                 )
-                                .suffix("°"),
-                            );
+                                .on_hover_text(i18n.tr("tooltip.sketch_underlay"))
+                                .clicked()
+                            {
+                                project.metadata.sketch.layer_mode = SketchLayerMode::Underlay;
+                            }
+                            if ui
+                                .add(
+                                    egui::Button::new(i18n.tr("panel.sketch.overlay"))
+                                        .selected(!is_underlay),
+                                )
+                                .on_hover_text(i18n.tr("tooltip.sketch_overlay"))
+                                .clicked()
+                            {
+                                project.metadata.sketch.layer_mode = SketchLayerMode::Overlay;
+                            }
                         });
 
-                        let w_half = (ui.available_width() - ui.spacing().item_spacing.x) / 2.0;
-                        ui.columns(2, |cols| {
-                            cols[0].set_max_width(w_half);
-                            cols[0].horizontal(|ui| {
-                                ui.small(i18n.tr("panel.sketch.offset_x"));
-                                ui.add(
-                                    egui::DragValue::new(&mut project.metadata.sketch.offset_x)
-                                        .speed(0.5)
-                                        .range(-1024.0..=1024.0),
-                                );
+                        let small_font = egui::TextStyle::Small.resolve(ui.style());
+                        let text_w = |s: &str| {
+                            ui.painter()
+                                .layout_no_wrap(s.to_owned(), small_font.clone(), Color32::WHITE)
+                                .size()
+                                .x
+                        };
+                        let opacity_lbl = i18n.tr("panel.sketch.opacity");
+                        let scale_lbl = i18n.tr("panel.sketch.scale");
+                        let rot_lbl = i18n.tr("panel.sketch.rotation");
+                        let off_x_lbl = i18n.tr("panel.sketch.offset_x");
+                        let off_y_lbl = i18n.tr("panel.sketch.offset_y");
+
+                        let left_label_max_w = text_w(opacity_lbl)
+                            .max(text_w(scale_lbl))
+                            .max(text_w(rot_lbl));
+                        let right_label_max_w = text_w(off_x_lbl).max(text_w(off_y_lbl));
+                        let avail_w = ui.available_width();
+                        let gap = 13.0;
+                        let value_w = 42.0;
+                        let offset_drag_w = 42.0;
+                        // Account for left grid spacing (6), slider internal spacing + handle/padding (~16),
+                        // gap between blocks (13), right grid spacing (4), and safety margin (6).
+                        let overhead = value_w + offset_drag_w + 6.0 + 16.0 + gap + 4.0 + 6.0;
+                        let min_slider_w = 24.0;
+                        let max_right_label_w =
+                            (avail_w - overhead - left_label_max_w - min_slider_w).max(20.0);
+                        let right_label_col_w = right_label_max_w.min(max_right_label_w);
+                        let slider_track_w =
+                            (avail_w - overhead - left_label_max_w - right_label_col_w)
+                                .clamp(20.0, 96.0);
+
+                        ui.horizontal_top(|ui| {
+                            ui.spacing_mut().item_spacing.x = gap;
+                            ui.scope(|ui| {
+                                ui.spacing_mut().item_spacing.x = 6.0;
+                                ui.spacing_mut().slider_width = slider_track_w;
+                                ui.spacing_mut().interact_size.x = value_w;
+                                egui::Grid::new("sketch_transform_sliders_grid")
+                                    .num_columns(2)
+                                    .min_col_width(0.0)
+                                    .spacing([6.0, 4.0])
+                                    .show(ui, |ui| {
+                                        ui.small(opacity_lbl);
+                                        ui.add(egui::Slider::new(
+                                            &mut project.metadata.sketch.opacity,
+                                            0.0..=1.0,
+                                        ));
+                                        ui.end_row();
+
+                                        ui.small(scale_lbl);
+                                        ui.add(
+                                            egui::Slider::new(
+                                                &mut project.metadata.sketch.scale,
+                                                0.1..=10.0,
+                                            )
+                                            .logarithmic(true),
+                                        );
+                                        ui.end_row();
+
+                                        ui.small(rot_lbl);
+                                        ui.add(
+                                            egui::Slider::new(
+                                                &mut project.metadata.sketch.rotation_deg,
+                                                -180.0..=180.0,
+                                            )
+                                            .suffix("°"),
+                                        );
+                                        ui.end_row();
+                                    });
                             });
-                            cols[1].set_max_width(w_half);
-                            cols[1].horizontal(|ui| {
-                                ui.small(i18n.tr("panel.sketch.offset_y"));
-                                ui.add(
-                                    egui::DragValue::new(&mut project.metadata.sketch.offset_y)
-                                        .speed(0.5)
-                                        .range(-1024.0..=1024.0),
-                                );
+
+                            ui.scope(|ui| {
+                                ui.spacing_mut().item_spacing.x = 4.0;
+                                ui.spacing_mut().interact_size.x = offset_drag_w;
+                                egui::Grid::new("sketch_offset_grid")
+                                    .num_columns(2)
+                                    .min_col_width(0.0)
+                                    .spacing([4.0, 4.0])
+                                    .show(ui, |ui| {
+                                        for (lbl, val) in [
+                                            (off_x_lbl, &mut project.metadata.sketch.offset_x),
+                                            (off_y_lbl, &mut project.metadata.sketch.offset_y),
+                                        ] {
+                                            ui.allocate_ui_with_layout(
+                                                egui::vec2(right_label_col_w, 18.0),
+                                                egui::Layout::left_to_right(egui::Align::Center),
+                                                |ui| {
+                                                    ui.add(
+                                                        egui::Label::new(
+                                                            egui::RichText::new(lbl).small(),
+                                                        )
+                                                        .truncate(),
+                                                    );
+                                                },
+                                            );
+                                            ui.add_sized(
+                                                [offset_drag_w, 18.0],
+                                                egui::DragValue::new(val)
+                                                    .speed(0.5)
+                                                    .range(-1024.0..=1024.0),
+                                            );
+                                            ui.end_row();
+                                        }
+                                    });
                             });
                         });
 
@@ -1928,6 +1985,112 @@ mod tests {
                 );
             }
         }
+    }
+
+    fn collect_matching_text_rects(
+        shape: &egui::Shape,
+        needle: &str,
+        out: &mut Vec<egui::Rect>,
+    ) {
+        match shape {
+            egui::Shape::Text(text) => {
+                if text.galley.text() == needle {
+                    out.push(text.visual_bounding_rect());
+                }
+            }
+            egui::Shape::Vec(shapes) => {
+                for s in shapes {
+                    collect_matching_text_rects(s, needle, out);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    #[test]
+    fn test_sketch_offset_rows_horizontal_and_spaced() {
+        use crate::canvas::renderer::CanvasRenderer;
+        use crate::canvas::viewport::BackgroundMode;
+        use crate::model::metadata::ProjectMetadata;
+        use crate::model::project::Project;
+
+        let ctx = egui::Context::default();
+        let i18n = I18n::new(crate::i18n::Language::En);
+        let meta = ProjectMetadata::new_config("dock_test".to_string(), 16, 16, 2, 1, None);
+        let mut proj = Project::new(meta);
+        let mut tools = ToolSettings::default();
+        let mut preview = PreviewState::default();
+        let renderer = CanvasRenderer::default();
+
+        let mut output = egui::FullOutput::default();
+        for _ in 0..3 {
+            let raw_input = egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(
+                    egui::Pos2::ZERO,
+                    egui::vec2(1280.0, 1200.0),
+                )),
+                ..Default::default()
+            };
+            output = ctx.run_ui(raw_input, |ui| {
+                let _actions = show_right_dock(
+                    ui,
+                    &i18n,
+                    &mut proj,
+                    &mut tools,
+                    &mut preview,
+                    &renderer,
+                    (BackgroundMode::DarkCheckerboard, [40, 40, 48, 255]),
+                    None,
+                );
+            });
+            output.textures_delta.clear();
+        }
+
+        let find_all = |needle: &str| {
+            let mut rects = Vec::new();
+            for cs in &output.shapes {
+                collect_matching_text_rects(&cs.shape, needle, &mut rects);
+            }
+            rects
+        };
+
+        let opacity_val_rect = *find_all("0.45")
+            .first()
+            .expect("Opacity value '0.45' should be rendered");
+        let off_x_rect = *find_all("Offset X:")
+            .first()
+            .expect("Label 'Offset X:' should be rendered on one line");
+        let off_y_rect = *find_all("Offset Y:")
+            .first()
+            .expect("Label 'Offset Y:' should be rendered on one line");
+        let zero_rects = find_all("0.0");
+
+        assert!(
+            off_x_rect.min.x >= opacity_val_rect.max.x + 12.0,
+            "Expected Offset X ({}) to be spaced right of Opacity value ({})",
+            off_x_rect.min.x,
+            opacity_val_rect.max.x
+        );
+
+        let same_row_x = zero_rects.iter().find(|r| {
+            (r.center().y - off_x_rect.center().y).abs() <= 6.0 && r.min.x > off_x_rect.max.x
+        });
+        assert!(
+            same_row_x.is_some(),
+            "Expected Offset X DragValue '0.0' on same horizontal row to the right of 'Offset X:' (off_x={off_x_rect:?}, zeros={zero_rects:?})"
+        );
+
+        let same_row_y = zero_rects.iter().find(|r| {
+            (r.center().y - off_y_rect.center().y).abs() <= 6.0 && r.min.x > off_y_rect.max.x
+        });
+        assert!(
+            same_row_y.is_some(),
+            "Expected Offset Y DragValue '0.0' on same horizontal row to the right of 'Offset Y:' (off_y={off_y_rect:?}, zeros={zero_rects:?})"
+        );
+        assert!(
+            off_y_rect.center().y > off_x_rect.center().y + 10.0,
+            "Expected Offset Y row below Offset X row"
+        );
     }
 }
 
