@@ -25,6 +25,11 @@ Before every `git commit` or `git push` involving code changes, run all three ch
 
 Never commit or push code changes without passing local native `cargo test` and Clippy checks first.
 
+## Always-On Engineering Workflow (`ub-mode`)
+
+- Whenever writing or changing code, always read and follow `.agents/skills/ub-mode/SKILL.md` automatically (**First Make it Work** → **Then Make it Right** → **Follow Practice**), without waiting for the user to invoke `/ub-mode`.
+- `.agents/skills/ub-mode/SKILL.md` is the single source of truth for the detailed rules; any `Commit and Push` step must still pass all **Mandatory Pre-Commit Checks** above first, and never bump versions or cut release tags without explicit user confirmation.
+
 ## Project Architecture & Context
 
 - Read `PROJECT_CONTEXT.md` as the architectural and roadmap source of truth (v1.4.0 released, 207 native tests; 18 tools, 16 layer blend modes, clipping masks, layer groups, per-frame cel opacity, binary `.aseprite` import/export, 37 locales, 35 themes; Phase 1 + Phase 2 Waves 1/2A/2B complete).
