@@ -25,7 +25,7 @@ use egui::{
     Vec2,
 };
 use image::{Rgba, RgbaImage};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AxisLock {
@@ -212,6 +212,7 @@ struct ActiveStroke {
     axis_constraint: Option<AxisConstraint>,
     stroke_angle: f32,
     smudge_carry: Option<[u8; 4]>,
+    shaded_pixels: HashSet<(u32, u32)>,
     step_count: u64,
     pp_active: bool,
     pp_filtered: Vec<(i32, i32)>,
@@ -908,6 +909,7 @@ impl CanvasRenderer {
             center_local,
             StampDynamics::default(),
             None,
+            None,
         );
     }
 
@@ -924,6 +926,7 @@ impl CanvasRenderer {
         center_local: (i32, i32),
         dynamics: StampDynamics,
         smudge_carry: Option<&mut Option<[u8; 4]>>,
+        mut shaded_pixels: Option<&mut HashSet<(u32, u32)>>,
     ) {
         let fw = project_meta.frame_width.max(1);
         let fh = project_meta.frame_height.max(1);
@@ -1155,6 +1158,11 @@ impl CanvasRenderer {
                 } else if tool == ToolKind::Shading {
                     if existing[3] == 0 {
                         continue;
+                    }
+                    if let Some(visited) = shaded_pixels.as_deref_mut() {
+                        if !visited.insert((ax, ay)) {
+                            continue;
+                        }
                     }
                     let cur_rgba = [existing[0], existing[1], existing[2], existing[3]];
                     if let Some(pos) = project_meta
@@ -1775,6 +1783,7 @@ impl CanvasRenderer {
                                     axis_constraint: None,
                                     stroke_angle: 0.0,
                                     smudge_carry: None,
+                                    shaded_pixels: HashSet::new(),
                                     step_count: 0,
                                     pp_active: false,
                                     pp_filtered: Vec::new(),
@@ -1884,6 +1893,7 @@ impl CanvasRenderer {
                                     axis_constraint: None,
                                     stroke_angle: 0.0,
                                     smudge_carry: None,
+                                    shaded_pixels: HashSet::new(),
                                     step_count: 0,
                                     pp_active: false,
                                     pp_filtered: Vec::new(),
@@ -1931,6 +1941,7 @@ impl CanvasRenderer {
                                         HashMap::new();
                                     let mut pp_paint_counts: HashMap<(u32, u32), u32> =
                                         HashMap::new();
+                                    let mut initial_shaded_pixels = HashSet::new();
                                     let initial_smudge_carry = if moving_sel {
                                         history.push(project.current_snapshot());
                                         let (ox, oy) = project.metadata.frame_origin(f_idx);
@@ -2040,6 +2051,7 @@ impl CanvasRenderer {
                                             (lx, ly),
                                             dyn_params,
                                             Some(&mut initial_smudge_carry),
+                                            Some(&mut initial_shaded_pixels),
                                         );
                                         if tools.batch_mode {
                                             project.canvas_dirty = true;
@@ -2079,6 +2091,7 @@ impl CanvasRenderer {
                                         },
                                         stroke_angle: 0.0,
                                         smudge_carry: stroke_carry,
+                                        shaded_pixels: initial_shaded_pixels,
                                         step_count: 1,
                                         pp_active,
                                         pp_filtered,
@@ -2360,6 +2373,7 @@ impl CanvasRenderer {
                                                     pt,
                                                     dyn_params,
                                                     Some(&mut stroke.smudge_carry),
+                                                    Some(&mut stroke.shaded_pixels),
                                                 );
                                             }
                                         }
@@ -3287,6 +3301,7 @@ mod tests {
                 ..Default::default()
             },
             None,
+            None,
         );
         let spray_painted = spray_atlas.pixels().filter(|p| p.0[3] > 0).count();
         assert!(spray_painted > 0);
@@ -3314,6 +3329,7 @@ mod tests {
                 ..Default::default()
             },
             None,
+            None,
         );
         assert!(scatter_atlas.pixels().any(|p| p.0 == [0, 255, 0, 255]));
 
@@ -3338,6 +3354,7 @@ mod tests {
             (11, 10),
             StampDynamics::default(),
             Some(&mut carry),
+            None,
         );
         assert!(smudge_atlas.get_pixel(11, 10).0[0] > 100);
 
@@ -3388,6 +3405,7 @@ mod tests {
                 ..Default::default()
             },
             None,
+            None,
         );
         for x in 20..32 {
             for y in 0..32 {
@@ -3426,6 +3444,7 @@ mod tests {
             (8, 8),
             StampDynamics::default(),
             Some(&mut carry),
+            None,
         );
         // Every pixel inside the 4px dab receives uniform carry blend instead of decaying to 0 across scanlines
         assert_eq!(atlas.get_pixel(8, 8).0, atlas.get_pixel(7, 8).0);
@@ -3498,5 +3517,82 @@ mod tests {
             );
         }
         assert_eq!(inc_atlas.as_raw(), batch_atlas.as_raw());
+    }
+
+    #[test]
+    fn test_shading_tool_shifts_pixel_once_per_stroke() {
+        let mut meta = ProjectMetadata::new_config("shading".to_string(), 8, 8, 1, 1, None);
+        let c0 = [20, 20, 20, 255];
+        let c1 = [80, 80, 80, 255];
+        let c2 = [160, 160, 160, 255];
+        let c3 = [240, 240, 240, 255];
+        meta.palette.colors = vec![c0, c1, c2, c3];
+
+        let selection = SelectionMask::default();
+        let viewport = ViewportState::default();
+        let tools = ToolSettings {
+            brush_size: 2,
+            ..Default::default()
+        };
+        let mut atlas = RgbaImage::from_pixel(8, 8, Rgba(c3));
+
+        // 1. Single Primary stroke crossing back and forth multiple times over (1, 1):
+        // must shift (1, 1) by exactly one palette step (c3 -> c2), never all the way to c0.
+        let mut stroke1_visited = HashSet::new();
+        for &pt in &[(1, 1), (2, 1), (1, 1), (1, 2), (1, 1)] {
+            CanvasRenderer::apply_point_stamp_dynamic(
+                &mut atlas,
+                &meta,
+                &selection,
+                &viewport,
+                &tools,
+                ToolKind::Shading,
+                PointerButton::Primary,
+                0,
+                pt,
+                StampDynamics::default(),
+                None,
+                Some(&mut stroke1_visited),
+            );
+        }
+        assert_eq!(atlas.get_pixel(1, 1).0, c2);
+
+        // 2. Starting a second Primary stroke shifts (1, 1) one more step (c2 -> c1).
+        let mut stroke2_visited = HashSet::new();
+        CanvasRenderer::apply_point_stamp_dynamic(
+            &mut atlas,
+            &meta,
+            &selection,
+            &viewport,
+            &tools,
+            ToolKind::Shading,
+            PointerButton::Primary,
+            0,
+            (1, 1),
+            StampDynamics::default(),
+            None,
+            Some(&mut stroke2_visited),
+        );
+        assert_eq!(atlas.get_pixel(1, 1).0, c1);
+
+        // 3. A Secondary (right-click) stroke moving back and forth lightens by one step (c1 -> c2).
+        let mut stroke3_visited = HashSet::new();
+        for &pt in &[(1, 1), (2, 1), (1, 1)] {
+            CanvasRenderer::apply_point_stamp_dynamic(
+                &mut atlas,
+                &meta,
+                &selection,
+                &viewport,
+                &tools,
+                ToolKind::Shading,
+                PointerButton::Secondary,
+                0,
+                pt,
+                StampDynamics::default(),
+                None,
+                Some(&mut stroke3_visited),
+            );
+        }
+        assert_eq!(atlas.get_pixel(1, 1).0, c2);
     }
 }
