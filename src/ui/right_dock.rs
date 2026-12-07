@@ -329,6 +329,14 @@ fn draw_scrolling_motion_backdrop(painter: &egui::Painter, rect: Rect, scroll_of
     }
 }
 
+fn small_text_width(ui: &Ui, text: &str) -> f32 {
+    let font = egui::TextStyle::Small.resolve(ui.style());
+    ui.painter()
+        .layout_no_wrap(text.to_owned(), font, Color32::WHITE)
+        .size()
+        .x
+}
+
 #[allow(clippy::too_many_arguments)]
 pub fn show_right_dock(
     ui: &mut Ui,
@@ -1250,23 +1258,17 @@ pub fn show_right_dock(
                             }
                         });
 
-                        let small_font = egui::TextStyle::Small.resolve(ui.style());
-                        let text_w = |s: &str| {
-                            ui.painter()
-                                .layout_no_wrap(s.to_owned(), small_font.clone(), Color32::WHITE)
-                                .size()
-                                .x
-                        };
                         let opacity_lbl = i18n.tr("panel.sketch.opacity");
                         let scale_lbl = i18n.tr("panel.sketch.scale");
                         let rot_lbl = i18n.tr("panel.sketch.rotation");
                         let off_x_lbl = i18n.tr("panel.sketch.offset_x");
                         let off_y_lbl = i18n.tr("panel.sketch.offset_y");
 
-                        let left_label_max_w = text_w(opacity_lbl)
-                            .max(text_w(scale_lbl))
-                            .max(text_w(rot_lbl));
-                        let right_label_max_w = text_w(off_x_lbl).max(text_w(off_y_lbl));
+                        let left_label_max_w = small_text_width(ui, opacity_lbl)
+                            .max(small_text_width(ui, scale_lbl))
+                            .max(small_text_width(ui, rot_lbl));
+                        let right_label_max_w =
+                            small_text_width(ui, off_x_lbl).max(small_text_width(ui, off_y_lbl));
                         let avail_w = ui.available_width();
                         let gap = 13.0;
                         let value_w = 42.0;
@@ -1491,24 +1493,60 @@ pub fn show_right_dock(
                             i18n.tr("panel.onion.enabled"),
                         )
                         .on_hover_text(i18n.tr("tooltip.onion_enable"));
-                        ui.columns(2, |cols| {
-                            cols[0].set_max_width(w_half);
-                            cols[0].vertical(|ui| {
-                                ui.small(i18n.tr("panel.onion.prev_frames"));
-                                ui.add(
+                        let prev_lbl = i18n.tr("panel.onion.prev_frames");
+                        let next_lbl = i18n.tr("panel.onion.next_frames");
+                        let drag_w = 36.0;
+                        let pair_gap = 12.0;
+                        let inner_gap = 4.0;
+                        let single_row_w = small_text_width(ui, prev_lbl)
+                            + inner_gap
+                            + drag_w
+                            + pair_gap
+                            + small_text_width(ui, next_lbl)
+                            + inner_gap
+                            + drag_w
+                            + 8.0;
+
+                        if single_row_w <= ui.available_width() {
+                            ui.horizontal(|ui| {
+                                ui.spacing_mut().item_spacing.x = inner_gap;
+                                ui.spacing_mut().interact_size.x = drag_w;
+                                ui.small(prev_lbl);
+                                ui.add_sized(
+                                    [drag_w, 18.0],
                                     egui::DragValue::new(&mut project.metadata.onion_skin.prev_frames)
                                         .range(0..=5),
                                 );
-                            });
-                            cols[1].set_max_width(w_half);
-                            cols[1].vertical(|ui| {
-                                ui.small(i18n.tr("panel.onion.next_frames"));
-                                ui.add(
+                                ui.add_space(pair_gap - 2.0 * inner_gap);
+                                ui.small(next_lbl);
+                                ui.add_sized(
+                                    [drag_w, 18.0],
                                     egui::DragValue::new(&mut project.metadata.onion_skin.next_frames)
                                         .range(0..=5),
                                 );
                             });
-                        });
+                        } else {
+                            ui.scope(|ui| {
+                                ui.spacing_mut().interact_size.x = drag_w;
+                                egui::Grid::new("onion_frames_grid")
+                                    .num_columns(2)
+                                    .min_col_width(0.0)
+                                    .spacing([6.0, 2.0])
+                                    .show(ui, |ui| {
+                                        for (lbl, val) in [
+                                            (prev_lbl, &mut project.metadata.onion_skin.prev_frames),
+                                            (next_lbl, &mut project.metadata.onion_skin.next_frames),
+                                        ] {
+                                            ui.small(lbl);
+                                            ui.add_sized(
+                                                [drag_w, 18.0],
+                                                egui::DragValue::new(val).range(0..=5),
+                                            );
+                                            ui.end_row();
+                                        }
+                                    });
+                            });
+                        }
 
                         ui.horizontal(|ui| {
                             ui.small(i18n.tr("panel.onion.opacity"));
@@ -2090,6 +2128,91 @@ mod tests {
         assert!(
             off_y_rect.center().y > off_x_rect.center().y + 10.0,
             "Expected Offset Y row below Offset X row"
+        );
+    }
+
+    #[test]
+    fn test_onion_skin_prev_next_single_row_and_compact() {
+        use crate::canvas::renderer::CanvasRenderer;
+        use crate::canvas::viewport::BackgroundMode;
+        use crate::model::metadata::ProjectMetadata;
+        use crate::model::project::Project;
+
+        let ctx = egui::Context::default();
+        let i18n = I18n::new(crate::i18n::Language::En);
+        let meta = ProjectMetadata::new_config("dock_test".to_string(), 16, 16, 2, 1, None);
+        let mut proj = Project::new(meta);
+        let mut tools = ToolSettings::default();
+        let mut preview = PreviewState::default();
+        let renderer = CanvasRenderer::default();
+
+        let mut output = egui::FullOutput::default();
+        for _ in 0..3 {
+            let raw_input = egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(
+                    egui::Pos2::ZERO,
+                    egui::vec2(1280.0, 1200.0),
+                )),
+                ..Default::default()
+            };
+            output = ctx.run_ui(raw_input, |ui| {
+                let _actions = show_right_dock(
+                    ui,
+                    &i18n,
+                    &mut proj,
+                    &mut tools,
+                    &mut preview,
+                    &renderer,
+                    (BackgroundMode::DarkCheckerboard, [40, 40, 48, 255]),
+                    None,
+                );
+            });
+            output.textures_delta.clear();
+        }
+
+        let find_all = |needle: &str| {
+            let mut rects = Vec::new();
+            for cs in &output.shapes {
+                collect_matching_text_rects(&cs.shape, needle, &mut rects);
+            }
+            rects
+        };
+
+        let prev_rect = *find_all("Prev Frames:")
+            .first()
+            .expect("'Prev Frames:' should be rendered");
+        let next_rect = *find_all("Next Frames:")
+            .first()
+            .expect("'Next Frames:' should be rendered");
+        let one_rects = find_all("1");
+
+        assert!(
+            (next_rect.center().y - prev_rect.center().y).abs() <= 4.0
+                && next_rect.min.x > prev_rect.max.x,
+            "Expected Prev Frames and Next Frames on same horizontal row (prev={prev_rect:?}, next={next_rect:?})"
+        );
+        assert!(
+            next_rect.min.x - prev_rect.max.x < 85.0,
+            "Expected compact spacing between Prev Frames and Next Frames, got {} px",
+            next_rect.min.x - prev_rect.max.x
+        );
+
+        let has_prev_val = one_rects.iter().any(|r| {
+            (r.center().y - prev_rect.center().y).abs() <= 6.0
+                && r.min.x > prev_rect.max.x
+                && r.max.x < next_rect.min.x
+        });
+        assert!(
+            has_prev_val,
+            "Expected Prev Frames DragValue '1' between 'Prev Frames:' and 'Next Frames:' (prev={prev_rect:?}, next={next_rect:?}, ones={one_rects:?})"
+        );
+
+        let has_next_val = one_rects.iter().any(|r| {
+            (r.center().y - next_rect.center().y).abs() <= 6.0 && r.min.x > next_rect.max.x
+        });
+        assert!(
+            has_next_val,
+            "Expected Next Frames DragValue '1' to the right of 'Next Frames:' on the same row (next={next_rect:?}, ones={one_rects:?})"
         );
     }
 }
