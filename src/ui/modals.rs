@@ -4653,18 +4653,21 @@ impl BakeSketchModalState {
                         ui.label(RichText::new(i18n.tr("modal.bake_sketch.color_adj_section")).strong());
                         ui.add_space(2.0);
 
-                        ui.horizontal(|ui| {
-                            ui.label(i18n.tr("modal.bake_sketch.brightness"));
-                            ui.add(egui::Slider::new(&mut self.settings.brightness, -100..=100));
-                        });
-                        ui.horizontal(|ui| {
-                            ui.label(i18n.tr("modal.bake_sketch.contrast"));
-                            ui.add(egui::Slider::new(&mut self.settings.contrast, -100..=100));
-                        });
-                        ui.horizontal(|ui| {
-                            ui.label(i18n.tr("modal.bake_sketch.saturation"));
-                            ui.add(egui::Slider::new(&mut self.settings.saturation, -100..=100));
-                        });
+                        egui::Grid::new("bake_sketch_color_adj_grid")
+                            .num_columns(2)
+                            .min_col_width(0.0)
+                            .spacing([8.0, 4.0])
+                            .show(ui, |ui| {
+                                for (label_key, val) in [
+                                    ("modal.bake_sketch.brightness", &mut self.settings.brightness),
+                                    ("modal.bake_sketch.contrast", &mut self.settings.contrast),
+                                    ("modal.bake_sketch.saturation", &mut self.settings.saturation),
+                                ] {
+                                    ui.label(i18n.tr(label_key));
+                                    ui.add(egui::Slider::new(val, -100..=100));
+                                    ui.end_row();
+                                }
+                            });
 
                         if (self.settings.brightness != 0 || self.settings.contrast != 0 || self.settings.saturation != 0)
                             && ui.button(i18n.tr("modal.bake_sketch.reset_adjustments")).clicked()
@@ -7293,5 +7296,78 @@ mod tests {
         assert_eq!(wizard.frame_width, 48);
         assert_eq!(wizard.frame_height, 48);
         assert_eq!(wizard.frame_count, 4);
+    }
+
+    fn collect_text_rects_by_value(shape: &egui::Shape, needle: &str, out: &mut Vec<egui::Rect>) {
+        match shape {
+            egui::Shape::Text(text) => {
+                if text.galley.text() == needle {
+                    out.push(text.visual_bounding_rect());
+                }
+            }
+            egui::Shape::Vec(shapes) => {
+                for s in shapes {
+                    collect_text_rects_by_value(s, needle, out);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    #[test]
+    fn test_bake_sketch_color_tuning_sliders_aligned() {
+        let ctx = egui::Context::default();
+        let i18n = I18n::new(crate::i18n::Language::En);
+        let mut bake_sketch = BakeSketchModalState::default();
+        bake_sketch.open_with(
+            true,
+            &[[255, 0, 0, 255], [0, 255, 0, 255]],
+            false,
+            false,
+            Some([0, 0, 0]),
+            Some([0, 0, 0]),
+            true,
+        );
+        bake_sketch.settings.brightness = 11;
+        bake_sketch.settings.contrast = 22;
+        bake_sketch.settings.saturation = 33;
+
+        let mut output = egui::FullOutput::default();
+        for _ in 0..3 {
+            let raw_input = egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(
+                    egui::Pos2::ZERO,
+                    egui::vec2(1280.0, 900.0),
+                )),
+                ..Default::default()
+            };
+            output = ctx.run_ui(raw_input, |ui| {
+                let _ = bake_sketch.show(ui.ctx(), &i18n);
+            });
+            output.textures_delta.clear();
+        }
+
+        let find_first = |needle: &str| {
+            let mut rects = Vec::new();
+            for cs in &output.shapes {
+                collect_text_rects_by_value(&cs.shape, needle, &mut rects);
+            }
+            *rects
+                .first()
+                .unwrap_or_else(|| panic!("Expected '{needle}' to be rendered in Bake Sketch modal"))
+        };
+
+        let r11 = find_first("11");
+        let r22 = find_first("22");
+        let r33 = find_first("33");
+
+        assert!(
+            (r11.center().x - r22.center().x).abs() <= 1.0
+                && (r11.center().x - r33.center().x).abs() <= 1.0,
+            "Expected Brightness ('11' at x={}), Contrast ('22' at x={}), and Saturation ('33' at x={}) value fields to be vertically aligned",
+            r11.center().x,
+            r22.center().x,
+            r33.center().x
+        );
     }
 }
