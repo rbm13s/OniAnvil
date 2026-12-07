@@ -337,7 +337,12 @@ pub fn show_top_bars(
     let mod_name = crate::i18n::cmd_or_ctrl_name();
 
     Panel::top("onianvil_main_menu_bar").show(ui, |ui: &mut Ui| {
-        egui::MenuBar::new().ui(ui, |ui| {
+        egui::MenuBar::new()
+            .config(
+                egui::containers::menu::MenuConfig::new()
+                    .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside),
+            )
+            .ui(ui, |ui| {
             ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
 
             // File Menu
@@ -1422,4 +1427,143 @@ pub fn show_top_bars(
     }
 
     actions
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn find_text_rect_in_shape(shape: &egui::Shape, needle: &str) -> Option<egui::Rect> {
+        match shape {
+            egui::Shape::Text(text) => {
+                if text.galley.text() == needle {
+                    Some(text.visual_bounding_rect())
+                } else {
+                    None
+                }
+            }
+            egui::Shape::Vec(shapes) => shapes
+                .iter()
+                .find_map(|s| find_text_rect_in_shape(s, needle)),
+            _ => None,
+        }
+    }
+
+    fn find_text_rect(output: &egui::FullOutput, needle: &str) -> Option<egui::Rect> {
+        output
+            .shapes
+            .iter()
+            .rev()
+            .find_map(|cs| find_text_rect_in_shape(&cs.shape, needle))
+    }
+
+    #[test]
+    fn test_pen_menu_stabilizer_click_keeps_menu_open() {
+        let ctx = egui::Context::default();
+        let mut i18n = I18n::default();
+        let mut tools = ToolSettings::default();
+        let mut show_right_dock = true;
+        let mut show_bottom_dock = true;
+        let mut current_theme = AppTheme::StudioDark;
+
+        let mut run_frame = |events: Vec<egui::Event>| {
+            let raw_input = egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(
+                    egui::Pos2::ZERO,
+                    egui::vec2(1280.0, 720.0),
+                )),
+                events,
+                ..Default::default()
+            };
+            let mut out = ctx.run_ui(raw_input, |ui| {
+                show_top_bars(
+                    ui,
+                    &mut i18n,
+                    None,
+                    &mut tools,
+                    &mut show_right_dock,
+                    &mut show_bottom_dock,
+                    None,
+                    &mut current_theme,
+                    &[],
+                    &[],
+                );
+            });
+            out.textures_delta.clear();
+            out
+        };
+
+        let click_at = |run: &mut dyn FnMut(Vec<egui::Event>) -> egui::FullOutput, pos: egui::Pos2| {
+            run(vec![
+                egui::Event::PointerMoved(pos),
+                egui::Event::PointerButton {
+                    pos,
+                    button: egui::PointerButton::Primary,
+                    pressed: true,
+                    modifiers: egui::Modifiers::NONE,
+                },
+            ]);
+            let _ = run(vec![
+                egui::Event::PointerMoved(pos),
+                egui::Event::PointerButton {
+                    pos,
+                    button: egui::PointerButton::Primary,
+                    pressed: false,
+                    modifiers: egui::Modifiers::NONE,
+                },
+            ]);
+            run(vec![])
+        };
+
+        let mut output = run_frame(vec![]);
+        for _ in 0..2 {
+            output = run_frame(vec![]);
+        }
+
+        let pen_rect = find_text_rect(&output, "Pen").expect("Pen menu button should be rendered");
+        output = click_at(&mut run_frame, pen_rect.center());
+        for _ in 0..2 {
+            output = run_frame(vec![]);
+        }
+        assert!(
+            egui::Popup::is_any_open(&ctx),
+            "Clicking Pen should open the Pen dropdown menu"
+        );
+
+        // DragValue with suffix("%") renders "0" and "%" as separate text galleys.
+        let pct_rect = find_text_rect(&output, "0")
+            .expect("Stabilizer value field should be visible in Pen menu");
+        let _ = click_at(&mut run_frame, pct_rect.center());
+        assert!(
+            egui::Popup::is_any_open(&ctx),
+            "Clicking Stabilizer percentage field should keep the Pen menu open"
+        );
+
+        let _ = run_frame(vec![
+            egui::Event::Text("45".to_string()),
+            egui::Event::Key {
+                key: egui::Key::Enter,
+                physical_key: None,
+                pressed: true,
+                repeat: false,
+                modifiers: egui::Modifiers::NONE,
+            },
+        ]);
+        let _ = run_frame(vec![]);
+        assert!(
+            egui::Popup::is_any_open(&ctx),
+            "Pressing Enter in Stabilizer input should keep the Pen menu open"
+        );
+
+        let _ = click_at(&mut run_frame, egui::pos2(20.0, 500.0));
+        assert!(
+            !egui::Popup::is_any_open(&ctx),
+            "Clicking outside the menu should close it"
+        );
+        assert!(
+            (tools.stabilizer - 0.45).abs() < 0.01,
+            "Expected stabilizer to update to 0.45 after typing 45, got {}",
+            tools.stabilizer
+        );
+    }
 }
