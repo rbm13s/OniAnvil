@@ -286,6 +286,12 @@ impl IoManager {
         if atlas_w > 8192 || atlas_h > 8192 {
             return Err("Atlas dimensions in metadata exceed 8192x8192 limit".to_string());
         }
+        if (atlas_w as u32, atlas_h as u32) != (width, height) {
+            return Err(format!(
+                "Companion metadata atlas dimensions ({}x{}) do not match PNG ({}x{})",
+                atlas_w, atlas_h, width, height
+            ));
+        }
         metadata.fps = metadata.fps.clamp(1, 120);
         while metadata.frames.len() < metadata.frame_count as usize {
             metadata.frames.push(crate::model::frame::FrameMeta::default());
@@ -962,7 +968,7 @@ impl IoManager {
         // 1. Create rollback backups without deleting canonical files first
         if png_existed {
             let _ = std::fs::remove_file(&bak_png);
-            if let Err(e) = std::fs::copy(png_path, &bak_png) {
+            if let Err(e) = std::fs::rename(png_path, &bak_png) {
                 let _ = std::fs::remove_file(&tmp_png);
                 let _ = std::fs::remove_file(&tmp_json);
                 return Err(format!("Failed to backup original PNG: {}", e));
@@ -970,9 +976,9 @@ impl IoManager {
         }
         if json_existed {
             let _ = std::fs::remove_file(&bak_json);
-            if let Err(e) = std::fs::copy(&json_path, &bak_json) {
+            if let Err(e) = std::fs::rename(&json_path, &bak_json) {
                 if png_existed {
-                    let _ = std::fs::remove_file(&bak_png);
+                    let _ = std::fs::rename(&bak_png, png_path);
                 }
                 let _ = std::fs::remove_file(&tmp_png);
                 let _ = std::fs::remove_file(&tmp_json);
@@ -983,10 +989,10 @@ impl IoManager {
         // 2. Replace canonical targets in-place with flushed temp files
         if let Err(e) = std::fs::rename(&tmp_png, png_path) {
             if png_existed {
-                let _ = std::fs::remove_file(&bak_png);
+                let _ = std::fs::rename(&bak_png, png_path);
             }
             if json_existed {
-                let _ = std::fs::remove_file(&bak_json);
+                let _ = std::fs::rename(&bak_json, &json_path);
             }
             let _ = std::fs::remove_file(&tmp_png);
             let _ = std::fs::remove_file(&tmp_json);
@@ -995,12 +1001,13 @@ impl IoManager {
 
         if let Err(e) = std::fs::rename(&tmp_json, &json_path) {
             if png_existed {
+                let _ = std::fs::remove_file(png_path);
                 let _ = std::fs::rename(&bak_png, png_path);
             } else {
                 let _ = std::fs::remove_file(png_path);
             }
             if json_existed {
-                let _ = std::fs::remove_file(&bak_json);
+                let _ = std::fs::rename(&bak_json, &json_path);
             }
             let _ = std::fs::remove_file(&tmp_json);
             return Err(format!("Failed to finalize JSON save: {}", e));
@@ -2176,6 +2183,12 @@ mod tests {
         assert!(res.is_ok());
         assert!(png_path.exists());
         assert!(IoManager::companion_json_path(&png_path).exists());
+        let mut edited = proj;
+        edited.atlas_rgba.put_pixel(0, 0, image::Rgba([12, 34, 56, 255]));
+        edited.sync_active_layer();
+        assert!(IoManager::save_to_native_path(&edited, &png_path).is_ok());
+        let loaded = IoManager::load_from_native_path(&png_path).expect("reload overwritten project");
+        assert_eq!(loaded.atlas_rgba.get_pixel(0, 0).0, [12, 34, 56, 255]);
         let _ = std::fs::remove_dir_all(&temp_dir);
     }
 
@@ -2285,12 +2298,21 @@ mod tests {
             "frames": [{"hold_multiplier": 5_000_000, "action_points": [], "is_generated": false}]
         })
         .to_string();
-        let loaded = IoManager::build_project_from_bytes(&png_bytes, Some(fixable.as_bytes()), None)
+        let matching_png = IoManager::encode_png_bytes(&image::RgbaImage::new(16, 16)).expect("encode matching atlas");
+        let loaded = IoManager::build_project_from_bytes(&matching_png, Some(fixable.as_bytes()), None)
             .expect("fixable metadata should load");
         assert_eq!(loaded.metadata.rows, 2);
         assert_eq!(loaded.metadata.frames.len(), 3);
         assert_eq!(loaded.metadata.frames[0].hold_multiplier, 1000);
         assert_eq!(loaded.metadata.fps, 1);
+    }
+
+    #[test]
+    fn test_build_project_rejects_png_metadata_atlas_mismatch() {
+        let meta = ProjectMetadata::new_config("mismatch".to_string(), 8, 8, 1, 1, None);
+        let png_bytes = IoManager::encode_png_bytes(&image::RgbaImage::new(9, 8)).expect("encode png");
+        let json_bytes = serde_json::to_vec(&meta).expect("encode metadata");
+        assert!(IoManager::build_project_from_bytes(&png_bytes, Some(&json_bytes), None).is_err());
     }
 
     #[test]

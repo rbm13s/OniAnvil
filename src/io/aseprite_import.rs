@@ -181,7 +181,7 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
 
     for f_idx in 0..frame_count {
         if cur.remaining() < 16 {
-            break;
+            return Err(format!("Truncated .aseprite file before frame {f_idx}"));
         }
         let frame_start = cur.pos;
         let frame_bytes = cur.read_u32()? as usize;
@@ -203,18 +203,24 @@ pub fn decode_aseprite_bytes(data: &[u8], name_hint: Option<&str>) -> Result<Pro
         } else {
             old_chunks
         };
-        let frame_end = frame_start.saturating_add(frame_bytes).min(data.len());
+        let frame_end = frame_start
+            .checked_add(frame_bytes)
+            .filter(|&end| end <= data.len())
+            .ok_or_else(|| format!("Truncated frame {f_idx} in .aseprite file"))?;
         frame_durations_ms.push(if duration == 0 { default_speed } else { duration });
 
         let mut cels_this_frame = Vec::new();
         for _ in 0..num_chunks {
             if cur.pos + 6 > frame_end {
-                break;
+                return Err(format!("Truncated chunk list in .aseprite frame {f_idx}"));
             }
             let chunk_start = cur.pos;
             let chunk_size = cur.read_u32()? as usize;
             let chunk_type = cur.read_u16()?;
-            let chunk_end = chunk_start.saturating_add(chunk_size.max(6)).min(frame_end);
+            let chunk_end = chunk_start
+                .checked_add(chunk_size)
+                .filter(|&end| chunk_size >= 6 && end <= frame_end)
+                .ok_or_else(|| format!("Invalid chunk size in .aseprite frame {f_idx}"))?;
             let chunk_data = &data[cur.pos..chunk_end];
             cur.pos = chunk_end;
 
@@ -1097,5 +1103,25 @@ mod tests {
         assert_eq!(proj.atlas_rgba.get_pixel(0, 0).0, [77, 88, 99, 255]);
         let (f2x, f2y) = proj.metadata.frame_origin(2);
         assert_eq!(proj.atlas_rgba.get_pixel(f2x, f2y).0, [77, 88, 99, 255]);
+    }
+
+    #[test]
+    fn test_aseprite_import_rejects_truncated_declared_frames() {
+        let mut bytes = vec![0u8; 128];
+        bytes[4..6].copy_from_slice(&0xA5E0u16.to_le_bytes());
+        bytes[6..8].copy_from_slice(&2u16.to_le_bytes());
+        bytes[8..10].copy_from_slice(&2u16.to_le_bytes());
+        bytes[10..12].copy_from_slice(&2u16.to_le_bytes());
+        bytes[12..14].copy_from_slice(&32u16.to_le_bytes());
+
+        // One valid empty frame is present, but the header declares two frames.
+        bytes.extend_from_slice(&16u32.to_le_bytes());
+        bytes.extend_from_slice(&0xF1FAu16.to_le_bytes());
+        bytes.extend_from_slice(&0u16.to_le_bytes());
+        bytes.extend_from_slice(&100u16.to_le_bytes());
+        bytes.extend_from_slice(&0u16.to_le_bytes());
+        bytes.extend_from_slice(&0u32.to_le_bytes());
+
+        assert!(decode_aseprite_bytes(&bytes, None).is_err());
     }
 }

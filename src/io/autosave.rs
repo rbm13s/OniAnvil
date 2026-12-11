@@ -282,17 +282,55 @@ impl AutosaveService {
         tmp_json: &std::path::Path,
         json_path: &std::path::Path,
     ) -> bool {
+        let bak_png = png_path.with_extension("png.bak");
+        let bak_json = json_path.with_extension("json.bak");
+        let png_existed = png_path.exists();
+        let json_existed = json_path.exists();
+
+        if png_existed {
+            let _ = std::fs::remove_file(&bak_png);
+            if std::fs::rename(png_path, &bak_png).is_err() {
+                let _ = std::fs::remove_file(tmp_png);
+                let _ = std::fs::remove_file(tmp_json);
+                return false;
+            }
+        }
+        if json_existed {
+            let _ = std::fs::remove_file(&bak_json);
+            if std::fs::rename(json_path, &bak_json).is_err() {
+                if png_existed {
+                    let _ = std::fs::rename(&bak_png, png_path);
+                }
+                let _ = std::fs::remove_file(tmp_png);
+                let _ = std::fs::remove_file(tmp_json);
+                return false;
+            }
+        }
+
         if std::fs::rename(tmp_png, png_path).is_err() {
-            let _ = std::fs::remove_file(tmp_png);
+            if png_existed {
+                let _ = std::fs::rename(&bak_png, png_path);
+            }
+            if json_existed {
+                let _ = std::fs::rename(&bak_json, json_path);
+            }
             let _ = std::fs::remove_file(tmp_json);
             return false;
         }
         if std::fs::rename(tmp_json, json_path).is_err() {
             // Roll back first rename so the recovery pair cannot become mismatched.
             let _ = std::fs::remove_file(png_path);
+            if png_existed {
+                let _ = std::fs::rename(&bak_png, png_path);
+            }
+            if json_existed {
+                let _ = std::fs::rename(&bak_json, json_path);
+            }
             let _ = std::fs::remove_file(tmp_json);
             return false;
         }
+        let _ = std::fs::remove_file(bak_png);
+        let _ = std::fs::remove_file(bak_json);
         true
     }
 
@@ -359,5 +397,32 @@ mod tests {
         proj.add_layer("Blank Top".to_string());
         assert!(!proj.atlas_rgba.as_raw().as_chunks::<4>().0.iter().any(|p| p[3] > 0));
         assert!(AutosaveService::project_has_any_pixels(&proj));
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn test_commit_recovery_pair_replaces_existing_files() {
+        let dir = std::env::temp_dir().join(format!(
+            "onianvil_recovery_pair_{}",
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        let png = dir.join("recovery.png");
+        let json = dir.join("recovery.json");
+
+        for (png_data, json_data) in [(b"old png".as_slice(), b"old json".as_slice()), (b"new png".as_slice(), b"new json".as_slice())] {
+            let tmp_png = dir.join("recovery.png.tmp");
+            let tmp_json = dir.join("recovery.json.tmp");
+            std::fs::write(&tmp_png, png_data).unwrap();
+            std::fs::write(&tmp_json, json_data).unwrap();
+            assert!(AutosaveService::commit_recovery_pair(&tmp_png, &png, &tmp_json, &json));
+        }
+
+        assert_eq!(std::fs::read(&png).unwrap(), b"new png");
+        assert_eq!(std::fs::read(&json).unwrap(), b"new json");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }
