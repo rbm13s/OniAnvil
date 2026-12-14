@@ -1883,6 +1883,234 @@ impl ExportGifModalState {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ExportWebmAction {
+    pub scale: u32,
+    pub start_frame: usize,
+    pub end_frame: usize,
+    pub bg_rgb: [u8; 3],
+    pub quality: crate::io::webm::WebmQuality,
+    pub loops: u32,
+}
+
+pub struct ExportWebmModalState {
+    pub open: bool,
+    pub scale_factor: u32,
+    pub tag_index: Option<usize>,
+    pub quality: crate::io::webm::WebmQuality,
+    pub loops: u32,
+    pub bg_rgb: [u8; 3],
+}
+
+impl Default for ExportWebmModalState {
+    fn default() -> Self {
+        Self {
+            open: false,
+            scale_factor: 4,
+            tag_index: None,
+            quality: crate::io::webm::WebmQuality::High,
+            loops: 1,
+            bg_rgb: [32, 32, 38],
+        }
+    }
+}
+
+impl ExportWebmModalState {
+    pub fn show(
+        &mut self,
+        ctx: &Context,
+        i18n: &I18n,
+        project: &Project,
+    ) -> Option<ExportWebmAction> {
+        if !self.open {
+            return None;
+        }
+        let mut triggered = None;
+        let mut window_open = self.open;
+        let mut close_requested = false;
+
+        if let Some(idx) = self.tag_index {
+            if idx >= project.metadata.tags.len() {
+                self.tag_index = None;
+            }
+        }
+
+        let max_idx = (project.metadata.frame_count.max(1) as usize).saturating_sub(1);
+        let (start_f, end_f) = match self
+            .tag_index
+            .and_then(|idx| project.metadata.tags.get(idx))
+        {
+            Some(t) => (
+                t.start_frame.min(max_idx),
+                t.end_frame.min(max_idx).max(t.start_frame.min(max_idx)),
+            ),
+            None => (0, max_idx),
+        };
+
+        Window::new(i18n.tr("modal.export_webm.title"))
+            .open(&mut window_open)
+            .collapsible(false)
+            .resizable(false)
+            .pivot(egui::Align2::CENTER_CENTER)
+            .default_pos(ctx.viewport_rect().center())
+            .constrain(true)
+            .show(ctx, |ui| {
+                ui.set_min_width(340.0);
+                egui::Grid::new("export_webm_grid")
+                    .num_columns(2)
+                    .min_col_width(0.0)
+                    .spacing([10.0, 6.0])
+                    .show(ui, |ui| {
+                        ui.label(i18n.tr("modal.export_gif.scale"));
+                        ui.horizontal(|ui| {
+                            for s in [1_u32, 2, 4, 8] {
+                                if ui
+                                    .selectable_label(self.scale_factor == s, format!("{s}x"))
+                                    .clicked()
+                                {
+                                    self.scale_factor = s;
+                                }
+                            }
+                        });
+                        ui.end_row();
+
+                        ui.label(i18n.tr("modal.export_gif.range"));
+                        let selected_label = match self.tag_index {
+                            Some(idx) => project
+                                .metadata
+                                .tags
+                                .get(idx)
+                                .map(|t| {
+                                    format!("{} ({}-{})", t.name, t.start_frame + 1, t.end_frame + 1)
+                                })
+                                .unwrap_or_else(|| i18n.tr("panel.preview.all_frames").to_string()),
+                            None => i18n.tr("panel.preview.all_frames").to_string(),
+                        };
+                        egui::ComboBox::from_id_salt("webm_export_tag_combo")
+                            .selected_text(selected_label)
+                            .show_ui(ui, |ui| {
+                                ui.selectable_value(
+                                    &mut self.tag_index,
+                                    None,
+                                    i18n.tr("panel.preview.all_frames"),
+                                );
+                                for (idx, tag) in project.metadata.tags.iter().enumerate() {
+                                    ui.selectable_value(
+                                        &mut self.tag_index,
+                                        Some(idx),
+                                        format!(
+                                            "{} ({}-{})",
+                                            tag.name,
+                                            tag.start_frame + 1,
+                                            tag.end_frame + 1
+                                        ),
+                                    );
+                                }
+                            });
+                        ui.end_row();
+
+                        ui.label(i18n.tr("modal.export_webm.quality"));
+                        ui.horizontal(|ui| {
+                            for (q, key) in [
+                                (crate::io::webm::WebmQuality::High, "modal.export_webm.quality_high"),
+                                (crate::io::webm::WebmQuality::Medium, "modal.export_webm.quality_medium"),
+                                (crate::io::webm::WebmQuality::Small, "modal.export_webm.quality_small"),
+                            ] {
+                                if ui.selectable_label(self.quality == q, i18n.tr(key)).clicked() {
+                                    self.quality = q;
+                                }
+                            }
+                        });
+                        ui.end_row();
+
+                        ui.label(i18n.tr("modal.export_webm.loops"));
+                        ui.add(egui::DragValue::new(&mut self.loops).range(1..=10));
+                        ui.end_row();
+
+                        ui.label(i18n.tr("modal.export_webm.background"));
+                        ui.color_edit_button_srgb(&mut self.bg_rgb);
+                        ui.end_row();
+                    });
+
+                ui.add_space(4.0);
+                let out_w = project.metadata.frame_width.max(1) * self.scale_factor;
+                let out_h = project.metadata.frame_height.max(1) * self.scale_factor;
+                let fps = project.metadata.fps.max(1) as f32;
+                let total_holds: u32 = (start_f..=end_f)
+                    .map(|idx| {
+                        project
+                            .metadata
+                            .frames
+                            .get(idx)
+                            .map(|f| f.hold_multiplier.max(1))
+                            .unwrap_or(1)
+                    })
+                    .sum();
+                let dur_sec = (total_holds as f32 * self.loops.max(1) as f32) / fps;
+                ui.horizontal(|ui| {
+                    ui.small(format!("{out_w}×{out_h} px  •  {} FPS", project.metadata.fps));
+                    ui.separator();
+                    ui.small(format!("{}: {dur_sec:.2}s", i18n.tr("modal.export_webm.duration")));
+                });
+
+                ui.add_space(8.0);
+                ui.separator();
+                ui.add_space(6.0);
+                ui.vertical_centered(|ui| {
+                    ui.horizontal(|ui| {
+                        let btn_w = 120.0;
+                        let gap = 12.0;
+                        let total_w = btn_w * 2.0 + gap;
+                        let pad = ((ui.available_width() - total_w) * 0.5).max(0.0);
+                        ui.add_space(pad);
+                        if ui
+                            .add_sized(
+                                [btn_w, 28.0],
+                                egui::Button::new(
+                                    RichText::new(format!(
+                                        "{FA_PLAY} {}",
+                                        i18n.tr("modal.export_webm.export_btn")
+                                    ))
+                                    .strong(),
+                                ),
+                            )
+                            .clicked()
+                        {
+                            triggered = Some(ExportWebmAction {
+                                scale: self.scale_factor,
+                                start_frame: start_f,
+                                end_frame: end_f,
+                                bg_rgb: self.bg_rgb,
+                                quality: self.quality,
+                                loops: self.loops,
+                            });
+                            close_requested = true;
+                        }
+                        ui.add_space(gap);
+                        if ui
+                            .add_sized(
+                                [btn_w, 28.0],
+                                egui::Button::new(
+                                    RichText::new(format!(
+                                        "{FA_CLOSE} {}",
+                                        i18n.tr("modal.new_project.cancel")
+                                    ))
+                                    .strong(),
+                                ),
+                            )
+                            .clicked()
+                        {
+                            close_requested = true;
+                        }
+                    });
+                });
+            });
+
+        self.open = window_open && !close_requested;
+        triggered
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ExportPackedAtlasAction {
     pub settings: PackerSettings,
 }
@@ -7269,6 +7497,18 @@ mod tests {
                 assert!(!changed);
             });
             assert!(cfg_hotkeys.open);
+
+            // 21. Export WebM modal
+            let webm_proj = Project::new(ProjectMetadata::default());
+            let mut export_webm = ExportWebmModalState {
+                open: true,
+                ..Default::default()
+            };
+            run_test_pass(&ctx, |ctx| {
+                let res = export_webm.show(ctx, &i18n, &webm_proj);
+                assert_eq!(res, None);
+            });
+            assert!(export_webm.open);
         }
     }
 

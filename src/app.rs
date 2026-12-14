@@ -38,6 +38,7 @@ use crate::ui::modals::{
     show_recovery_modal, ColorAdjustAction, ColorAdjustModalState, ConfigureHotkeysModalState,
     ConfirmCloseDocAction, ConvolutionAction, ConvolutionModalState, BatchExportModalState,
     ExportGifModalState, ExportPackedAtlasModalState, ExportScaledPngModalState,
+    ExportWebmModalState,
     ModifySelectionMode, ModifySelectionModalState, NewProjectWizardState, WizardProjectType,
     OutlineFxAction, OutlineFxModalState, PixelFiltersAction, PixelFiltersModalState,
     PixelFiltersTab, ReGridModalState, RecoveryAction, RemapPaletteAction,
@@ -127,6 +128,7 @@ pub struct OniAnvilApp {
     pub slicer_modal: SheetSlicerModalState,
     pub export_png_modal: ExportScaledPngModalState,
     pub export_gif_modal: ExportGifModalState,
+    pub export_webm_modal: ExportWebmModalState,
     pub replace_color_modal: ReplaceColorModalState,
     pub color_adjust_modal: ColorAdjustModalState,
     pub modify_selection_modal: ModifySelectionModalState,
@@ -235,6 +237,7 @@ impl OniAnvilApp {
             slicer_modal: SheetSlicerModalState::default(),
             export_png_modal: ExportScaledPngModalState::default(),
             export_gif_modal: ExportGifModalState::default(),
+            export_webm_modal: ExportWebmModalState::default(),
             replace_color_modal: ReplaceColorModalState::default(),
             color_adjust_modal: ColorAdjustModalState::default(),
             modify_selection_modal: ModifySelectionModalState::default(),
@@ -441,6 +444,7 @@ impl OniAnvilApp {
                 self.resize9_modal.open = false;
                 self.export_png_modal.open = false;
                 self.export_gif_modal.open = false;
+                self.export_webm_modal.open = false;
                 self.replace_color_modal.open = false;
                 self.replace_color_modal.picking = None;
                 self.color_adjust_modal.open = false;
@@ -1692,6 +1696,7 @@ impl OniAnvilApp {
             || self.slicer_modal.open
             || self.export_png_modal.open
             || self.export_gif_modal.open
+            || self.export_webm_modal.open
             || self.replace_color_modal.open
             || self.color_adjust_modal.open
             || self.modify_selection_modal.open
@@ -2951,6 +2956,22 @@ impl eframe::App for OniAnvilApp {
         if top_actions.open_export_gif_modal {
             self.export_gif_modal.open = true;
         }
+        if top_actions.open_export_webm_modal {
+            if let Some(doc) = self.documents.get(self.active_doc_idx) {
+                self.export_webm_modal.bg_rgb = match doc.viewport.background_mode {
+                    BackgroundMode::SolidMagenta => [255, 0, 255],
+                    BackgroundMode::SolidGreen => [0, 255, 0],
+                    BackgroundMode::SolidBlue => [0, 0, 255],
+                    BackgroundMode::SolidColor => {
+                        let c = doc.viewport.custom_bg_color;
+                        [c[0], c[1], c[2]]
+                    }
+                    BackgroundMode::LightCheckerboard => [220, 220, 224],
+                    BackgroundMode::DarkCheckerboard => [32, 32, 38],
+                };
+            }
+            self.export_webm_modal.open = true;
+        }
         if top_actions.trigger_undo {
             self.perform_undo();
         }
@@ -3712,6 +3733,26 @@ impl eframe::App for OniAnvilApp {
                     }
                     Err(e) => self.io.push_event(IoEvent::Error(e)),
                 }
+            }
+        }
+
+        let export_webm_res = if let Some(doc) = self.documents.get(self.active_doc_idx) {
+            self.export_webm_modal.show(ctx, &self.i18n, &doc.project)
+        } else {
+            None
+        };
+        if let Some(action) = export_webm_res {
+            if let Some(doc) = self.documents.get(self.active_doc_idx) {
+                self.io.trigger_export_webm_dialog(
+                    &doc.project,
+                    action.scale,
+                    action.start_frame,
+                    action.end_frame,
+                    action.bg_rgb,
+                    action.quality,
+                    action.loops,
+                    ctx.clone(),
+                );
             }
         }
 
@@ -5075,6 +5116,7 @@ mod tests {
             slicer_modal: SheetSlicerModalState::default(),
             export_png_modal: ExportScaledPngModalState::default(),
             export_gif_modal: ExportGifModalState::default(),
+            export_webm_modal: ExportWebmModalState::default(),
             replace_color_modal: ReplaceColorModalState::default(),
             color_adjust_modal: ColorAdjustModalState::default(),
             modify_selection_modal: ModifySelectionModalState::default(),
@@ -5198,6 +5240,7 @@ mod tests {
             slicer_modal: SheetSlicerModalState::default(),
             export_png_modal: ExportScaledPngModalState::default(),
             export_gif_modal: ExportGifModalState::default(),
+            export_webm_modal: ExportWebmModalState::default(),
             replace_color_modal: ReplaceColorModalState::default(),
             color_adjust_modal: ColorAdjustModalState::default(),
             modify_selection_modal: ModifySelectionModalState::default(),
@@ -5328,6 +5371,7 @@ mod tests {
             slicer_modal: SheetSlicerModalState::default(),
             export_png_modal: ExportScaledPngModalState::default(),
             export_gif_modal: ExportGifModalState::default(),
+            export_webm_modal: ExportWebmModalState::default(),
             replace_color_modal: ReplaceColorModalState::default(),
             color_adjust_modal: ColorAdjustModalState::default(),
             modify_selection_modal: ModifySelectionModalState::default(),
@@ -5448,6 +5492,7 @@ mod tests {
             slicer_modal: SheetSlicerModalState::default(),
             export_png_modal: ExportScaledPngModalState::default(),
             export_gif_modal: ExportGifModalState::default(),
+            export_webm_modal: ExportWebmModalState::default(),
             replace_color_modal: ReplaceColorModalState::default(),
             color_adjust_modal: ColorAdjustModalState::default(),
             modify_selection_modal: ModifySelectionModalState::default(),
@@ -5575,6 +5620,7 @@ mod tests {
             slicer_modal: SheetSlicerModalState::default(),
             export_png_modal: ExportScaledPngModalState::default(),
             export_gif_modal: ExportGifModalState::default(),
+            export_webm_modal: ExportWebmModalState::default(),
             replace_color_modal: ReplaceColorModalState::default(),
             color_adjust_modal: ColorAdjustModalState::default(),
             modify_selection_modal: ModifySelectionModalState::default(),

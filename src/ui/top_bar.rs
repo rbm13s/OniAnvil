@@ -36,6 +36,7 @@ pub struct TopBarActions {
     pub trigger_export_godot_tres: bool,
     pub open_export_packed_atlas_modal: bool,
     pub trigger_export_apng: bool,
+    pub open_export_webm_modal: bool,
     pub trigger_export_png_zip: bool,
     pub trigger_export_ico: bool,
     pub trigger_export_cur: bool,
@@ -412,6 +413,9 @@ pub fn show_top_bars(
                     }
                     if menu_action(ui, has_doc, Some(FA_PLAY), i18n.tr("menu.file.export_apng"), None) {
                         actions.trigger_export_apng = true;
+                    }
+                    if menu_action(ui, has_doc, Some(FA_PLAY), i18n.tr("menu.file.export_webm"), None) {
+                        actions.open_export_webm_modal = true;
                     }
                     ui.separator();
                     if menu_action(ui, has_doc, Some(FA_VIEW_ATLAS), i18n.tr("menu.file.export_packed_atlas"), None) {

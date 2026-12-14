@@ -1974,6 +1974,42 @@ impl IoManager {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
+    pub fn trigger_export_webm_dialog(
+        &self,
+        project: &Project,
+        scale: u32,
+        start_frame: usize,
+        end_frame: usize,
+        bg_rgb: [u8; 3],
+        quality: crate::io::webm::WebmQuality,
+        loops: u32,
+        ctx: egui::Context,
+    ) {
+        match crate::io::webm::encode_webm_bytes(
+            project,
+            scale,
+            start_frame,
+            end_frame,
+            bg_rgb,
+            quality,
+            loops,
+        ) {
+            Ok(bytes) => {
+                let name = format!("{}.webm", project.metadata.project_name);
+                self.save_bytes_dialog(
+                    bytes,
+                    name,
+                    "WebM Video (.webm)",
+                    &["webm"],
+                    IoEvent::ExportedPngSaved,
+                    ctx,
+                );
+            }
+            Err(e) => self.push_event(IoEvent::Error(e)),
+        }
+    }
+
     pub fn trigger_export_ico_dialog(
         &self,
         project: &Project,

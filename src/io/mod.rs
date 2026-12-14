@@ -5,3 +5,4 @@ pub mod packer;
 pub mod settings;
 pub mod storage;
 pub mod updater;
+pub mod webm;
