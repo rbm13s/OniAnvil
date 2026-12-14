@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Arch",
     "viewport.mode.frame":  "Snímek",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Přizpůsobit"
+    "viewport.zoom.fit":  "Přizpůsobit",
+    "menu.file.export_webm":  "Exportovat video WebM...",
+    "modal.export_webm.title":  "Exportovat video WebM",
+    "modal.export_webm.quality":  "Kvalita:",
+    "modal.export_webm.quality_high":  "Vysoká",
+    "modal.export_webm.quality_medium":  "Střední",
+    "modal.export_webm.quality_small":  "Malá",
+    "modal.export_webm.loops":  "Smyčky:",
+    "modal.export_webm.background":  "Pozadí:",
+    "modal.export_webm.duration":  "Délka",
+    "modal.export_webm.export_btn":  "Exportovat WebM"
 }

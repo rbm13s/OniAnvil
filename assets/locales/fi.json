@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Arkki",
     "viewport.mode.frame":  "Ruutu",
     "viewport.zoom.100":  "100 %",
-    "viewport.zoom.fit":  "Sovita"
+    "viewport.zoom.fit":  "Sovita",
+    "menu.file.export_webm":  "Vie WebM-video...",
+    "modal.export_webm.title":  "Vie WebM-video",
+    "modal.export_webm.quality":  "Laatu:",
+    "modal.export_webm.quality_high":  "Korkea",
+    "modal.export_webm.quality_medium":  "Keskitaso",
+    "modal.export_webm.quality_small":  "Pieni",
+    "modal.export_webm.loops":  "Toistot:",
+    "modal.export_webm.background":  "Tausta:",
+    "modal.export_webm.duration":  "Kesto",
+    "modal.export_webm.export_btn":  "Vie WebM"
 }

@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Atlasz",
     "viewport.mode.frame":  "Képkocka",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Igazítás"
+    "viewport.zoom.fit":  "Igazítás",
+    "menu.file.export_webm":  "WebM videó exportálása...",
+    "modal.export_webm.title":  "WebM videó exportálása",
+    "modal.export_webm.quality":  "Minőség:",
+    "modal.export_webm.quality_high":  "Magas",
+    "modal.export_webm.quality_medium":  "Közepes",
+    "modal.export_webm.quality_small":  "Kicsi",
+    "modal.export_webm.loops":  "Ismétlések:",
+    "modal.export_webm.background":  "Háttér:",
+    "modal.export_webm.duration":  "Időtartam",
+    "modal.export_webm.export_btn":  "WebM exportálása"
 }

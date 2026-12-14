@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "ატლასი",
     "viewport.mode.frame":  "კადრი",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "მორგება"
+    "viewport.zoom.fit":  "მორგება",
+    "menu.file.export_webm":  "WebM ვიდეოს ექსპორტი...",
+    "modal.export_webm.title":  "WebM ვიდეოს ექსპორტი",
+    "modal.export_webm.quality":  "ხარისხი:",
+    "modal.export_webm.quality_high":  "მაღალი",
+    "modal.export_webm.quality_medium":  "საშუალო",
+    "modal.export_webm.quality_small":  "მცირე",
+    "modal.export_webm.loops":  "ციკლები:",
+    "modal.export_webm.background":  "ფონი:",
+    "modal.export_webm.duration":  "ხანგრძლივობა",
+    "modal.export_webm.export_btn":  "WebM ექსპორტი"
 }

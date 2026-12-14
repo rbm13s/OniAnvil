@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Bogen",
     "viewport.mode.frame":  "Bild",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Einpassen"
+    "viewport.zoom.fit":  "Einpassen",
+    "menu.file.export_webm":  "WebM-Video exportieren...",
+    "modal.export_webm.title":  "WebM-Video exportieren",
+    "modal.export_webm.quality":  "Qualität:",
+    "modal.export_webm.quality_high":  "Hoch",
+    "modal.export_webm.quality_medium":  "Mittel",
+    "modal.export_webm.quality_small":  "Klein",
+    "modal.export_webm.loops":  "Schleifen:",
+    "modal.export_webm.background":  "Hintergrund:",
+    "modal.export_webm.duration":  "Dauer",
+    "modal.export_webm.export_btn":  "WebM exportieren"
 }

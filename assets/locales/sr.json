@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Атлас",
     "viewport.mode.frame":  "Кадар",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Уклопи"
+    "viewport.zoom.fit":  "Уклопи",
+    "menu.file.export_webm":  "Извези WebM видео...",
+    "modal.export_webm.title":  "Извези WebM видео",
+    "modal.export_webm.quality":  "Квалитет:",
+    "modal.export_webm.quality_high":  "Висок",
+    "modal.export_webm.quality_medium":  "Средњи",
+    "modal.export_webm.quality_small":  "Мали",
+    "modal.export_webm.loops":  "Понављања:",
+    "modal.export_webm.background":  "Позадина:",
+    "modal.export_webm.duration":  "Трајање",
+    "modal.export_webm.export_btn":  "Извези WebM"
 }

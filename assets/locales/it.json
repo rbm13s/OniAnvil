@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Atlante",
     "viewport.mode.frame":  "Fotogramma",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Adatta"
+    "viewport.zoom.fit":  "Adatta",
+    "menu.file.export_webm":  "Esporta video WebM...",
+    "modal.export_webm.title":  "Esporta video WebM",
+    "modal.export_webm.quality":  "Qualità:",
+    "modal.export_webm.quality_high":  "Alta",
+    "modal.export_webm.quality_medium":  "Media",
+    "modal.export_webm.quality_small":  "Piccola",
+    "modal.export_webm.loops":  "Ripetizioni:",
+    "modal.export_webm.background":  "Sfondo:",
+    "modal.export_webm.duration":  "Durata",
+    "modal.export_webm.export_btn":  "Esporta WebM"
 }

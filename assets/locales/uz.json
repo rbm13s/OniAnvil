@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Varaq",
     "viewport.mode.frame":  "Kadr",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Moslash"
+    "viewport.zoom.fit":  "Moslash",
+    "menu.file.export_webm":  "WebM video eksport qilish...",
+    "modal.export_webm.title":  "WebM video eksporti",
+    "modal.export_webm.quality":  "Sifat:",
+    "modal.export_webm.quality_high":  "Yuqori",
+    "modal.export_webm.quality_medium":  "O\u0027rtacha",
+    "modal.export_webm.quality_small":  "Kichik",
+    "modal.export_webm.loops":  "Takrorlar:",
+    "modal.export_webm.background":  "Fon:",
+    "modal.export_webm.duration":  "Davomiylik",
+    "modal.export_webm.export_btn":  "WebM eksport"
 }

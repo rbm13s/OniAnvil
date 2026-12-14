@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Ark",
     "viewport.mode.frame":  "Billede",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Tilpas"
+    "viewport.zoom.fit":  "Tilpas",
+    "menu.file.export_webm":  "Eksporter WebM-video...",
+    "modal.export_webm.title":  "Eksporter WebM-video",
+    "modal.export_webm.quality":  "Kvalitet:",
+    "modal.export_webm.quality_high":  "Høj",
+    "modal.export_webm.quality_medium":  "Mellem",
+    "modal.export_webm.quality_small":  "Lille",
+    "modal.export_webm.loops":  "Gentagelser:",
+    "modal.export_webm.background":  "Baggrund:",
+    "modal.export_webm.duration":  "Varighed",
+    "modal.export_webm.export_btn":  "Eksporter WebM"
 }

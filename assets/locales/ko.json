@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "아틀라스",
     "viewport.mode.frame":  "프레임",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "맞추기"
+    "viewport.zoom.fit":  "맞추기",
+    "menu.file.export_webm":  "WebM 비디오 내보내기...",
+    "modal.export_webm.title":  "WebM 비디오 내보내기",
+    "modal.export_webm.quality":  "품질:",
+    "modal.export_webm.quality_high":  "높음",
+    "modal.export_webm.quality_medium":  "보통",
+    "modal.export_webm.quality_small":  "작게",
+    "modal.export_webm.loops":  "반복 횟수:",
+    "modal.export_webm.background":  "배경:",
+    "modal.export_webm.duration":  "길이",
+    "modal.export_webm.export_btn":  "WebM 내보내기"
 }

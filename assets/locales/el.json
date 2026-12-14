@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Άτλας",
     "viewport.mode.frame":  "Καρέ",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Προσαρμογή"
+    "viewport.zoom.fit":  "Προσαρμογή",
+    "menu.file.export_webm":  "Εξαγωγή βίντεο WebM...",
+    "modal.export_webm.title":  "Εξαγωγή βίντεο WebM",
+    "modal.export_webm.quality":  "Ποιότητα:",
+    "modal.export_webm.quality_high":  "Υψηλή",
+    "modal.export_webm.quality_medium":  "Μεσαία",
+    "modal.export_webm.quality_small":  "Μικρή",
+    "modal.export_webm.loops":  "Επαναλήψεις:",
+    "modal.export_webm.background":  "Φόντο:",
+    "modal.export_webm.duration":  "Διάρκεια",
+    "modal.export_webm.export_btn":  "Εξαγωγή WebM"
 }

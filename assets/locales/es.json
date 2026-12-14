@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Hoja",
     "viewport.mode.frame":  "Fotograma",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Ajustar"
+    "viewport.zoom.fit":  "Ajustar",
+    "menu.file.export_webm":  "Exportar vídeo WebM...",
+    "modal.export_webm.title":  "Exportar vídeo WebM",
+    "modal.export_webm.quality":  "Calidad:",
+    "modal.export_webm.quality_high":  "Alta",
+    "modal.export_webm.quality_medium":  "Media",
+    "modal.export_webm.quality_small":  "Pequeña",
+    "modal.export_webm.loops":  "Bucles:",
+    "modal.export_webm.background":  "Fondo:",
+    "modal.export_webm.duration":  "Duración",
+    "modal.export_webm.export_btn":  "Exportar WebM"
 }

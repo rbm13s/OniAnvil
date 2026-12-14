@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "圖集",
     "viewport.mode.frame":  "影格",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "配合視窗"
+    "viewport.zoom.fit":  "配合視窗",
+    "menu.file.export_webm":  "匯出 WebM 影片...",
+    "modal.export_webm.title":  "匯出 WebM 影片",
+    "modal.export_webm.quality":  "畫質：",
+    "modal.export_webm.quality_high":  "高",
+    "modal.export_webm.quality_medium":  "中",
+    "modal.export_webm.quality_small":  "精簡",
+    "modal.export_webm.loops":  "循環次數：",
+    "modal.export_webm.background":  "背景：",
+    "modal.export_webm.duration":  "長度",
+    "modal.export_webm.export_btn":  "匯出 WebM"
 }

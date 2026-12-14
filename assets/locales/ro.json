@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Foaie",
     "viewport.mode.frame":  "Cadru",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Potrivire"
+    "viewport.zoom.fit":  "Potrivire",
+    "menu.file.export_webm":  "Exportă video WebM...",
+    "modal.export_webm.title":  "Exportă video WebM",
+    "modal.export_webm.quality":  "Calitate:",
+    "modal.export_webm.quality_high":  "Ridicată",
+    "modal.export_webm.quality_medium":  "Medie",
+    "modal.export_webm.quality_small":  "Mică",
+    "modal.export_webm.loops":  "Bucle:",
+    "modal.export_webm.background":  "Fundal:",
+    "modal.export_webm.duration":  "Durată",
+    "modal.export_webm.export_btn":  "Exportă WebM"
 }

@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "图集",
     "viewport.mode.frame":  "帧",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "自适应"
+    "viewport.zoom.fit":  "自适应",
+    "menu.file.export_webm":  "导出 WebM 视频...",
+    "modal.export_webm.title":  "导出 WebM 视频",
+    "modal.export_webm.quality":  "画质：",
+    "modal.export_webm.quality_high":  "高",
+    "modal.export_webm.quality_medium":  "中",
+    "modal.export_webm.quality_small":  "紧凑",
+    "modal.export_webm.loops":  "循环次数：",
+    "modal.export_webm.background":  "背景：",
+    "modal.export_webm.duration":  "时长",
+    "modal.export_webm.export_btn":  "导出 WebM"
 }

@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Атлас",
     "viewport.mode.frame":  "Кадр",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Сыйғызу"
+    "viewport.zoom.fit":  "Сыйғызу",
+    "menu.file.export_webm":  "WebM бейнесін экспорттау...",
+    "modal.export_webm.title":  "WebM бейнесін экспорттау",
+    "modal.export_webm.quality":  "Сапасы:",
+    "modal.export_webm.quality_high":  "Жоғары",
+    "modal.export_webm.quality_medium":  "Орташа",
+    "modal.export_webm.quality_small":  "Шағын",
+    "modal.export_webm.loops":  "Қайталау:",
+    "modal.export_webm.background":  "Фон:",
+    "modal.export_webm.duration":  "Ұзақтығы",
+    "modal.export_webm.export_btn":  "WebM экспорттау"
 }

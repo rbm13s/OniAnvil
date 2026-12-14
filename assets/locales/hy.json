@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Ատլաս",
     "viewport.mode.frame":  "Կադր",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Հարմարեցնել"
+    "viewport.zoom.fit":  "Հարմարեցնել",
+    "menu.file.export_webm":  "Արտահանել WebM տեսանյութ...",
+    "modal.export_webm.title":  "Արտահանել WebM տեսանյութ",
+    "modal.export_webm.quality":  "Որակ.",
+    "modal.export_webm.quality_high":  "Բարձր",
+    "modal.export_webm.quality_medium":  "Միջին",
+    "modal.export_webm.quality_small":  "Փոքր",
+    "modal.export_webm.loops":  "Կրկնություններ.",
+    "modal.export_webm.background":  "Ֆոն.",
+    "modal.export_webm.duration":  "Տևողություն",
+    "modal.export_webm.export_btn":  "Արտահանել WebM"
 }

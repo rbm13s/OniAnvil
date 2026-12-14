@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "アトラス",
     "viewport.mode.frame":  "フレーム",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "フィット"
+    "viewport.zoom.fit":  "フィット",
+    "menu.file.export_webm":  "WebM 動画を書き出し...",
+    "modal.export_webm.title":  "WebM 動画を書き出し",
+    "modal.export_webm.quality":  "品質:",
+    "modal.export_webm.quality_high":  "高",
+    "modal.export_webm.quality_medium":  "中",
+    "modal.export_webm.quality_small":  "軽量",
+    "modal.export_webm.loops":  "ループ回数:",
+    "modal.export_webm.background":  "背景:",
+    "modal.export_webm.duration":  "再生時間",
+    "modal.export_webm.export_btn":  "WebM を書き出し"
 }

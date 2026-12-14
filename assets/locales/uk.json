@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Атлас",
     "viewport.mode.frame":  "Кадр",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Авто"
+    "viewport.zoom.fit":  "Авто",
+    "menu.file.export_webm":  "Експорт відео WebM...",
+    "modal.export_webm.title":  "Експорт відео WebM",
+    "modal.export_webm.quality":  "Якість:",
+    "modal.export_webm.quality_high":  "Висока",
+    "modal.export_webm.quality_medium":  "Середня",
+    "modal.export_webm.quality_small":  "Компактна",
+    "modal.export_webm.loops":  "Повтори:",
+    "modal.export_webm.background":  "Фон:",
+    "modal.export_webm.duration":  "Тривалість",
+    "modal.export_webm.export_btn":  "Експорт WebM"
 }

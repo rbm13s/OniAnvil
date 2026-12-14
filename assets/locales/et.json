@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Leht",
     "viewport.mode.frame":  "Kaader",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Mahuta"
+    "viewport.zoom.fit":  "Mahuta",
+    "menu.file.export_webm":  "Ekspordi WebM-video...",
+    "modal.export_webm.title":  "Ekspordi WebM-video",
+    "modal.export_webm.quality":  "Kvaliteet:",
+    "modal.export_webm.quality_high":  "Kõrge",
+    "modal.export_webm.quality_medium":  "Keskmine",
+    "modal.export_webm.quality_small":  "Väike",
+    "modal.export_webm.loops":  "Tsüklid:",
+    "modal.export_webm.background":  "Taust:",
+    "modal.export_webm.duration":  "Kestus",
+    "modal.export_webm.export_btn":  "Ekspordi WebM"
 }

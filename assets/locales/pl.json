@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Arkusz",
     "viewport.mode.frame":  "Klatka",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Dopasuj"
+    "viewport.zoom.fit":  "Dopasuj",
+    "menu.file.export_webm":  "Eksportuj wideo WebM...",
+    "modal.export_webm.title":  "Eksportuj wideo WebM",
+    "modal.export_webm.quality":  "Jakość:",
+    "modal.export_webm.quality_high":  "Wysoka",
+    "modal.export_webm.quality_medium":  "Średnia",
+    "modal.export_webm.quality_small":  "Mała",
+    "modal.export_webm.loops":  "Pętle:",
+    "modal.export_webm.background":  "Tło:",
+    "modal.export_webm.duration":  "Czas trwania",
+    "modal.export_webm.export_btn":  "Eksportuj WebM"
 }

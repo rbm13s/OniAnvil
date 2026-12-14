@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Атлас",
     "viewport.mode.frame":  "Кадър",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Побиране"
+    "viewport.zoom.fit":  "Побиране",
+    "menu.file.export_webm":  "Експортирай WebM видео...",
+    "modal.export_webm.title":  "Експортирай WebM видео",
+    "modal.export_webm.quality":  "Качество:",
+    "modal.export_webm.quality_high":  "Високо",
+    "modal.export_webm.quality_medium":  "Средно",
+    "modal.export_webm.quality_small":  "Малко",
+    "modal.export_webm.loops":  "Повторения:",
+    "modal.export_webm.background":  "Фон:",
+    "modal.export_webm.duration":  "Продължителност",
+    "modal.export_webm.export_btn":  "Експорт WebM"
 }

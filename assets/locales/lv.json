@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Atlass",
     "viewport.mode.frame":  "Kadrs",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Ietilpināt"
+    "viewport.zoom.fit":  "Ietilpināt",
+    "menu.file.export_webm":  "Eksportēt WebM video...",
+    "modal.export_webm.title":  "Eksportēt WebM video",
+    "modal.export_webm.quality":  "Kvalitāte:",
+    "modal.export_webm.quality_high":  "Augsta",
+    "modal.export_webm.quality_medium":  "Vidēja",
+    "modal.export_webm.quality_small":  "Maza",
+    "modal.export_webm.loops":  "Atkārtojumi:",
+    "modal.export_webm.background":  "Fons:",
+    "modal.export_webm.duration":  "Ilgums",
+    "modal.export_webm.export_btn":  "Eksportēt WebM"
 }

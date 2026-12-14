@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Vel",
     "viewport.mode.frame":  "Beeldje",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Passend"
+    "viewport.zoom.fit":  "Passend",
+    "menu.file.export_webm":  "WebM-video exporteren...",
+    "modal.export_webm.title":  "WebM-video exporteren",
+    "modal.export_webm.quality":  "Kwaliteit:",
+    "modal.export_webm.quality_high":  "Hoog",
+    "modal.export_webm.quality_medium":  "Gemiddeld",
+    "modal.export_webm.quality_small":  "Klein",
+    "modal.export_webm.loops":  "Herhalingen:",
+    "modal.export_webm.background":  "Achtergrond:",
+    "modal.export_webm.duration":  "Duur",
+    "modal.export_webm.export_btn":  "WebM exporteren"
 }

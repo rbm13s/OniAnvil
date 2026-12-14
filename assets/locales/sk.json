@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Hárok",
     "viewport.mode.frame":  "Snímka",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Prispôsobiť"
+    "viewport.zoom.fit":  "Prispôsobiť",
+    "menu.file.export_webm":  "Exportovať video WebM...",
+    "modal.export_webm.title":  "Exportovať video WebM",
+    "modal.export_webm.quality":  "Kvalita:",
+    "modal.export_webm.quality_high":  "Vysoká",
+    "modal.export_webm.quality_medium":  "Stredná",
+    "modal.export_webm.quality_small":  "Malá",
+    "modal.export_webm.loops":  "Slučky:",
+    "modal.export_webm.background":  "Pozadie:",
+    "modal.export_webm.duration":  "Trvanie",
+    "modal.export_webm.export_btn":  "Exportovať WebM"
 }

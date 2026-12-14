@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "List",
     "viewport.mode.frame":  "Sličica",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Prilagodi"
+    "viewport.zoom.fit":  "Prilagodi",
+    "menu.file.export_webm":  "Izvozi video WebM...",
+    "modal.export_webm.title":  "Izvozi video WebM",
+    "modal.export_webm.quality":  "Kakovost:",
+    "modal.export_webm.quality_high":  "Visoka",
+    "modal.export_webm.quality_medium":  "Srednja",
+    "modal.export_webm.quality_small":  "Majhna",
+    "modal.export_webm.loops":  "Ponovitve:",
+    "modal.export_webm.background":  "Ozadje:",
+    "modal.export_webm.duration":  "Trajanje",
+    "modal.export_webm.export_btn":  "Izvozi WebM"
 }

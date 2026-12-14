@@ -1094,5 +1094,15 @@
     "viewport.mode.atlas":  "Атлас",
     "viewport.mode.frame":  "Кадр",
     "viewport.zoom.100":  "100%",
-    "viewport.zoom.fit":  "Упісаць"
+    "viewport.zoom.fit":  "Упісаць",
+    "menu.file.export_webm":  "Экспарт відэа WebM...",
+    "modal.export_webm.title":  "Экспарт відэа WebM",
+    "modal.export_webm.quality":  "Якасць:",
+    "modal.export_webm.quality_high":  "Высокая",
+    "modal.export_webm.quality_medium":  "Сярэдняя",
+    "modal.export_webm.quality_small":  "Кампактная",
+    "modal.export_webm.loops":  "Паўторы:",
+    "modal.export_webm.background":  "Фон:",
+    "modal.export_webm.duration":  "Працягласць",
+    "modal.export_webm.export_btn":  "Экспарт WebM"
 }
