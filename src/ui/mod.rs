@@ -5,6 +5,7 @@ pub mod color_picker;
 pub mod fire_modal;
 pub mod left_dock;
 pub mod light25d_modal;
+pub mod mcp_modal;
 pub mod modals;
 pub mod particle_modal;
 pub mod phase1_modals;

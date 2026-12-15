@@ -53,6 +53,8 @@ use crate::ui::light25d_modal::Light25dModalState;
 use crate::ui::particle_modal::ParticleGenModalState;
 use crate::ui::styled_text_modal::StyledTextModalState;
 use crate::ui::tilemap_modal::{TilemapApplyAction, TilemapModalState};
+use crate::io::mcp_server::{execute_mcp_tool_on_project, McpServerHandle, McpSyncKey};
+use crate::ui::mcp_modal::{McpModalState, McpUiAction};
 use crate::ui::fire_modal::FireGenModalState;
 use crate::ui::phase1_modals::{
     CommandId, CommandPaletteState, FullscreenPreviewModalState, NineSliceModalState,
@@ -186,6 +188,8 @@ pub struct OniAnvilApp {
     pub particle_gen_modal: ParticleGenModalState,
     pub styled_text_modal: StyledTextModalState,
     pub tilemap_modal: TilemapModalState,
+    pub mcp_modal: McpModalState,
+    pub mcp_server: Option<McpServerHandle>,
     pub nine_slice_modal: NineSliceModalState,
     pub pending_after_save: Option<PendingAfterSave>,
     pub pending_delete_doc_id: Option<u64>,
@@ -300,6 +304,8 @@ impl OniAnvilApp {
             particle_gen_modal: ParticleGenModalState::default(),
             styled_text_modal: StyledTextModalState::default(),
             tilemap_modal: TilemapModalState::default(),
+            mcp_modal: McpModalState::default(),
+            mcp_server: None,
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -1741,6 +1747,7 @@ impl OniAnvilApp {
             || self.particle_gen_modal.open
             || self.styled_text_modal.open
             || self.tilemap_modal.open
+            || self.mcp_modal.open
             || self.nine_slice_modal.open
             || self.show_about_modal
             || self.show_hotkeys_modal
@@ -2551,6 +2558,78 @@ impl OniAnvilApp {
             self.apply_io_event(event, Some(ctx), frame.storage_mut());
         }
     }
+
+    /// Drains pending local MCP server calls on the UI thread with full Undo support,
+    /// merges any mutations executed on the background bridge while minimized/occluded,
+    /// and keeps the bridge synchronized with the active document.
+    fn process_mcp_server_calls(&mut self, ctx: &Context) {
+        let Some(server) = &self.mcp_server else {
+            return;
+        };
+
+        ctx.request_repaint_after(std::time::Duration::from_millis(100));
+
+        let logs = server.drain_logs();
+        self.mcp_modal.push_logs(logs);
+
+        let mut any_mutated = false;
+
+        // First, merge any mutations completed on the background bridge while the UI was inactive.
+        if let Some(bg) = server.take_background_mutation() {
+            if let Some(doc) = self.documents.iter_mut().find(|d| d.id == bg.doc_id) {
+                if let Some(pre_undo) = bg.pre_undo_snapshot {
+                    doc.history.push(pre_undo);
+                }
+                doc.restore_snapshot(bg.updated_snapshot);
+                any_mutated = true;
+            }
+        }
+
+        let pending_calls = server.drain_calls();
+        for pending in pending_calls {
+            if !pending.try_claim() {
+                continue;
+            }
+            let res = if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+                let pre_snap = doc.project.current_snapshot();
+                match execute_mcp_tool_on_project(&mut doc.project, &pending.call) {
+                    Ok((val, mutated)) => {
+                        if mutated {
+                            doc.history.push(pre_snap);
+                            any_mutated = true;
+                        }
+                        Ok(val)
+                    }
+                    Err(e) => Err(e),
+                }
+            } else {
+                Err("No active project open in OniAnvil".to_string())
+            };
+            pending.respond(res);
+        }
+
+        if let Some(doc) = self.documents.get(self.active_doc_idx) {
+            let sync_key = McpSyncKey {
+                doc_id: doc.id,
+                undo_len: doc.history.undo_len(),
+                redo_len: doc.history.redo_len(),
+                active_layer: doc.project.metadata.active_layer,
+                active_frame: doc.project.active_frame,
+                layer_count: doc.project.metadata.layers.len(),
+                frame_count: doc.project.metadata.frame_count,
+                has_unsaved_changes: doc.project.has_unsaved_changes,
+            };
+            server.sync_from_ui_if_changed(sync_key, any_mutated, || {
+                doc.project.current_snapshot()
+            });
+        } else {
+            server.clear_ui_project();
+        }
+
+        if any_mutated {
+            ctx.request_repaint();
+        }
+    }
 }
 
 impl eframe::App for OniAnvilApp {
@@ -2562,6 +2641,7 @@ impl eframe::App for OniAnvilApp {
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = &ui.ctx().clone();
+        self.process_mcp_server_calls(ctx);
         #[cfg(not(target_arch = "wasm32"))]
         if !self.enforced_min_window_size {
             let is_minimized = ctx.input(|i| i.viewport().minimized.unwrap_or(false));
@@ -3276,6 +3356,9 @@ impl eframe::App for OniAnvilApp {
         }
         if top_actions.open_tilemap_modal {
             self.tilemap_modal.open_fresh(self.tools.fg_color);
+        }
+        if top_actions.open_mcp_modal {
+            self.mcp_modal.open = true;
         }
         if top_actions.open_nine_slice_modal {
             if let Some(doc) = self.documents.get(self.active_doc_idx) {
@@ -4360,6 +4443,45 @@ impl eframe::App for OniAnvilApp {
             }
         }
 
+        if let Some(mcp_action) = self.mcp_modal.show(ctx, &self.i18n, self.mcp_server.as_ref()) {
+            match mcp_action {
+                McpUiAction::Start { port, auth_token } => {
+                    if let Some(mut existing) = self.mcp_server.take() {
+                        existing.stop();
+                    }
+                    match McpServerHandle::start(port, auth_token, ctx.clone()) {
+                        Ok(handle) => {
+                            if let Some(doc) = self.documents.get(self.active_doc_idx) {
+                                let sync_key = McpSyncKey {
+                                    doc_id: doc.id,
+                                    undo_len: doc.history.undo_len(),
+                                    redo_len: doc.history.redo_len(),
+                                    active_layer: doc.project.metadata.active_layer,
+                                    active_frame: doc.project.active_frame,
+                                    layer_count: doc.project.metadata.layers.len(),
+                                    frame_count: doc.project.metadata.frame_count,
+                                    has_unsaved_changes: doc.project.has_unsaved_changes,
+                                };
+                                handle.sync_from_ui_if_changed(sync_key, true, || {
+                                    doc.project.current_snapshot()
+                                });
+                            }
+                            self.mcp_server = Some(handle);
+                            self.mcp_modal.error_msg.clear();
+                        }
+                        Err(err) => {
+                            self.mcp_modal.error_msg = err;
+                        }
+                    }
+                }
+                McpUiAction::Stop => {
+                    if let Some(mut existing) = self.mcp_server.take() {
+                        existing.stop();
+                    }
+                }
+            }
+        }
+
         // Handle live preview or cancel restoration for FX modals
         let any_fx_modal_open_after = self.replace_color_modal.open
             || self.color_adjust_modal.open
@@ -5305,6 +5427,8 @@ mod tests {
             particle_gen_modal: ParticleGenModalState::default(),
             styled_text_modal: StyledTextModalState::default(),
             tilemap_modal: TilemapModalState::default(),
+            mcp_modal: McpModalState::default(),
+            mcp_server: None,
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -5434,6 +5558,8 @@ mod tests {
             particle_gen_modal: ParticleGenModalState::default(),
             styled_text_modal: StyledTextModalState::default(),
             tilemap_modal: TilemapModalState::default(),
+            mcp_modal: McpModalState::default(),
+            mcp_server: None,
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -5570,6 +5696,8 @@ mod tests {
             particle_gen_modal: ParticleGenModalState::default(),
             styled_text_modal: StyledTextModalState::default(),
             tilemap_modal: TilemapModalState::default(),
+            mcp_modal: McpModalState::default(),
+            mcp_server: None,
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -5696,6 +5824,8 @@ mod tests {
             particle_gen_modal: ParticleGenModalState::default(),
             styled_text_modal: StyledTextModalState::default(),
             tilemap_modal: TilemapModalState::default(),
+            mcp_modal: McpModalState::default(),
+            mcp_server: None,
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -5829,6 +5959,8 @@ mod tests {
             particle_gen_modal: ParticleGenModalState::default(),
             styled_text_modal: StyledTextModalState::default(),
             tilemap_modal: TilemapModalState::default(),
+            mcp_modal: McpModalState::default(),
+            mcp_server: None,
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,

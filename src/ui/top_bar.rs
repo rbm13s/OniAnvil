@@ -93,6 +93,7 @@ pub struct TopBarActions {
     pub open_styled_text_modal: bool,
     pub open_nine_slice_modal: bool,
     pub open_tilemap_modal: bool,
+    pub open_mcp_modal: bool,
     pub save_tool_preset_name: Option<String>,
     pub delete_tool_preset_idx: Option<usize>,
     pub apply_layout_preset: Option<WorkspaceLayoutPreset>,
@@ -866,6 +867,9 @@ pub fn show_top_bars(
                 }
                 if menu_action(ui, true, Some(FA_PLAY), i18n.tr("menu.file.open_demo"), None) {
                     actions.open_demo_project = true;
+                }
+                if menu_action(ui, true, Some(FA_SLIDERS), i18n.tr("menu.help.mcp_server"), None) {
+                    actions.open_mcp_modal = true;
                 }
                 ui.separator();
                 if menu_action(ui, true, Some(FA_QUESTION), i18n.tr("menu.help.about"), None) {

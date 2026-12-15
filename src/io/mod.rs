@@ -1,6 +1,7 @@
 pub mod aseprite_import;
 pub mod autosave;
 pub mod export;
+pub mod mcp_server;
 pub mod packer;
 pub mod settings;
 pub mod storage;
