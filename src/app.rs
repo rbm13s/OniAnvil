@@ -52,6 +52,7 @@ use crate::ui::cloth_modal::ClothGenModalState;
 use crate::ui::light25d_modal::Light25dModalState;
 use crate::ui::particle_modal::ParticleGenModalState;
 use crate::ui::styled_text_modal::StyledTextModalState;
+use crate::ui::tilemap_modal::{TilemapApplyAction, TilemapModalState};
 use crate::ui::fire_modal::FireGenModalState;
 use crate::ui::phase1_modals::{
     CommandId, CommandPaletteState, FullscreenPreviewModalState, NineSliceModalState,
@@ -184,6 +185,7 @@ pub struct OniAnvilApp {
     pub light25d_modal: Light25dModalState,
     pub particle_gen_modal: ParticleGenModalState,
     pub styled_text_modal: StyledTextModalState,
+    pub tilemap_modal: TilemapModalState,
     pub nine_slice_modal: NineSliceModalState,
     pub pending_after_save: Option<PendingAfterSave>,
     pub pending_delete_doc_id: Option<u64>,
@@ -297,6 +299,7 @@ impl OniAnvilApp {
             light25d_modal: Light25dModalState::default(),
             particle_gen_modal: ParticleGenModalState::default(),
             styled_text_modal: StyledTextModalState::default(),
+            tilemap_modal: TilemapModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -481,6 +484,7 @@ impl OniAnvilApp {
                 self.light25d_modal.open = false;
                 self.particle_gen_modal.open = false;
                 self.styled_text_modal.open = false;
+                self.tilemap_modal.open = false;
                 self.nine_slice_modal.open = false;
                 self.pending_delete_frame = None;
                 self.pending_delete_layer = None;
@@ -1736,6 +1740,7 @@ impl OniAnvilApp {
             || self.light25d_modal.open
             || self.particle_gen_modal.open
             || self.styled_text_modal.open
+            || self.tilemap_modal.open
             || self.nine_slice_modal.open
             || self.show_about_modal
             || self.show_hotkeys_modal
@@ -3269,6 +3274,9 @@ impl eframe::App for OniAnvilApp {
         if top_actions.open_styled_text_modal {
             self.styled_text_modal.open_fresh();
         }
+        if top_actions.open_tilemap_modal {
+            self.tilemap_modal.open_fresh(self.tools.fg_color);
+        }
         if top_actions.open_nine_slice_modal {
             if let Some(doc) = self.documents.get(self.active_doc_idx) {
                 self.nine_slice_modal
@@ -4316,6 +4324,42 @@ impl eframe::App for OniAnvilApp {
             }
         }
 
+        let tilemap_action = if let Some(doc) = self.documents.get(self.active_doc_idx) {
+            let bg = (doc.viewport.background_mode, doc.viewport.custom_bg_color);
+            self.tilemap_modal.show(ctx, &self.i18n, &doc.project, bg)
+        } else {
+            None
+        };
+        if let Some(action) = tilemap_action {
+            match action {
+                TilemapApplyAction::BakePixels {
+                    image,
+                    bake_to_new_layer,
+                } => {
+                    if bake_to_new_layer {
+                        let layer_name = self.i18n.tr("modal.tilemap.layer_name").to_string();
+                        self.apply_generated_frames_to_new_layer(&layer_name, vec![image]);
+                    } else {
+                        self.apply_generated_frames_to_doc(vec![image], false);
+                    }
+                }
+                TilemapApplyAction::BakeTilesetSheet { sheet } => {
+                    if let Some(doc) = self.documents.get(self.active_doc_idx) {
+                        let fw = doc.project.metadata.frame_width.max(1);
+                        let fh = doc.project.metadata.frame_height.max(1);
+                        let mut frame_img = image::RgbaImage::new(fw, fh);
+                        for y in 0..fh.min(sheet.height()) {
+                            for x in 0..fw.min(sheet.width()) {
+                                frame_img.put_pixel(x, y, *sheet.get_pixel(x, y));
+                            }
+                        }
+                        let layer_name = self.i18n.tr("modal.tilemap.sheet_layer_name").to_string();
+                        self.apply_generated_frames_to_new_layer(&layer_name, vec![frame_img]);
+                    }
+                }
+            }
+        }
+
         // Handle live preview or cancel restoration for FX modals
         let any_fx_modal_open_after = self.replace_color_modal.open
             || self.color_adjust_modal.open
@@ -5260,6 +5304,7 @@ mod tests {
             light25d_modal: Light25dModalState::default(),
             particle_gen_modal: ParticleGenModalState::default(),
             styled_text_modal: StyledTextModalState::default(),
+            tilemap_modal: TilemapModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -5388,6 +5433,7 @@ mod tests {
             light25d_modal: Light25dModalState::default(),
             particle_gen_modal: ParticleGenModalState::default(),
             styled_text_modal: StyledTextModalState::default(),
+            tilemap_modal: TilemapModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -5523,6 +5569,7 @@ mod tests {
             light25d_modal: Light25dModalState::default(),
             particle_gen_modal: ParticleGenModalState::default(),
             styled_text_modal: StyledTextModalState::default(),
+            tilemap_modal: TilemapModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -5648,6 +5695,7 @@ mod tests {
             light25d_modal: Light25dModalState::default(),
             particle_gen_modal: ParticleGenModalState::default(),
             styled_text_modal: StyledTextModalState::default(),
+            tilemap_modal: TilemapModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -5780,6 +5828,7 @@ mod tests {
             light25d_modal: Light25dModalState::default(),
             particle_gen_modal: ParticleGenModalState::default(),
             styled_text_modal: StyledTextModalState::default(),
+            tilemap_modal: TilemapModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
