@@ -89,6 +89,7 @@ pub struct TopBarActions {
     pub open_fire_gen_modal: bool,
     pub open_cloth_gen_modal: bool,
     pub open_light25d_modal: bool,
+    pub open_particle_gen_modal: bool,
     pub open_nine_slice_modal: bool,
     pub save_tool_preset_name: Option<String>,
     pub delete_tool_preset_idx: Option<usize>,
@@ -712,6 +713,9 @@ pub fn show_top_bars(
                 }
                 if menu_action(ui, has_doc, Some(FA_SHADING), i18n.tr("menu.project.light25d"), None) {
                     actions.open_light25d_modal = true;
+                }
+                if menu_action(ui, has_doc, Some(FA_SCATTER), i18n.tr("menu.project.particle_gen"), None) {
+                    actions.open_particle_gen_modal = true;
                 }
                 ui.separator();
                 if menu_action(ui, has_doc, Some(FA_GRID_TILED), i18n.tr("menu.project.nine_slice"), None) {

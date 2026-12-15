@@ -6,6 +6,7 @@ pub mod fire_modal;
 pub mod left_dock;
 pub mod light25d_modal;
 pub mod modals;
+pub mod particle_modal;
 pub mod phase1_modals;
 pub mod right_dock;
 pub mod start_screen;
