@@ -9,3 +9,4 @@ pub mod inbetween;
 pub mod proc_anim;
 pub mod fire_gen;
 pub mod cloth_gen;
+pub mod light25d;
