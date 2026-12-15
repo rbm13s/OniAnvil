@@ -1,5 +1,6 @@
 pub mod bottom_dock;
 pub mod center_workspace;
+pub mod cloth_modal;
 pub mod color_picker;
 pub mod fire_modal;
 pub mod left_dock;

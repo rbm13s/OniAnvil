@@ -48,6 +48,7 @@ use crate::ui::modals::{
 };
 use crate::model::sketch::BakePaletteSource;
 use crate::tools::selection::SelectionModifyShape;
+use crate::ui::cloth_modal::ClothGenModalState;
 use crate::ui::fire_modal::FireGenModalState;
 use crate::ui::phase1_modals::{
     CommandId, CommandPaletteState, FullscreenPreviewModalState, NineSliceModalState,
@@ -176,6 +177,7 @@ pub struct OniAnvilApp {
     pub proc_anim_modal: ProcAnimModalState,
     pub slash_arc_modal: SlashArcModalState,
     pub fire_gen_modal: FireGenModalState,
+    pub cloth_gen_modal: ClothGenModalState,
     pub nine_slice_modal: NineSliceModalState,
     pub pending_after_save: Option<PendingAfterSave>,
     pub pending_delete_doc_id: Option<u64>,
@@ -285,6 +287,7 @@ impl OniAnvilApp {
             proc_anim_modal: ProcAnimModalState::default(),
             slash_arc_modal: SlashArcModalState::default(),
             fire_gen_modal: FireGenModalState::default(),
+            cloth_gen_modal: ClothGenModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -465,6 +468,7 @@ impl OniAnvilApp {
                 self.proc_anim_modal.open = false;
                 self.slash_arc_modal.open = false;
                 self.fire_gen_modal.open = false;
+                self.cloth_gen_modal.open = false;
                 self.nine_slice_modal.open = false;
                 self.pending_delete_frame = None;
                 self.pending_delete_layer = None;
@@ -1716,6 +1720,7 @@ impl OniAnvilApp {
             || self.proc_anim_modal.open
             || self.slash_arc_modal.open
             || self.fire_gen_modal.open
+            || self.cloth_gen_modal.open
             || self.nine_slice_modal.open
             || self.show_about_modal
             || self.show_hotkeys_modal
@@ -3237,6 +3242,9 @@ impl eframe::App for OniAnvilApp {
         if top_actions.open_fire_gen_modal {
             self.open_fire_gen_for_active_doc();
         }
+        if top_actions.open_cloth_gen_modal {
+            self.cloth_gen_modal.open_fresh();
+        }
         if top_actions.open_nine_slice_modal {
             if let Some(doc) = self.documents.get(self.active_doc_idx) {
                 self.nine_slice_modal
@@ -4224,6 +4232,21 @@ impl eframe::App for OniAnvilApp {
             }
         }
 
+        let cloth_action = if let Some(doc) = self.documents.get(self.active_doc_idx) {
+            let bg = (doc.viewport.background_mode, doc.viewport.custom_bg_color);
+            self.cloth_gen_modal.show(ctx, &self.i18n, &doc.project, bg)
+        } else {
+            None
+        };
+        if let Some(action) = cloth_action {
+            if action.bake_to_new_layer {
+                let cloth_layer_name = self.i18n.tr("modal.cloth.layer_name").to_string();
+                self.apply_generated_frames_to_new_layer(&cloth_layer_name, action.frames);
+            } else {
+                self.apply_generated_frames_to_doc(action.frames, action.append_after_current);
+            }
+        }
+
         // Handle live preview or cancel restoration for FX modals
         let any_fx_modal_open_after = self.replace_color_modal.open
             || self.color_adjust_modal.open
@@ -5164,6 +5187,7 @@ mod tests {
             proc_anim_modal: ProcAnimModalState::default(),
             slash_arc_modal: SlashArcModalState::default(),
             fire_gen_modal: FireGenModalState::default(),
+            cloth_gen_modal: ClothGenModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -5288,6 +5312,7 @@ mod tests {
             proc_anim_modal: ProcAnimModalState::default(),
             slash_arc_modal: SlashArcModalState::default(),
             fire_gen_modal: FireGenModalState::default(),
+            cloth_gen_modal: ClothGenModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -5419,6 +5444,7 @@ mod tests {
             proc_anim_modal: ProcAnimModalState::default(),
             slash_arc_modal: SlashArcModalState::default(),
             fire_gen_modal: FireGenModalState::default(),
+            cloth_gen_modal: ClothGenModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -5540,6 +5566,7 @@ mod tests {
             proc_anim_modal: ProcAnimModalState::default(),
             slash_arc_modal: SlashArcModalState::default(),
             fire_gen_modal: FireGenModalState::default(),
+            cloth_gen_modal: ClothGenModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
@@ -5668,6 +5695,7 @@ mod tests {
             proc_anim_modal: ProcAnimModalState::default(),
             slash_arc_modal: SlashArcModalState::default(),
             fire_gen_modal: FireGenModalState::default(),
+            cloth_gen_modal: ClothGenModalState::default(),
             nine_slice_modal: NineSliceModalState::default(),
             modal_preview_backup: None,
             modal_selection_preview_backup: None,
