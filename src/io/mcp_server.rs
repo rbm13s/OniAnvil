@@ -1,4 +1,9 @@
 use crate::history::command::HistorySnapshot;
+use crate::io::mcp_tools_ext::try_execute_extended_mcp_tool;
+#[cfg(not(target_arch = "wasm32"))]
+use crate::io::mcp_tools_ext::mcp_list_palettes_json;
+#[cfg(any(not(target_arch = "wasm32"), test))]
+use crate::io::mcp_tools_ext::extended_mcp_tools_manifest;
 use crate::model::frame::{FrameTag, TagDirection};
 use crate::model::metadata::ProjectMetadata;
 use crate::model::project::Project;
@@ -48,7 +53,7 @@ pub struct McpLogEntry {
 /// Returns the list of MCP tool definitions exposed by OniAnvil.
 #[cfg(any(not(target_arch = "wasm32"), test))]
 pub fn mcp_tools_manifest() -> Value {
-    json!([
+    let mut base = json!([
         {
             "name": "new_project",
             "description": "Create and open a new blank OniAnvil project tab with the given frame dimensions, frame count, and FPS.",
@@ -220,7 +225,11 @@ pub fn mcp_tools_manifest() -> Value {
                 "required": ["name", "start_frame", "end_frame"]
             }
         }
-    ])
+    ]);
+    if let Value::Array(ref mut arr) = base {
+        arr.extend(extended_mcp_tools_manifest());
+    }
+    base
 }
 
 /// Constructs a brand-new `Project` from `new_project` MCP tool arguments.
@@ -792,7 +801,12 @@ pub fn execute_mcp_tool_on_project(
                 true,
             ))
         }
-        other => Err(format!("Unknown MCP tool '{other}'")),
+        other => {
+            if let Some(ext_res) = try_execute_extended_mcp_tool(project, call) {
+                return ext_res;
+            }
+            Err(format!("Unknown MCP tool '{other}'"))
+        }
     }
 }
 
@@ -870,14 +884,34 @@ where
                 .cloned()
                 .unwrap_or_else(|| json!({}));
             match exec_tool(McpToolCall { name, arguments }) {
-                Ok(val) => json!({
-                    "jsonrpc": "2.0",
-                    "id": id,
-                    "result": {
-                        "content": [{ "type": "text", "text": val.to_string() }],
-                        "isError": false
+                Ok(mut val) => {
+                    let mut content = Vec::new();
+                    if let Some(obj) = val.as_object_mut() {
+                        if let Some(b64) = obj
+                            .remove("__mcp_image_base64")
+                            .and_then(|v| v.as_str().map(str::to_string))
+                        {
+                            let mime = obj
+                                .remove("__mcp_image_mime")
+                                .and_then(|v| v.as_str().map(str::to_string))
+                                .unwrap_or_else(|| "image/png".to_string());
+                            content.push(json!({
+                                "type": "image",
+                                "data": b64,
+                                "mimeType": mime
+                            }));
+                        }
                     }
-                }),
+                    content.push(json!({ "type": "text", "text": val.to_string() }));
+                    json!({
+                        "jsonrpc": "2.0",
+                        "id": id,
+                        "result": {
+                            "content": content,
+                            "isError": false
+                        }
+                    })
+                }
                 Err(err) => json!({
                     "jsonrpc": "2.0",
                     "id": id,
@@ -948,6 +982,8 @@ mod desktop {
         last_sync_key: Option<McpSyncKey>,
         project: Option<Project>,
         pending_undo_snap: Option<HistorySnapshot>,
+        bg_undo_stack: Vec<HistorySnapshot>,
+        bg_redo_stack: Vec<HistorySnapshot>,
         dirty_for_ui: bool,
     }
 
@@ -1117,6 +1153,8 @@ mod desktop {
             let is_new_document = guard.is_new_document;
             guard.is_new_document = false;
             guard.last_sync_key = None;
+            guard.bg_undo_stack.clear();
+            guard.bg_redo_stack.clear();
             let pre_undo_snapshot = guard.pending_undo_snap.take();
             let proj = guard.project.as_ref()?;
             Some(McpBackgroundMutation {
@@ -1474,12 +1512,16 @@ mod desktop {
                 // execute directly on the synced background bridge so AI agents never time out.
                 match bridge.lock() {
                     Ok(mut guard) => {
-                        if call.name == "new_project" {
+                        if call.name == "list_palettes" {
+                            Ok(mcp_list_palettes_json())
+                        } else if call.name == "new_project" {
                             match build_project_from_mcp_args(&call.arguments) {
                                 Ok((proj, summary)) => {
                                     guard.project = Some(proj);
                                     guard.is_new_document = true;
                                     guard.pending_undo_snap = None;
+                                    guard.bg_undo_stack.clear();
+                                    guard.bg_redo_stack.clear();
                                     guard.last_sync_key = None;
                                     guard.dirty_for_ui = true;
                                     egui_ctx.request_repaint_of(egui::ViewportId::ROOT);
@@ -1487,15 +1529,57 @@ mod desktop {
                                 }
                                 Err(err) => Err(err),
                             }
+                        } else if call.name == "undo" {
+                            if let Some(prev) = guard.bg_undo_stack.pop() {
+                                if let Some(cur_snap) =
+                                    guard.project.as_ref().map(|c| c.current_snapshot())
+                                {
+                                    guard.bg_redo_stack.push(cur_snap);
+                                }
+                                guard.project = Some(project_from_mcp_snapshot(prev));
+                                guard.dirty_for_ui = true;
+                                egui_ctx.request_repaint_of(egui::ViewportId::ROOT);
+                                Ok(json!({
+                                    "undone": true,
+                                    "can_undo": !guard.bg_undo_stack.is_empty(),
+                                    "can_redo": !guard.bg_redo_stack.is_empty(),
+                                }))
+                            } else if guard.project.is_some() {
+                                Ok(json!({
+                                    "undone": false,
+                                    "can_undo": false,
+                                    "can_redo": !guard.bg_redo_stack.is_empty(),
+                                }))
+                            } else {
+                                Err("No active project open in OniAnvil".to_string())
+                            }
+                        } else if call.name == "redo" {
+                            if let Some(next) = guard.bg_redo_stack.pop() {
+                                if let Some(cur_snap) =
+                                    guard.project.as_ref().map(|c| c.current_snapshot())
+                                {
+                                    guard.bg_undo_stack.push(cur_snap);
+                                }
+                                guard.project = Some(project_from_mcp_snapshot(next));
+                                guard.dirty_for_ui = true;
+                                egui_ctx.request_repaint_of(egui::ViewportId::ROOT);
+                                Ok(json!({
+                                    "redone": true,
+                                    "can_undo": !guard.bg_undo_stack.is_empty(),
+                                    "can_redo": !guard.bg_redo_stack.is_empty(),
+                                }))
+                            } else if guard.project.is_some() {
+                                Ok(json!({
+                                    "redone": false,
+                                    "can_undo": !guard.bg_undo_stack.is_empty(),
+                                    "can_redo": false,
+                                }))
+                            } else {
+                                Err("No active project open in OniAnvil".to_string())
+                            }
                         } else {
-                            let needs_undo =
-                                !guard.is_new_document && guard.pending_undo_snap.is_none();
                             let exec_res = if let Some(proj) = guard.project.as_mut() {
-                                let pre_snap = if needs_undo {
-                                    Some(proj.current_snapshot())
-                                } else {
-                                    None
-                                };
+                                let pre_snap = proj.current_snapshot();
                                 Some((pre_snap, execute_mcp_tool_on_project(proj, &call)))
                             } else {
                                 None
@@ -1506,8 +1590,13 @@ mod desktop {
                                         if !guard.is_new_document
                                             && guard.pending_undo_snap.is_none()
                                         {
-                                            guard.pending_undo_snap = pre_snap;
+                                            guard.pending_undo_snap = Some(pre_snap.clone());
                                         }
+                                        guard.bg_undo_stack.push(pre_snap);
+                                        if guard.bg_undo_stack.len() > 32 {
+                                            guard.bg_undo_stack.remove(0);
+                                        }
+                                        guard.bg_redo_stack.clear();
                                         guard.dirty_for_ui = true;
                                         egui_ctx.request_repaint_of(egui::ViewportId::ROOT);
                                     }

@@ -2600,7 +2600,9 @@ impl OniAnvilApp {
             if !pending.try_claim() {
                 continue;
             }
-            let res = if pending.call.name == "new_project" {
+            let res = if pending.call.name == "list_palettes" {
+                Ok(crate::io::mcp_tools_ext::mcp_list_palettes_json())
+            } else if pending.call.name == "new_project" {
                 match build_project_from_mcp_args(&pending.call.arguments) {
                     Ok((proj, summary)) => {
                         self.open_project_doc(proj);
@@ -2608,6 +2610,36 @@ impl OniAnvilApp {
                         Ok(summary)
                     }
                     Err(e) => Err(e),
+                }
+            } else if pending.call.name == "undo" {
+                if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+                    let did_undo = doc.history.can_undo();
+                    if did_undo {
+                        doc.perform_undo();
+                        any_mutated = true;
+                    }
+                    Ok(serde_json::json!({
+                        "undone": did_undo,
+                        "can_undo": doc.history.can_undo(),
+                        "can_redo": doc.history.can_redo(),
+                    }))
+                } else {
+                    Err("No active project open in OniAnvil".to_string())
+                }
+            } else if pending.call.name == "redo" {
+                if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+                    let did_redo = doc.history.can_redo();
+                    if did_redo {
+                        doc.perform_redo();
+                        any_mutated = true;
+                    }
+                    Ok(serde_json::json!({
+                        "redone": did_redo,
+                        "can_undo": doc.history.can_undo(),
+                        "can_redo": doc.history.can_redo(),
+                    }))
+                } else {
+                    Err("No active project open in OniAnvil".to_string())
                 }
             } else if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
                 let pre_snap = doc.project.current_snapshot();

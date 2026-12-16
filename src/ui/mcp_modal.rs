@@ -163,7 +163,7 @@ impl McpModalState {
                 ui.label(RichText::new(i18n.tr("modal.mcp.tools_list")).strong());
                 ui.label(
                     RichText::new(
-                        "new_project · get_project_info · get_palette · set_palette · get_frame_pixels · set_pixels · draw_rect · clear_frame · add_layer · select_layer · add_frame · delete_frame · select_frame · set_fps · set_animation_tag",
+                        "40 tools: new_project · render_frame_png · render_spritesheet_png · draw_pixel_grid · draw_line/rect/ellipse · flood_fill · layers · frames · palettes · filters · proc_anim · inbetween · pivot · undo/redo · export_asset",
                     )
                     .small()
                     .monospace()
