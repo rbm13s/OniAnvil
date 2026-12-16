@@ -93,6 +93,7 @@
         <a href="#tools">Įrankiai</a>
         <a href="#videos">Vaizdo įrašai</a>
         <a href="#showcase">Ekrano nuotraukos</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Spartieji klavišai</a>
         <a href="#downloads">Atsisiuntimai</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Greita, lengva pikselių meno ir animacijos darbo stotis Rust kalba. Klasikinė sąsaja, kelių takelių sluoksniai ir 16 maišymo veiksenų, svogūno lukštas ir tarpinių kadrų kūrimas, eskizo rastravimas, procedūriniai VFX generatoriai, 35 temos, 37 kalbos ir natyvieji + naršyklės leidimai.
+        Greita, lengva pikselių meno ir animacijos darbo stotis Rust kalba. Klasikinė sąsaja, kelių takelių sluoksniai ir 16 maišymo veiksenų, svogūno lukštas ir tarpinių kadrų kūrimas, 2.5D apšvietimas, audinio ir dalelių fizika, Plytelių žemėlapių studija, WebM eksportas, 40 įrankių darbalaukio MCP serveris DI agentams, 35 temos ir 37 kalbos.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Procedūriniai VFX ir animacijos generatoriai</h3>
+          <h3 class="card-title">Procedūriniai efektai, audinys ir dalelės</h3>
           <p class="card-body">
-            Besiūlis Ugnies / VFX generatorius su veiksmo taškų sekimu, Kirčio lankas, Smūgio blyksnis, Povaizdis, Automatinis stovėjimas, Spalvų ciklas, Žemės šešėlis ir tiesioginės peržiūros Postūmis su apvyniojimu.
+            Besiūlis Ugnies / VFX generatorius, Audinio fizika FX (prisegimai, vėjas, klosčių šešėliavimas), Su spraitu susiduriančios fizikos dalelės, Stilizuotas pikselių tekstas, Kirčio lankas, Smūgio blyksnis, Stovėjimas ir Postūmis.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Atlaso principas, .aseprite ir eksportas</h3>
+          <h3 class="card-title">Atlaso principas, .aseprite ir WebM eksportas</h3>
           <p class="card-body">
-            Dvejetainis <code>.aseprite</code> importas ir eksportas, išmanusis atlaso dublikatų šalinimas, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, paketinis eksportas <code>.zip</code>, lakšto pjaustyklė ir interaktyvi 9-Slice peržiūra.
+            Dvejetainis <code>.aseprite</code> importas ir eksportas, grynu Rust parašytas <code>.webm</code> vaizdo eksportas, išmanusis atlaso dublikatų šalinimas, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, paketinis <code>.zip</code>, pjaustyklė ir 9-Slice peržiūra.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Greitas Rust branduolys, darbalaukis ir naršyklė</h3>
           <p class="card-body">
             Žaibiški natyvieji leidimai Windows, Linux ir macOS Universal (<code>wgpu</code>), be diegimo veikianti WebAssembly naršyklės programa, 45 s foninis automatinis saugojimas su atkūrimu ir Vaizdinė istorija.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D apšvietimo ir tekstūrų variklis</h3>
+          <p class="card-body">
+            Automatiškai nuožulnūs ir piešiami gylio/švytėjimo/posvyrio žemėlapiai, iki 4 į aktyvią paletę kvantuotų spalvotų šviesų, 5 procedūrinės reljefo tekstūros ir Orbit/Sweep/Pulse šviesos ciklai.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Plytelių žemėlapio ir rinkinio studija</h3>
+          <p class="card-body">
+            Konvertuokite sluoksnius į plytelių žemėlapius ir atgal, perjunkite sinchronizuotą <code>Plytelės</code>/<code>Pikseliai</code> redagavimą, apverskite/pasukite teptukus, optimizuokite rinkinius ir eksportuokite JSON ar lakštus.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Integruotas MCP serveris (40 DI įrankių)</h3>
+          <p class="card-body">
+            Vietinis <code>127.0.0.1:7842/mcp</code> Model Context Protocol serveris su 40 įrankių, PNG rega, foniniu tiltu, pasirenkamu Bearer autentifikavimu ir pilnu Undo, skirtas Claude, Cursor ir Antigravity.
           </p>
         </div>
       </div>
@@ -1117,6 +1142,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Integruotas darbalaukio MCP serveris (40 įrankių ir PNG rega)</h2>
+        <p class="section-desc">
+          Įjunkite <strong>Žinynas → MCP serveris (DI agentai)...</strong>, kad atvertumėte vietinį Model Context Protocol galinį tašką adresu <code>http://127.0.0.1:7842/mcp</code> (Streamable HTTP + JSON-RPC 2.0, pasirenkamas Bearer raktas, foninis tiltas, tiesioginis audito žurnalas ir pilnas Undo/Redo). Prijunkite Claude, Cursor arba Antigravity vienu paspaudimu.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Projektas, navigacija ir istorija (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Rega ir pikselių patikra (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (base64 PNG rega), <code>render_spritesheet_png</code> (viso atlaso PNG), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Piešimas ir pikselių tinklelis (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII paletės tinklelis), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Kadrai ir transformacijos (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Sluoksniai ir paletės (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Filtrai, efektai, atrama ir eksportas (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -83,6 +83,8 @@
   - [9. Palešu pārvaldība, tēlu apvalki un krāsu pārejas](#9-pale%C5%A1u-p%C4%81rvald%C4%ABba-t%C4%93lu-apvalki-un-kr%C4%81su-p%C4%81rejas)
   - [10. Viedā atlass pakošana, .aseprite savietojamība un eksports dzinējiem](#10-vied%C4%81-atlass-pako%C5%A1ana-aseprite-savietojam%C4%ABba-un-eksports-dzin%C4%93jiem)
   - [11. Klasiskā ergonomika, 35 motīvi, 37 valodas un avārijas atkopšana](#11-klasisk%C4%81-ergonomika-35-mot%C4%ABvi-37-valodas-un-av%C4%81rijas-atkop%C5%A1ana)
+  - [12. Flīžu kartes un flīžu kopas studija (Tilemap & Tileset Studio)](#12-fl%C4%AB%C5%BEu-kartes-un-fl%C4%AB%C5%BEu-kopas-studija-tilemap--tileset-studio)
+  - [13. Iebūvēts darbvirsmas MCP serveris (40 MI aģentu rīki un PNG redze)](#13-ieb%C5%ABv%C4%93ts-darbvirsmas-mcp-serveris-40-mi-a%C4%A3entu-r%C4%ABki-un-png-redze)
 - [Vadība un tastatūras saīsnes](#vad%C4%ABba-un-tastat%C5%ABras-sa%C4%ABsnes)
 - [Darba sākšana](#darba-s%C4%81k%C5%A1ana)
   - [Gatavās binārās pakotnes](#gatav%C4%81s-bin%C4%81r%C4%81s-pakotnes)
@@ -105,8 +107,10 @@ Lielākā daļa spraitu redaktoru apstrādā animācijas kā atsevišķus slāņ
 - **Ātrs, viegls un pieejams visur**: Tūlītēja natīvā Rust palaišana, inkrementāla pikseļprecīza zīmēšana, **Windows / Linux (`.tar.gz` & `.deb`) / macOS Universal / Pārlūks (WASM)**, **37 dzimtās valodas** un **35 WCAG AA pārbaudīti motīvi**.
 - **Sīpola miza (Onion Skinning) un starpkadri**: Vairākkadru ēnojums (iepriekšējā/nākamā kadra tonēšana, necaurredzamības krišana, cikla pārnešana) kopā ar **4 kadru interpolācijas režīmiem** (*Pikseļu plūsma*, *Saskaņota kustība*, *Pustoņu morfings*, *Pakāpeniska pāreja*).
 - **Atsauces skice un elastīgs rasterizētājs**: Pārzīmējiet PNG/JPEG/WebP atsauces (`1:1 pikseļi`, mērogs, pagriešana, necaurredzamība) vai pārveidojiet konceptmākslu/MI attēlus asajos pikseļu spraitos, izmantojot **7 iztveršanas režīmus**, **10 pustoņu algoritmus** un Chroma Key fona noņemšanu.
-- **Procedurālie VFX un animāciju ģeneratori**: Nevainojami ciklisks **Uguns / VFX ģenerators** (ar darbības punktu izsekošanu), **Cirtiena loks**, *Trieciena uzplaiksnījums*, *Pēctēls*, *Automātiskā dīkstāve*, *Krāsu cikls*, *Zemes ēna* un tiešskata **Nobīde ar apliekšanu** vienlaidus flīzēm.
-- **Pro līmeņa slāņu steks un `.aseprite` savietojamība**: Ligzdotas **slāņu grupas**, **16 jaukšanas režīmi**, **izgriešanas maskas**, kadra **šūnas necaurredzamība**, binārais `.aseprite` / `.ase` **imports un eksports** kopā ar viedo atlasa dublikātu dzēšanu, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` un pakešu eksportu `.zip`.
+- **Procedurālie VFX, 2.5D apgaismojuma un fizikas ģeneratori**: Nevainojami ciklisks **Uguns / VFX ģenerators** (ar darbības punktu izsekošanu), **Auduma fizika FX**, **2.5D apgaismojuma un tekstūru dzinējs** (zīmējamas dziļuma/mirdzuma/slīpuma kartes un līdz 4 paletei piesaistītām krāsainām gaismām), **Ar spraitu sadurošās fizikas daļiņas**, **Stilizēts pikseļu teksts**, **Cirtiena loks**, *Trieciena uzplaiksnījums*, *Pēctēls*, *Automātiskā dīkstāve*, *Krāsu cikls*, *Zemes ēna* un tiešskata **Nobīde ar apliekšanu**.
+- **Flīžu kartes un flīžu kopas studija (Tilemap & Tileset Studio)**: Pārveidojiet pikseļu slāņus par flīžu kartēm un atpakaļ, pārslēdzieties starp `Flīzes` / `Pikseļi` režīmiem (flīzes pikseļu rediģēšana reāllaikā atjaunina visus eksemplārus), apmetiet un pagrieziet flīžu otas (`H`/`V`/`90°`), apvienojiet dublikātus (`Apvienot dublikātus` ar simetrijas atpazīšanu, `Noņemt neizmantotās`) un eksportējiet flīžu kopas loksnes vai JSON.
+- **Pro līmeņa slāņu steks, `.aseprite` savietojamība un WebM eksports**: Ligzdotas **slāņu grupas**, **16 jaukšanas režīmi**, **izgriešanas maskas**, kadra **šūnas necaurredzamība**, binārais `.aseprite` / `.ase` **imports un eksports**, tīrā Rust rakstīts **WebM video eksports**, viedā atlasa dublikātu dzēšana, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` un pakešu eksports `.zip`.
+- **Iebūvēts darbvirsmas MCP serveris (40 MI rīki)**: Lokāls `127.0.0.1:7842/mcp` Model Context Protocol serveris ar **40 rīkiem**, **PNG redzi**, fona tiltu, izvēles Bearer pilnvaras autentifikāciju un pilnu Undo/Redo, lai MI aģenti (Claude, Cursor, Antigravity) varētu droši pārbaudīt, zīmēt, animēt un eksportēt spraitus.
 - **Iebūvēta drošība**: Nebloķējoša **45 sekunžu fona automātiskā saglabāšana** ar avārijas atkopšanu, atomiski `.png` + `.onianvil.json` saglabājumi, vairāku ciļņu dokumenti un **Vizuālā vēsture** atsaukšanai/atkārtošanai.
 
 ---
@@ -392,6 +396,10 @@ Apakšējā laika josla apvieno NLE stila kadru celiņus ar profesionālu kompoz
 ### 6. Procedurālie VFX un animāciju ģeneratori
 
 - **Uguns / VFX ģenerators**: Vienlaidus cikliska uguns, dūmi un plazma ar sagatavēm, pustoņiem, vēja/turbulences slīdņiem, `Darbības punkta` izsekošanu un viena klikšķa ierakstīšanu jaunā slānī.
+- **Auduma fizika FX**: Animējiet apmetņus, karogus, vimpeļus, matus un svārkus ar 5 sagatavēm, interaktīvu stiprinājuma punktu izvietošanu tieši priekšskatījumā, vēja/viļņu/brāzmu fiziku, dinamisku kroku ēnojumu, piesaisti paletei un vienlaidus `4/6/8/12/16` kadru cikla ierakstīšanu.
+- **2.5D apgaismojuma un tekstūru dzinējs**: Automātiski noapaļotas un zīmējamas dziļuma/reljefa/slīpuma kartes (`Pacelts`, `Plakans`, `Dziļš`, `Mirdzums`, `Slīpums`), līdz **4 velkamām krāsainām gaismām**, kas kvantizētas tieši aktīvajā paletē, 5 procedurālām mikroreljefa tekstūrām (`Akmens`, `Metāls`, `Koks`, `Ķieģelis`, `Zvīņas`) un vienlaidus `Statisks / Orbīta / Vēziens / Pulss` animēto gaismas ciklu ierakstīšanu.
+- **Ar spraitu sadurošo fizikas daļiņu ģenerators**: 6 sagataves (`Dzirksteles`, `Lietus`, `Sniegs`, `Putekļi`, `Gļotas`, `Ogles`), 4 izstarotāji (`Punkts`, `Līnija`, `Aplis`, `Spraita mala`), apakšsoļu pikseļu sadursmes un atlekšana pēc virsmas normāles no necaurspīdīgiem spraitu siluetiem un grīdas, 3 krāsu dzīves cikla gradienti, piesaiste paletei un vienlaidus cikla ierakstīšana.
+- **Stilizēts pikseļu teksts**: 3 iebūvēti tīrā Rust veidoti pikseļprecīzi rastra fonti (`Classic 5×7` ar pilnu latīņu un kirilicas atbalstu, `Compact 3×5`, `Bold 7×7`), 5 stila sagataves (`Arcade Gold`, `RPG Dialog`, `Cyber Neon`, `Damage Pop`, `Stone Carved`), gradienti ar Bayer 2×2 pustoņiem, kontūras, krītošās ēnas un izvēles viļņu animācija.
 - **Procedurālo animāciju ģeneratori**: Izveidojiet *Trieciena uzplaiksnījumu*, *Pēctēlu*, *Automātisko dīkstāvi*, *Krāsu ciklu* un *Zemes ēnu* tieši atlasā.
 - **Cirtiena loka ģenerators**: Sintezējiet tuvcīņas ieroču cirtiena lokus ar pielāgojamu vēzienu, biezumu un izbalēšanu.
 - **Nobīde ar apliekšanu**: Pārvietojiet audekla pikseļus horizontāli/vertikāli ar apliekšanu un tiešskata priekšskatījumu vienlaidus flīžu veidošanai.
@@ -418,7 +426,7 @@ Apakšējā laika josla apvieno NLE stila kadru celiņus ar profesionālu kompoz
 
 - **Viedais atlasa pakotājs**: Apgriež tukšās malas, divnieka pakāpes (POT) izmēri, malu ekstruzija (novērš tekstūru noplūdi), **izlaiž tukšos kadrus** un **saglabā identiskos kadrus vienu reizi**, precīzi pārkārtojot birkas un griezumus.
 - **Binārais `.aseprite` / `.ase` imports un eksports**: Saglabā slāņus, grupas, saistītās šūnas, jaukšanas režīmus, kadru ilgumus, birkas un griezumus (8-bitu indeksēts un RGBA).
-- **Dzinēju un resursu eksports**: Godot 4 `SpriteFrames` (`.tres`), standarta spraitu loksnes JSON, animēts `GIF`, animēts `APNG`, Windows `.ico` / `.cur` (ar enkura punktiem), PNG virkne `.zip` un **Pakešu eksports (.zip)** pēc animācijas birkas, slāņa vai 9-Slice daļām.
+- **Dzinēju un resursu eksports**: Tīrā Rust rakstīts **WebM video eksports** (`.webm` VP8 kodētājs ar kvalitātes/mēroga/FPS sagatavēm), Godot 4 `SpriteFrames` (`.tres`), standarta spraitu loksnes JSON, animēts `GIF`, animēts `APNG`, Windows `.ico` / `.cur` (ar enkura punktiem), PNG virkne `.zip` un **Pakešu eksports (.zip)** pēc animācijas birkas, slāņa vai 9-Slice daļām.
 - **Loksnes sadalītājs un interaktīvais 9-Slice**: Automātiski nosakiet kadru robežas no neapstrādātām loksnēm un pārbaudiet mērogojamus 9-Slice elementus ar viena klikšķa JSON eksportu.
 
 ### 11. Klasiskā ergonomika, 35 motīvi, 37 valodas un avārijas atkopšana
@@ -427,6 +435,39 @@ Apakšējā laika josla apvieno NLE stila kadru celiņus ar profesionālu kompoz
 - **Fokusa režīms un vairākas cilnes**: Paslēpiet visus paneļus ar <kbd>Tab</kbd>, strādājiet vairākos projektos cilnēs un atveriet nesenos failus sākuma ekrānā vai izvēlnē `Fails → Atvērt nesenos`.
 - **35 motīvi un 37 valodas**: Studijas Tumšais/Gaišais, Sistēma (automātiski sinhronizēta gaišā laika josla), CRT termināļi un retro konsoļu/PC motīvi — visi pārbaudīti pēc WCAG AA kontrasta — un pilni dzimtie tulkojumi **37 valodās**.
 - **Automātiskā saglabāšana un vizuālā vēsture**: 45 sekunžu nebloķējoša fona automātiskā saglabāšana ar avārijas atkopšanu, atomiski blakusieraksti un Vizuālā vēsture atsaukšanai/atkārtošanai.
+
+### 12. Flīžu kartes un flīžu kopas studija (Tilemap & Tileset Studio)
+
+- **Divvirzienu slāņu konvertēšana**: Pārveidojiet jebkuru pikseļu slāni par `8×8`, `16×16`, `24×24` vai `32×32` flīžu karti un ierakstiet atpakaļ pikseļos (aktīvajā vai jaunā slānī) ar pilnu Undo atbalstu.
+- **Reāllaikā sinhronizētie `Flīzes` un `Pikseļi` režīmi**: Novietojiet, dzēsiet un izvēlieties flīzes ar `Apmest H`, `Apmest V` un `Pagriezt 90°` transformācijām režīmā `Flīzes` vai krāsojiet atsevišķas flīzes pikseļus režīmā `Pikseļi`, lai acumirklī atjauninātu visus eksemplārus visā kartē.
+- **Flīžu kopas optimizācija un eksports**: Apvienojiet identiskas flīzes ar **Apvienot dublikātus** (pēc izvēles atpazīstot apmestas/pagrieztas simetrijas), izdzēsiet neizmantotās ar **Noņemt neizmantotās**, nokopējiet kompaktu **Flīžu kartes JSON** vai ierakstiet optimizētu **Flīžu kopas loksni** jaunā slānī.
+
+### 13. Iebūvēts darbvirsmas MCP serveris (40 MI aģentu rīki un PNG redze)
+
+OniAnvil darbvirsmas versijās ir iebūvēts lokāls **Model Context Protocol (MCP)** serveris (`Palīdzība → MCP serveris (MI aģenti)...`), kas ļauj MI programmēšanas un mākslas aģentiem (Claude, Cursor, Antigravity un citiem MCP klientiem) droši pārbaudīt, zīmēt, animēt, filtrēt un eksportēt atvērtos spraitu projektus.
+
+- **Lokāls un drošs**: Stingri piesaistīts adresei `127.0.0.1:7842/mcp` (Streamable HTTP + JSON-RPC 2.0, `GET /health`), pēc noklusējuma atspējots, atbalsta izvēles **Bearer pilnvaras** autentifikāciju, rāda tiešsaistes **Nesenās aģenta darbības** audita žurnālu, ietver 1 klikšķa pogu **Kopēt MCP konfigurācijas JSON**, darbina fona tiltu, lai aģenti strādātu arī tad, kad logs nav fokusā, un ietver katru mainošo rīku pilnā **Undo/Redo** vēsturē.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Kategorija | Skaits | Realizētie MCP rīki |
+|:---|:---:|:---|
+| **Projekts, navigācija un vēsture** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Redze un pikseļu pārbaude** | 3 | `render_frame_png` *(base64 PNG attēla saturs)*, `render_spritesheet_png` *(base64 PNG atlass)*, `get_frame_pixels` |
+| **Zīmēšanas primitīvi un pikseļu režģis** | 6 | `set_pixels`, `draw_pixel_grid` *(ASCII paletes māksla)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Kadru operācijas un transformācijas** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Slāņi un jaukšana** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(redzamība, necaurredzamība, jaukšanas režīms, bloķēšana)*, `move_layer`, `merge_layer_down` |
+| **Paletes** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Filtri, procedurālie efekti un starpkadri** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Enkura punkts, ligzdas un eksports** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

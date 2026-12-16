@@ -83,6 +83,8 @@
   - [9. Paletstyring, figurtemaer & farveovergange](#9-paletstyring-figurtemaer--farveovergange)
   - [10. Smart atlaspakning, .aseprite-udveksling & eksport til spilmotorer](#10-smart-atlaspakning-aseprite-udveksling--eksport-til-spilmotorer)
   - [11. Klassisk ergonomi, 35 temaer, 37 sprog & gendannelse efter nedbrud](#11-klassisk-ergonomi-35-temaer-37-sprog--gendannelse-efter-nedbrud)
+  - [12. Tilemap & Tileset Studio](#12-tilemap--tileset-studio)
+  - [13. Indbygget desktop MCP-server (40 AI-agentværktøjer & PNG-syn)](#13-indbygget-desktop-mcp-server-40-ai-agentværktøjer--png-syn)
 - [Styring & tastaturgenveje](#styring--tastaturgenveje)
 - [Kom i gang](#kom-i-gang)
   - [Selvstændige binære filer](#selvstændige-binære-filer)
@@ -105,8 +107,10 @@ De fleste sprite-editorer behandler animation som isolerede lag, man først skal
 - **Hurtig, let & overalt**: Øjeblikkelig nativ Rust-opstart, inkrementel Pixel-Perfect gengivelse, **Windows / Linux (`.tar.gz` & `.deb`) / macOS Universal / Browser (WASM)**, **37 native sprog** og **35 WCAG AA-kontrollerede temaer**.
 - **Onion Skinning & mellembilleder**: Flere billeders gennemskinnelighed (farvetoning for forrige/næste billede, uigennemsigtighedsfald, løkkeombrydning) kombineret med **4 billedinterpoleringstilstande** (*Pixel Flow*, *Coherent Motion*, *Dither Morph*, *Cross Dissolve*).
 - **Referencelag & fleksibel skitserasterisering**: Kalker over PNG/JPEG/WebP-referencer (`1:1 pixels`, skalering, rotation, uigennemsigtighed) eller konverter koncept-/AI-kunst direkte til skarpe pixel-sprites med **7 samplingstilstande**, **10 dithering-algoritmer** og Chroma Key-baggrundsfjernelse.
-- **Procedurelle VFX- & animationsgeneratorer**: Sømløst gentagende **Ild / VFX-generator** (med Action Point-sporing), **Hugbue (Slash Arc)**, *Slagglimt*, *Efterbillede*, *Auto-hvile*, *Farvecyklus*, *Jordskygge* og live-forhåndsvisning af **Forskyd lærred med ombrydning** til sømløse fliser.
-- **Pro lagstak & `.aseprite`-udveksling**: Indlejrede **laggrupper**, **16 blandingstilstande**, **klippemasker**, **celle-uigennemsigtighed pr. billede** samt binær `.aseprite` / `.ase` **import & eksport** sammen med smart atlas-deduplikering, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` og Batch `.zip`-eksport.
+- **Procedurelle VFX-, 2.5D-lyssætnings- & fysikgeneratorer**: Sømløst gentagende **Ild / VFX-generator** (med Action Point-sporing), **Stoffysik FX (Cloth Physics FX)**, **2.5D Lys- & Teksturmotor** (malbare dybde-/glød-/hældningskort & op til 4 farvede lys fastgjort til paletten), **Sprite-kolliderende fysikpartikler**, **Stiliseret pixeltekst**, **Hugbue (Slash Arc)**, *Slagglimt*, *Efterbillede*, *Auto-hvile*, *Farvecyklus*, *Jordskygge* og live-forhåndsvisning af **Forskyd lærred med ombrydning**.
+- **Tilemap & Tileset Studio**: Konverter pixellag til tilemaps og tilbage, skift mellem `Fliser` / `Pixels`-tilstande (redigering af flisepixels opdaterer alle forekomster med det samme), vend/roter flisepensler (`H`/`V`/`90°`), deduplikér fliser (`Flet dubletter` med symmetrimatching, `Fjern ubrugte`) og eksporter tileset-ark eller JSON.
+- **Pro lagstak, `.aseprite`-udveksling & WebM-eksport**: Indlejrede **laggrupper**, **16 blandingstilstande**, **klippemasker**, **celle-uigennemsigtighed pr. billede**, binær `.aseprite` / `.ase` **import & eksport**, ren Rust **WebM-videoeksport**, smart atlas-deduplikering, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` og Batch `.zip`-eksport.
+- **Indbygget desktop MCP-server (40 AI-værktøjer)**: Lokal `127.0.0.1:7842/mcp` Model Context Protocol-server med **40 værktøjer**, **PNG-syn**, baggrundsbro, valgfri Bearer-tokengodkendelse og fuld Fortryd/Gentag, så AI-agenter (Claude, Cursor, Antigravity) sikkert kan inspicere, tegne, animere og eksportere sprites.
 - **Indbygget sikkerhed**: Ikke-blokerende **automatisk baggrundslagring hvert 45. sekund** med gendannelse efter nedbrud, atomiske `.png` + `.onianvil.json`-filer, flere faner og **Visuel historik** Fortryd/Gentag.
 
 ---
@@ -392,6 +396,10 @@ Den nederste tidslinje kombinerer NLE-billedspor med professionelle kompositions
 ### 6. Procedurelle VFX- & animationsgeneratorer
 
 - **Ild / VFX-generator**: Sømløst gentagende ild, røg og plasma med forudindstillinger, dithering, vind-/turbulensskydere, `Action Point` emitter-sporing og ét-kliks bagning til et nyt lag.
+- **Stoffysik FX (Cloth Physics FX)**: Animer kapper, flag, bannere, hår og nederdele med 5 forudindstillinger, interaktiv nåleplacering direkte på forhåndsvisningen, vind-/bølge-/vindstødsfysik, dynamisk foldeskygge, paletfastgørelse og sømløs løkkebagning i `4/6/8/12/16` billeder.
+- **2.5D Lys- & Teksturmotor**: Automatisk affasede og malbare dybde-/relief-/hældningskort (`Raised`, `Flat`, `Deep`, `Glow`, `Tilt`), op til **4 trækbare farvede lys** strengt kvantiseret til den aktive palet, 5 procedurelle mikro-reliefteksturer (`Sten`, `Metal`, `Træ`, `Mursten`, `Skæl`) og sømløs bagning af animerede lysløkker `Static / Orbit / Sweep / Pulse`.
+- **Sprite-kolliderende fysikpartikelgenerator**: 6 forudindstillinger (`Gnister`, `Regn`, `Sne`, `Støv`, `Slim`, `Gløder`), 4 emittere (`Punkt`, `Linje`, `Cirkel`, `Spritekant`), deltrins-pixelkollision & overfladenormal-opspring mod uigennemsigtige spritesilhuetter og gulv, 3-farvede livsforløb, paletfastgørelse og sømløs løkkebagning.
+- **Stiliseret pixeltekst**: 3 indbyggede rene Rust pixel-perfect bitmap-skrifttyper (`Classic 5×7` med fuldt latinsk & kyrillisk, `Compact 3×5`, `Bold 7×7`), 5 stilforudindstillinger (`Arcade Gold`, `RPG Dialog`, `Cyber Neon`, `Damage Pop`, `Stone Carved`), farveovergange med Bayer 2×2-dithering, omrids, slagskygger og valgfri bølgeanimation.
 - **Procedurelle animationsgeneratorer**: Opret *Slagglimt*, *Efterbillede*, *Auto-hvile*, *Farvecyklus* og *Jordskygge* direkte i atlasset.
 - **Hugbue-generator**: Syntetiser dynamiske nærkampsvåbenbuer med justerbart sving, tykkelse og udtoning.
 - **Forskyd lærred med ombrydning**: Forskyd lærredspixels vandret/lodret med ombrydning og live forhåndsvisning for at skabe sømløse fliser.
@@ -418,7 +426,7 @@ Den nederste tidslinje kombinerer NLE-billedspor med professionelle kompositions
 
 - **Smart Atlas-pakker**: Beskær tomme margener, Power-of-Two (POT) dimensioner, kantekstrudering (eliminerer texture bleeding), **spring tomme frames over** og **gem identiske frames én gang**, mens mærker og slices opdateres nøjagtigt.
 - **Binær `.aseprite` / `.ase` import & eksport**: Fuld udveksling af lag, grupper, forbundne celler, blandingstilstande, billedvarighed, mærker og 9-slice opdelinger (8-bit indekseret og RGBA).
-- **Motor- & ressourceeksport**: Godot 4 `SpriteFrames` (`.tres`), standard Sprite Sheet JSON, animeret `GIF`, animeret `APNG`, Windows `.ico` / `.cur` (med drejepunkt-hotspots), PNG-sekvens `.zip` og **Batch-eksport (.zip)** pr. animationsmærke, lag eller 9-slice dele.
+- **Motor- & ressourceeksport**: Ren Rust **WebM-videoeksport** (`.webm` VP8-koder med kvalitets-/skalerings-/FPS-forudindstillinger), Godot 4 `SpriteFrames` (`.tres`), standard Sprite Sheet JSON, animeret `GIF` (med baggrundsrydning), animeret `APNG`, Windows `.ico` / `.cur` (med drejepunkt-hotspots), PNG-sekvens `.zip` og **Batch-eksport (.zip)** pr. animationsmærke, lag eller 9-slice dele.
 - **Sheet-opdeler & Interaktiv 9-Slice**: Registrer automatisk billedgrænser fra rå sheets og test skalerbare 9-slice UI-bokse med 1-kliks JSON-kopiering.
 
 ### 11. Klassisk ergonomi, 35 temaer, 37 sprog & gendannelse efter nedbrud
@@ -427,6 +435,39 @@ Den nederste tidslinje kombinerer NLE-billedspor med professionelle kompositions
 - **Fokustilstand & flere faner**: Skjul alle sidepaneler med <kbd>Tab</kbd>, arbejd på tværs af flere åbne projekter i faner og åbn seneste filer fra startskærmen eller `Filer → Åbn seneste`.
 - **35 temaer & 37 sprog**: Studio Dark/Light, Systemtema (synkroniserer automatisk lys tidslinje), CRT-terminaler og retrokonsol-/PC-temaer — alle WCAG AA-kontrastkontrollerede — plus fulde native UI-oversættelser på **37 sprog**.
 - **Automatisk lagring & visuel historik**: Ikke-blokerende baggrundslagring hvert 45. sekund med gendannelse efter nedbrud, atomiske ledsagefiler og Visuel historik til Fortryd/Gentag.
+
+### 12. Tilemap & Tileset Studio
+
+- **Tovejs lagkonvertering**: Konverter ethvert pixellag til et `8×8`, `16×16`, `24×24` eller `32×32` tilemap og bag tilbage til pixels (aktivt eller nyt lag) med fuld Fortryd-understøttelse.
+- **Live-synkroniserede `Fliser`- & `Pixels`-tilstande**: Placer, slet og vælg fliser med `Vend H`, `Vend V` og `Roter 90°`-transformationer i `Flisetilstand`, eller mal individuelle flisepixels i `Pixeltilstand` for øjeblikkeligt at opdatere hver forekomst på hele kortet.
+- **Tileset-optimering & eksport**: Deduplikér fliser via **Flet dubletter** (valgfrit med spejlede/roterede symmetrier), fjern ubrugte fliser via **Fjern ubrugte**, kopier kompakt **Tilemap JSON** eller bag det optimerede **Tileset-ark** til et nyt lag.
+
+### 13. Indbygget desktop MCP-server (40 AI-agentværktøjer & PNG-syn)
+
+OniAnvil leveres med en indbygget lokal **Model Context Protocol (MCP)**-server (`Hjælp → MCP-server (AI-agenter)...`) i desktopversioner, så AI-kodnings- og kunstagenter (Claude, Cursor, Antigravity og enhver MCP-klient) sikkert kan inspicere, tegne, animere, filtrere og eksportere åbne spriteprojekter.
+
+- **Lokal & sikker**: Binder udelukkende til `127.0.0.1:7842/mcp` (Streamable HTTP + JSON-RPC 2.0, `GET /health`), deaktiveret som standard, understøtter valgfri **Bearer-token**-godkendelse, viser en live **Seneste agentaktivitet**-revisionslog, har en 1-kliks **Kopier MCP-konfiguration JSON**-knap, kører en baggrundsbro så agenter fungerer selv når vinduet ikke er i fokus, og omslutter hvert ændrende værktøj med fuld **Undo/Redo**.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Kategori | Antal | Implementerede MCP-værktøjer |
+|:---|:---:|:---|
+| **Projekt, navigation & historik** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Syn & pixelinspektion** | 3 | `render_frame_png` *(base64 PNG-billede)*, `render_spritesheet_png` *(base64 PNG-atlas)*, `get_frame_pixels` |
+| **Tegneprimitiver & pixelgitter** | 6 | `set_pixels`, `draw_pixel_grid` *(ASCII-paletgrafik)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Billedhandlinger & transformationer** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Lag & blanding** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(synlighed, uigennemsigtighed, blandingstilstand, lås)*, `move_layer`, `merge_layer_down` |
+| **Paletter** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Filtre, procedurelle FX & mellembilleder** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Drejepunkt, sockets & eksport** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

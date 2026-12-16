@@ -83,6 +83,8 @@
   - [9. Palitra İdarəetməsi, Personaj Dəriləri və Rəng Qradasiyaları](#9-palitra-i̇darəetməsi-personaj-dəriləri-və-rəng-qradasiyaları)
   - [10. Ağıllı Atlas Paketləmə, .aseprite Mübadiləsi və Oyun Mühərriklərinə İxrac](#10-ağıllı-atlas-paketləmə-aseprite-mübadiləsi-və-oyun-mühərriklərinə-i̇xrac)
   - [11. Klassik Erqonomika, 35 Mövzu, 37 Dil və Qəzadan Bərpa](#11-klassik-erqonomika-35-mövzu-37-dil-və-qəzadan-bərpa)
+  - [12. Taylmap və Taylset Studiyası](#12-taylmap-və-taylset-studiyası)
+  - [13. Daxili Masaüstü MCP Serveri (40 AI Agent Aləti və PNG Görüşü)](#13-daxili-masaüstü-mcp-serveri-40-ai-agent-aləti-və-png-görüşü)
 - [İdarəetmə və Klaviatura Qısayolları](#i̇darəetmə-və-klaviatura-qısayolları)
 - [Başlanğıc](#başlanğıc)
   - [Hazır İcra Faylları](#hazır-i̇cra-faylları)
@@ -105,8 +107,10 @@
 - **Sürətli, Yüngül və Hər Yerdə**: Rust-da ani yerli işə düşmə, artımlı Dəqiq Piksel (Pixel-Perfect) vizuallaşdırma, **Windows / Linux (`.tar.gz` və `.deb`) / macOS Universal / Brauzer (WASM)** dəstəyi, **37 yerli dil** və **35 WCAG AA yoxlanılmış mövzu**.
 - **Kalka (Onion Skinning) və Aralıq Kadrlar**: Çoxkadrlı kölgələmə (əvvəlki/növbəti rəngləndirmə, şəffaflıq azalması, dövrə keçidi) və **4 kadr interpolyasiya rejimi** (*Pixel Flow*, *Coherent Motion*, *Dither Morph*, *Cross Dissolve*).
 - **İstinad Qatı və Çevik Eskiz Rasterizatoru**: PNG/JPEG/WebP istinadlarının üzərindən çəkin (`1:1 Piksel`, miqyas, fırlanma, şəffaflıq) və ya **7 nümunəalma rejimi**, **10 dizerinq alqoritmi** və Xroma Açar fon silməsi ilə konsept/AI rəsmlərini birbaşa dəqiq piksel sprytlarına çevirin.
-- **Prosedur VFX və Animasiya Generatorları**: Fəaliyyət nöqtəsi izləməli fasiləsiz dövrələnən **Alov / VFX Generatoru**, **Zərbə Qövsü**, *Zərbə Parıltısı*, *Qalıq İz*, *Avto-Hərəkətsiz*, *Rəng Dövrü*, *Yer Kölgəsi* və fasiləsiz teksturalar üçün canlı önizləməli **Sarımla Sürüşdürmə**.
-- **Peşəkar Qat Yığını və `.aseprite` Mübadiləsi**: İç-içə **qat qrupları**, **16 qarışdırma rejimi**, **kəsmə maskaları**, hər kadr üçün **kadr şəffaflığı (Cel Opacity)**, həmçinin ikili `.aseprite` / `.ase` **idxal və ixracı**, ağıllı atlas dublikat təmizləmə, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` və Toplu `.zip` ixracı.
+- **Prosedur VFX, 2.5D İşıqlandırma və Fizika Generatorları**: Fəaliyyət nöqtəsi izləməli fasiləsiz dövrələnən **Alov / VFX Generatoru**, **Parça Fizikası FX**, **2.5D İşıq və Tekstura Mühərriki** (çəkilə bilən dərinlik/parıltı/əyilmə xəritələri və palitraya uyğunlaşdırılmış 4-ə qədər rəngli işıq), **Sprytla Toqquşan Fizika Hissəcikləri**, **Üslublaşdırılmış Piksel Mətni**, **Zərbə Qövsü**, *Zərbə Parıltısı*, *Qalıq İz*, *Avto-Hərəkətsiz*, *Rəng Dövrü*, *Yer Kölgəsi* və canlı önizləməli **Sarımla Sürüşdürmə**.
+- **Taylmap və Taylset Studiyası**: Piksel qatlarını taylmaplara və geriyə çevirin, `Tayllar` / `Piksellər` rejimləri arasında keçid edin (tayl piksellərinin redaktəsi bütün nüsxələri canlı yeniləyir), tayl fırçalarını çevirin/fırladın (`Ü`/`Ş`/`90°`), dublikatları birləşdirin (simmetriya uyğunluğu ilə `Dublikatları Birləşdir`, `İstifadə Olunmayanları Sil`) və taylset vərəqlərini və ya JSON ixrac edin.
+- **Peşəkar Qat Yığını, `.aseprite` Mübadiləsi və WebM İxracı**: İç-içə **qat qrupları**, **16 qarışdırma rejimi**, **kəsmə maskaları**, hər kadr üçün **kadr şəffaflığı (Cel Opacity)**, ikili `.aseprite` / `.ase` **idxal və ixracı**, təmiz Rust **WebM video ixracı**, ağıllı atlas dublikat təmizləmə, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` və Toplu `.zip` ixracı.
+- **Daxili Masaüstü MCP Serveri (40 AI Aləti)**: AI agentlərinin (Claude, Cursor, Antigravity) sprytları təhlükəsiz şəkildə yoxlaması, çəkməsi, animasiya etməsi və ixrac etməsi üçün **40 alət**, **PNG görüşü**, arxa plan körpüsü, istəyə bağlı Bearer token autentifikasiyası və tam Geri al/Təkrarla dəstəyi olan yerli `127.0.0.1:7842/mcp` Model Context Protocol serveri.
 - **Daxili Təhlükəsizlik**: Qəzadan bərpa ilə bloklamayan **45 saniyəlik arxa plan avtosaxlaması**, atomar `.png` + `.onianvil.json` yazmaları, çoxvərəqli sənədlər və **Vizual Tarixçə** Geri al/Təkrarla.
 
 ---
@@ -392,6 +396,10 @@ Aşağı zaman xətti NLE üslublu kadr cığırlarını peşəkar kompozisiya i
 ### 6. Prosedur VFX və Animasiya Generatorları
 
 - **Alov / VFX Generatoru**: Hazır şablonlar, dizerinq, külək/turbulentlik sürgüləri, `Fəaliyyət Nöqtəsi` emitter izləməsi və bir kliklə yeni qata bişirmə ilə fasiləsiz dövrələnən alov, tüstü və plazma.
+- **Parça Fizikası FX**: 5 hazır şablon, önizləmə üzərində birbaşa interaktiv sancaq yerləşdirmə, külək/dalğa/qasırğa fizikası, dinamik büküş kölgələməsi, palitraya yapışma və fasiləsiz `4/6/8/12/16`-kadrlıq dövrə bişirmə ilə plaşlar, bayraqlar, plakatlar, saçlar və ətəkləri animasiya edin.
+- **2.5D İşıq və Tekstura Mühərriki**: Avto-faska və çəkilə bilən dərinlik/relyef/əyilmə xəritələri (`Qabarıq`, `Düz`, `Dərin`, `Parıltı`, `Əyilmə`), aktiv palitraya ciddi uyğunlaşdırılmış **4-ə qədər sürüklənə bilən rəngli işıq**, 5 prosedur mikro-relyef teksturası (`Daş`, `Metal`, `Ağac`, `Kərpic`, `Pulcuqlar`) və fasiləsiz `Statik / Orbit / Süpürmə / Nəbz` animasiyalı işıq dövrü bişirməsi.
+- **Sprytla Toqquşan Fizika Hissəcikləri Generatoru**: 6 hazır şablon (`Qığılcımlar`, `Yağış`, `Qar`, `Toz`, `Selik`, `Közlər`), 4 emitter (`Nöqtə`, `Xətt`, `Dairə`, `Spryt Kənarı`), qeyri-şəffaf spryt siluetləri və döşəmə ilə alt-addımlı piksel toqquşması və səth normalı sıçraması, 3 rəngli ömür qradiyentləri, palitraya yapışma və fasiləsiz dövrə bişirməsi.
+- **Üslublaşdırılmış Piksel Mətni**: 3 daxili təmiz Rust piksel-dəqiq bitmap şrifti (tam Latın və Kiril dəstəkli `Klassik 5×7`, `Yığcam 3×5`, `Qalın 7×7`), 5 üslub şablonu (`Arkada Qızılı`, `RPG Dialoq`, `Kiber Neon`, `Zərər Pop`, `Daş Oyma`), Bayer 2×2 dizerinqli qradiyentlər, konturlar, düşən kölgələr və istəyə bağlı dalğa animasiyası.
 - **Prosedur Animasiya Generatorları**: Birbaşa atlasa *Zərbə Parıltısı*, *Qalıq İz*, *Avto-Hərəkətsiz*, *Rəng Dövrü* və *Yer Kölgəsi* animasiyaları yaradın.
 - **Zərbə Qövsü Generatoru**: Tənzimlənən açılış, qalınlıq və solma ilə yaxın döyüş silahı zərbə qövsləri sintez edin.
 - **Sarımla Sürüşdürmə**: Fasiləsiz mozaika teksturaları qurmaq üçün canlı önizləmə ilə kətan piksellərini üfüqi/şaquli dövr etdirərək sürüşdürün.
@@ -418,7 +426,7 @@ Aşağı zaman xətti NLE üslublu kadr cığırlarını peşəkar kompozisiya i
 
 - **Ağıllı Atlas Paketləyici**: Boş kənarları kəsmə, İkinin Qüvvəti (POT) ölçüləndirmə, kənar uzatma (tekstura sızmasının qarşısını alır), **boş kadrları ötürmə** və **eyni kadrları bir dəfə saxlayaraq** teqləri və dilimləri dəqiq yenidən xəritələmə.
 - **İkili `.aseprite` / `.ase` İdxal və İxrac**: Qatlar, qruplar, əlaqəli kadrlar, qarışdırma rejimləri, kadr müddətləri, teqlər və dilimlər (8-bit indekslənmiş və RGBA) ilə tam mübadilə.
-- **Mühərrik və Resurs İxracları**: Godot 4 `SpriteFrames` (`.tres`), standart Spryt Vərəqi JSON, animasiyalı `GIF`, animasiyalı `APNG`, Windows `.ico` / `.cur` (Dayaq nöqtəsi qaynar nöqtələri ilə), PNG ardıcıllığı `.zip` və animasiya teqi, qat və ya 9-dilim hissələri üzrə **Toplu İxrac (.zip)**.
+- **Mühərrik və Resurs İxracları**: Təmiz Rust **WebM Video İxracı** (keyfiyyət/miqyas/FPS şablonlu `.webm` VP8 kodlayıcısı), Godot 4 `SpriteFrames` (`.tres`), standart Spryt Vərəqi JSON, animasiyalı `GIF` (fon təmizləməsi ilə), animasiyalı `APNG`, Windows `.ico` / `.cur` (Dayaq nöqtəsi qaynar nöqtələri ilə), PNG ardıcıllığı `.zip` və animasiya teqi, qat və ya 9-dilim hissələri üzrə **Toplu İxrac (.zip)**.
 - **Vərəq Kəsicisi və İnteraktiv 9-Dilim**: Xam vərəqlərdən kadr sərhədlərini avtomatik aşkarlayın və 1 kliklə JSON ixracı ilə miqyaslana bilən 9-dilim UI qutularını sınayın.
 
 ### 11. Klassik Erqonomika, 35 Mövzu, 37 Dil və Qəzadan Bərpa
@@ -427,6 +435,39 @@ Aşağı zaman xətti NLE üslublu kadr cığırlarını peşəkar kompozisiya i
 - **Fokus Rejimi və Çoxvərəqli İş**: <kbd>Tab</kbd> ilə bütün panelləri gizlədin, vərəqlərdə bir neçə açıq layihə üzərində işləyin və Başlanğıc Ekranından və ya `Fayl → Son layihələr` bölməsindən son fayllara daxil olun.
 - **35 Mövzu və 37 Dil**: Studio Dark/Light, Sistem (avtomatik işıqlı zaman xətti sinxronizasiyası), CRT terminallar və retro konsol/PC mövzuları — hamısı WCAG AA kontrastı ilə yoxlanılmış — üstəlik **37 dildə** tam yerli interfeys tərcüməsi.
 - **Avtosaxlama və Vizual Tarixçə**: Qəzadan bərpa ilə 45 saniyəlik bloklamayan arxa plan avtosaxlaması, atomar müşayiətçi fayl yazmaları və Vizual Tarixçə Geri al/Təkrarla.
+
+### 12. Taylmap və Taylset Studiyası
+
+- **İkitərəfli Qat Çevrilməsi**: İstənilən piksel qatını `8×8`, `16×16`, `24×24` və ya `32×32` taylmapa çevirin və tam Geri al dəstəyi ilə yenidən piksellərə (aktiv və ya yeni qata) bişirin.
+- **`Tayllar` və `Piksellər` Canlı Sinxronlaşdırılmış Rejimləri**: `Tayllar Rejimi`-ndə `Üfüqi Çevir`, `Şaquli Çevir` və `90° Fırlat` transformasiyaları ilə taylları yerləşdirin, silin və seçin, ya da bütün xəritə üzrə hər bir nüsxəni anında yeniləmək üçün `Piksellər Rejimi`-ndə fərdi tayl piksellərini çəkin.
+- **Taylset Optimallaşdırılması və İxracı**: **Dublikatları Birləşdir** (istəyə bağlı çevrilmiş/fırladılmış simmetriyaları uyğunlaşdırmaqla) vasitəsilə taylları dublikatlardan təmizləyin, **İstifadə Olunmayanları Sil** ilə artıq taylları təmizləyin, yığcam **Taylmap JSON** kopyalayın və ya optimallaşdırılmış **Taylset Vərəqi**-ni yeni qata bişirin.
+
+### 13. Daxili Masaüstü MCP Serveri (40 AI Agent Aləti və PNG Görüşü)
+
+OniAnvil masaüstü versiyalarında daxili yerli **Model Context Protocol (MCP)** serveri (`Kömək → MCP Serveri (AI Agentləri)...`) ilə gəlir və AI kodlaşdırma və rəsm agentlərinin (Claude, Cursor, Antigravity və istənilən MCP müştərisi) açıq spryt layihələrini təhlükəsiz şəkildə yoxlamasına, çəkməsinə, animasiya etməsinə, filtrləməsinə və ixrac etməsinə imkan verir.
+
+- **Yerli-Birinci və Təhlükəsiz**: Ciddi şəkildə `127.0.0.1:7842/mcp` ünvanına bağlanır (Streamable HTTP + JSON-RPC 2.0, `GET /health`), standart olaraq söndürülüb, istəyə bağlı **Bearer token** autentifikasiyasını dəstəkləyir, canlı **Son Agent Fəaliyyəti** audit jurnalını göstərir, 1 kliklə **MCP Konfiqurasiya JSON-u Kopyala** düyməsini ehtiva edir, pəncərə fokusda olmasa belə agentlərin işləməsi üçün arxa plan körpüsü işlədir və hər bir dəyişdirici aləti tam **Undo/Redo** ilə əhatə edir.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Kateqoriya | Say | Tətbiq Edilmiş MCP Alətləri |
+|:---|:---:|:---|
+| **Layihə, Naviqasiya və Tarixçə** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Görüş və Piksel Yoxlaması** | 3 | `render_frame_png` *(base64 PNG şəkil məzmunu)*, `render_spritesheet_png` *(base64 PNG atlas)*, `get_frame_pixels` |
+| **Rəsm Primitivləri və Piksel Toru** | 6 | `set_pixels`, `draw_pixel_grid` *(ASCII palitra rəsmi)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Kadr Əməliyyatları və Transformasiyalar** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Qatlar və Qarışdırma** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(görünürlük, şəffaflıq, qarışdırma rejimi, kilid)*, `move_layer`, `merge_layer_down` |
+| **Palitralar** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Filtrlər, Prosedur FX və Aralıq Kadrlar** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Dayaq Nöqtəsi, Soketlər və İxrac** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

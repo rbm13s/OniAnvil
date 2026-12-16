@@ -83,6 +83,8 @@
   - [9. Palettenverwaltung, Charakter-Skins & Farbverläufe](#9-palettenverwaltung-charakter-skins--farbverläufe)
   - [10. Intelligentes Atlas-Packing, .aseprite-Austausch & Engine-Export](#10-intelligentes-atlas-packing-aseprite-austausch--engine-export)
   - [11. Klassische Ergonomie, 35 Themes, 37 Sprachen & Absturz-Wiederherstellung](#11-klassische-ergonomie-35-themes-37-sprachen--absturz-wiederherstellung)
+  - [12. Tilemap- & Tileset-Studio](#12-tilemap---tileset-studio)
+  - [13. Integrierter Desktop-MCP-Server (40 KI-Agenten-Tools & PNG-Vision)](#13-integrierter-desktop-mcp-server-40-ki-agenten-tools--png-vision)
 - [Steuerung & Tastenkürzel](#steuerung--tastenkürzel)
 - [Erste Schritte](#erste-schritte)
   - [Fertige Binärdateien](#fertige-binärdateien)
@@ -105,8 +107,10 @@ Die meisten Sprite-Editoren behandeln Animationen als isolierte Ebenen, die vor 
 - **Schnell, leichtgewichtig & überall**: Sofortiger nativer Rust-Start, inkrementelles Pixel-Perfect-Rendering, **Windows / Linux (`.tar.gz` & `.deb`) / macOS Universal / Browser (WASM)**, **37 native Sprachen** und **35 WCAG-AA-geprüfte Themes**.
 - **Zwiebelschalen (Onion Skinning) & Zwischenbilder**: Mehrbild-Geisterbilder (Vorher-/Nachher-Einfärbung, Deckkraft-Abfall, Schleifenumbruch) kombiniert mit **4 Interpolationsmodi** (*Pixel Flow*, *Coherent Motion*, *Dither Morph*, *Cross Dissolve*).
 - **Referenzebene & Flexibler Skizzen-Rasterizer**: PNG/JPEG/WebP-Vorlagen nachzeichnen (`1:1 Pixel`, Skalierung, Drehung, Deckkraft) oder Konzept-/KI-Grafiken mit **7 Sampling-Modi**, **10 Dithering-Algorithmen** und Chroma-Key-Hintergrundentfernung direkt in scharfe Pixel-Sprites umwandeln.
-- **Prozedurale VFX- & Animations-Generatoren**: Nahtlos schleifender **Feuer- / VFX-Generator** (mit Aktionspunkt-Tracking), **Schlagbogen-Generator**, *Trefferblitz*, *Nachbild*, *Auto-Idle*, *Farbzyklus*, *Bodenschatten* und **Versatz mit Umbruch** mit Live-Vorschau für nahtlose Kacheln.
-- **Profi-Ebenenstapel & `.aseprite`-Austausch**: Verschachtelte **Ebenengruppen**, **16 Mischmodi**, **Schnittmasken**, bildweise **Cel-Deckkraft**, plus binärer `.aseprite` / `.ase` **Import & Export**, intelligentes Atlas-Deduplizieren, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` und Stapel-Export als `.zip`.
+- **Prozedurale VFX-, 2.5D-Licht- & Physik-Generatoren**: Nahtlos schleifender **Feuer- / VFX-Generator** (mit Aktionspunkt-Tracking), **Stoffphysik-FX**, **2.5D-Licht- & Textur-Engine** (bemalbare Tiefen-/Glüh-/Neigungskarten & bis zu 4 palettengebundene Farblichter), **Sprite-kollidierende Physik-Partikel**, **Stilisierter Pixeltext**, **Schlagbogen**, *Trefferblitz*, *Nachbild*, *Auto-Idle*, *Farbzyklus*, *Bodenschatten* und **Versatz mit Umbruch** mit Live-Vorschau.
+- **Tilemap- & Tileset-Studio**: Pixelebenen in Tilemaps und zurück umwandeln, zwischen `Tiles`- und `Pixel`-Modus umschalten (Änderungen an Tile-Pixeln aktualisieren alle Instanzen live), Tile-Pinsel spiegeln/drehen (`H`/`V`/`90°`), Tiles deduplizieren (`Duplikate zusammenführen` mit Symmetrieabgleich, `Unbenutzte entfernen`) und Tileset-Sheets oder JSON exportieren.
+- **Profi-Ebenenstapel, `.aseprite`-Austausch & WebM-Export**: Verschachtelte **Ebenengruppen**, **16 Mischmodi**, **Schnittmasken**, bildweise **Cel-Deckkraft**, binärer `.aseprite` / `.ase` **Import & Export**, reiner Rust-**WebM-Videoexport**, intelligentes Atlas-Deduplizieren, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` und Stapel-Export als `.zip`.
+- **Integrierter Desktop-MCP-Server (40 KI-Tools)**: Lokaler `127.0.0.1:7842/mcp` Model-Context-Protocol-Server mit **40 Tools**, **PNG-Vision**, Hintergrund-Bridge, optionaler Bearer-Token-Authentifizierung und vollständigem Rückgängig/Wiederholen, damit KI-Agenten (Claude, Cursor, Antigravity) Sprites sicher prüfen, zeichnen, animieren und exportieren können.
 - **Eingebaute Sicherheit**: Nicht-blockierende **45-Sekunden-Hintergrund-Autosave** mit Absturz-Wiederherstellung, atomares Speichern (`.png` + `.onianvil.json`), Multi-Tab-Dokumente und **Verlauf** (Visuelle Historie) für Rückgängig/Wiederholen.
 
 ---
@@ -392,6 +396,10 @@ Die untere Zeitleiste verbindet NLE-Spuren mit professioneller Compositing-Steue
 ### 6. Prozedurale VFX- & Animations-Generatoren
 
 - **Feuer- / VFX-Generator**: Nahtlos schleifendes Feuer, Rauch und Plasma mit Presets, Dithering, Wind-/Turbulenz-Reglern, `Aktionspunkt`-Emitter-Tracking und Ein-Klick-Übernahme in eine neue Ebene.
+- **Stoffphysik-FX**: Animieren Sie Umhänge, Flaggen, Banner, Haare und Röcke mit 5 Presets, interaktiver Pin-Platzierung direkt in der Vorschau, Wind-/Wellen-/Böen-Physik, dynamischer Faltenschattierung, Paletten-Einrasten und nahtlosem `4/6/8/12/16`-Frame-Loop-Baking.
+- **2.5D-Licht- & Textur-Engine**: Automatisch abgeschrägte und bemalbare Tiefen-/Relief-/Neigungskarten (`Erhaben`, `Flach`, `Tief`, `Glühen`, `Neigung`), bis zu **4 verschiebbare Farblichter** streng auf die aktive Palette quantisiert, 5 prozedurale Mikro-Relieftexturen (`Stein`, `Metall`, `Holz`, `Ziegel`, `Schuppen`) und nahtloses `Statisch / Orbit / Schwenk / Puls`-Lichtschleifen-Baking.
+- **Sprite-kollidierender Physik-Partikel-Generator**: 6 Presets (`Funken`, `Regen`, `Schnee`, `Staub`, `Schleim`, `Glut`), 4 Emitter (`Punkt`, `Linie`, `Kreis`, `Sprite-Kante`), Sub-Step-Pixelkollision & Oberflächennormalen-Abprall an undurchsichtigen Sprite-Silhouetten und Boden, 3-Farben-Lebensverläufe, Paletten-Einrasten und nahtloses Loop-Baking.
+- **Stilisierter Pixeltext**: 3 integrierte reine Rust-Bitmap-Schriften (`Klassik 5×7` mit vollem Latein & Kyrillisch, `Kompakt 3×5`, `Fett 7×7`), 5 Stil-Presets (`Arcade Gold`, `RPG-Dialog`, `Cyber Neon`, `Schadens-Pop`, `Stein Gravur`), Verläufe mit Bayer-2×2-Dithering, Umrisse, Schlagschatten und optionale Wellenanimation.
 - **Prozedurale Animations-Generatoren**: Erzeugen Sie *Trefferblitz*, *Nachbild*, *Auto-Idle*, *Farbzyklus* und *Bodenschatten* direkt in den Atlas.
 - **Schlagbogen-Generator**: Synthetisieren Sie dynamische Nahkampfwaffen-Schlagbögen mit einstellbarem Schwung, Dicke und Ausblenden.
 - **Versatz mit Umbruch**: Verschieben Sie Leinwandpixel horizontal/vertikal mit Umbruch und Live-Vorschau für nahtlose Kacheln.
@@ -418,7 +426,7 @@ Die untere Zeitleiste verbindet NLE-Spuren mit professioneller Compositing-Steue
 
 - **Intelligenter Atlas-Packer**: Leere Ränder beschneiden, Zweierpotenz-Größen (POT), Rand-Extrusion (verhindert Texturbluten), **leere Einzelbilder überspringen** und **identische Bilder nur einmal speichern**, während Tags und Slices exakt neu zugeordnet werden.
 - **Binärer `.aseprite` / `.ase` Import & Export**: Verlustfreier Austausch von Ebenen, Gruppen, verknüpften Cels, Mischmodi, Bilddauern, Tags und Slices (8-Bit indiziert und RGBA).
-- **Engine- & Asset-Exporte**: Godot 4 `SpriteFrames` (`.tres`), Standard-Spritesheet-JSON, animiertes `GIF`, animiertes `APNG`, Windows `.ico` / `.cur` (mit Drehpunkt-Hotspots), PNG-Sequenz `.zip` und **Stapel-Export (.zip)** nach Animations-Tag, Ebene oder 9-Slice-Teilen.
+- **Engine- & Asset-Exporte**: Reiner Rust-**WebM-Videoexport** (`.webm`-VP8-Encoder mit Qualitäts-/Skalierungs-/FPS-Presets), Godot 4 `SpriteFrames` (`.tres`), Standard-Spritesheet-JSON, animiertes `GIF` (mit Hintergrund-Disposal), animiertes `APNG`, Windows `.ico` / `.cur` (mit Drehpunkt-Hotspots), PNG-Sequenz `.zip` und **Stapel-Export (.zip)** nach Animations-Tag, Ebene oder 9-Slice-Teilen.
 - **Spritesheet-Slicer & Interaktives 9-Slice**: Bildgrenzen automatisch aus Roh-Sheets erkennen und skalierbare 9-Slice-UI-Boxen mit Ein-Klick-JSON-Export testen.
 
 ### 11. Klassische Ergonomie, 35 Themes, 37 Sprachen & Absturz-Wiederherstellung
@@ -427,6 +435,39 @@ Die untere Zeitleiste verbindet NLE-Spuren mit professioneller Compositing-Steue
 - **Fokus-Modus & Multi-Tab**: Alle Docks mit <kbd>Tab</kbd> ausblenden, in Tabs an mehreren offenen Projekten arbeiten und über Startbildschirm oder `Datei → Zuletzt geöffnet` auf letzte Dateien zugreifen.
 - **35 Themes & 37 Sprachen**: Studio Dark/Light, System (automatische helle Zeitleiste), CRT-Terminals und Retro-Konsolen-/PC-Themes — alle WCAG-AA-kontrastgeprüft — plus vollständige native UI-Übersetzungen in **37 Sprachen**.
 - **Autosave & Verlauf**: Nicht-blockierende 45-Sekunden-Hintergrund-Autosave mit Absturz-Wiederherstellung, atomarem Begleitdatei-Schreiben und visuellem Verlauf für Rückgängig/Wiederholen.
+
+### 12. Tilemap- & Tileset-Studio
+
+- **Zwei-Wege-Ebenenkonvertierung**: Wandeln Sie jede Pixelebene in eine `8×8`-, `16×16`-, `24×24`- oder `32×32`-Tilemap um und backen Sie sie mit vollständigem Rückgängig zurück in Pixel (aktive oder neue Ebene).
+- **Live-synchronisierte `Tiles`- & `Pixel`-Modi**: Platzieren, löschen und wählen Sie Tiles mit `Horizontal spiegeln`, `Vertikal spiegeln` und `90° drehen` im `Tiles-Modus`, oder bemalen Sie einzelne Tile-Pixel im `Pixel-Modus`, um alle Instanzen auf der gesamten Karte sofort zu aktualisieren.
+- **Tileset-Optimierung & Export**: Deduplizieren Sie Tiles mit **Duplikate zusammenführen** (optional mit Erkennung gespiegelter/gedrehter Symmetrien), bereinigen Sie ungenutzte Tiles mit **Unbenutzte entfernen**, kopieren Sie kompaktes **Tilemap-JSON** oder backen Sie das optimierte **Tileset-Sheet** auf eine neue Ebene.
+
+### 13. Integrierter Desktop-MCP-Server (40 KI-Agenten-Tools & PNG-Vision)
+
+OniAnvil enthält in Desktop-Builds einen eingebetteten lokalen **Model Context Protocol (MCP)**-Server (`Hilfe → MCP-Server (KI-Agenten)...`), mit dem KI-Coding- und Kunst-Agenten (Claude, Cursor, Antigravity und jeder MCP-Client) geöffnete Sprite-Projekte sicher inspizieren, zeichnen, animieren, filtern und exportieren können.
+
+- **Lokal & Sicher**: Bindet streng an `127.0.0.1:7842/mcp` (Streamable HTTP + JSON-RPC 2.0, `GET /health`), standardmäßig deaktiviert, unterstützt optionale **Bearer-Token**-Authentifizierung, zeigt ein Live-Audit-Protokoll **Letzte Agenten-Aktivität**, bietet eine 1-Klick-Schaltfläche **MCP-Konfigurations-JSON kopieren**, betreibt eine Hintergrund-Bridge für den Betrieb bei unfokussiertem Fenster und umschließt jedes verändernde Tool mit vollständigem **Undo/Redo**.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Kategorie | Anzahl | Implementierte MCP-Tools |
+|:---|:---:|:---|
+| **Projekt, Navigation & Verlauf** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Vision & Pixel-Inspektion** | 3 | `render_frame_png` *(base64-PNG-Bildinhalt)*, `render_spritesheet_png` *(base64-PNG-Atlas)*, `get_frame_pixels` |
+| **Zeichen-Primitive & Pixel-Raster** | 6 | `set_pixels`, `draw_pixel_grid` *(ASCII-Palettenkunst)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Frame-Operationen & Transformationen** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Ebenen & Mischen** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(Sichtbarkeit, Deckkraft, Mischmodus, Sperre)*, `move_layer`, `merge_layer_down` |
+| **Paletten** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Filter, Prozedurale FX & Zwischenbilder** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Drehpunkt, Sockets & Export** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

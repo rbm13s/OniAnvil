@@ -93,6 +93,7 @@
         <a href="#tools">Instrumente</a>
         <a href="#videos">Video</a>
         <a href="#showcase">Capturi</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Scurtături</a>
         <a href="#downloads">Descărcări</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Stație de lucru rapidă și ușoară pentru pixel art și animație în Rust. Interfață clasică, straturi multipistă și 16 moduri de amestecare, onion skinning și cadre intermediare, rasterizare schiță de referință, generatoare procedurale VFX, 35 teme, 37 limbi și versiuni native + browser.
+        Stație de lucru rapidă și ușoară pentru pixel art și animație în Rust. Interfață clasică, straturi multipistă și 16 moduri de amestecare, onion skinning și cadre intermediare, iluminare 2.5D, fizică a textilelor și particulelor, Studio Tilemap, export WebM, server MCP desktop cu 40 de instrumente pentru agenți AI, 35 teme și 37 limbi.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Generatoare procedurale VFX și de animație</h3>
+          <h3 class="card-title">VFX procedural, textile și particule</h3>
           <p class="card-body">
-            Generator Foc / VFX fără îmbinări cu urmărire Punct de acțiune, Arc de lovitură, Flash de impact, Imagine remanentă, Inactivitate automată, Ciclu de culori, Umbră la sol și Decalare cu împachetare cu previzualizare live.
+            Generator Foc / VFX fără îmbinări, Fizica textilelor FX (fixări, vânt, umbrire pliuri), Particule fizice cu coliziune pe sprite, Text pixel stilizat, Arc de lovitură, Flash de impact, Inactivitate și Decalare.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Atlas pe primul loc, .aseprite și export motoare</h3>
+          <h3 class="card-title">Atlas pe primul loc, .aseprite și export WebM</h3>
           <p class="card-body">
-            Import și export binar <code>.aseprite</code>, deduplicare inteligentă a atlasului, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, export în lot <code>.zip</code>, Decupator foaie și previzualizare interactivă 9-Slice.
+            Import și export binar <code>.aseprite</code>, export video <code>.webm</code> în Rust pur, deduplicare inteligentă a atlasului, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, lot <code>.zip</code>, Decupator și previzualizare 9-Slice.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Nucleu rapid Rust, Desktop și Browser</h3>
           <p class="card-body">
             Versiuni native ultra-rapide pentru Windows, Linux și macOS Universal (<code>wgpu</code>), aplicație WebAssembly fără instalare, salvare automată la 45 s cu recuperare și Istoric vizual.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">Motor de lumină și textură 2.5D</h3>
+          <p class="card-body">
+            Hărți de adâncime/strălucire/înclinare cu teșire automată și pictabile, până la 4 lumini colorate cuantizate la paleta activă, 5 texturi procedurale de relief și bucle animate Orbită/Baleiaj/Puls.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Studio Tilemap și Tileset</h3>
+          <p class="card-body">
+            Convertește straturi în hărți de dale și înapoi, comută editarea sincronizată live <code>Dale</code>/<code>Pixeli</code>, oglindește/rotește pensulele, optimizează tileset-ul și exportă JSON sau foi tileset.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Server MCP integrat (40 de instrumente AI)</h3>
+          <p class="card-body">
+            Server local <code>127.0.0.1:7842/mcp</code> Model Context Protocol cu 40 de instrumente, viziune PNG, punte de fundal, autentificare Bearer opțională și Undo complet pentru Claude, Cursor și Antigravity.
           </p>
         </div>
       </div>
@@ -1117,6 +1142,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Server MCP desktop integrat (40 de instrumente și viziune PNG)</h2>
+        <p class="section-desc">
+          Activați <strong>Ajutor → Server MCP (Agenți AI)...</strong> pentru a expune un endpoint local Model Context Protocol la <code>http://127.0.0.1:7842/mcp</code> (Streamable HTTP + JSON-RPC 2.0, token Bearer opțional, punte de fundal, jurnal de audit live și Undo/Redo complet). Conectați Claude, Cursor sau Antigravity cu un singur clic.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Proiect, navigare și istoric (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Viziune și inspecție pixeli (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (viziune PNG base64), <code>render_spritesheet_png</code> (atlas complet PNG), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Desen și grilă pixeli (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (grilă paletă ASCII), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Cadre și transformări (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Straturi și palete (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Filtre, FX, pivot și export (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

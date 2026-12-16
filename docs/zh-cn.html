@@ -93,6 +93,7 @@
         <a href="#tools">工具参考</a>
         <a href="#videos">视频演示</a>
         <a href="#showcase">界面展示</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">快捷键</a>
         <a href="#downloads">下载</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        基于 Rust 的快速、轻量级像素画与动画工作站。经典界面、多轨图层与 16 种混合模式、洋葱皮与过渡帧插值、参考草图烘焙、程序化特效生成器、35 套主题、37 种语言，以及原生桌面与浏览器版本。
+        基于 Rust 的快速、轻量级像素画与动画工作站。经典界面、多轨图层与 16 种混合模式、洋葱皮与过渡帧插值、2.5D 光照、布料与粒子物理、瓦片地图工作室、WebM 导出、面向 AI 代理的 40 工具桌面端 MCP 服务器、35 套主题与 37 种语言。
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">程序化特效与动画生成器</h3>
+          <h3 class="card-title">程序化特效、布料与物理粒子</h3>
           <p class="card-body">
-            支持动作点追踪的无缝火焰 / 特效生成器、斩击弧线、受击闪白、残影、自动待机、色彩循环、地面阴影，以及带实时预览的循环偏移画布。
+            无缝火焰 / 特效生成器、布料物理特效（固定钉、风力、褶皱着色）、精灵碰撞物理粒子、风格化像素文字、斩击弧线、受击闪白、自动待机与循环偏移。
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">图集优先、.aseprite 与引擎导出</h3>
+          <h3 class="card-title">图集优先、.aseprite 与 WebM 导出</h3>
           <p class="card-body">
-            二进制 <code>.aseprite</code> 导入与导出、智能图集去重与跳过空帧、Godot <code>.tres</code>、APNG、GIF、<code>.ico</code>/<code>.cur</code>、批量 <code>.zip</code>、精灵表切片器与交互式九宫格预览。
+            二进制 <code>.aseprite</code> 导入与导出、纯 Rust <code>.webm</code> 视频导出、智能图集去重、Godot <code>.tres</code>、APNG、GIF、<code>.ico</code>/<code>.cur</code>、批量 <code>.zip</code>、精灵表切片器与九宫格预览。
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Rust 极速内核、桌面端与浏览器</h3>
           <p class="card-body">
             面向 Windows、Linux 与 macOS Universal 的高性能原生构建（<code>wgpu</code>）、免安装 WebAssembly 浏览器应用、45 秒后台自动保存与崩溃恢复以及可视化历史撤销。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D 光照与材质引擎</h3>
+          <p class="card-body">
+            自动倒角与可绘制深度/发光/倾斜贴图、最多 4 盏量化至当前调色板的彩色光源、5 种程序化浮雕材质，以及环绕/扫光/脉冲无缝动态光循环。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">瓦片地图与瓦片集工作室</h3>
+          <p class="card-body">
+            像素图层与瓦片地图双向转换、实时同步的 <code>瓦片</code>/<code>像素</code> 编辑切换、翻转/旋转瓦片笔刷、瓦片集去重与精简，以及 JSON 或瓦片集图块表导出。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">内置 MCP 服务器（40 个 AI 工具）</h3>
+          <p class="card-body">
+            本地 <code>127.0.0.1:7842/mcp</code> Model Context Protocol 服务器，具备 40 个工具、PNG 视觉、后台桥接、可选 Bearer 认证与完整 Undo，适配 Claude、Cursor 与 Antigravity。
           </p>
         </div>
       </div>
@@ -1116,6 +1141,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 内置桌面端 MCP 服务器（40 个工具与 PNG 视觉）</h2>
+        <p class="section-desc">
+          启用 <strong>帮助 → MCP 服务器 (AI 代理)...</strong> 即可在 <code>http://127.0.0.1:7842/mcp</code> 开放本地 Model Context Protocol 接口（Streamable HTTP + JSON-RPC 2.0、可选 Bearer 令牌、后台桥接、实时审计日志与完整 Undo/Redo），一键连接 Claude、Cursor 或 Antigravity。
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">项目、导航与历史 (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">视觉与像素检查 (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code>（base64 PNG 视觉）, <code>render_spritesheet_png</code>（完整图集 PNG）, <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">绘图与像素网格 (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code>（ASCII 调色板网格）, <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">帧操作与变换 (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">图层与调色板 (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">滤镜、特效、轴心与导出 (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code>（PNG/GIF/APNG/WebM/Aseprite/Godot/JSON）
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

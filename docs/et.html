@@ -93,6 +93,7 @@
         <a href="#tools">Tööriistad</a>
         <a href="#videos">Videod</a>
         <a href="#showcase">Ekraanipildid</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Kiirklahvid</a>
         <a href="#downloads">Allalaadimine</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Kiire ja kerge pikslikunsti ning animatsiooni tööjaam Rustis. Klassikaline liides, mitmerajalised kihid ja 16 segamisrežiimi, sibulakoore kiht ja vahekaadrite loomine, eskiisi rasterdamine, protseduurilised VFX-generaatorid, 35 teemat, 37 keelt ning natiivsed + brauseriversioonid.
+        Kiire ja kerge pikslikunsti ning animatsiooni tööjaam Rustis. Klassikaline liides, mitmerajalised kihid ja 16 segamisrežiimi, sibulakoore kiht ja vahekaadrite loomine, 2.5D-valgustus, kanga- ja osakestefüüsika, Paanikaardistuudio, WebM-eksport, 40 tööriistaga töölaua MCP-server AI-agentidele, 35 teemat ja 37 keelt.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Protseduurilised VFX- ja animatsioonigeneraatorid</h3>
+          <h3 class="card-title">Protseduurilised efektid, kangas ja osakesed</h3>
           <p class="card-body">
-            Sujuv Tule / VFX generaator tegevuspunktide jälgimisega, Löögi kaar, Tabamuse sähvatus, Järelkujutis, Automaatne jõudeolek, Värvitsükkel, Maapinna vari ja reaalajas eelvaatega Nihe mähkimisega.
+            Sujuv Tule / VFX generaator, Kangafüüsika FX (kinnitused, tuul, voldivarjutus), Spraidiga põrkuvad füüsikaosakesed, Stiliseeritud pikslitekst, Löögi kaar, Tabamuse sähvatus, Jõudeolek ja Nihe mähkimisega.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Atlas-kesksus, .aseprite ja mootorieksport</h3>
+          <h3 class="card-title">Atlas-kesksus, .aseprite ja WebM-eksport</h3>
           <p class="card-body">
-            Binaarne <code>.aseprite</code> import ja eksport, nutikas atlaste dubleerimise eemaldamine, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, pakett-eksport <code>.zip</code>, lehe viilutaja ja interaktiivne 9-Slice eelvaade.
+            Binaarne <code>.aseprite</code> import ja eksport, puhas Rust <code>.webm</code> videoeksport, nutikas atlaste dubleerimise eemaldamine, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, pakett-eksport <code>.zip</code>, lehe viilutaja ja 9-Slice eelvaade.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Kiire Rusti tuum, töölaud ja brauser</h3>
           <p class="card-body">
             Välkkiired natiivsed versioonid Windowsile, Linuxile ja macOS Universalile (<code>wgpu</code>), paigaldusvaba WebAssembly brauserirakendus, 45 s taustal automaatsalvestus krahhitaastusega ja Visuaalne ajalugu.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D-valguse ja tekstuuri mootor</h3>
+          <p class="card-body">
+            Automaatselt faasitud ja maalitavad sügavus-/hõõgumis-/kaldekaardid, kuni 4 aktiivsesse paletti kvantiseeritud värvilist valgust, 5 protseduurilist reljeef-tekstuuri ning Orbiit/Pühkimine/Pulss valgustsüklid.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Paanikaardi ja paanikomplekti stuudio</h3>
+          <p class="card-body">
+            Teisenda kihid paanikaartideks ja tagasi, lülitu reaalajas sünkroonitud <code>Paanid</code>/<code>Pikslid</code> muutmise vahel, peegelda/pööra paanipintsleid, optimeeri paanikomplekte ja ekspordi JSON või paanilehtedena.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Sisseehitatud MCP-server (40 AI-tööriista)</h3>
+          <p class="card-body">
+            Kohalik <code>127.0.0.1:7842/mcp</code> Model Context Protocol server 40 tööriista, PNG-nägemise, taustasilla, valikulise Bearer-autentimise ja täieliku Undo toega Claude, Cursori ja Antigravity jaoks.
           </p>
         </div>
       </div>
@@ -1117,6 +1142,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Sisseehitatud töölaua MCP-server (40 tööriista ja PNG-nägemine)</h2>
+        <p class="section-desc">
+          Luba <strong>Abi → MCP-server (AI-agendid)...</strong>, et avada kohalik Model Context Protocol lõpp-punkt aadressil <code>http://127.0.0.1:7842/mcp</code> (Streamable HTTP + JSON-RPC 2.0, valikuline Bearer-tõend, taustasild, reaalajas auditilogi ja täielik Undo/Redo). Ühenda Claude, Cursor või Antigravity ühe klõpsuga.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Projekt, navigeerimine ja ajalugu (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Nägemine ja pikslite kontroll (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (base64 PNG nägemine), <code>render_spritesheet_png</code> (kogu atlassi PNG), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Joonistamine ja pikslivõrk (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII paletivõrk), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Kaadrid ja teisendused (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Kihid ja paletid (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Filtrid, efektid, pöördepunkt ja eksport (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

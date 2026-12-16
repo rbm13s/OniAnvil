@@ -93,6 +93,7 @@
         <a href="#tools">Verktøy</a>
         <a href="#videos">Videoer</a>
         <a href="#showcase">Galleri</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Snarveier</a>
         <a href="#downloads">Last ned</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Rask, lett arbeidsstasjon for pikselkunst &amp; animasjon i Rust. Klassisk grensesnitt, flersporede lag &amp; 16 blandingsmoduser, onion skinning &amp; mellombilder, rasterisering av referanseskisser, prosedyriske VFX-generatorer, 35 temaer, 37 språk samt native + nettleser-utgaver.
+        Rask, lett arbeidsstasjon for pikselkunst &amp; animasjon i Rust. Klassisk grensesnitt, flersporede lag &amp; 16 blandingsmoduser, onion skinning &amp; mellombilder, 2.5D-lyssetting, stoff- &amp; partikkelfysikk, Tilemap Studio, WebM-eksport, desktop MCP-server med 40 verktøy for AI-agenter, 35 temaer og 37 språk.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Prosedyriske VFX- &amp; Animasjonsgeneratorer</h3>
+          <h3 class="card-title">Prosedyriske VFX, Stoff &amp; Partikler</h3>
           <p class="card-body">
-            Sømløs Ild- / VFX-generator med Action Point-sporing, Hugg-bue, Treffglimt, Etterbilde, Auto-hvile, Fargesyklus, Bakkeskygge og direkte forhåndsvisning Forskyv lerret med bryting.
+            Sømløs Ild- / VFX-generator, Stoffysikk FX (nåler, vind, foldeskygge), sprite-kolliderende fysikkpartikler, stilisert pikseltekst, Hugg-bue, Treffglimt, Auto-hvile og Forskyv med bryting.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Atlas-først, .aseprite &amp; Motoreksport</h3>
+          <h3 class="card-title">Atlas-først, .aseprite &amp; WebM-eksport</h3>
           <p class="card-body">
-            Binær <code>.aseprite</code> import &amp; eksport, smart atlas-deduplisering/hopp over tomme, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Batch <code>.zip</code>, Sheet-oppdeler og Interaktiv 9-Slice-forhåndsvisning.
+            Binær <code>.aseprite</code> import &amp; eksport, ren Rust <code>.webm</code> videoeksport, smart atlas-deduplisering, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Batch <code>.zip</code>, Sheet-oppdeler og 9-Slice-forhåndsvisning.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Rask Rust-kjerne, Desktop &amp; Nettleser</h3>
           <p class="card-body">
             Lynraske native utgaver for Windows, Linux og macOS Universal (<code>wgpu</code>), null-installasjons WebAssembly-nettleserapp, 45s bakgrunns-autolagring med gjenoppretting og Visuell historikk.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D Lys- &amp; Teksturmotor</h3>
+          <p class="card-body">
+            Automatisk fasetterte &amp; malbare dybde-/glød-/helningkart, opptil 4 fargede lys kvantisert til din aktive palett, 5 prosedyriske relieffteksturer og animerte Orbit/Sweep/Pulse-lysløkker.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Tilemap &amp; Tileset Studio</h3>
+          <p class="card-body">
+            Konverter lag til tilemaps &amp; tilbake, veksle mellom direktesynkronisert <code>Fliser</code>/<code>Piksler</code>-redigering, speilvend/roter flispensler, dedupliser &amp; rydd opp i tilesets og eksporter JSON eller tileset-ark.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Innebygd MCP-server (40 AI-verktøy)</h3>
+          <p class="card-body">
+            Lokal <code>127.0.0.1:7842/mcp</code> Model Context Protocol-server med 40 verktøy, PNG-syn, bakgrunnsbro, valgfri Bearer-autentisering og full Angre for Claude, Cursor &amp; Antigravity.
           </p>
         </div>
       </div>
@@ -1121,6 +1146,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Innebygd desktop MCP-server (40 verktøy &amp; PNG-syn)</h2>
+        <p class="section-desc">
+          Aktiver <strong>Hjelp → MCP-server (AI-agenter)...</strong> for å eksponere et lokalt Model Context Protocol-endepunkt på <code>http://127.0.0.1:7842/mcp</code> (Streamable HTTP + JSON-RPC 2.0, valgfri Bearer-token, bakgrunnsbro, direkte revisjonslogg og full Undo/Redo). Koble til Claude, Cursor eller Antigravity med ett klikk.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Prosjekt, navigasjon &amp; historikk (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Syn &amp; pikselinspeksjon (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (base64 PNG-syn), <code>render_spritesheet_png</code> (fullt atlas PNG), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Tegning &amp; pikselrutenett (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII-palettrutenett), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Bilder &amp; transformasjoner (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Lag &amp; paletter (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Filtre, FX, dreiepunkt &amp; eksport (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -83,6 +83,8 @@
   - [9. Palette Management, Character Skins & Color Ramps](#9-palette-management-character-skins--color-ramps)
   - [10. Smart Atlas Packing, .aseprite Roundtrip & Game Engine Export](#10-smart-atlas-packing-aseprite-roundtrip--game-engine-export)
   - [11. Classical Ergonomics, 35 Themes, 37 Languages & Crash Recovery](#11-classical-ergonomics-35-themes-37-languages--crash-recovery)
+  - [12. Tilemap & Tileset Studio](#12-tilemap--tileset-studio)
+  - [13. Built-in Desktop MCP Server (40 AI Agent Tools & PNG Vision)](#13-built-in-desktop-mcp-server-40-ai-agent-tools--png-vision)
 - [Controls & Keyboard Shortcuts](#controls--keyboard-shortcuts)
 - [Getting Started](#getting-started)
   - [Standalone Binaries](#standalone-binaries)
@@ -105,8 +107,10 @@ Most sprite editors treat animation as isolated layers you have to flatten, slic
 - **Fast, Lightweight & Everywhere**: Instant native Rust startup, incremental Pixel-Perfect rendering, **Windows / Linux (`.tar.gz` & `.deb`) / macOS Universal / Browser (WASM)**, **37 native languages**, and **35 WCAG AA-checked themes**.
 - **Onion Skinning & Inbetweening**: Multi-frame ghosting (previous/next tinting, opacity falloff, loop wrap-around) paired with **4 frame interpolation modes** (*Pixel Flow*, *Coherent Motion*, *Dither Morph*, *Cross Dissolve*).
 - **Reference Underlay & Flexible Sketch Rasterizer**: Trace over PNG/JPEG/WebP references (`1:1 Pixels`, scale, rotation, opacity) or rasterize concept/AI art directly into crisp pixel sprites using **7 sampling modes**, **10 dithering algorithms**, and Chroma Key background removal.
-- **Procedural VFX & Animation Generators**: Seamless looping **Fire / VFX Generator** (with Action Point tracking), **Slash Arc**, *Hit Flash*, *Afterimage*, *Auto-Idle*, *Colour Cycling*, *Ground Shadow*, and live-preview **Offset Canvas with Wrap** for seamless tiles.
-- **Pro Layer Stack & `.aseprite` Roundtrip**: Nested **layer groups**, **16 blend modes**, **clipping masks**, per-frame **cel opacity**, plus binary `.aseprite` / `.ase` **import & export** alongside smart atlas deduplication, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur`, and Batch `.zip` export.
+- **Procedural VFX, 2.5D Lighting & Physics Generators**: Seamless looping **Fire / VFX Generator** (with Action Point tracking), **Cloth Physics FX**, **2.5D Light & Texture Engine** (paintable depth/glow/tilt maps & up to 4 palette-snapped colored lights), **Sprite-Colliding Physics Particles**, **Styled Pixel Text**, **Slash Arc**, *Hit Flash*, *Afterimage*, *Auto-Idle*, *Colour Cycling*, *Ground Shadow*, and live-preview **Offset Canvas with Wrap**.
+- **Tilemap & Tileset Studio**: Convert pixel layers to tilemaps and back, toggle `Tiles` / `Pixels` modes (editing tile pixels updates all instances live), flip/rotate tile brushes (`H`/`V`/`90°`), deduplicate tiles (`Merge Duplicates` with symmetry matching, `Remove Unused`), and export tileset sheets or JSON.
+- **Pro Layer Stack, `.aseprite` Roundtrip & WebM Export**: Nested **layer groups**, **16 blend modes**, **clipping masks**, per-frame **cel opacity**, binary `.aseprite` / `.ase` **import & export**, pure-Rust **WebM video export**, smart atlas deduplication, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur`, and Batch `.zip` export.
+- **Built-in Desktop MCP Server (40 AI Tools)**: Local `127.0.0.1:7842/mcp` Model Context Protocol server with **40 tools**, **PNG vision**, background bridge, optional Bearer token auth, and full Undo/Redo so AI agents (Claude, Cursor, Antigravity) can inspect, draw, animate, and export sprites safely.
 - **Built-In Safety**: Non-blocking **45-second background autosave** with crash recovery, atomic `.png` + `.onianvil.json` saves, multi-tab documents, and **Visual History** Undo/Redo.
 
 ---
@@ -392,6 +396,10 @@ The bottom timeline combines NLE-style frame tracks with pro compositing control
 ### 6. Procedural VFX & Animation Generators
 
 - **Fire / VFX Generator**: Seamless looping fire, smoke, and plasma with presets, dithering, wind/turbulence sliders, `Action Point` emitter tracking, and one-click baking into a new layer.
+- **Cloth Physics FX**: Animate capes, flags, banners, hair, and skirts with 5 presets, interactive pin placement directly on preview, wind/wave/gust physics, dynamic fold shading, palette snapping, and seamless `4/6/8/12/16`-frame loop baking.
+- **2.5D Light & Texture Engine**: Auto-beveled and paintable depth/relief/tilt maps (`Raised`, `Flat`, `Deep`, `Glow`, `Tilt`), up to **4 draggable colored lights** quantized strictly to the active palette, 5 procedural micro-relief textures (`Stone`, `Metal`, `Wood`, `Brick`, `Scales`), and seamless `Static / Orbit / Sweep / Pulse` animated light-loop baking.
+- **Sprite-Colliding Physics Particle Generator**: 6 presets (`Sparks`, `Rain`, `Snow`, `Dust`, `Slime`, `Embers`), 4 emitters (`Point`, `Line`, `Circle`, `Sprite Edge`), sub-stepped pixel collision & surface-normal bounce against opaque sprite silhouettes and floor, 3-color life gradients, palette snapping, and seamless loop baking.
+- **Styled Pixel Text**: 3 built-in pure-Rust pixel-perfect bitmap fonts (`Classic 5×7` with full Latin & Cyrillic, `Compact 3×5`, `Bold 7×7`), 5 style presets (`Arcade Gold`, `RPG Dialog`, `Cyber Neon`, `Damage Pop`, `Stone Carved`), gradients with Bayer 2×2 dithering, outlines, drop shadows, and optional wave animation.
 - **Procedural Animation Generators**: Create *Hit Flash*, *Afterimage*, *Auto-Idle*, *Colour Cycling*, and *Ground Shadow* animations directly into the atlas.
 - **Slash Arc Generator**: Synthesize swooshing melee weapon arcs with customizable sweep, thickness, and fade.
 - **Offset Canvas with Wrap**: Shift canvas pixels horizontally/vertically with wrap-around and live preview to build seamless tiles.
@@ -418,7 +426,7 @@ The bottom timeline combines NLE-style frame tracks with pro compositing control
 
 - **Smart Atlas Packer**: Trim empty margins, Power-of-Two (POT) sizing, border extrusion (eliminating texture bleeding), **skip empty frames**, and **store identical frames once** while remapping tags and slices accurately.
 - **Binary `.aseprite` / `.ase` Import & Export**: Roundtrip layers, groups, linked cels, blend modes, frame durations, tags, and slices (8-bit indexed and RGBA).
-- **Engine & Asset Exports**: Godot 4 `SpriteFrames` (`.tres`), standard Sprite Sheet JSON, animated `GIF` (background disposal), animated `APNG`, Windows `.ico` / `.cur` (with Pivot hotspots), PNG sequence `.zip`, and **Batch Export (.zip)** per animation tag, layer, or 9-slice parts.
+- **Engine & Asset Exports**: Pure-Rust **WebM Video Export** (`.webm` VP8 encoder with quality/scale/FPS presets), Godot 4 `SpriteFrames` (`.tres`), standard Sprite Sheet JSON, animated `GIF` (background disposal), animated `APNG`, Windows `.ico` / `.cur` (with Pivot hotspots), PNG sequence `.zip`, and **Batch Export (.zip)** per animation tag, layer, or 9-slice parts.
 - **Sheet Slicer & Interactive 9-Slice**: Auto-detect frame bounds from raw sheets and test scalable 9-slice UI boxes with 1-click JSON export.
 
 ### 11. Classical Ergonomics, 35 Themes, 37 Languages & Crash Recovery
@@ -427,6 +435,39 @@ The bottom timeline combines NLE-style frame tracks with pro compositing control
 - **Focus Mode & Multi-Tab**: Hide all docks with <kbd>Tab</kbd>, work across multiple open projects in tabs, and access recent files from the Start Screen or `File → Open Recent`.
 - **35 Themes & 37 Languages**: Studio Dark/Light, System (auto-syncing Light timeline), CRT terminals, and retro console/PC themes — all WCAG AA contrast-checked — plus full native UI translations in **37 languages**.
 - **Autosave & Visual History**: 45-second non-blocking background autosave with crash recovery, atomic companion writes, and Visual History Undo/Redo.
+
+### 12. Tilemap & Tileset Studio
+
+- **Two-Way Layer Conversion**: Convert any pixel layer into a `8×8`, `16×16`, `24×24`, or `32×32` tilemap and bake back to pixels (active or new layer) with full Undo.
+- **`Tiles` & `Pixels` Live-Synced Modes**: Place, erase, and pick tiles with `Flip H`, `Flip V`, and `Rotate 90°` transforms in `Tiles Mode`, or paint individual tile pixels in `Pixels Mode` to update every instance across the entire map instantaneously.
+- **Tileset Optimization & Export**: Deduplicate tiles via **Merge Duplicates** (optionally matching flipped/rotated symmetries), prune unused tiles via **Remove Unused**, copy compact **Tilemap JSON**, or bake the optimized **Tileset Sheet** onto a new layer.
+
+### 13. Built-in Desktop MCP Server (40 AI Agent Tools & PNG Vision)
+
+OniAnvil ships with an embedded local **Model Context Protocol (MCP)** server (`Help → MCP Server (AI Agents)...`) in desktop builds, enabling AI coding and art agents (Claude, Cursor, Antigravity, and any MCP client) to inspect, draw, animate, filter, and export open sprite projects safely.
+
+- **Local-First & Safe**: Binds strictly to `127.0.0.1:7842/mcp` (Streamable HTTP + JSON-RPC 2.0, `GET /health`), disabled by default, supports optional **Bearer token** authentication, displays a live **Recent Agent Activity** audit log, includes a 1-click **Copy MCP Config JSON** button, runs a background bridge so agents work even when the window is unfocused, and wraps every mutating tool in full **Undo/Redo**.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Category | Count | Implemented MCP Tools |
+|:---|:---:|:---|
+| **Project, Navigation & History** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Vision & Pixel Inspection** | 3 | `render_frame_png` *(base64 PNG image content)*, `render_spritesheet_png` *(base64 PNG atlas)*, `get_frame_pixels` |
+| **Drawing Primitives & Pixel Grid** | 6 | `set_pixels`, `draw_pixel_grid` *(ASCII palette art)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Frame Operations & Transforms** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Layers & Blending** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(visibility, opacity, blend mode, lock)*, `move_layer`, `merge_layer_down` |
+| **Palettes** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Filters, Procedural FX & Inbetweening** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Pivot, Sockets & Export** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

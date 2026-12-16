@@ -83,6 +83,8 @@
   - [9. Palečių valdymas, veikėjų išvaizdos ir spalvų perėjimai](#9-pale%C4%8Di%C5%B3-valdymas-veik%C4%97j%C5%B3-i%C5%A1vaizdos-ir-spalv%C5%B3-per%C4%97jimai)
   - [10. Išmanusis atlaso pakavimas, .aseprite suderinamumas ir eksportas varikliams](#10-i%C5%A1manusis-atlaso-pakavimas-aseprite-suderinamumas-ir-eksportas-varikliams)
   - [11. Klasikinė ergonomika, 35 temos, 37 kalbos ir atkūrimas po strigties](#11-klasikin%C4%97-ergonomika-35-temos-37-kalbos-ir-atk%C5%ABrimas-po-strigties)
+  - [12. Plytelių žemėlapio ir rinkinio studija (Tilemap & Tileset Studio)](#12-plyteli%C5%B3-%C5%BEem%C4%97lapio-ir-rinkinio-studija-tilemap--tileset-studio)
+  - [13. Integruotas darbalaukio MCP serveris (40 DI agentų įrankių ir PNG rega)](#13-integruotas-darbalaukio-mcp-serveris-40-di-agent%C5%B3-%C4%AFranki%C5%B3-ir-png-rega)
 - [Valdymas ir spartieji klavišai](#valdymas-ir-spartieji-klavi%C5%A1ai)
 - [Pradžia](#prad%C5%BEia)
   - [Paruošti dvejetainiai failai](#paruo%C5%A1ti-dvejetainiai-failai)
@@ -105,8 +107,10 @@ Dauguma spraitų redaktorių animacijas traktuoja kaip atskirus sluoksnius, kuri
 - **Greitas, lengvas ir prieinamas visur**: Momentinis natyvus Rust paleidimas, pikseliškai tikslus piešimas, **Windows / Linux (`.tar.gz` ir `.deb`) / macOS Universal / Naršyklė (WASM)**, **37 gimtosios kalbos** ir **35 WCAG AA patikrintos temos**.
 - **Svogūno lukštas (Onion Skinning) ir tarpiniai kadrai**: Kelių kadrų šešėliavimas (ankstesnio/kito kadro tonavimas, nepermatomumo slopimas, ciklo apvyniojimas) kartu su **4 kadrų interpoliacijos režimais** (*Pikselių srautas*, *Darnus judėjimas*, *Rastrinis morfas*, *Kryžminis tirpdymas*).
 - **Pavyzdinis eskizas ir lankstus rastruotojas**: Pieškite ant PNG/JPEG/WebP pavyzdžių (`1:1 pikseliai`, mastelis, pasukimas, nepermatomumas) arba paverskite koncepcinį/DI meną ryškiais pikselių spraitais naudodami **7 atrankos režimus**, **10 rastravimo algoritmų** ir Chroma Key fono šalinimą.
-- **Procedūriniai VFX ir animacijos generatoriai**: Sklandžiai besisukantis **Ugnies / VFX generatorius** (su veiksmo taškų sekimu), **Kirčio lankas**, *Smūgio blyksnis*, *Povaizdis*, *Automatinis stovėjimas*, *Spalvų ciklas*, *Žemės šešėlis* ir tiesioginės peržiūros **Postūmis su apvyniojimu** besiūlėms plytelėms.
-- **Profesionalus sluoksnių valdymas ir `.aseprite` suderinamumas**: Įdėtosios **sluoksnių grupės**, **16 maišymo veiksenų**, **apkirpimo kaukės**, kadro **langelio nepermatomumas**, dvejetainis `.aseprite` / `.ase` **importas ir eksportas**, išmanusis atlaso dublikatų šalinimas, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` ir paketinis eksportas `.zip`.
+- **Procedūriniai VFX, 2.5D apšvietimo ir fizikos generatoriai**: Sklandžiai besisukantis **Ugnies / VFX generatorius** (su veiksmo taškų sekimu), **Audinio fizika FX**, **2.5D apšvietimo ir tekstūrų variklis** (piešiami gylio/švytėjimo/posvyrio žemėlapiai ir iki 4 prie paletės pririštų spalvotų šviesų), **Su spraitu susiduriančios fizikos dalelės**, **Stilizuotas pikselių tekstas**, **Kirčio lankas**, *Smūgio blyksnis*, *Povaizdis*, *Automatinis stovėjimas*, *Spalvų ciklas*, *Žemės šešėlis* ir tiesioginės peržiūros **Postūmis su apvyniojimu**.
+- **Plytelių žemėlapio ir rinkinio studija (Tilemap & Tileset Studio)**: Konvertuokite pikselių sluoksnius į plytelių žemėlapius ir atgal, perjunkite `Plytelės` / `Pikseliai` režimus (plytelės pikselių redagavimas realiuoju laiku atnaujina visas kopijas), apverskite ir pasukite plytelių teptukus (`H`/`V`/`90°`), pašalinkite dublikatus (`Sujungti dublikatus` su simetrijos atpažinimu, `Pašalinti nenaudojamas`) ir eksportuokite plytelių lakštus arba JSON.
+- **Profesionalus sluoksnių valdymas, `.aseprite` suderinamumas ir WebM eksportas**: Įdėtosios **sluoksnių grupės**, **16 maišymo veiksenų**, **apkirpimo kaukės**, kadro **langelio nepermatomumas**, dvejetainis `.aseprite` / `.ase` **importas ir eksportas**, grynu Rust parašytas **WebM vaizdo eksportas**, išmanusis atlaso dublikatų šalinimas, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` ir paketinis eksportas `.zip`.
+- **Integruotas darbalaukio MCP serveris (40 DI įrankių)**: Vietinis `127.0.0.1:7842/mcp` Model Context Protocol serveris su **40 įrankių**, **PNG rega**, foniniu tiltu, pasirenkamu Bearer rakto autentifikavimu ir pilna Undo/Redo istorija, kad DI agentai (Claude, Cursor, Antigravity) galėtų saugiai tikrinti, piešti, animuoti ir eksportuoti spraitus.
 - **Integruotas saugumas**: Neblokuojantis **45 sekundžių foninis automatinis saugojimas** su atkūrimu po strigties, atominiai `.png` + `.onianvil.json` įrašai, kelių kortelių dokumentai ir **Vaizdinė istorija** atšaukimui/pakartojimui.
 
 ---
@@ -392,6 +396,10 @@ Apatinė laiko juosta sujungia NLE stiliaus kadrų takelius su profesionaliu kom
 ### 6. Procedūriniai VFX ir animacijos generatoriai
 
 - **Ugnies / VFX generatorius**: Besiūlė ciklinė ugnis, dūmai ir plazma su šablonais, rastravimu, vėjo/turbulencijos slankikliais, `Veiksmo taško` sekimu ir įkepimu į naują sluoksnį vienu paspaudimu.
+- **Audinio fizika FX**: Animuokite apsiaustus, vėliavas, vėliavėles, plaukus ir sijonus su 5 šablonais, interaktyviu prisegimo taškų išdėstymu tiesiogiai peržiūroje, vėjo/bangų/gūsių fizika, dinaminiu klosčių šešėliavimu, pririšimu prie paletės ir besiūliu `4/6/8/12/16` kadrų ciklo įkepimu.
+- **2.5D apšvietimo ir tekstūrų variklis**: Automatiškai nuožulnūs ir piešiami gylio/reljefo/posvyrio žemėlapiai (`Iškilus`, `Plokščias`, `Gilus`, `Švytėjimas`, `Posvyris`), iki **4 tempiamų spalvotų šviesų**, tiksliai kvantuotų į aktyvią paletę, 5 procedūrinės mikroreljefo tekstūros (`Akmuo`, `Metalas`, `Medis`, `Plyta`, `Žvynai`) ir besiūlis `Statinis / Orbita / Mostas / Pulsas` animuotų šviesos ciklų įkepimas.
+- **Su spraitu susiduriančių fizikos dalelių generatorius**: 6 šablonai (`Kibirkštys`, `Lietus`, `Sniegas`, `Dulkės`, `Gleivės`, `Žarijos`), 4 skleidikliai (`Taškas`, `Linija`, `Apskritimas`, `Spraito kraštas`), smulkintų žingsnių pikselių susidūrimai ir atšokimas pagal paviršiaus normalę nuo nepermatomų spraito siluetų bei grindų, 3 spalvų gyvavimo gradientai, pririšimas prie paletės ir besiūlio ciklo įkepimas.
+- **Stilizuotas pikselių tekstas**: 3 integruoti grynu Rust sukurti pikseliškai tikslūs taškiniai šriftai (`Classic 5×7` su pilnu lotyniškų ir kirilicos raidžių rinkiniu, `Compact 3×5`, `Bold 7×7`), 5 stiliaus šablonai (`Arcade Gold`, `RPG Dialog`, `Cyber Neon`, `Damage Pop`, `Stone Carved`), gradientai su Bayer 2×2 rastravimu, kontūrai, krintantys šešėliai ir pasirenkama bangų animacija.
 - **Procedūrinių animacijų generatoriai**: Kurkite *Smūgio blyksnį*, *Povaizdį*, *Automatinį stovėjimą*, *Spalvų ciklą* ir *Žemės šešėlį* tiesiai į atlasą.
 - **Kirčio lanko generatorius**: Sintezuokite artimos kovos ginklų kirčio lankus su reguliuojamu mostu, storiu ir išblukimu.
 - **Postūmis su apvyniojimu**: Stumkite drobės pikselius horizontaliai/vertikaliai su apvyniojimu ir tiesiogine peržiūra besiūlių plytelių kūrimui.
@@ -418,7 +426,7 @@ Apatinė laiko juosta sujungia NLE stiliaus kadrų takelius su profesionaliu kom
 
 - **Išmanusis atlaso pakuotojas**: Apkarpo tuščias paraštes, dvejeto laipsnių (POT) dydžiai, kraštų ekstruzija (panaikina tekstūros prasisunkimą), **praleidžia tuščius kadrus** ir **vienodus kadrus išsaugo vieną kartą**, tiksliai perkeldamas žymas ir pjūvius.
 - **Dvejetainis `.aseprite` / `.ase` importas ir eksportas**: Išsaugo sluoksnius, grupes, susietus langelius, maišymo veiksenas, kadrų trukmes, žymas ir pjūvius (8 bitų indeksuotas ir RGBA).
-- **Variklių ir išteklių eksportas**: Godot 4 `SpriteFrames` (`.tres`), standartinis spraitų lakšto JSON, animuotas `GIF`, animuotas `APNG`, Windows `.ico` / `.cur` (su atramos taškais), PNG seka `.zip` ir **Paketinis eksportas (.zip)** pagal animacijos žymą, sluoksnį arba 9-Slice dalis.
+- **Variklių ir išteklių eksportas**: Grynu Rust parašytas **WebM vaizdo eksportas** (`.webm` VP8 koduotuvas su kokybės/mastelio/FPS nustatymais), Godot 4 `SpriteFrames` (`.tres`), standartinis spraitų lakšto JSON, animuotas `GIF`, animuotas `APNG`, Windows `.ico` / `.cur` (su atramos taškais), PNG seka `.zip` ir **Paketinis eksportas (.zip)** pagal animacijos žymą, sluoksnį arba 9-Slice dalis.
 - **Lakšto pjaustyklė ir interaktyvi 9-Slice peržiūra**: Automatiškai aptikite kadrų ribas iš neapdorotų lakštų ir išbandykite keičiamo dydžio 9-Slice sąsajos elementus su vieno paspaudimo JSON eksportu.
 
 ### 11. Klasikinė ergonomika, 35 temos, 37 kalbos ir atkūrimas po strigties
@@ -427,6 +435,39 @@ Apatinė laiko juosta sujungia NLE stiliaus kadrų takelius su profesionaliu kom
 - **Fokusavimo režimas ir kelios kortelės**: Paslėpkite visus skydelius su <kbd>Tab</kbd>, dirbkite keliuose projektuose kortelėse ir atverkite paskutinius failus pradžios ekrane arba `Failas → Atverti paskutinius`.
 - **35 temos ir 37 kalbos**: Studijos Tamsi/Šviesi, Sistema (automatiškai sinchronizuojama šviesi laiko juosta), CRT terminalai ir retro konsolių/PC temos — visos patikrintos pagal WCAG AA kontrastą — bei pilni gimtieji vertimai **37 kalbomis**.
 - **Automatinis saugojimas ir vaizdinė istorija**: 45 sekundžių neblokuojantis foninis automatinis saugojimas su atkūrimu po strigties, atominiai įrašai ir Vaizdinė istorija atšaukimui/pakartojimui.
+
+### 12. Plytelių žemėlapio ir rinkinio studija (Tilemap & Tileset Studio)
+
+- **Dvikryptis sluoksnių konvertavimas**: Konvertuokite bet kurį pikselių sluoksnį į `8×8`, `16×16`, `24×24` arba `32×32` plytelių žemėlapį ir įkepkite atgal į pikselius (aktyviame arba naujame sluoksnyje) su pilnu Undo palaikymu.
+- **Realiuoju laiku sinchronizuoti `Plytelės` ir `Pikseliai` režimai**: Dėkite, trinkite ir rinkitės plyteles su `Apversti H`, `Apversti V` ir `Pasukti 90°` transformacijomis režime `Plytelės` arba pieškite atskirus plytelės pikselius režime `Pikseliai`, akimirksniu atnaujindami visas kopijas visame žemėlapyje.
+- **Plytelių rinkinio optimizavimas ir eksportas**: Sujunkite pasikartojančias plyteles su **Sujungti dublikatus** (pasirinktinai atpažįstant apverstas/pasuktas simetrijas), išvalykite nenaudojamas su **Pašalinti nenaudojamas**, kopijuokite kompaktišką **Plytelių žemėlapio JSON** arba įkepkite optimizuotą **Plytelių rinkinio lakštą** į naują sluoksnį.
+
+### 13. Integruotas darbalaukio MCP serveris (40 DI agentų įrankių ir PNG rega)
+
+OniAnvil darbalaukio versijose yra integruotas vietinis **Model Context Protocol (MCP)** serveris (`Žinynas → MCP serveris (DI agentai)...`), leidžiantis DI programavimo ir meno agentams (Claude, Cursor, Antigravity ir bet kuriam MCP klientui) saugiai tikrinti, piešti, animuoti, filtruoti ir eksportuoti atidarytus spraitų projektus.
+
+- **Vietinis ir saugus**: Griežtai susietas su `127.0.0.1:7842/mcp` (Streamable HTTP + JSON-RPC 2.0, `GET /health`), pagal numatytuosius nustatymus išjungtas, palaiko pasirenkamą **Bearer rakto** autentifikavimą, rodo tiesioginį **Naujausios agento veiklos** audito žurnalą, turi 1 paspaudimo mygtuką **Kopijuoti MCP konfigūracijos JSON**, vykdo foninį tiltą, kad agentai dirbtų net langui nesant fokuse, ir apgaubia kiekvieną keičiantį įrankį pilna **Undo/Redo** istorija.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Kategorija | Kiekis | Įgyvendinti MCP įrankiai |
+|:---|:---:|:---|
+| **Projektas, navigacija ir istorija** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Rega ir pikselių patikra** | 3 | `render_frame_png` *(base64 PNG vaizdo turinys)*, `render_spritesheet_png` *(base64 PNG atlasas)*, `get_frame_pixels` |
+| **Piešimo primityvai ir pikselių tinklelis** | 6 | `set_pixels`, `draw_pixel_grid` *(ASCII paletės menas)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Kadrų operacijos ir transformacijos** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Sluoksniai ir maišymas** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(matomumas, nepermatomumas, maišymo veiksena, užraktas)*, `move_layer`, `merge_layer_down` |
+| **Paletės** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Filtrai, procedūriniai efektai ir tarpiniai kadrai** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Atramos taškas, lizdai ir eksportas** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

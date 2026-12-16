@@ -83,6 +83,8 @@
   - [9. Palet Yönetimi, Karakter Görünümleri ve Renk Geçişleri](#9-palet-yönetimi-karakter-görünümleri-ve-renk-geçişleri)
   - [10. Akıllı Atlas Paketleme, .aseprite Dönüşümü ve Oyun Motoru Dışa Aktarımı](#10-akıllı-atlas-paketleme-aseprite-dönüşümü-ve-oyun-motoru-dışa-aktarımı)
   - [11. Klasik Ergonomi, 35 Tema, 37 Dil ve Çökme Kurtarma](#11-klasik-ergonomi-35-tema-37-dil-ve-çökme-kurtarma)
+  - [12. Karo Haritası ve Karo Seti Stüdyosu](#12-karo-haritası-ve-karo-seti-stüdyosu)
+  - [13. Yerleşik Masaüstü MCP Sunucusu (40 Yapay Zeka Aracı ve PNG Görüşü)](#13-yerleşik-masaüstü-mcp-sunucusu-40-yapay-zeka-aracı-ve-png-görüşü)
 - [Kontroller ve Klavye Kısayolları](#kontroller-ve-klavye-kısayolları)
 - [Başlarken](#başlarken)
   - [Hazır İkili Dosyalar](#hazır-ikili-dosyalar)
@@ -105,8 +107,10 @@
 - **Hızlı, Hafif ve Her Yerde**: Anında yerel Rust başlatma, artımlı Piksel Kusursuz çizim, **Windows / Linux (`.tar.gz` ve `.deb`) / macOS Universal / Tarayıcı (WASM)** desteği, **37 yerel dil** ve **35 WCAG AA uyumlu tema**.
 - **Soğan Zarı (Onion Skin) ve Ara Kare Oluşturma**: Çok kareli hayalet görünümü (önceki/sonraki renklendirme, opaklık düşüşü, döngü sarması) ile birlikte **4 kare enterpolasyon modu** (*Piksel Akışı*, *Uyumlu Hareket*, *Dither Morph*, *Çapraz Çözünme*).
 - **Eskiz Referansı ve Esnek Eskiz Dönüştürücü**: PNG/JPEG/WebP referanslarının üzerinden çizin (`1:1 Pikseller`, ölçek, döndürme, opaklık) veya **7 örnekleme modu**, **10 noktalama (dithering) algoritması** ve Kroma Anahtarı (Chroma Key) arka plan kaldırma ile konsept/yapay zeka görsellerini doğrudan keskin piksel sprite'lara dönüştürün.
-- **Prosedürel VFX ve Animasyon Üreteçleri**: Kusursuz döngülü **Ateş / VFX Oluşturucu** (Eylem Noktası takibi ile), **Darbe Yayı (Slash Arc)**, *Vuruş Parlaması (Hit Flash)*, *Ardıl Görüntü (Afterimage)*, *Otomatik Boşta Kalma (Auto-Idle)*, *Renk Döngüsü*, *Zemin Gölgesi* ve kesintisiz döşemeler için canlı önizlemeli **Sarma ile Kaydır (Offset Canvas with Wrap)**.
-- **Profesyonel Katman Yığını ve `.aseprite` Dönüşümü**: İç içe **katman grupları**, **16 karıştırma modu**, **kırpma maskeleri**, kare başına **hücre opaklığı**, ayrıca akıllı atlas tekilleştirme, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` ve Toplu `.zip` dışa aktarımıyla birlikte ikili `.aseprite` / `.ase` **içe ve dışa aktarımı**.
+- **Prosedürel VFX, 2.5D Aydınlatma ve Fizik Üreteçleri**: Kusursuz döngülü **Ateş / VFX Oluşturucu** (Eylem Noktası takibi ile), **Kumaş Fiziği FX**, **2.5D Işık ve Doku Motoru** (boyanabilir derinlik/parlama/eğim haritaları ve palete tutturulan 4 adede kadar renkli ışık), **Sprite ile Çarpışan Fizik Parçacıkları**, **Stilli Piksel Metin**, **Darbe Yayı (Slash Arc)**, *Vuruş Parlaması (Hit Flash)*, *Ardıl Görüntü (Afterimage)*, *Otomatik Boşta Kalma (Auto-Idle)*, *Renk Döngüsü*, *Zemin Gölgesi* ve canlı önizlemeli **Sarma ile Kaydır (Offset Canvas with Wrap)**.
+- **Karo Haritası ve Karo Seti Stüdyosu**: Piksel katmanlarını karo haritasına ve geri dönüştürün, `Karolar` / `Pikseller` modları arasında geçiş yapın (karo piksellerini düzenlemek tüm örnekleri anında günceller), karo fırçalarını çevirin/döndürün (`Y`/`D`/`90°`), karoları tekilleştirin (simetri eşleştirmeli `Yinelemeleri Birleştir`, `Kullanılmayanları Kaldır`) ve karo seti sayfalarını veya JSON'u dışa aktarın.
+- **Profesyonel Katman Yığını, `.aseprite` Dönüşümü ve WebM Dışa Aktarımı**: İç içe **katman grupları**, **16 karıştırma modu**, **kırpma maskeleri**, kare başına **hücre opaklığı**, ikili `.aseprite` / `.ase` **içe ve dışa aktarımı**, saf Rust **WebM video dışa aktarımı**, akıllı atlas tekilleştirme, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` ve Toplu `.zip` dışa aktarımı.
+- **Yerleşik Masaüstü MCP Sunucusu (40 Yapay Zeka Aracı)**: **40 araç**, **PNG görüşü**, arka plan köprüsü, isteğe bağlı Bearer belirteci kimlik doğrulaması ve tam Undo/Redo desteği sunan yerel `127.0.0.1:7842/mcp` Model Context Protocol sunucusu sayesinde yapay zeka ajanları (Claude, Cursor, Antigravity) sprite'ları güvenle inceleyebilir, çizebilir, canlandırabilir ve dışa aktarabilir.
 - **Yerleşik Güvenlik**: Çökme kurtarmalı kesintisiz **45 saniyelik arka plan otomatik kaydetme**, atomik `.png` + `.onianvil.json` kayıtları, çok sekmeli belgeler ve **Görsel Geçmiş** Geri Al/Yinele.
 
 ---
@@ -392,6 +396,10 @@ Alt zaman çizelgesi, NLE tarzı kare izlerini profesyonel birleştirme kontroll
 ### 6. Prosedürel VFX ve Animasyon Üreteçleri
 
 - **Ateş / VFX Oluşturucu**: Hazır ayarlar, noktalama, rüzgar/türbülans kaydırıcıları, `Eylem Noktası` yayıcı takibi ve yeni bir katmana tek tıkla işleme ile kesintisiz döngülü ateş, duman ve plazma.
+- **Kumaş Fiziği FX**: 5 hazır ayar, doğrudan önizleme üzerinde etkileşimli iğne yerleştirme, rüzgar/dalga/esinti fiziği, dinamik kıvrım gölgelendirmesi, palete tutturma ve kesintisiz `4/6/8/12/16` karelik döngü işleme ile pelerin, bayrak, flama, saç ve etekleri canlandırın.
+- **2.5D Işık ve Doku Motoru**: Otomatik eğimli ve boyanabilir derinlik/kabartma/eğim haritaları (`Yükseltilmiş`, `Düz`, `Derin`, `Parlama`, `Eğim`), etkin palete kesin olarak nicelenmiş **4 adede kadar sürüklenebilir renkli ışık**, 5 prosedürel mikro kabartma dokusu (`Taş`, `Metal`, `Ahşap`, `Tuğla`, `Pullar`) ve kesintisiz `Sabit / Yörünge / Tarama / Nabız` animasyonlu ışık döngüsü işleme.
+- **Sprite ile Çarpışan Fizik Parçacıkları Üreteci**: 6 hazır ayar (`Kıvılcımlar`, `Yağmur`, `Kar`, `Toz`, `Balçık`, `Korlar`), 4 yayıcı (`Nokta`, `Çizgi`, `Daire`, `Sprite Kenarı`), opak sprite siluetlerine ve zemine karşı alt adımlı piksel çarpışması ve yüzey normali sekmesi, 3 renkli yaşam gradyanları, palete tutturma ve kesintisiz döngü işleme.
+- **Stilli Piksel Metin**: 3 yerleşik saf Rust piksel kusursuz bit eşlem yazı tipi (tam Latin ve Kiril destekli `Classic 5×7`, `Compact 3×5`, `Bold 7×7`), 5 stil ön ayarı (`Arcade Gold`, `RPG Dialog`, `Cyber Neon`, `Damage Pop`, `Stone Carved`), Bayer 2×2 noktalamalı gradyanlar, dış çizgiler, alt gölgeler ve isteğe bağlı dalga animasyonu.
 - **Prosedürel Animasyon Üreteçleri**: Doğrudan atlas içine *Vuruş Parlaması (Hit Flash)*, *Ardıl Görüntü (Afterimage)*, *Otomatik Boşta Kalma (Auto-Idle)*, *Renk Döngüsü* ve *Zemin Gölgesi* animasyonları oluşturun.
 - **Darbe Yayı Üreteci**: Özelleştirilebilir tarama, kalınlık ve solma ile yakın dövüş silahı savurma yayları sentezleyin.
 - **Sarma ile Kaydır**: Kesintisiz döşemeler oluşturmak için canlı önizleme ile tuval piksellerini yatay/dikey olarak sararak kaydırın.
@@ -418,7 +426,7 @@ Alt zaman çizelgesi, NLE tarzı kare izlerini profesyonel birleştirme kontroll
 
 - **Akıllı Atlas Paketleyici**: Boş kenar boşluklarını kırpın, İkinin Kuvveti (POT) boyutlandırma, kenarlık uzatma (doku taşmasını önler), **boş kareleri atlama** ve etiketler ile dilimleri doğru şekilde yeniden eşlerken **özdeş kareleri bir kez saklama**.
 - **İkili `.aseprite` / `.ase` İçe ve Dışa Aktarımı**: Katmanlar, gruplar, bağlantılı hücreler, karıştırma modları, kare süreleri, etiketler ve dilimlerle (8-bit dizinli ve RGBA) tam gidiş-dönüş uyumluluğu.
-- **Motor ve Varlık Dışa Aktarımları**: Godot 4 `SpriteFrames` (`.tres`), standart Sprite Sayfası JSON, animasyonlu `GIF`, animasyonlu `APNG`, Windows `.ico` / `.cur` (Dayanak noktası sıcak noktaları ile), PNG dizisi `.zip` ve animasyon etiketi, katman veya 9-slice parçalarına göre **Toplu Dışa Aktarım (.zip)**.
+- **Motor ve Varlık Dışa Aktarımları**: Saf Rust **WebM Video Dışa Aktarımı** (kalite/ölçek/FPS ön ayarlı `.webm` VP8 kodlayıcı), Godot 4 `SpriteFrames` (`.tres`), standart Sprite Sayfası JSON, animasyonlu `GIF` (arka plan temizlemeli), animasyonlu `APNG`, Windows `.ico` / `.cur` (Dayanak noktası sıcak noktaları ile), PNG dizisi `.zip` ve animasyon etiketi, katman veya 9-slice parçalarına göre **Toplu Dışa Aktarım (.zip)**.
 - **Sayfa Dilimleyici ve Etkileşimli 9-Slice**: Ham sayfalardan kare sınırlarını otomatik algılayın ve tek tıkla JSON dışa aktarımıyla ölçeklenebilir 9-slice UI kutularını test edin.
 
 ### 11. Klasik Ergonomi, 35 Tema, 37 Dil ve Çökme Kurtarma
@@ -427,6 +435,39 @@ Alt zaman çizelgesi, NLE tarzı kare izlerini profesyonel birleştirme kontroll
 - **Odak Modu ve Çoklu Sekme**: <kbd>Tab</kbd> ile tüm panelleri gizleyin, sekmelerde birden fazla açık proje üzerinde çalışın ve Başlangıç Ekranından veya `Dosya → Son Kullanılanları Aç` menüsünden son dosyalara erişin.
 - **35 Tema ve 37 Dil**: Stüdyo Koyu/Açık, Sistem (Açık zaman çizelgesini otomatik senkronize eder), CRT terminalleri ve retro konsol/PC temaları — tümü WCAG AA kontrast kontrollü — artı **37 dilde** tam yerel arayüz çevirileri.
 - **Otomatik Kaydetme ve Görsel Geçmiş**: Çökme kurtarmalı 45 saniyelik kesintisiz arka plan otomatik kaydetme, atomik yardımcı yazımlar ve Görsel Geçmiş Geri Al/Yinele.
+
+### 12. Karo Haritası ve Karo Seti Stüdyosu
+
+- **Çift Yönlü Katman Dönüştürme**: Herhangi bir piksel katmanını `8×8`, `16×16`, `24×24` veya `32×32` karo haritasına dönüştürün ve tam Undo desteğiyle piksellere geri işleyin (etkin veya yeni katmana).
+- **Canlı Senkronize `Karolar` ve `Pikseller` Modları**: `Karolar Modu`'nda `Yatay Çevir`, `Dikey Çevir` ve `90° Döndür` dönüşümleriyle karoları yerleştirin, silin ve seçin ya da `Pikseller Modu`'nda tekil karo piksellerini boyayarak tüm haritadaki her örneği anında güncelleyin.
+- **Karo Seti Optimizasyonu ve Dışa Aktarım**: **Yinelemeleri Birleştir** ile karoları tekilleştirin (isteğe bağlı olarak çevrilmiş/döndürülmüş simetrileri eşleştirerek), **Kullanılmayanları Kaldır** ile kullanılmayan karoları temizleyin, kompakt **Karo Haritası JSON** kopyalayın veya optimize edilmiş **Karo Seti Sayfasını** yeni bir katmana işleyin.
+
+### 13. Yerleşik Masaüstü MCP Sunucusu (40 Yapay Zeka Aracı ve PNG Görüşü)
+
+OniAnvil, masaüstü sürümlerinde gömülü bir yerel **Model Context Protocol (MCP)** sunucusu (`Yardım → MCP Sunucusu (Yapay Zeka Ajanları)...`) ile birlikte gelir; böylece yapay zeka kodlama ve sanat ajanları (Claude, Cursor, Antigravity ve herhangi bir MCP istemcisi) açık sprite projelerini güvenle inceleyebilir, çizebilir, canlandırabilir, filtreleyebilir ve dışa aktarabilir.
+
+- **Önce Yerel ve Güvenli**: Yalnızca `127.0.0.1:7842/mcp` adresine bağlanır (Streamable HTTP + JSON-RPC 2.0, `GET /health`), varsayılan olarak kapalıdır, isteğe bağlı **Bearer belirteci** kimlik doğrulamasını destekler, canlı **Son Ajan Etkinliği** denetim günlüğü gösterir, tek tıkla **MCP Yapılandırma JSON Kopyala** düğmesi içerir, pencere odakta olmasa bile ajanların çalışması için arka plan köprüsü çalıştırır ve her değiştirici aracı tam **Undo/Redo** ile sarmalar.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Kategori | Sayı | Uygulanan MCP Araçları |
+|:---|:---:|:---|
+| **Proje, Gezinme ve Geçmiş** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Görüş ve Piksel İnceleme** | 3 | `render_frame_png` *(base64 PNG görsel içeriği)*, `render_spritesheet_png` *(base64 PNG atlas)*, `get_frame_pixels` |
+| **Çizim Temelleri ve Piksel Izgarası** | 6 | `set_pixels`, `draw_pixel_grid` *(ASCII palet sanatı)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Kare İşlemleri ve Dönüşümler** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Katmanlar ve Karıştırma** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(görünürlük, opaklık, karıştırma modu, kilit)*, `move_layer`, `merge_layer_down` |
+| **Paletler** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Filtreler, Prosedürel FX ve Ara Kare** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Dayanak, Soketler ve Dışa Aktarım** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

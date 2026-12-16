@@ -93,6 +93,7 @@
         <a href="#tools">도구 모음</a>
         <a href="#videos">비디오 데모</a>
         <a href="#showcase">쇼케이스</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">단축키</a>
         <a href="#downloads">다운로드</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Rust로 제작된 빠르고 가벼운 픽셀 아트 및 애니메이션 워크스테이션. 클래식한 인터페이스, 멀티 트랙 레이어 및 16가지 블렌드 모드, 어니언 스킨 및 중간 프레임 보간, 참조 스케치 래스터화, 절차적 VFX 생성기, 35가지 테마, 37개 언어, 네이티브 및 브라우저 빌드를 제공합니다.
+        Rust로 제작된 빠르고 가벼운 픽셀 아트 및 애니메이션 워크스테이션. 클래식한 인터페이스, 멀티 트랙 레이어 및 16가지 블렌드 모드, 어니언 스킨 및 중간 프레임 보간, 2.5D 라이팅, 천 및 파티클 물리, 타일맵 스튜디오, WebM 내보내기, AI 에이전트용 40개 도구 데스크톱 MCP 서버, 35가지 테마 및 37개 언어를 제공합니다.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">절차적 VFX &amp; 애니메이션 생성기</h3>
+          <h3 class="card-title">절차적 VFX, 천 물리 &amp; 파티클</h3>
           <p class="card-body">
-            액션 포인트 추적이 가능한 심리스 불꽃 / VFX 생성기, 베기 궤적, 히트 플래시, 잔상, 자동 대기, 컬러 사이클링, 지면 그림자 및 실시간 미리보기 지원 래핑 오프셋.
+            심리스 불꽃 / VFX 생성기, 천 물리 FX(핀, 바람, 주름 셰이딩), 스프라이트 충돌 물리 파티클, 스타일 픽셀 텍스트, 베기 궤적, 히트 플래시, 자동 대기 및 래핑 오프셋.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">아틀라스 우선, .aseprite &amp; 엔진 내보내기</h3>
+          <h3 class="card-title">아틀라스 우선, .aseprite &amp; WebM 내보내기</h3>
           <p class="card-body">
-            바이너리 <code>.aseprite</code> 가져오기 및 내보내기, 스마트 아틀라스 중복 제거/빈 프레임 건너뛰기, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, 일괄 <code>.zip</code>, 시트 슬라이서 및 대화형 9-슬라이스.
+            바이너리 <code>.aseprite</code> 가져오기 및 내보내기, 순수 Rust <code>.webm</code> 비디오 내보내기, 스마트 아틀라스 중복 제거, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, 일괄 <code>.zip</code>, 시트 슬라이서 및 9-슬라이스 미리보기.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">빠른 Rust 코어, 데스크톱 &amp; 브라우저</h3>
           <p class="card-body">
             Windows, Linux, macOS Universal용 초고속 네이티브 빌드(<code>wgpu</code>), 설치 없는 WebAssembly 브라우저 앱, 충돌 복구 기능 포함 45초 백그라운드 자동 저장 및 작업 내역 실행 취소.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D 라이트 &amp; 텍스처 엔진</h3>
+          <p class="card-body">
+            자동 베벨 및 직접 그릴 수 있는 깊이/발광/기울기 맵, 활성 팔레트에 양자화되는 최대 4개의 컬러 조명, 5가지 절차적 양각 텍스처, 공전/스윕/펄스 애니메이션 조명 루프 지원.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">타일맵 &amp; 타일셋 스튜디오</h3>
+          <p class="card-body">
+            레이어와 타일맵 간 양방향 변환, 실시간 동기화 <code>타일</code>/<code>픽셀</code> 편집 전환, 타일 브러시 반전/회전, 타일셋 중복 제거 및 정리, JSON 또는 타일셋 시트 내보내기 지원.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">내장 MCP 서버 (40개 AI 도구)</h3>
+          <p class="card-body">
+            로컬 <code>127.0.0.1:7842/mcp</code> Model Context Protocol 서버로 40개 도구, PNG 비전, 백그라운드 브리지, 선택적 Bearer 인증 및 완전한 Undo를 제공하여 Claude, Cursor, Antigravity와 연동합니다.
           </p>
         </div>
       </div>
@@ -1116,6 +1141,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 내장 데스크톱 MCP 서버 (40개 도구 &amp; PNG 비전)</h2>
+        <p class="section-desc">
+          <strong>도움말 → MCP 서버 (AI 에이전트)...</strong>를 활성화하여 <code>http://127.0.0.1:7842/mcp</code>에 로컬 Model Context Protocol 엔드포인트를 엽니다(Streamable HTTP + JSON-RPC 2.0, 선택적 Bearer 토큰, 백그라운드 브리지, 실시간 감사 로그, 완전한 Undo/Redo). 원클릭으로 Claude, Cursor 또는 Antigravity에 연결하세요.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">프로젝트, 탐색 &amp; 기록 (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">비전 &amp; 픽셀 검사 (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (base64 PNG 비전), <code>render_spritesheet_png</code> (전체 아틀라스 PNG), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">드로잉 &amp; 픽셀 그리드 (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII 팔레트 그리드), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">프레임 &amp; 변환 (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">레이어 &amp; 팔레트 (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">필터, FX, 피벗 &amp; 내보내기 (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

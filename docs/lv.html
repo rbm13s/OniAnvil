@@ -93,6 +93,7 @@
         <a href="#tools">Rīki</a>
         <a href="#videos">Video</a>
         <a href="#showcase">Ekrānuzņēmumi</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Saīsnes</a>
         <a href="#downloads">Lejupielāde</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Ātra, viegla pikseļu mākslas un animācijas darbstacija Rust valodā. Klasiska saskarne, vairākceliņu slāņi un 16 jaukšanas režīmi, sīpola miza un starpkadru ģenerēšana, skices rasterizēšana, procedurālie VFX ģeneratori, 35 motīvi, 37 valodas un natīvās + pārlūka versijas.
+        Ātra, viegla pikseļu mākslas un animācijas darbstacija Rust valodā. Klasiska saskarne, vairākceliņu slāņi un 16 jaukšanas režīmi, sīpola miza un starpkadru ģenerēšana, 2.5D apgaismojums, auduma un daļiņu fizika, Flīžu karšu studija, WebM eksports, 40 rīku darbvirsmas MCP serveris MI aģentiem, 35 motīvi un 37 valodas.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Procedurālie VFX un animāciju ģeneratori</h3>
+          <h3 class="card-title">Procedurālie efekti, audums un daļiņas</h3>
           <p class="card-body">
-            Vienlaidus Uguns / VFX ģenerators ar darbības punktu izsekošanu, Cirtiena loks, Trieciena uzplaiksnījums, Pēctēls, Automātiskā dīkstāve, Krāsu cikls, Zemes ēna un tiešskata Nobīde ar apliekšanu.
+            Vienlaidus Uguns / VFX ģenerators, Auduma fizika FX (stiprinājumi, vējš, kroku ēnojums), Ar spraitu sadurošās fizikas daļiņas, Stilizēts pikseļu teksts, Cirtiena loks, Trieciena uzplaiksnījums, Dīkstāve un Nobīde ar apliekšanu.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Atlas-pirmā pieeja, .aseprite un eksports</h3>
+          <h3 class="card-title">Atlas-pirmā pieeja, .aseprite un WebM eksports</h3>
           <p class="card-body">
-            Binārais <code>.aseprite</code> imports un eksports, viedā atlasa dublikātu dzēšana, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, pakešu eksports <code>.zip</code>, loksnes sadalītājs un interaktīvais 9-Slice priekšskatījums.
+            Binārais <code>.aseprite</code> imports un eksports, tīrā Rust <code>.webm</code> video eksports, viedā atlasa dublikātu dzēšana, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, pakešu eksports <code>.zip</code>, loksnes sadalītājs un 9-Slice priekšskatījums.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Ātrs Rust kodols, darbvirsma un pārlūks</h3>
           <p class="card-body">
             Zibenīgi ātras natīvās versijas Windows, Linux un macOS Universal (<code>wgpu</code>), bezinstalācijas WebAssembly pārlūka lietotne, 45 s fona automātiskā saglabāšana ar avārijas atkopšanu un Vizuālā vēsture.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D apgaismojuma un tekstūru dzinējs</h3>
+          <p class="card-body">
+            Automātiski noapaļotas un zīmējamas dziļuma/mirdzuma/slīpuma kartes, līdz 4 aktīvajā paletē kvantizētām krāsainām gaismām, 5 procedurālām reljefa tekstūrām un Orbītas/Vēziena/Pulsa gaismas cikliem.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Flīžu kartes un flīžu kopas studija</h3>
+          <p class="card-body">
+            Pārveidojiet slāņus flīžu kartēs un atpakaļ, pārslēdziet reāllaikā sinhronizētu <code>Flīzes</code>/<code>Pikseļi</code> rediģēšanu, apmetiet/pagrieziet otas, optimizējiet flīžu kopas un eksportējiet JSON vai loksnēs.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Iebūvēts MCP serveris (40 MI rīki)</h3>
+          <p class="card-body">
+            Lokāls <code>127.0.0.1:7842/mcp</code> Model Context Protocol serveris ar 40 rīkiem, PNG redzi, fona tiltu, izvēles Bearer autentifikāciju un pilnu Undo priekš Claude, Cursor un Antigravity.
           </p>
         </div>
       </div>
@@ -1117,6 +1142,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Iebūvēts darbvirsmas MCP serveris (40 rīki un PNG redze)</h2>
+        <p class="section-desc">
+          Iespējojiet <strong>Palīdzība → MCP serveris (MI aģenti)...</strong>, lai atvērtu lokālu Model Context Protocol galapunktu adresē <code>http://127.0.0.1:7842/mcp</code> (Streamable HTTP + JSON-RPC 2.0, izvēles Bearer pilnvara, fona tilts, tiešsaistes audita žurnāls un pilns Undo/Redo). Savienojiet Claude, Cursor vai Antigravity ar vienu klikšķi.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Projekts, navigācija un vēsture (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Redze un pikseļu pārbaude (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (base64 PNG redze), <code>render_spritesheet_png</code> (visa atlasa PNG), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Zīmēšana un pikseļu režģis (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII paletes režģis), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Kadri un transformācijas (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Slāņi un paletes (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Filtri, efekti, enkurs un eksports (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -93,6 +93,7 @@
         <a href="#tools">Työkalut</a>
         <a href="#videos">Videot</a>
         <a href="#showcase">Kuvakaappaukset</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Pikanäppäimet</a>
         <a href="#downloads">Lataukset</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Nopea ja kevyt pikselitaiteen ja animaation työasema Rustilla. Klassinen käyttöliittymä, moniraitaiset tasot ja 16 sekoitustilaa, sipulinkuori ja välikuvien luonti, luonnoksen rasterointi, proseduraaliset VFX-generaattorit, 35 teemaa, 37 kieltä sekä natiivi- ja selainversiot.
+        Nopea ja kevyt pikselitaiteen ja animaation työasema Rustilla. Klassinen käyttöliittymä, moniraitaiset tasot ja 16 sekoitustilaa, sipulinkuori ja välikuvien luonti, 2.5D-valaistus, kangas- ja hiukkasfysiikka, Tiilikarttastudio, WebM-vienti, 40 työkalun työpöydän MCP-palvelin tekoälyagenteille, 35 teemaa ja 37 kieltä.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Proseduraaliset VFX- ja animaatiogeneraattorit</h3>
+          <h3 class="card-title">Proseduraaliset VFX:t, kangas ja hiukkaset</h3>
           <p class="card-body">
-            Saumaton Tuli / VFX -generaattori toimintopisteseurannalla, Iskukaari, Osumavälähdys, Jälkikuva, Automaattinen lepoanimaatio, Värikierto, Maavarjo sekä live-esikatseltu Siirto kierrätyksellä.
+            Saumaton Tuli / VFX -generaattori, Kangasfysiikka FX (kiinnitykset, tuuli, laskosvarjostus), Spriteen törmäävät fysiikkahiukkaset, Tyylitelty pikseliteksti, Iskukaari, Osumavälähdys, Lepoanimaatio ja Siirto kierrätyksellä.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Atlas-lähtöisyys, .aseprite ja moottorivienti</h3>
+          <h3 class="card-title">Atlas-lähtöisyys, .aseprite ja WebM-vienti</h3>
           <p class="card-body">
-            Binäärinen <code>.aseprite</code>-tuonti ja -vienti, älykäs atlassovitus kaksoiskappaleiden poistolla, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, erävienti <code>.zip</code>, Arkkileikkuri ja interaktiivinen 9-Slice-esikatselu.
+            Binäärinen <code>.aseprite</code>-tuonti ja -vienti, puhdas Rust <code>.webm</code>-videovienti, älykäs atlassovitus kaksoiskappaleiden poistolla, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, erävienti <code>.zip</code>, Arkkileikkuri ja 9-Slice-esikatselu.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Nopea Rust-ydin, työpöytä ja selain</h3>
           <p class="card-body">
             Huippunopeat natiiviversiot Windowsille, Linuxille ja macOS Universalille (<code>wgpu</code>), asennusvapaa WebAssembly-selainsovellus, 45 s tausta-automaattitallennus kaatumisenpalautuksella ja Visuaalinen historia.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D-valo- ja tekstuurimoottori</h3>
+          <p class="card-body">
+            Automaattisesti viistetyt ja maalattavat syvyys-/hehku-/kallistuskartat, enintään 4 aktiiviseen palettiin kvantisoitua värivaloa, 5 proseduraalista kohokuviotekstuuria sekä Kiertorata/Pyyhkäisy/Pulssi-valosilmukat.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Tiilikartta- ja tiilisarjastudio</h3>
+          <p class="card-body">
+            Muunna tasot tiilikartoiksi ja takaisin, vaihda reaaliaikaisesti synkronoidun <code>Tiilet</code>/<code>Pikselit</code>-muokkauksen välillä, peilaa/kierrä tiilisiveltimiä, optimoi tiilisarjat ja vie JSON- tai tiilisarja-arkkeina.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Sisäänrakennettu MCP-palvelin (40 AI-työkalua)</h3>
+          <p class="card-body">
+            Paikallinen <code>127.0.0.1:7842/mcp</code> Model Context Protocol -palvelin, 40 työkalua, PNG-näkö, taustasilta, valinnainen Bearer-todennus ja täysi Undo-tuki Claudelle, Cursorille ja Antigravitylle.
           </p>
         </div>
       </div>
@@ -1117,6 +1142,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Sisäänrakennettu työpöydän MCP-palvelin (40 työkalua ja PNG-näkö)</h2>
+        <p class="section-desc">
+          Ota käyttöön <strong>Ohje → MCP-palvelin (AI-agentit)...</strong> avataksesi paikallisen Model Context Protocol -päätepisteen osoitteessa <code>http://127.0.0.1:7842/mcp</code> (Streamable HTTP + JSON-RPC 2.0, valinnainen Bearer-token, taustasilta, reaaliaikainen tarkastusloki ja täysi Undo/Redo). Yhdistä Claude, Cursor tai Antigravity yhdellä napsautuksella.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Projekti, navigointi ja historia (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Näkö ja pikselitarkastus (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (base64 PNG -näkö), <code>render_spritesheet_png</code> (koko atlassi PNG), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Piirto ja pikseliruudukko (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII-palettiruudukko), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Ruudut ja muunnokset (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Tasot ja paletit (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Suodattimet, FX, nivelpiste ja vienti (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

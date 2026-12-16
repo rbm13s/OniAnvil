@@ -93,6 +93,7 @@
         <a href="#tools">ხელსაწყოები</a>
         <a href="#videos">ვიდეოები</a>
         <a href="#showcase">გალერეა</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">მალსახმობები</a>
         <a href="#downloads">ჩამოტვირთვა</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        სწრაფი და მსუბუქი პიქსელ-არტისა და ანიმაციის სამუშაო სადგური Rust-ზე. კლასიკური ინტერფეისი, ფენების ჯგუფები და შერევის 16 რეჟიმი, კალკა (Onion Skinning) და კადრების ინტერპოლაცია, ესკიზის რასტერიზატორი, პროცედურული VFX გენერატორები, 35 თემა, 37 ენა და დესკტოპ/ბრაუზერის ვერსიები.
+        სწრაფი და მსუბუქი პიქსელ-არტისა და ანიმაციის სამუშაო სადგური Rust-ზე. კლასიკური ინტერფეისი, ფენების ჯგუფები და შერევის 16 რეჟიმი, კალკა (Onion Skinning) და კადრების ინტერპოლაცია, 2.5D განათება, ქსოვილისა და ნაწილაკების ფიზიკა, ტაილმაპების სტუდია, WebM ექსპორტი, 40-ხელსაწყოიანი დესკტოპ MCP სერვერი AI აგენტებისთვის, 35 თემა და 37 ენა.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">პროცედურული VFX და ანიმაციის გენერატორები</h3>
+          <h3 class="card-title">პროცედურული VFX, ქსოვილი და ნაწილაკები</h3>
           <p class="card-body">
-            უწყვეტი ცეცხლის / VFX გენერატორი Action Point-ის თვალთვალით, დარტყმის რკალი, დარტყმის ციმციმი, კვალი, ავტო-მოლოდინი, ფერთა ციკლი, ჩრდილი და წანაცვლება შემოხვევით (Wrap) ცოცხალი გადახედვით.
+            უწყვეტი ცეცხლის / VFX გენერატორი, ქსოვილის ფიზიკა (Cloth Physics FX — მიმაგრებები, ქარი, ნაკეცები), სპრაიტთან შეჯახებადი ფიზიკური ნაწილაკები, სტილიზებული პიქსელური ტექსტი, დარტყმის რკალი, ციმციმი, ავტო-მოლოდინი და Wrap წანაცვლება.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">ატლასი, .aseprite და ძრავის ექსპორტი</h3>
+          <h3 class="card-title">ატლასი, .aseprite და WebM ექსპორტი</h3>
           <p class="card-body">
-            ბინარული <code>.aseprite</code> იმპორტი და ექსპორტი, ატლასის ჭკვიანი დედუპლიკაცია, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, პაკეტური <code>.zip</code>, ფურცლის დამჭრელი და ინტერაქტიული 9-Slice.
+            ბინარული <code>.aseprite</code> იმპორტი და ექსპორტი, სუფთა Rust <code>.webm</code> ვიდეო ექსპორტი, ატლასის ჭკვიანი დედუპლიკაცია, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, პაკეტური <code>.zip</code>, ფურცლის დამჭრელი და 9-Slice.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">სწრაფი Rust ბირთვი, დესკტოპი და ვები</h3>
           <p class="card-body">
             ელვისებური ნატიური ვერსიები Windows, Linux და macOS Universal-ისთვის (<code>wgpu</code>), უინსტალაციო WebAssembly აპი, 45წმ ავტოშენახვა ავარიული აღდგენით და ვიზუალური ისტორია.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D სინათლისა და ტექსტურების ძრავა</h3>
+          <p class="card-body">
+            ავტო-ფასეტები და სახატავი სიღრმის/ნათების/დახრის რუკები, აქტიურ პალიტრაზე კვანტიზებული 4-მდე ფერადი სინათლის წყარო, 5 პროცედურული რელიეფი და Orbit/Sweep/Pulse ანიმაციური განათების ციკლები.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">ტაილმაპებისა და ტაილსეტების სტუდია</h3>
+          <p class="card-body">
+            ფენების გარდაქმნა ტაილმაპად და უკან, სინქრონული <code>Tiles</code>/<code>Pixels</code> რედაქტირება, ტაილის ფუნჯების არეკვლა/ბრუნვა, ტაილსეტების დედუპლიკაცია და გაწმენდა, JSON ან ტაილსეტის ექსპორტი.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">ჩაშენებული MCP სერვერი (40 AI ხელსაწყო)</h3>
+          <p class="card-body">
+            ლოკალური <code>127.0.0.1:7842/mcp</code> Model Context Protocol სერვერი 40 ხელსაწყოთი, PNG ხედვით, ფონური ხიდით, არჩევითი Bearer ავტორიზაციით და სრული Undo-თი Claude, Cursor და Antigravity-სთვის.
           </p>
         </div>
       </div>
@@ -1121,6 +1146,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 ჩაშენებული დესკტოპ MCP სერვერი (40 ხელსაწყო და PNG ხედვა)</h2>
+        <p class="section-desc">
+          ჩართეთ <strong>დახმარება → MCP სერვერი (AI აგენტები)...</strong> ლოკალური Model Context Protocol-ის გასაშვებად მისამართზე <code>http://127.0.0.1:7842/mcp</code> (Streamable HTTP + JSON-RPC 2.0, არჩევითი Bearer-ტოკენი, ფონური ხიდი, აუდიტის ცოცხალი ჟურნალი და სრული Undo/Redo). დააკავშირეთ Claude, Cursor ან Antigravity ერთი კლიკით.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">პროექტი, ნავიგაცია და ისტორია (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">ხედვა და პიქსელების ინსპექცია (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (base64 PNG ხედვა), <code>render_spritesheet_png</code> (სრული PNG ატლასი), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">ხატვა და პიქსელური ბადე (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII პალიტრის ბადე), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">კადრები და ტრანსფორმაციები (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">ფენები და პალიტრები (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">ფილტრები, FX, პივოტი და ექსპორტი (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

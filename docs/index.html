@@ -93,6 +93,7 @@
         <a href="#tools">Tools</a>
         <a href="#videos">Videos</a>
         <a href="#showcase">Showcase</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Shortcuts</a>
         <a href="#downloads">Downloads</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Fast, lightweight pixel art &amp; animation workstation in Rust. Classic interface, multi-track layers &amp; 16 blend modes, onion skinning &amp; frame inbetweening, reference sketch rasterizing, procedural VFX generators, 35 themes, 37 languages, and native + browser builds.
+        Fast, lightweight pixel art &amp; animation workstation in Rust. Classic interface, multi-track layers &amp; 16 blend modes, onion skinning &amp; inbetweening, 2.5D lighting, cloth &amp; particle physics, Tilemap Studio, WebM export, 40-tool Desktop MCP server for AI agents, 35 themes, and 37 languages.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Procedural VFX &amp; Animation Generators</h3>
+          <h3 class="card-title">Procedural VFX, Cloth &amp; Particles</h3>
           <p class="card-body">
-            Seamless Fire / VFX Generator with Action Point tracking, Slash Arc, Hit Flash, Afterimage, Auto-Idle, Colour Cycling, Ground Shadow, and live-preview Offset Canvas with Wrap.
+            Seamless Fire / VFX Generator, Cloth Physics FX (pins, wind, fold shading), Sprite-Colliding Physics Particles, Styled Pixel Text, Slash Arc, Hit Flash, Auto-Idle, and Offset Wrap.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Atlas-First, .aseprite &amp; Engine Export</h3>
+          <h3 class="card-title">Atlas-First, .aseprite &amp; WebM Export</h3>
           <p class="card-body">
-            Binary <code>.aseprite</code> import &amp; export, smart atlas deduplication/skip-empty, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Batch <code>.zip</code>, Sheet Slicer, and Interactive 9-Slice preview.
+            Binary <code>.aseprite</code> import &amp; export, pure-Rust <code>.webm</code> video export, smart atlas deduplication, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Batch <code>.zip</code>, Sheet Slicer, and 9-Slice preview.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Fast Rust Core, Desktop &amp; Browser</h3>
           <p class="card-body">
             Blazing-fast native builds for Windows, Linux, and macOS Universal (<code>wgpu</code>), zero-install WebAssembly browser app, 45s background autosave with crash recovery, and Visual History Undo.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D Light &amp; Texture Engine</h3>
+          <p class="card-body">
+            Auto-beveled &amp; paintable depth/glow/tilt maps, up to 4 colored lights quantized to your active palette, 5 procedural relief textures, and Orbit/Sweep/Pulse animated light loops.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Tilemap &amp; Tileset Studio</h3>
+          <p class="card-body">
+            Convert layers to tilemaps &amp; back, toggle <code>Tiles</code>/<code>Pixels</code> live-synced editing, flip/rotate tile brushes, deduplicate &amp; prune tilesets, and export JSON or tileset sheets.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Built-in MCP Server (40 AI Tools)</h3>
+          <p class="card-body">
+            Local <code>127.0.0.1:7842/mcp</code> Model Context Protocol server with 40 tools, PNG vision, background bridge, optional Bearer auth, and full Undo for Claude, Cursor &amp; Antigravity.
           </p>
         </div>
       </div>
@@ -1123,6 +1148,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Built-in Desktop MCP Server (40 Tools &amp; PNG Vision)</h2>
+        <p class="section-desc">
+          Enable <strong>Help → MCP Server (AI Agents)...</strong> to expose a local Model Context Protocol endpoint at <code>http://127.0.0.1:7842/mcp</code> (Streamable HTTP + JSON-RPC 2.0, optional Bearer token, background bridge, live audit log, and full Undo/Redo). Connect Claude, Cursor, or Antigravity in one click.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Project, Navigation &amp; History (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Vision &amp; Pixel Inspection (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (base64 PNG vision), <code>render_spritesheet_png</code> (full atlas PNG), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Drawing &amp; Pixel Grid (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII palette grid), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Frames &amp; Transforms (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Layers &amp; Palettes (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Filters, FX, Pivot &amp; Export (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -93,6 +93,7 @@
         <a href="#tools">ツール一覧</a>
         <a href="#videos">動画デモ</a>
         <a href="#showcase">ショーケース</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">ショートカット</a>
         <a href="#downloads">ダウンロード</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Rust 製の高速・軽量ドット絵＆アニメーションワークステーション。クラシックな UI、マルチトラックレイヤー＆16種類の描画モード、オニオンスキン＆中割フレーム生成、リファレンス下絵ベイク、プロシージャル VFX ジェネレーター、35種のテーマ、37言語対応、ネイティブ＋ブラウザ版を提供。
+        Rust 製の高速・軽量ドット絵＆アニメーションワークステーション。クラシックな UI、マルチトラックレイヤー＆16種類の描画モード、オニオンスキン＆中割フレーム生成、2.5D ライティング、クロス＆パーティクル物理、タイルマップスタジオ、WebM 出力、AI エージェント向け40ツール内蔵デスクトップ MCP サーバー、35種のテーマ＆37言語対応。
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">プロシージャル VFX＆アニメーション生成</h3>
+          <h3 class="card-title">プロシージャル VFX、クロス＆物理パーティクル</h3>
           <p class="card-body">
-            アクションポイント追従付きのシームレス炎・VFXジェネレーター、斬撃アーク、ヒットフラッシュ、残像、オートアイドル、カラーサイクリング、地面の影、ライブプレビュー付きラップオフセット。
+            シームレス炎・VFXジェネレーター、クロス物理 FX（ピン・風・シワ陰影）、スプライト衝突物理パーティクル、スタイル付きピクセルテキスト、斬撃アーク、ヒットフラッシュ、オートアイドル、ラップオフセット。
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">アトラスファースト、.aseprite＆エンジン出力</h3>
+          <h3 class="card-title">アトラスファースト、.aseprite＆WebM 出力</h3>
           <p class="card-body">
-            バイナリ <code>.aseprite</code> インポート＆エクスポート、スマートアトラス重複排除/空フレームスキップ、Godot <code>.tres</code>、APNG、GIF、<code>.ico</code>/<code>.cur</code>、一括 <code>.zip</code>、スライサー＆9スライスプレビュー。
+            バイナリ <code>.aseprite</code> 入出力、純 Rust 製 <code>.webm</code> 動画出力、スマートアトラス重複排除、Godot <code>.tres</code>、APNG、GIF、<code>.ico</code>/<code>.cur</code>、一括 <code>.zip</code>、スライサー＆9スライスプレビュー。
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">高速 Rust コア、デスクトップ＆ブラウザ</h3>
           <p class="card-body">
             Windows、Linux、macOS Universal 向けの高速ネイティブビルド（<code>wgpu</code>）、インストール不要の WebAssembly 版、クラッシュ復旧付き45秒自動保存、履歴一覧の元に戻す。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D ライト＆テクスチャエンジン</h3>
+          <p class="card-body">
+            自動ベベル＆ペイント可能な深度/発光/傾斜マップ、アクティブパレットに量子化される最大4灯のカラーライト、5種のプロシージャル凹凸テクスチャ、周回/スイープ/パルスの光ループ生成。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">タイルマップ＆タイルセットスタジオ</h3>
+          <p class="card-body">
+            レイヤーとタイルマップを相互変換、リアルタイム同期の <code>タイル</code>/<code>ピクセル</code> 編集切替、タイルブラシの反転/回転、タイルセット重複排除＆最適化、JSON やシート出力に対応。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">内蔵 MCP サーバー（40種の AI ツール）</h3>
+          <p class="card-body">
+            ローカル <code>127.0.0.1:7842/mcp</code> の Model Context Protocol サーバー。40ツール、PNG ビジョン、バックグラウンドブリッジ、オプション Bearer 認証、完全 Undo で Claude・Cursor・Antigravity と連携。
           </p>
         </div>
       </div>
@@ -1116,6 +1141,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 内蔵デスクトップ MCP サーバー（40ツール＆PNG ビジョン）</h2>
+        <p class="section-desc">
+          <strong>ヘルプ → MCP サーバー (AI エージェント)...</strong> を有効にすると、<code>http://127.0.0.1:7842/mcp</code> でローカル Model Context Protocol エンドポイントを公開します（Streamable HTTP + JSON-RPC 2.0、オプション Bearer トークン、バックグラウンドブリッジ、ライブ監査ログ、完全 Undo/Redo）。Claude、Cursor、Antigravity とワンクリックで接続可能。
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">プロジェクト・ナビ・履歴 (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">ビジョン＆ピクセル検査 (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code>（base64 PNG ビジョン）, <code>render_spritesheet_png</code>（全体アトラス PNG）, <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">描画＆ピクセルグリッド (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code>（ASCII パレットグリッド）, <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">フレーム＆変形 (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">レイヤー＆パレット (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">フィルター・FX・ピボット＆出力 (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code>（PNG/GIF/APNG/WebM/Aseprite/Godot/JSON）
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -83,6 +83,8 @@
   - [9. Paletbeheer, personage-skins & kleurverlopen](#9-paletbeheer-personage-skins--kleurverlopen)
   - [10. Slimme atlas-packing, .aseprite-uitwisseling & game-engine export](#10-slimme-atlas-packing-aseprite-uitwisseling--game-engine-export)
   - [11. Klassieke ergonomie, 35 thema's, 37 talen & herstel na crash](#11-klassieke-ergonomie-35-themas-37-talen--herstel-na-crash)
+  - [12. Tilemap & Tileset Studio](#12-tilemap--tileset-studio)
+  - [13. Ingebouwde desktop MCP-server (40 AI-agenttools & PNG-visie)](#13-ingebouwde-desktop-mcp-server-40-ai-agenttools--png-visie)
 - [Besturing & sneltoetsen](#besturing--sneltoetsen)
 - [Aan de slag](#aan-de-slag)
   - [Zelfstandige binaire bestanden](#zelfstandige-binaire-bestanden)
@@ -105,8 +107,10 @@ De meeste sprite-editors behandelen animatie als losse lagen die je eerst moet s
 - **Snel, lichtgewicht & overal**: Directe native Rust-opstart, incrementele Pixel-Perfect weergave, **Windows / Linux (`.tar.gz` & `.deb`) / macOS Universal / Browser (WASM)**, **37 native talen** en **35 op WCAG AA gecontroleerde thema's**.
 - **Uienschil (Onion Skinning) & Tussenframes**: Ghosting over meerdere frames (kleurtint voor vorige/volgende frames, dekkingsafname, lus-omloop) gecombineerd met **4 frame-interpolatiemodi** (*Pixel Flow*, *Coherent Motion*, *Dither Morph*, *Cross Dissolve*).
 - **Referentielaag & flexibele schetsrasterizer**: Trek PNG/JPEG/WebP-referenties over (`1:1 pixels`, schaal, rotatie, dekking) of zet concept-/AI-art direct om in scherpe pixel-sprites met **7 bemonsteringsmodi**, **10 dithering-algoritmen** en Chroma Key-achtergrondverwijdering.
-- **Procedurele VFX & animatiegeneratoren**: Naadloos herhalende **Vuur / VFX-generator** (met Action Point-tracking), **Houwboog (Slash Arc)**, *Treffersflits*, *Nabeeld*, *Automatische rust*, *Kleurcyclus*, *Grondschaduw* en live-voorvertoning **Canvas verschuiven met herhaling** voor naadloze tegels.
-- **Professionele lagenstapel & `.aseprite`-uitwisseling**: Geneste **laaggroepen**, **16 overvloeimodi**, **uitknipmaskers**, **celdekking per frame**, plus binaire `.aseprite` / `.ase` **import & export** naast slimme atlas-deduplicatie, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` en Batch `.zip`-export.
+- **Procedurele VFX, 2.5D-belichting & fysicageneratoren**: Naadloos herhalende **Vuur / VFX-generator** (met Action Point-tracking), **Stoffysica FX (Cloth Physics FX)**, **2.5D Licht- & Textuurengine** (beschilderbare diepte-/gloed-/kantelkaarten & tot 4 gekleurde lichten uitgelijnd op het palet), **Sprite-botsende fysicadeeltjes**, **Gestileerde pixeltekst**, **Houwboog (Slash Arc)**, *Treffersflits*, *Nabeeld*, *Automatische rust*, *Kleurcyclus*, *Grondschaduw* en live-voorvertoning **Canvas verschuiven met herhaling**.
+- **Tilemap & Tileset Studio**: Zet pixellagen om naar tilemaps en terug, wissel tussen `Tegels` / `Pixels`-modi (tegelpixels bewerken werkt direct alle instanties bij), spiegel/roteer tegelpenselen (`H`/`V`/`90°`), dedupliceer tegels (`Duplicaten samenvoegen` met symmetriematching, `Ongebruikte verwijderen`) en exporteer tileset-sheets of JSON.
+- **Professionele lagenstapel, `.aseprite`-uitwisseling & WebM-export**: Geneste **laaggroepen**, **16 overvloeimodi**, **uitknipmaskers**, **celdekking per frame**, binaire `.aseprite` / `.ase` **import & export**, pure-Rust **WebM-video-export**, slimme atlas-deduplicatie, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` en Batch `.zip`-export.
+- **Ingebouwde desktop MCP-server (40 AI-tools)**: Lokale `127.0.0.1:7842/mcp` Model Context Protocol-server met **40 tools**, **PNG-visie**, achtergrondbrug, optionele Bearer-tokenauthenticatie en volledige Undo/Redo zodat AI-agenten (Claude, Cursor, Antigravity) sprites veilig kunnen inspecteren, tekenen, animeren en exporteren.
 - **Ingebouwde veiligheid**: Niet-blokkerende **automatische opslag elke 45 seconden** op de achtergrond met crashherstel, atomaire `.png` + `.onianvil.json`-opslag, meerdere tabbladen en **Visuele geschiedenis** Ongedaan maken/Opnieuw.
 
 ---
@@ -392,6 +396,10 @@ De onderste tijdlijn combineert NLE-framesporen met professionele compositie-ins
 ### 6. Procedurele VFX & animatiegeneratoren
 
 - **Vuur / VFX-generator**: Naadloos herhalend vuur, rook en plasma met voorinstellingen, dithering, wind-/turbulentieschuifregelaars, `Action Point` emitter-tracking en bakken naar een nieuwe laag met één klik.
+- **Stoffysica FX (Cloth Physics FX)**: Animeer capes, vlaggen, banieren, haar en rokken met 5 voorinstellingen, interactieve pinplaatsing direct op de voorvertoning, wind-/golf-/windstootfysica, dynamische plooischaduw, paletuitlijning en naadloze lusbaking van `4/6/8/12/16` frames.
+- **2.5D Licht- & Textuurengine**: Automatisch afgeschuinde en beschilderbare diepte-/reliëf-/kantelkaarten (`Raised`, `Flat`, `Deep`, `Glow`, `Tilt`), tot **4 versleepbare gekleurde lichten** strikt gekwantiseerd op het actieve palet, 5 procedurele micro-reliëftexturen (`Steen`, `Metaal`, `Hout`, `Baksteen`, `Schubben`) en naadloze geanimeerde lichtlussen `Static / Orbit / Sweep / Pulse`.
+- **Sprite-botsende fysicadeeltjesgenerator**: 6 voorinstellingen (`Vonken`, `Regen`, `Sneeuw`, `Stof`, `Slijm`, `Gloed`), 4 emitters (`Punt`, `Lijn`, `Cirkel`, `Spriterand`), substap-pixelbotsing & oppervlaktenormaal-stuiteren tegen dekkende spritesilhouetten en vloer, 3-kleurige levensverlopen, paletuitlijning en naadloze lusbaking.
+- **Gestileerde pixeltekst**: 3 ingebouwde pure-Rust pixel-perfect bitmaplettertypen (`Classic 5×7` met volledig Latijn & Cyrillisch, `Compact 3×5`, `Bold 7×7`), 5 stijlvoorinstellingen (`Arcade Gold`, `RPG Dialog`, `Cyber Neon`, `Damage Pop`, `Stone Carved`), verlopen met Bayer 2×2-dithering, omtrekken, slagschaduwen en optionele golfanimatie.
 - **Procedurele animatiegeneratoren**: Maak *Treffersflits*, *Nabeeld*, *Automatische rust*, *Kleurcyclus* en *Grondschaduw* animaties rechtstreeks in de atlas.
 - **Houwbooggenerator**: Synthetiseer vloeiende slagbogen voor slagwapens met instelbare boog, dikte en vervaging.
 - **Canvas verschuiven met herhaling**: Verschuif canvaspixels horizontaal/verticaal met omloop en live voorvertoning voor naadloze tegels.
@@ -418,7 +426,7 @@ De onderste tijdlijn combineert NLE-framesporen met professionele compositie-ins
 
 - **Slimme Atlas-packer**: Lege randen bijsnijden, Power-of-Two (POT) afmetingen, randextrusie (voorkomt texture bleeding), **lege frames overslaan** en **identieke frames één keer opslaan** terwijl labels en slices nauwkeurig worden bijgewerkt.
 - **Binaire `.aseprite` / `.ase` import & export**: Volledige uitwisseling van lagen, groepen, gekoppelde cellen, overvloeimodi, frameduur, labels en 9-slice delen (8-bit geïndexeerd en RGBA).
-- **Engine- & asset-exports**: Godot 4 `SpriteFrames` (`.tres`), standaard Sprite Sheet JSON, geanimeerde `GIF`, geanimeerde `APNG`, Windows `.ico` / `.cur` (met draaipunt-hotspots), PNG-reeks `.zip` en **Batch-export (.zip)** per animatielabel, laag of 9-slice onderdelen.
+- **Engine- & asset-exports**: Pure-Rust **WebM-video-export** (`.webm` VP8-encoder met kwaliteits-/schaal-/FPS-voorinstellingen), Godot 4 `SpriteFrames` (`.tres`), standaard Sprite Sheet JSON, geanimeerde `GIF` (met achtergrondverwijdering), geanimeerde `APNG`, Windows `.ico` / `.cur` (met draaipunt-hotspots), PNG-reeks `.zip` en **Batch-export (.zip)** per animatielabel, laag of 9-slice onderdelen.
 - **Sheet-snijder & Interactieve 9-Slice**: Detecteer automatisch framegrenzen uit ruwe sheets en test schaalbare 9-slice UI-kaders met 1-klik JSON-kopie.
 
 ### 11. Klassieke ergonomie, 35 thema's, 37 talen & herstel na crash
@@ -427,6 +435,39 @@ De onderste tijdlijn combineert NLE-framesporen met professionele compositie-ins
 - **Focusmodus & meerdere tabbladen**: Verberg alle zijpanelen met <kbd>Tab</kbd>, werk in meerdere geopende projecten in tabbladen en open recente bestanden vanaf het startscherm of `Bestand → Recent openen`.
 - **35 thema's & 37 talen**: Studio Dark/Light, Systeemthema (synchroniseert automatisch lichte tijdlijn), CRT-terminals en retro console-/pc-thema's — allemaal WCAG AA-gecontroleerd — plus volledige native vertalingen in **37 talen**.
 - **Automatisch opslaan & visuele geschiedenis**: Niet-blokkerende achtergrondopslag elke 45 seconden met crashherstel, atomaire companion-opslag en Visuele geschiedenis voor Ongedaan maken/Opnieuw.
+
+### 12. Tilemap & Tileset Studio
+
+- **Tweerichtings laagconversie**: Zet elke pixellaag om in een `8×8`, `16×16`, `24×24` of `32×32` tilemap en bak terug naar pixels (actieve of nieuwe laag) met volledige Undo-ondersteuning.
+- **Live-gesynchroniseerde `Tegels`- & `Pixels`-modi**: Plaats, wis en kies tegels met `Spiegel H`, `Spiegel V` en `Roteer 90°`-transformaties in `Tegelmodus`, of schilder individuele tegelpixels in `Pixelmodus` om elke instantie op de hele kaart direct bij te werken.
+- **Tileset-optimalisatie & export**: Dedupliceer tegels via **Duplicaten samenvoegen** (optioneel met gespiegelde/geroteerde symmetrieën), verwijder ongebruikte tegels via **Ongebruikte verwijderen**, kopieer compacte **Tilemap JSON** of bak het geoptimaliseerde **Tileset-sheet** naar een nieuwe laag.
+
+### 13. Ingebouwde desktop MCP-server (40 AI-agenttools & PNG-visie)
+
+OniAnvil beschikt over een ingebouwde lokale **Model Context Protocol (MCP)**-server (`Help → MCP-server (AI-agenten)...`) in desktopversies, waarmee AI-codeer- en kunstagenten (Claude, Cursor, Antigravity en elke MCP-client) geopende spriteprojecten veilig kunnen inspecteren, tekenen, animeren, filteren en exporteren.
+
+- **Lokaal & veilig**: Bindt strikt aan `127.0.0.1:7842/mcp` (Streamable HTTP + JSON-RPC 2.0, `GET /health`), standaard uitgeschakeld, ondersteunt optionele **Bearer-token**-authenticatie, toont een live **Recente agentactiviteit**-auditlogboek, bevat een 1-klik **Kopieer MCP-configuratie JSON**-knop, draait een achtergrondbrug zodat agenten ook werken wanneer het venster niet gefocust is, en verpakt elke wijzigende tool in volledige **Undo/Redo**.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Categorie | Aantal | Geïmplementeerde MCP-tools |
+|:---|:---:|:---|
+| **Project, navigatie & geschiedenis** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Visie & pixelinspectie** | 3 | `render_frame_png` *(base64 PNG-afbeelding)*, `render_spritesheet_png` *(base64 PNG-atlas)*, `get_frame_pixels` |
+| **Tekenprimitieven & pixelraster** | 6 | `set_pixels`, `draw_pixel_grid` *(ASCII-paletkunst)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Framebewerkingen & transformaties** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Lagen & overvloeien** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(zichtbaarheid, dekking, overvloeimodus, vergrendeling)*, `move_layer`, `merge_layer_down` |
+| **Paletten** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Filters, procedurele FX & tussenframes** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Draaipunt, sockets & export** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

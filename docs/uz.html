@@ -93,6 +93,7 @@
         <a href="#tools">Asboblar</a>
         <a href="#videos">Videolar</a>
         <a href="#showcase">Skrinshotlar</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Tezkor tugmalar</a>
         <a href="#downloads">Yuklab olish</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Rust tilidagi tezkor va yengil piksel-art hamda animatsiya ish stansiyasi. Klassik interfeys, koʻp yoʻlakli qatlamlar va 16 aralashtirish rejimi, kalka (Onion Skinning) va oraliq kadrlarni yaratish, namunaviy eskiz rasterizatsiyasi, protsedurali VFX generatorlari, 35 mavzu, 37 til, mahalliy va brauzer versiyalari.
+        Rust tilidagi tezkor va yengil piksel-art hamda animatsiya ish stansiyasi. Klassik interfeys, koʻp yoʻlakli qatlamlar va 16 aralashtirish rejimi, kalka (Onion Skinning) va oraliq kadrlar, 2.5D yoritish, mato va zarracha fizikasi, Taylmap Studiyasi, WebM eksporti, AI agentlari uchun 40 asbobli Ish Stoli MCP serveri, 35 mavzu va 37 til.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Protsedurali VFX va Animatsiya Generatorlari</h3>
+          <h3 class="card-title">Protsedurali VFX, Mato va Zarrachalar</h3>
           <p class="card-body">
-            Harakat Nuqtasi kuzatuvi bilan uzluksiz Olov / VFX Generator, Zarba Yoyi, Zarba Chaqnashi, Qoldiq Iz, Avto-Harakatsiz, Rang Sikli, Yer Soyasi va jonli koʻrishli Oʻrash bilan Siljitish.
+            Uzluksiz Olov / VFX Generator, Mato Fizikasi FX (qistirgichlar, shamol, burma soyalashi), Sprayt bilan Toʻqnashuvchi Fizika Zarrachalari, Uslublashtirilgan Piksel Matni, Zarba Yoyi, Zarba Chaqnashi, Avto-Harakatsiz va Oʻrash bilan Siljitish.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Atlas Asosida, .aseprite va Dvigatelga Eksport</h3>
+          <h3 class="card-title">Atlas Asosida, .aseprite va WebM Eksporti</h3>
           <p class="card-body">
-            Ikkilik <code>.aseprite</code> import va eksporti, aqlli atlas dublikatlarini oʻchirish/boʻshlarini oʻtkazish, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Ommaviy <code>.zip</code>, Varaq Boʻlaklagichi va Interaktiv 9-Slice koʻrish.
+            Ikkilik <code>.aseprite</code> import va eksporti, sof Rust <code>.webm</code> video eksporti, aqlli atlas dublikatlarini oʻchirish, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Ommaviy <code>.zip</code>, Varaq Boʻlaklagichi va 9-Slice koʻrish.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Tezkor Rust Yadro, Ish Stoli va Brauzer</h3>
           <p class="card-body">
             Windows, Linux va macOS Universal (<code>wgpu</code>) uchun chaqmoqdek tez mahalliy versiyalar, oʻrnatishsiz WebAssembly brauzer ilovasi, nosozlikdan tiklashli 45s fon avtosaqlashi va Vizual Tarix Bekor qilish.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D Yoritish va Tekstura Dvigateli</h3>
+          <p class="card-body">
+            Avto-faska va chiziladigan chuqurlik/yorqinlik/qiyalik xaritalari, faol palitrangizga moslashtirilgan 4 tagacha rangli chiroq, 5 ta protsedurali relyef teksturasi va Orbita/Supurish/Puls animatsiyali yorugʻlik sikllari.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Taylmap va Taylset Studiyasi</h3>
+          <p class="card-body">
+            Qatlamlarni taylmaplarga va aksincha aylantiring, <code>Tayllar</code>/<code>Piksellar</code> jonli sinxronlashtirilgan tahrirlashni almashtiring, tayl moʻyqalamlarini aylantiring/burang, taylsetlarni optimallashtiring va JSON yoki taylset varaqlarini eksport qiling.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Oʻrnatilgan MCP Serveri (40 AI Asbobi)</h3>
+          <p class="card-body">
+            Claude, Cursor va Antigravity uchun 40 ta asbob, PNG koʻrish, fon koʻprigi, ixtiyoriy Bearer autentifikatsiyasi va toʻliq Undo bilan mahalliy <code>127.0.0.1:7842/mcp</code> Model Context Protocol serveri.
           </p>
         </div>
       </div>
@@ -1121,6 +1146,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Oʻrnatilgan Ish Stoli MCP Serveri (40 Asbob va PNG Koʻrish)</h2>
+        <p class="section-desc">
+          <code>http://127.0.0.1:7842/mcp</code> manzilida mahalliy Model Context Protocol nuqtasini ochish uchun <strong>Yordam → MCP Serveri (AI Agentlar)...</strong> boʻlimini yoqing (Streamable HTTP + JSON-RPC 2.0, ixtiyoriy Bearer token, fon koʻprigi, jonli audit jurnali va toʻliq Undo/Redo). Claude, Cursor yoki Antigravity-ni bir bosishda ulang.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Loyiha, Navigatsiya va Tarix (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Koʻrish va Piksel Tekshiruvi (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (base64 PNG koʻrish), <code>render_spritesheet_png</code> (toʻliq atlas PNG), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Chizish va Piksel Toʻri (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII palitra toʻri), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Kadrlar va Oʻzgartirishlar (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Qatlamlar va Palitralar (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Filtrlar, FX, Tayanch va Eksport (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

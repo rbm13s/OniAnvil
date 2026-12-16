@@ -83,6 +83,8 @@
   - [9. Palettakezelés, karakterkinézetek és színátmenetek](#9-palettakezel%C3%A9s-karakterkin%C3%A9zetek-%C3%A9s-sz%C3%ADn%C3%A1tmenetek)
   - [10. Okos atlaszcsomagolás, .aseprite kompatibilitás és játékmotor-export](#10-okos-atlaszcsomagol%C3%A1s-aseprite-kompatibilit%C3%A1s-%C3%A9s-j%C3%A1t%C3%A9kmotor-export)
   - [11. Klasszikus ergonómia, 35 téma, 37 nyelv és összeomlás-helyreállítás](#11-klasszikus-ergon%C3%B3mia-35-t%C3%A9ma-37-nyelv-%C3%A9s-%C3%B6sszeoml%C3%A1s-helyre%C3%A1ll%C3%ADt%C3%A1s)
+  - [12. Csempetérkép- és csempekészlet-stúdió (Tilemap & Tileset Studio)](#12-csempet%C3%A9rk%C3%A9p--%C3%A9s-csempek%C3%A9szlet-st%C3%BAdi%C3%B3-tilemap--tileset-studio)
+  - [13. Beépített asztali MCP-szerver (40 MI-ügynök eszköz és PNG-látás)](#13-be%C3%A9p%C3%ADtett-asztali-mcp-szerver-40-mi-%C3%BCgyn%C3%B6k-eszk%C3%B6z-%C3%A9s-png-l%C3%A1t%C3%A1s)
 - [Vezérlés és gyorsbillentyűk](#vez%C3%A9rl%C3%A9s-%C3%A9s-gyorsbillenty%C5%B1k)
 - [Kezdés](#kezd%C3%A9s)
   - [Előre fordított binárisok](#el%C5%91re-ford%C3%ADtott-bin%C3%A1risok)
@@ -105,8 +107,10 @@ A legtöbb sprite-szerkesztő az animációkat elszigetelt rétegekként kezeli,
 - **Gyors, könnyű és mindenhol elérhető**: Azonnali natív Rust indulás, inkrementális pixelpontos rajzolás, **Windows / Linux (`.tar.gz` és `.deb`) / macOS Universal / Böngésző (WASM)**, **37 anyanyelvi fordítás** és **35 WCAG AA-ellenőrzött téma**.
 - **Hagymahéj (Onion Skinning) és köztes képkockák**: Többkockás szellemkép (előző/következő képkocka színezése, átlátszatlanság csökkenése, hurok átfordulás) **4 képkocka-interpolációs móddal** (*Pixeláramlás*, *Koherens mozgás*, *Dither morfolás*, *Keresztáttűnés*).
 - **Referenciavázlat és rugalmas raszterizáló**: Rajzolj PNG/JPEG/WebP referenciákra (`1:1 pixelek`, méretezés, forgatás, átlátszatlanság), vagy alakíts koncepció-/MI-grafikát éles pixelsprite-okká **7 mintavételezési móddal**, **10 dithering algoritmussal** és Chroma Key háttér-eltávolítással.
-- **Procedurális VFX- és animációgenerátorok**: Zökkenőmentesen ismétlődő **Tűz / VFX generátor** (akciópont-követéssel), **Csapásív**, *Találati felvillanás*, *Utókép*, *Automatikus tétlenség*, *Színciklus*, *Talajárnyék* és élő előnézetű **Eltolás átfordítással** varratmentes csempékhez.
-- **Profi rétegkezelés és `.aseprite` kompatibilitás**: Egymásba ágyazott **rétegcsoportok**, **16 keverési mód**, **vágómaszkok**, képkockánkénti **cellaátlátszatlanság**, bináris `.aseprite` / `.ase` **importálás és exportálás** okos atlasz-duplikációszűréssel, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` és kötegelt `.zip` exporttal.
+- **Procedurális VFX-, 2.5D-világítás- és fizikagenerátorok**: Zökkenőmentesen ismétlődő **Tűz / VFX generátor** (akciópont-követéssel), **Szövetfizika FX**, **2.5D-fény- és textúramotor** (festhető mélység-/izzás-/dőléstérképek és akár 4 palettához igazított színes fény), **Sprite-tal ütköző fizikai részecskék**, **Stilizált pixelszöveg**, **Csapásív**, *Találati felvillanás*, *Utókép*, *Automatikus tétlenség*, *Színciklus*, *Talajárnyék* és élő előnézetű **Eltolás átfordítással**.
+- **Csempetérkép- és csempekészlet-stúdió (Tilemap & Tileset Studio)**: Alakíts pixelrétegeket csempetérképpé és vissza, válts `Csempék` / `Pixelek` módok között (a csempe pixeleinek szerkesztése élőben frissíti az összes példányt), tükrözz és forgass csempeecseteket (`H`/`V`/`90°`), szűrd ki a duplikátumokat (`Duplikátumok egyesítése` szimmetria-egyezéssel, `Használatlanok eltávolítása`), és exportálj csempekészlet-lapokat vagy JSON-t.
+- **Profi rétegkezelés, `.aseprite` kompatibilitás és WebM-export**: Egymásba ágyazott **rétegcsoportok**, **16 keverési mód**, **vágómaszkok**, képkockánkénti **cellaátlátszatlanság**, bináris `.aseprite` / `.ase` **importálás és exportálás**, tiszta Rust **WebM videóexport**, okos atlasz-duplikációszűrés, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` és kötegelt `.zip` export.
+- **Beépített asztali MCP-szerver (40 MI-eszköz)**: Helyi `127.0.0.1:7842/mcp` Model Context Protocol szerver **40 eszközzel**, **PNG-látással**, háttérhíddal, opcionális Bearer-token hitelesítéssel és teljes Undo/Redo támogatással, hogy az MI-ügynökök (Claude, Cursor, Antigravity) biztonságosan vizsgálhassanak, rajzolhassanak, animálhassanak és exportálhassanak sprite-okat.
 - **Beépített biztonság**: Nem blokkoló **45 másodperces háttérbeli automatikus mentés** összeomlás-helyreállítással, atomikus `.png` + `.onianvil.json` mentések, többlapos dokumentumok és **Vizuális előzmények** visszavonáshoz/újrahíváshoz.
 
 ---
@@ -392,6 +396,10 @@ Az alsó idővonal ötvözi az NLE-stílusú sávokat a profi kompozitáló vez�
 ### 6. Procedurális VFX- és animációgenerátorok
 
 - **Tűz / VFX generátor**: Zökkenőmentesen ismétlődő tűz, füst és plazma előbeállításokkal, ditheringgel, szél/turbulencia csúszkákkal, `Akciópont` követéssel és egykattintásos új rétegre sütéssel.
+- **Szövetfizika FX**: Animálj köpenyeket, zászlókat, lobogókat, hajat és szoknyákat 5 előbeállítással, közvetlenül az előnézeten elhelyezhető rögzítési pontokkal, szél-/hullám-/széllökés-fizikával, dinamikus redőárnyékolással, palettához igazítással és zökkenőmentes `4/6/8/12/16` képkockás huroksütéssel.
+- **2.5D-fény- és textúramotor**: Automatikusan letört és festhető mélység-/domborzat-/dőléstérképek (`Kiemelt`, `Lapos`, `Mély`, `Izzás`, `Dőlés`), akár **4 húzható színes fényforrás** szigorúan az aktív palettára kvantálva, 5 procedurális mikrodomborzati textúra (`Kő`, `Fém`, `Fa`, `Tégla`, `Pikkelyek`), valamint zökkenőmentes `Statikus / Keringés / Pásztázás / Pulzálás` fényhurok-sütés.
+- **Sprite-tal ütköző fizikai részecskegenerátor**: 6 előbeállítás (`Szikrák`, `Eső`, `Hó`, `Por`, `Nyálka`, `Parázs`), 4 kibocsátó (`Pont`, `Vonal`, `Kör`, `Sprite széle`), allépéses pixelütközés és felületi normális szerinti visszapattanás az átlátszatlan sprite-sziluettekről és a padlóról, 3 színű élettartam-átmenetek, palettához igazítás és zökkenőmentes huroksütés.
+- **Stilizált pixelszöveg**: 3 beépített tiszta Rust pixelpontos bittérképes betűtípus (`Classic 5×7` teljes latin és cirill támogatással, `Compact 3×5`, `Bold 7×7`), 5 stíluskészlet (`Arcade Gold`, `RPG Dialog`, `Cyber Neon`, `Damage Pop`, `Stone Carved`), színátmenetek Bayer 2×2 ditheringgel, körvonalak, vetett árnyékok és opcionális hullámanimáció.
 - **Procedurális animációgenerátorok**: Hozz létre *Találati felvillanást*, *Utóképet*, *Automatikus tétlenséget*, *Színciklust* és *Talajárnyékot* közvetlenül az atlaszba.
 - **Csapásív-generátor**: Szintetizálj közelharci fegyveríveket állítható ívvel, vastagsággal és elhalványulással.
 - **Eltolás átfordítással**: Told el a vászon pixeleit vízszintesen/függőlegesen átfordítással és élő előnézettel varratmentes csempék készítéséhez.
@@ -418,7 +426,7 @@ Az alsó idővonal ötvözi az NLE-stílusú sávokat a profi kompozitáló vez�
 
 - **Okos atlaszcsomagoló**: Üres margók levágása, kettő hatványai (POT) méretezés, szegélykiterjesztés (megszünteti a textúra-átszivárgást), **üres képkockák kihagyása** és **azonos képkockák egyszeri tárolása** a címkék és szeletek pontos megőrzésével.
 - **Bináris `.aseprite` / `.ase` import és export**: Rétegek, csoportok, összekapcsolt cellák, keverési módok, képkockaidőtartamok, címkék és szeletek megőrzése (8 bites indexelt és RGBA).
-- **Motor- és erőforrás-exportok**: Godot 4 `SpriteFrames` (`.tres`), szabványos sprite-lap JSON, animált `GIF`, animált `APNG`, Windows `.ico` / `.cur` (forgáspontokkal), PNG-sorozat `.zip` és **Kötegelt exportálás (.zip)** animációs címke, réteg vagy 9-Slice részek szerint.
+- **Motor- és erőforrás-exportok**: Tiszta Rust **WebM videóexport** (`.webm` VP8 kódoló minőség/méret/FPS előbeállításokkal), Godot 4 `SpriteFrames` (`.tres`), szabványos sprite-lap JSON, animált `GIF`, animált `APNG`, Windows `.ico` / `.cur` (forgáspontokkal), PNG-sorozat `.zip` és **Kötegelt exportálás (.zip)** animációs címke, réteg vagy 9-Slice részek szerint.
 - **Lap szeletelő és interaktív 9-Slice**: Automatikus képkockahatár-felismerés nyers lapokból és méretezhető 9-Slice felületi elemek tesztelése egykattintásos JSON-exporttal.
 
 ### 11. Klasszikus ergonómia, 35 téma, 37 nyelv és összeomlás-helyreállítás
@@ -427,6 +435,39 @@ Az alsó idővonal ötvözi az NLE-stílusú sávokat a profi kompozitáló vez�
 - **Fókusz mód és több lap**: Rejtsd el az összes panelt a <kbd>Tab</kbd> billentyűvel, dolgozz egyszerre több projekten lapokon, és nyisd meg a legutóbbi fájlokat a kezdőképernyőről vagy a `Fájl → Legutóbbiak megnyitása` menüből.
 - **35 téma és 37 nyelv**: Stúdió Sötét/Világos, Rendszer (automatikusan szinkronizáló világos idővonal), CRT terminálok és retró konzol/PC témák — mind WCAG AA kontraszt-ellenőrzött — valamint teljes anyanyelvi fordítás **37 nyelven**.
 - **Automatikus mentés és vizuális előzmények**: 45 másodperces nem blokkoló háttérbeli automatikus mentés összeomlás-helyreállítással, atomikus kísérőmentések és Vizuális előzmények visszavonáshoz/újrahíváshoz.
+
+### 12. Csempetérkép- és csempekészlet-stúdió (Tilemap & Tileset Studio)
+
+- **Kétirányú rétegkonverzió**: Alakíts bármely pixelréteget `8×8`, `16×16`, `24×24` vagy `32×32` csempetérképpé, és süsd vissza pixelekké (az aktív vagy új rétegre) teljes Undo támogatással.
+- **Élőben szinkronizált `Csempék` és `Pixelek` módok**: Helyezz el, törölj és vegyél fel csempéket `Tükrözés H`, `Tükrözés V` és `Forgatás 90°` transzformációkkal `Csempék` módban, vagy fess egyedi csempepixeleket `Pixelek` módban, hogy a teljes térkép összes példánya azonnal frissüljön.
+- **Csempekészlet-optimalizálás és export**: Szűrd ki az ismétlődő csempéket a **Duplikátumok egyesítése** funkcióval (opcionálisan tükrözött/forgatott szimmetriák felismerésével), távolítsd el a nem használtakat a **Használatlanok eltávolítása** művelettel, másold ki a kompakt **Csempetérkép JSON**-t, vagy süsd az optimalizált **Csempekészlet-lapot** új rétegre.
+
+### 13. Beépített asztali MCP-szerver (40 MI-ügynök eszköz és PNG-látás)
+
+Az OniAnvil asztali verziói beépített helyi **Model Context Protocol (MCP)** szerverrel érkeznek (`Súgó → MCP-szerver (MI-ügynökök)...`), amellyel az MI kódoló- és grafikai ügynökök (Claude, Cursor, Antigravity és bármely MCP-kliens) biztonságosan megvizsgálhatják, rajzolhatják, animálhatják, szűrhetik és exportálhatják a nyitott sprite-projekteket.
+
+- **Helyi és biztonságos**: Szigorúan a `127.0.0.1:7842/mcp` címhez kötődik (Streamable HTTP + JSON-RPC 2.0, `GET /health`), alapértelmezés szerint kikapcsolva, támogatja az opcionális **Bearer-token** hitelesítést, élő **Legutóbbi ügynöktevékenység** naplót jelenít meg, egykattintásos **MCP konfigurációs JSON másolása** gombot tartalmaz, háttérhidat futtat az ablak fókuszán kívüli működéshez, és minden módosító eszközt teljes **Undo/Redo** előzménybe csomagol.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Kategória | Darab | Megvalósított MCP-eszközök |
+|:---|:---:|:---|
+| **Projekt, navigáció és előzmények** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Látás és pixelvizsgálat** | 3 | `render_frame_png` *(base64 PNG képtartalom)*, `render_spritesheet_png` *(base64 PNG atlasz)*, `get_frame_pixels` |
+| **Rajzprimitívek és pixelrács** | 6 | `set_pixels`, `draw_pixel_grid` *(ASCII palettaművészet)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Képkocka-műveletek és transzformációk** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Rétegek és keverés** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(láthatóság, átlátszatlanság, keverési mód, zárolás)*, `move_layer`, `merge_layer_down` |
+| **Paletták** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Szűrők, procedurális FX és köztes képkockák** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Forgáspont, csatlakozók és export** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

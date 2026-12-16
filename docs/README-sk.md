@@ -83,6 +83,8 @@
   - [9. Správa paliet, varianty postáv a farebné prechody](#9-správa-paliet-varianty-postáv-a-farebné-prechody)
   - [10. Inteligentné balenie atlasu, podpora .aseprite a export do herných enginov](#10-inteligentné-balenie-atlasu-podpora-aseprite-a-export-do-herných-enginov)
   - [11. Klasická ergonómia, 35 motívov, 37 jazykov a obnova po páde](#11-klasická-ergonómia-35-motívov-37-jazykov-a-obnova-po-páde)
+  - [12. Štúdio Tilemap a Tilesetov](#12-štúdio-tilemap-a-tilesetov)
+  - [13. Vstavaný desktopový MCP server (40 nástrojov pre AI agentov a PNG vízia)](#13-vstavaný-desktopový-mcp-server-40-nástrojov-pre-ai-agentov-a-png-vízia)
 - [Ovládanie a klávesové skratky](#ovládanie-a-klávesové-skratky)
 - [Začíname](#začíname)
   - [Samostatné binárne balíky](#samostatné-binárne-balíky)
@@ -105,8 +107,10 @@ Väčšina editorov spritov zaobchádza s animáciou ako s izolovanými vrstvami
 - **Rýchly, ľahký a dostupný všade**: Okamžité natívne spustenie v Ruste, prírastkové vykresľovanie Pixel-Perfect, **Windows / Linux (`.tar.gz` a `.deb`) / macOS Universal / Prehliadač (WASM)**, **37 natívnych jazykov** a **35 motívov overených podľa WCAG AA**.
 - **Onion Skinning a medzisnímky**: Viacsnímkové presvitanie (tónovanie predchádzajúcej/nasledujúcej snímky, pokles krytia, zacyklenie) v kombinácii so **4 režimami interpolácie snímok** (*Tok pixelov*, *Koherentný pohyb*, *Ditherový morfing*, *Prelínanie*).
 - **Referenčná vrstva a rasterizátor skíc**: Obkresľujte predlohy PNG/JPEG/WebP (`Pixely 1:1`, mierka, otočenie, krytie) alebo prevádzajte koncepty a AI grafiku priamo na ostré pixelové sprity pomocou **7 režimov vzorkovania**, **10 algoritmov rozptylu (dithering)** a odstránenia pozadia Chroma Key.
-- **Procedurálne generátory VFX a animácií**: Plynulo zacyklený **Generátor ohňa / VFX** (so sledovaním akčného bodu), **Oblúk seku**, *Záblesk zásahu*, *Paobraz*, *Automatická nečinnosť*, *Cyklus farieb*, *Tieň na zemi* a **Posun plátna so zavinutím** so živým náhľadom pre bezšvové dlaždice.
-- **Profesionálny zásobník vrstiev a `.aseprite` roundtrip**: Vnorené **skupiny vrstiev**, **16 režimov prelínania**, **orezové masky**, **krytie bunky (cel opacity)**, binárny **import a export** `.aseprite` / `.ase`, inteligentná deduplikácia atlasu, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` a dávkový export `.zip`.
+- **Procedurálne generátory VFX, 2.5D osvetlenia a fyziky**: Plynulo zacyklený **Generátor ohňa / VFX** (so sledovaním akčného bodu), **Fyzika látok FX**, **Engine 2.5D svetla a textúr** (maľovateľné mapy hĺbky/žiare/náklonu a až 4 farebné svetlá prichytené k palete), **Fyzikálne častice s kolíziou so spritmi**, **Štylizovaný pixelový text**, **Oblúk seku**, *Záblesk zásahu*, *Paobraz*, *Automatická nečinnosť*, *Cyklus farieb*, *Tieň na zemi* a **Posun plátna so zavinutím** so živým náhľadom.
+- **Štúdio Tilemap a Tilesetov**: Prevádzajte pixelové vrstvy na tilemapy a späť, prepínajte režimy `Dlaždice` / `Pixely` (úprava pixelov dlaždice okamžite aktualizuje všetky jej výskyty), prevracajte a otáčajte štetce dlaždíc (`H`/`V`/`90°`), deduplikujte dlaždice (`Zlúčiť duplicity` s detekciou symetrie, `Odstrániť nepoužité`) a exportujte hárky tilesetov alebo JSON.
+- **Profesionálny zásobník vrstiev, `.aseprite` roundtrip a export WebM**: Vnorené **skupiny vrstiev**, **16 režimov prelínania**, **orezové masky**, **krytie bunky (cel opacity)**, binárny **import a export** `.aseprite` / `.ase`, **export videa WebM** v čistom Ruste, inteligentná deduplikácia atlasu, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` a dávkový export `.zip`.
+- **Vstavaný desktopový MCP server (40 AI nástrojov)**: Lokálny server Model Context Protocol na `127.0.0.1:7842/mcp` so **40 nástrojmi**, **PNG víziou**, mostom na pozadí, voliteľným overením Bearer tokenom a plným Späť/Znova, aby AI agenti (Claude, Cursor, Antigravity) mohli bezpečne prezerať, kresliť, animovať a exportovať sprity.
 - **Vstavaná bezpečnosť**: Neblokujúce **automatické ukladanie na pozadí každých 45 sekúnd** s obnovou po páde, atomické zápisy `.png` + `.onianvil.json`, karty viacerých dokumentov a **Vizuálna história** Späť/Znova.
 
 ---
@@ -386,6 +390,10 @@ Spodná časová os spája stopy snímok v štýle NLE s profesionálnym skladan
 ### 6. Procedurálne generátory VFX a animácií
 
 - **Generátor ohňa / VFX**: Plynulo zacyklený oheň, dym a plazma s predvoľbami, rozptylom, posuvníkmi vetra/turbulencie, sledovaním `Akčného bodu` emitora a zapečením do novej vrstvy jedným kliknutím.
+- **Fyzika látok FX**: Animujte plášte, vlajky, zástavy, vlasy a sukne s 5 predvoľbami, interaktívnym umiestňovaním špendlíkov priamo v náhľade, fyzikou vetra/vĺn/poryvov, dynamickým tieňovaním záhybov, prichytením k palete a zapečením bezšvových slučiek o `4/6/8/12/16` snímkach.
+- **Engine 2.5D svetla a textúr**: Automaticky skosené a maľovateľné mapy hĺbky/reliéfu/náklonu (`Vyvýšené`, `Ploché`, `Hlboké`, `Žiara`, `Náklon`), až **4 presúvateľné farebné svetlá** kvantizované presne do aktívnej palety, 5 procedurálnych textúr mikroreliéfu (`Kameň`, `Kov`, `Drevo`, `Tehla`, `Šupiny`) a bezšvové zapečenie animovaných svetelných slučiek `Statické / Obeh / Priechod / Pulz`.
+- **Generátor fyzikálnych častíc s kolíziou so spritmi**: 6 predvolieb (`Iskry`, `Dážď`, `Sneh`, `Prach`, `Sliz`, `Uhlíky`), 4 emitory (`Bod`, `Čiara`, `Kruh`, `Okraj spritu`), subkroková kolízia pixelov a odraz podľa normály povrchu od nepriehľadných siluet spritu a podlahy, 3-farebné prechody životnosti, prichytenie k palete a bezšvové slučky.
+- **Štylizovaný pixelový text**: 3 vstavané pixel-perfect bitmapové písma v čistom Ruste (`Klasické 5×7` s plnou latinkou a cyrilikou, `Kompaktné 3×5`, `Tučné 7×7`), 5 štýlových predvolieb (`Arkádové zlato`, `RPG dialóg`, `Kyber neón`, `Zásah`, `Tesáno do kameňa`), prechody s rozptylom Bayer 2×2, obrysy, vrhané tiene a voliteľná vlnová animácia.
 - **Generátory procedurálnych animácií**: Vytvárajte animácie *Záblesk zásahu*, *Paobraz*, *Auto-nečinnosť*, *Cyklus farieb* a *Tieň na zemi* priamo do atlasu.
 - **Generátor oblúku seku**: Syntetizujte švihové stopy zbraní s nastaviteľným rozsahom, hrúbkou a doznievaním.
 - **Posun plátna so zavinutím**: Posúvajte pixely plátna vodorovne a zvisle so zavinutím a živým náhľadom na tvorbu bezšvových dlaždíc.
@@ -412,7 +420,7 @@ Spodná časová os spája stopy snímok v štýle NLE s profesionálnym skladan
 
 - **Inteligentný balič atlasu**: Orez prázdnych okrajov, rozmery Mocniny dvoch (POT), extrúzia okrajov (odstraňujúca prelínanie textúr), **preskakovanie prázdnych snímok** a **uloženie zhodných snímok iba raz** s presným premapovaním značiek a rezov.
 - **Binárny import a export `.aseprite` / `.ase`**: Plná výmena vrstiev, skupín, prepojených buniek, režimov prelínania, dĺžok snímok, značiek a rezov (8-bit indexované aj RGBA).
-- **Exporty pre enginy a zdroje**: Godot 4 `SpriteFrames` (`.tres`), štandardný JSON sprite sheetu, animovaný `GIF`, animovaný `APNG`, Windows `.ico` / `.cur` (s aktívnymi bodmi z Kotviaceho bodu), sekvencia PNG `.zip` a **Dávkový export (.zip)** podľa animačnej značky, vrstvy alebo častí 9-slice.
+- **Exporty pre enginy a zdroje**: **Export videa WebM** v čistom Ruste (kodér `.webm` VP8 s predvoľbami kvality/mierky/FPS), Godot 4 `SpriteFrames` (`.tres`), štandardný JSON sprite sheetu, animovaný `GIF` (čistenie pozadia), animovaný `APNG`, Windows `.ico` / `.cur` (s aktívnymi bodmi z Kotviaceho bodu), sekvencia PNG `.zip` a **Dávkový export (.zip)** podľa animačnej značky, vrstvy alebo častí 9-slice.
 - **Rezačka hárku a interaktívny 9-Slice**: Automatická detekcia hraníc spritov zo surových hárkov a testovanie škálovateľných UI prvkov 9-slice s exportom JSON jedným kliknutím.
 
 ### 11. Klasická ergonómia, 35 motívov, 37 jazykov a obnova po páde
@@ -421,6 +429,39 @@ Spodná časová os spája stopy snímok v štýle NLE s profesionálnym skladan
 - **Režim sústredenia a viac kariet**: Skryte všetky doky klávesom <kbd>Tab</kbd>, pracujte s viacerými otvorenými projektmi na kartách a otvárajte nedávne súbory z úvodnej obrazovky alebo z `Súbor → Otvoriť nedávne`.
 - **35 motívov a 37 jazykov**: Studio Dark/Light, Systémový (automaticky synchronizujúci svetlú časovú os), CRT terminály a retro motívy konzol/PC — všetko overené pre kontrast WCAG AA — plus kompletné natívne preklady rozhrania do **37 jazykov**.
 - **Automatické ukladanie a vizuálna história**: Neblokujúce automatické ukladanie na pozadí každých 45 sekúnd s obnovou po páde, atomické zápisy a Vizuálna história Späť/Znova.
+
+### 12. Štúdio Tilemap a Tilesetov
+
+- **Obojsmerný prevod vrstiev**: Preveďte ľubovoľnú pixelovú vrstvu na tilemapu `8×8`, `16×16`, `24×24` alebo `32×32` a zapečte ju späť na pixely (do aktívnej alebo novej vrstvy) s plným Späť.
+- **Živo synchronizované režimy `Dlaždice` a `Pixely`**: Ukladajte, mažte a naberajte dlaždice s transformáciami `Prevrátiť H`, `Prevrátiť V` a `Otočiť o 90°` v režime `Dlaždice`, alebo maľujte jednotlivé pixely dlaždice v režime `Pixely` a okamžite aktualizujte všetky výskyty v celej mape.
+- **Optimalizácia a export Tilesetu**: Deduplikujte dlaždice funkciou **Zlúčiť duplicity** (voliteľne so zhodou prevrátených/otočených symetrií), odstráňte nepoužité dlaždice pomocou **Odstrániť nepoužité**, skopírujte kompaktný **JSON Tilemapy** alebo zapečte optimalizovaný **Hárok Tilesetu** do novej vrstvy.
+
+### 13. Vstavaný desktopový MCP server (40 nástrojov pre AI agentov a PNG vízia)
+
+OniAnvil v desktopových zostaveniach obsahuje vstavaný lokálny server **Model Context Protocol (MCP)** (`Pomocník → MCP server (AI agenti)...`), ktorý umožňuje AI agentom na kódovanie a grafiku (Claude, Cursor, Antigravity a akémukoľvek MCP klientovi) bezpečne prezerať, kresliť, animovať, filtrovať a exportovať otvorené projekty spritov.
+
+- **Lokálny a bezpečný**: Načúva výhradne na `127.0.0.1:7842/mcp` (Streamable HTTP + JSON-RPC 2.0, `GET /health`), v predvolenom nastavení vypnutý, podporuje voliteľné overenie **Bearer tokenom**, zobrazuje živý protokol **Nedávna aktivita agentov**, ponúka tlačidlo na 1 kliknutie **Kopírovať JSON konfigurácie MCP**, beží s mostom na pozadí (agenti pracujú aj bez zamerania okna) a každú úpravu obaľuje plným **Undo/Redo**.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Kategória | Počet | Implementované MCP nástroje |
+|:---|:---:|:---|
+| **Projekt, navigácia a história** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Vízia a inšpekcia pixelov** | 3 | `render_frame_png` *(obrázok PNG v base64)*, `render_spritesheet_png` *(atlas PNG v base64)*, `get_frame_pixels` |
+| **Kresliace primitíva a pixelová mriežka** | 6 | `set_pixels`, `draw_pixel_grid` *(ASCII paletová grafika)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Operácie so snímkami a transformácie** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Vrstvy a prelínanie** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(viditeľnosť, krytie, režim prelínania, zámok)*, `move_layer`, `merge_layer_down` |
+| **Palety** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Filtre, procedurálne FX a medzisnímky** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Kotviaci bod, akčné body a export** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

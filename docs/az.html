@@ -93,6 +93,7 @@
         <a href="#tools">Alətlər</a>
         <a href="#videos">Videolar</a>
         <a href="#showcase">Skrinşotlar</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Qaynar düymələr</a>
         <a href="#downloads">Yüklə</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Rust dilində sürətli, yüngül piksel-art və animasiya iş stansiyası. Klassik interfeys, çoxcığırlı qatlar və 16 qarışdırma rejimi, kalka (Onion Skinning) və aralıq kadrların yaradılması, istinad eskizinin rasterizasiyası, prosedur VFX generatorları, 35 mövzu, 37 dil, yerli və brauzer versiyaları.
+        Rust dilində sürətli, yüngül piksel-art və animasiya iş stansiyası. Klassik interfeys, çoxcığırlı qatlar və 16 qarışdırma rejimi, kalka (Onion Skinning) və aralıq kadrlar, 2.5D işıqlandırma, parça və hissəcik fizikası, Taylmap Studiyası, WebM ixracı, AI agentləri üçün 40 alətli Masaüstü MCP serveri, 35 mövzu və 37 dil.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Prosedur VFX və Animasiya Generatorları</h3>
+          <h3 class="card-title">Prosedur VFX, Parça və Hissəciklər</h3>
           <p class="card-body">
-            Fəaliyyət Nöqtəsi izləməli fasiləsiz Alov / VFX Generatoru, Zərbə Qövsü, Zərbə Parıltısı, Qalıq İz, Avto-Hərəkətsiz, Rəng Dövrü, Yer Kölgəsi və canlı önizləməli Sarımla Sürüşdürmə.
+            Fasiləsiz Alov / VFX Generatoru, Parça Fizikası FX (sancaqlar, külək, büküş kölgələməsi), Sprytla Toqquşan Fizika Hissəcikləri, Üslublaşdırılmış Piksel Mətni, Zərbə Qövsü, Zərbə Parıltısı, Avto-Hərəkətsiz və Sarımla Sürüşdürmə.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Atlas Mərkəzli, .aseprite və Mühərrik İxracı</h3>
+          <h3 class="card-title">Atlas Mərkəzli, .aseprite və WebM İxracı</h3>
           <p class="card-body">
-            İkili <code>.aseprite</code> idxalı və ixracı, ağıllı atlas dublikat təmizləmə/boşları ötürmə, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Toplu <code>.zip</code>, Vərəq Kəsicisi və İnteraktiv 9-Dilim önizləməsi.
+            İkili <code>.aseprite</code> idxalı və ixracı, təmiz Rust <code>.webm</code> video ixracı, ağıllı atlas dublikat təmizləmə, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Toplu <code>.zip</code>, Vərəq Kəsicisi və 9-Dilim önizləməsi.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Sürətli Rust Nüvəsi, Masaüstü və Brauzer</h3>
           <p class="card-body">
             Windows, Linux və macOS Universal (<code>wgpu</code>) üçün ildırım sürətli yerli versiyalar, quraşdırmasız WebAssembly brauzer tətbiqi, qəzadan bərpa ilə 45s arxa plan avtosaxlaması və Vizual Tarixçə Geri al.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D İşıq və Tekstura Mühərriki</h3>
+          <p class="card-body">
+            Avto-faska və çəkilə bilən dərinlik/parıltı/əyilmə xəritələri, aktiv palitranıza uyğunlaşdırılmış 4-ə qədər rəngli işıq, 5 prosedur relyef teksturası və Orbit/Süpürmə/Nəbz animasiyalı işıq dövrləri.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Taylmap və Taylset Studiyası</h3>
+          <p class="card-body">
+            Qatları taylmaplara və geriyə çevirin, <code>Tayllar</code>/<code>Piksellər</code> canlı sinxronlaşdırılmış redaktəsini dəyişin, tayl fırçalarını çevirin/fırladın, taylsetləri optimallaşdırın və JSON və ya taylset vərəqlərini ixrac edin.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Daxili MCP Serveri (40 AI Aləti)</h3>
+          <p class="card-body">
+            Claude, Cursor və Antigravity üçün 40 alət, PNG görüşü, arxa plan körpüsü, istəyə bağlı Bearer autentifikasiyası və tam Undo dəstəyi olan yerli <code>127.0.0.1:7842/mcp</code> Model Context Protocol serveri.
           </p>
         </div>
       </div>
@@ -1121,6 +1146,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Daxili Masaüstü MCP Serveri (40 Alət və PNG Görüşü)</h2>
+        <p class="section-desc">
+          <code>http://127.0.0.1:7842/mcp</code> ünvanında yerli Model Context Protocol nöqtəsini açmaq üçün <strong>Kömək → MCP Serveri (AI Agentləri)...</strong> bölməsini aktiv edin (Streamable HTTP + JSON-RPC 2.0, istəyə bağlı Bearer token, arxa plan körpüsü, canlı audit jurnalı və tam Undo/Redo). Claude, Cursor və ya Antigravity-ni bir kliklə qoşun.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Layihə, Naviqasiya və Tarixçə (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Görüş və Piksel Yoxlaması (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (base64 PNG görüşü), <code>render_spritesheet_png</code> (tam atlas PNG), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Rəsm və Piksel Toru (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII palitra toru), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Kadrlar və Transformasiyalar (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Qatlar və Palitralar (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Filtrlər, FX, Dayaq və İxrac (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

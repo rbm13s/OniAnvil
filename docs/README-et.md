@@ -83,6 +83,8 @@
   - [9. Paletihaldus, tegelaste nahad ja värvigradientid](#9-paletihaldus-tegelaste-nahad-ja-v%C3%A4rvigradientid)
   - [10. Nutikas atlaste pakkimine, .aseprite ühilduvus ja eksport mängumootoritesse](#10-nutikas-atlaste-pakkimine-aseprite-%C3%BChilduvus-ja-eksport-m%C3%A4ngumootoritesse)
   - [11. Klassikaline ergonoomia, 35 teemat, 37 keelt ja krahhitaastus](#11-klassikaline-ergonoomia-35-teemat-37-keelt-ja-krahhitaastus)
+  - [12. Paanikaardi ja paanikomplekti stuudio (Tilemap & Tileset Studio)](#12-paanikaardi-ja-paanikomplekti-stuudio-tilemap--tileset-studio)
+  - [13. Sisseehitatud töölaua MCP-server (40 AI-agendi tööriista ja PNG-nägemine)](#13-sisseehitatud-t%C3%B6%C3%B6laua-mcp-server-40-ai-agendi-t%C3%B6%C3%B6riista-ja-png-n%C3%A4gemine)
 - [Juhtnupud ja kiirklahvid](#juhtnupud-ja-kiirklahvid)
 - [Alustamine](#alustamine)
   - [Valmis binaarfailid](#valmis-binaarfailid)
@@ -105,8 +107,10 @@ Enamik spraidiredaktoreid käsitleb animatsioone eraldiseisvate kihtidena, mida 
 - **Kiire, kerge ja kõikjal kättesaadav**: Kohene natiivne Rusti käivitus, inkrementaalne pikslitäpne joonistamine, **Windows / Linux (`.tar.gz` & `.deb`) / macOS Universal / Brauser (WASM)**, **37 emakeelset tõlget** ja **35 WCAG AA kontrollitud teemat**.
 - **Sibulakoore kiht ja vahekaadrid**: Mitmekaadriline kummituspilt (eelmise/järgmise kaadri toonimine, läbipaistmatuse hääbumine, tsükli ülekandumine) koos **4 kaadrite interpoleerimisrežiimiga** (*Pikslivool*, *Sidus liikumine*, *Puidersulatus*, *Ristlahustumine*).
 - **Eskiisi aluskiht ja paindlik rasterdaja**: Joonista PNG/JPEG/WebP viitepiltide peale (`1:1 pikslid`, skaala, pööre, läbipaistmatus) või muuda kontseptsiooni-/AI-kunst teravateks pikslispraitideks, kasutades **7 valimirežiimi**, **10 puidri algoritmi** ja Chroma Key taustaeemaldust.
-- **Protseduurilised VFX- ja animatsioonigeneraatorid**: Sujuvalt tsükeldav **Tule / VFX generaator** (tegevuspunktide jälgimisega), **Löögi kaar**, *Tabamuse sähvatus*, *Järelkujutis*, *Automaatne jõudeolek*, *Värvitsükkel*, *Maapinna vari* ja reaalajas eelvaatega **Nihe mähkimisega** sujuvate paanide loomiseks.
-- **Pro-tasemel kihipakk ja `.aseprite` ühilduvus**: Pesastatud **kihirühmad**, **16 segamisrežiimi**, **lõikemaskid**, kaadripõhine **lahtri läbipaistmatus**, binaarne `.aseprite` / `.ase` **import ja eksport** koos nutika atlaste dubleerimise eemaldamise, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` ja pakett-ekspordiga `.zip`.
+- **Protseduurilised VFX-, 2.5D-valgustuse ja füüsikageneraatorid**: Sujuvalt tsükeldav **Tule / VFX generaator** (tegevuspunktide jälgimisega), **Kangafüüsika FX**, **2.5D-valguse ja tekstuuri mootor** (maalitavad sügavus-/hõõgumis-/kaldekaardid ja kuni 4 paletile joondatud värvilist valgust), **Spraidiga põrkuvad füüsikaosakesed**, **Stiliseeritud pikslitekst**, **Löögi kaar**, *Tabamuse sähvatus*, *Järelkujutis*, *Automaatne jõudeolek*, *Värvitsükkel*, *Maapinna vari* ja reaalajas eelvaatega **Nihe mähkimisega**.
+- **Paanikaardi ja paanikomplekti stuudio (Tilemap & Tileset Studio)**: Teisenda pikslikihid paanikaartideks ja tagasi, lülitu `Paanid` / `Pikslid` režiimide vahel (paani pikslite muutmine värskendab kõiki eksemplare reaalajas), peegelda ja pööra paanipintsleid (`H`/`V`/`90°`), eemalda duplikaadid (`Ühenda duplikaadid` sümmeetriatuvastusega, `Eemalda kasutamata`) ning ekspordi paanikomplekti lehtedena või JSON-vormingus.
+- **Pro-tasemel kihipakk, `.aseprite` ühilduvus ja WebM-eksport**: Pesastatud **kihirühmad**, **16 segamisrežiimi**, **lõikemaskid**, kaadripõhine **lahtri läbipaistmatus**, binaarne `.aseprite` / `.ase` **import ja eksport**, puhtalt Rustis loodud **WebM-videoeksport**, nutikas atlaste dubleerimise eemaldamine, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` ja pakett-eksport `.zip`.
+- **Sisseehitatud töölaua MCP-server (40 AI-tööriista)**: Kohalik `127.0.0.1:7842/mcp` Model Context Protocol server **40 tööriista**, **PNG-nägemise**, taustasilla, valikulise Bearer-tõendi autentimise ja täieliku Undo/Redo toega, et AI-agendid (Claude, Cursor, Antigravity) saaksid spraite turvaliselt vaadata, joonistada, animeerida ja eksportida.
 - **Sisseehitatud turvalisus**: Mitteblokeeriv **45-sekundiline taustal automaatsalvestus** krahhitaastusega, atomaarsed `.png` + `.onianvil.json` salvestused, mitme vahekaardi dokumendid ja **Visuaalne ajalugu** tagasivõtmiseks/uuesti tegemiseks.
 
 ---
@@ -392,6 +396,10 @@ Alumine ajajoon ühendab NLE-stiilis kaadrirajad profitaseme komposiitjuhtidega:
 ### 6. Protseduurilised VFX- ja animatsioonigeneraatorid
 
 - **Tule / VFX generaator**: Sujuvalt tsükeldav tuli, suits ja plasma eelseadete, puidri, tuule/turbulentsi liugurite, `Tegevuspunkti` kiirguri jälgimise ja ühe klõpsuga uuele kihile küpsetamisega.
+- **Kangafüüsika FX**: Animeeri keepid, lipud, vimplid, juuksed ja seelikud 5 eelseadega, interaktiivse kinnituspunktide paigutamisega otse eelvaates, tuule-/laine-/iilifüüsika, dünaamilise voldivarjutuse, paletile lukustamise ja sujuva `4/6/8/12/16`-kaadrilise tsükli küpsetamisega.
+- **2.5D-valguse ja tekstuuri mootor**: Automaatselt faasitud ja maalitavad sügavus-/reljeef-/kaldekaardid (`Kõrgem`, `Tasane`, `Sügav`, `Hõõgumine`, `Kalle`), kuni **4 lohistatavat värvilist valgust** täpselt aktiivsesse paletti kvantiseerituna, 5 protseduurilist mikroreljeef-tekstuuri (`Kivi`, `Metall`, `Puit`, `Tellis`, `Soomused`) ja sujuv `Staatiline / Orbiit / Pühkimine / Pulss` valgustsüklite küpsetamine.
+- **Spraidiga põrkuvate füüsikaosakeste generaator**: 6 eelseadet (`Sädemed`, `Vihm`, `Lumi`, `Tolm`, `Lima`, `Söed`), 4 kiirgurit (`Punkt`, `Joon`, `Ring`, `Spraidi serv`), alamsammudega pikslipõrge ja pinnanormaali järgi tagasipõrge läbipaistmatutelt spraidi siluettidelt ja põrandalt, 3-värvilised eluea gradientid, paletile lukustamine ja sujuva tsükli küpsetamine.
+- **Stiliseeritud pikslitekst**: 3 sisseehitatud puhtalt Rusti pikslitäpset bittrasterfonti (`Classic 5×7` täieliku ladina ja kirillitsa toega, `Compact 3×5`, `Bold 7×7`), 5 stiilieelseadet (`Arcade Gold`, `RPG Dialog`, `Cyber Neon`, `Damage Pop`, `Stone Carved`), gradientid Bayer 2×2 puidriga, kontuurid, varjud ja valikuline laineanimatsioon.
 - **Protseduurilised animatsioonigeneraatorid**: Loo *Tabamuse sähvatus*, *Järelkujutis*, *Automaatne jõudeolek*, *Värvitsükkel* ja *Maapinna vari* otse atlasesse.
 - **Löögi kaare generaator**: Sünteesi lähivõitlusrelva kaari kohandatava ulatuse, paksuse ja hääbumisega.
 - **Nihe mähkimisega**: Nihuta lõuendi piksleid horisontaalselt/vertikaalselt mähkimisega ja reaalajas eelvaatega sujuvate paanide ehitamiseks.
@@ -418,7 +426,7 @@ Alumine ajajoon ühendab NLE-stiilis kaadrirajad profitaseme komposiitjuhtidega:
 
 - **Nutikas atlaste pakkija**: Kärbi tühjad veerised, kahe astme (POT) suurused, servade ekstruusioon (välistab tekstuuri lekkimise), **jäta tühjad kaadrid vahele** ja **salvesta identsed kaadrid ühe korra**, säilitades täpsed sildid ja lõiked.
 - **Binaarne `.aseprite` / `.ase` import ja eksport**: Säilitab kihid, rühmad, lingitud lahtrid, segamisrežiimid, kaadrite kestused, sildid ja lõiked (8-bitine indekseeritud ja RGBA).
-- **Mootori- ja varade ekspordid**: Godot 4 `SpriteFrames` (`.tres`), standardne sprite-lehe JSON, animeeritud `GIF`, animeeritud `APNG`, Windowsi `.ico` / `.cur` (pöördepunktidega), PNG-jada `.zip` ja **Pakett-eksport (.zip)** animatsioonisildi, kihi või 9-Slice osade kaupa.
+- **Mootori- ja varade ekspordid**: Puhtalt Rustis loodud **WebM-videoeksport** (`.webm` VP8-kodeerija kvaliteedi/skaala/FPS-eelseadetega), Godot 4 `SpriteFrames` (`.tres`), standardne sprite-lehe JSON, animeeritud `GIF`, animeeritud `APNG`, Windowsi `.ico` / `.cur` (pöördepunktidega), PNG-jada `.zip` ja **Pakett-eksport (.zip)** animatsioonisildi, kihi või 9-Slice osade kaupa.
 - **Lehe viilutaja ja interaktiivne 9-Slice**: Tuvasta kaadripiirid automaatselt toorlehtedelt ja testi skaleeritavaid 9-Slice kasutajaliidese kaste ühe klõpsuga JSON-ekspordiga.
 
 ### 11. Klassikaline ergonoomia, 35 teemat, 37 keelt ja krahhitaastus
@@ -427,6 +435,39 @@ Alumine ajajoon ühendab NLE-stiilis kaadrirajad profitaseme komposiitjuhtidega:
 - **Fookusrežiim ja mitu vahekaarti**: Peida kõik paneelid klahviga <kbd>Tab</kbd>, tööta mitme projektiga vahekaartidel ja ava hiljutised failid avakuvalt või menüüst `Fail → Ava hiljutised`.
 - **35 teemat ja 37 keelt**: Stuudio Tume/Hele, Süsteem (automaatselt sünkroonitav hele ajajoon), CRT terminalid ja retrokonsoolide/PC teemad — kõik WCAG AA kontrastikontrolliga — ning täielikud emakeelsed tõlked **37 keeles**.
 - **Automaatsalvestus ja visuaalne ajalugu**: 45-sekundiline mitteblokeeriv taustal automaatsalvestus krahhitaastusega, atomaarsed kaaslassalvestused ja Visuaalne ajalugu tagasivõtmiseks/uuesti tegemiseks.
+
+### 12. Paanikaardi ja paanikomplekti stuudio (Tilemap & Tileset Studio)
+
+- **Kahesuunaline kihiteisendus**: Teisenda mis tahes pikslikiht `8×8`, `16×16`, `24×24` või `32×32` paanikaardiks ja küpseta tagasi piksliteks (aktiivsele või uuele kihile) täieliku Undo toega.
+- **`Paanid` ja `Pikslid` reaalajas sünkroonitud režiimid**: Paiguta, kustuta ja vali paane `Peegelda H`, `Peegelda V` ja `Pööra 90°` teisendustega `Paanid` režiimis või maali üksiku paani piksleid `Pikslid` režiimis, et uuendada kõiki eksemplare kogu kaardil silmapilkselt.
+- **Paanikomplekti optimeerimine ja eksport**: Eemalda korduvad paanid funktsiooniga **Ühenda duplikaadid** (valikuliselt peegeldatud/pööratud sümmeetriate tuvastamisega), puhasta kasutamata paanid funktsiooniga **Eemalda kasutamata**, kopeeri kompaktne **Paanikaardi JSON** või küpseta optimeeritud **Paanikomplekti leht** uuele kihile.
+
+### 13. Sisseehitatud töölaua MCP-server (40 AI-agendi tööriista ja PNG-nägemine)
+
+OniAnvil sisaldab töölauaversioonides sisseehitatud kohalikku **Model Context Protocol (MCP)** serverit (`Abi → MCP-server (AI-agendid)...`), mis võimaldab AI-koodi- ja kunstiagentidel (Claude, Cursor, Antigravity ja muud MCP-kliendid) avatud spraidiprojekte turvaliselt vaadata, joonistada, animeerida, filtreerida ja eksportida.
+
+- **Kohalik ja turvaline**: Seob end rangelt aadressiga `127.0.0.1:7842/mcp` (Streamable HTTP + JSON-RPC 2.0, `GET /health`), on vaikimisi keelatud, toetab valikulist **Bearer-tõendi** autentimist, kuvab reaalajas **Hiljutine agendi tegevus** auditilogi, sisaldab ühe klõpsuga nuppu **Kopeeri MCP seadistuse JSON**, käitab taustasilda nii et agendid töötavad ka siis kui aken pole fookuses, ning mähib iga muutva tööriista täielikku **Undo/Redo** ajalukku.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Kategooria | Arv | Realiseeritud MCP-tööriistad |
+|:---|:---:|:---|
+| **Projekt, navigeerimine ja ajalugu** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Nägemine ja pikslite kontroll** | 3 | `render_frame_png` *(base64 PNG pildisisu)*, `render_spritesheet_png` *(base64 PNG atlas)*, `get_frame_pixels` |
+| **Joonistusprimitiivid ja pikslivõrk** | 6 | `set_pixels`, `draw_pixel_grid` *(ASCII paletikunst)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Kaadritoimingud ja teisendused** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Kihid ja segamine** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(nähtavus, läbipaistmatus, segamisrežiim, lukk)*, `move_layer`, `merge_layer_down` |
+| **Paletid** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Filtrid, protseduurilised efektid ja vahekaadrid** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Pöördepunkt, pesad ja eksport** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

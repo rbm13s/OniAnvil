@@ -93,6 +93,7 @@
         <a href="#tools">Herramientas</a>
         <a href="#videos">Vídeos</a>
         <a href="#showcase">Galería</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Atajos</a>
         <a href="#downloads">Descargas</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Estación de trabajo rápida y ligera para pixel art y animación en Rust. Interfaz clásica, capas multipista y 16 modos de fusión, papel cebolla e interpolación de fotogramas, rasterización de bocetos, generadores procedurales de VFX, 35 temas, 37 idiomas y compilaciones nativas + navegador.
+        Estación de trabajo rápida y ligera para pixel art y animación en Rust. Interfaz clásica, capas multipista y 16 modos de fusión, papel cebolla e interpolación de fotogramas, iluminación 2.5D, física de tela y partículas, Estudio de Tilemaps, exportación WebM, servidor MCP de escritorio con 40 herramientas para agentes de IA, 35 temas y 37 idiomas.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Generadores Procedurales de VFX y Animaciones</h3>
+          <h3 class="card-title">VFX Procedurales, Tela y Partículas</h3>
           <p class="card-body">
-            Generador de Fuego / VFX en bucle con seguimiento de Puntos de Acción, Arco de corte, Destello de impacto, Estela, Auto-Reposo, Ciclo de color, Sombra de suelo y Desplazamiento con envoltura.
+            Generador de Fuego / VFX en bucle, Física de tela FX (anclajes, viento, sombreado de pliegues), Partículas físicas con colisión de sprite, Texto píxel estilizado, Arco de corte, Destello de impacto, Auto-Reposo y Desplazamiento con envoltura.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Atlas Primero, .aseprite y Exportación a Motores</h3>
+          <h3 class="card-title">Atlas Primero, .aseprite y Exportación WebM</h3>
           <p class="card-body">
-            Importación y exportación binaria <code>.aseprite</code>, deduplicación inteligente de atlas, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, exportación por lotes <code>.zip</code>, Cortador de hojas y vista previa 9-Slice interactiva.
+            Importación y exportación binaria <code>.aseprite</code>, exportación de vídeo <code>.webm</code> en Rust puro, deduplicación inteligente de atlas, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, exportación por lotes <code>.zip</code>, Cortador de hojas y vista previa 9-Slice.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Núcleo Rápido en Rust, Escritorio y Navegador</h3>
           <p class="card-body">
             Compilaciones nativas ultrarrápidas para Windows, Linux y macOS Universal (<code>wgpu</code>), app WebAssembly sin instalación, autoguardado cada 45s con recuperación e Historial visual.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">Motor de Luz y Textura 2.5D</h3>
+          <p class="card-body">
+            Mapas de profundidad/brillo/inclinación autobiselados y pintables, hasta 4 luces de color cuantificadas a tu paleta activa, 5 texturas procedurales de relieve y bucles animados Órbita/Barrido/Pulso.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Estudio de Tilemaps y Tilesets</h3>
+          <p class="card-body">
+            Convierte capas a tilemaps y viceversa, alterna la edición sincronizada <code>Tiles</code>/<code>Píxeles</code>, voltea/rota pinceles de tiles, deduplica y depura tilesets y exporta en JSON u hojas de tileset.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Servidor MCP Integrado (40 Herramientas IA)</h3>
+          <p class="card-body">
+            Servidor local Model Context Protocol <code>127.0.0.1:7842/mcp</code> con 40 herramientas, visión PNG, puente en segundo plano, autenticación Bearer opcional y Undo completo para Claude, Cursor y Antigravity.
           </p>
         </div>
       </div>
@@ -1121,6 +1146,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Servidor MCP de Escritorio Integrado (40 Herramientas y Visión PNG)</h2>
+        <p class="section-desc">
+          Activa <strong>Ayuda → Servidor MCP (Agentes de IA)...</strong> para exponer un punto de conexión local Model Context Protocol en <code>http://127.0.0.1:7842/mcp</code> (Streamable HTTP + JSON-RPC 2.0, token Bearer opcional, puente en segundo plano, registro de auditoría en vivo y Undo/Redo completo). Conecta Claude, Cursor o Antigravity en un clic.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Proyecto, Navegación e Historial (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Visión e Inspección de Píxeles (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (visión PNG base64), <code>render_spritesheet_png</code> (atlas PNG completo), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Dibujo y Cuadrícula de Píxeles (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (cuadrícula de paleta ASCII), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Fotogramas y Transformaciones (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Capas y Paletas (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Filtros, FX, Pivote y Exportación (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

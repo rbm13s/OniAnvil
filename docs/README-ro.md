@@ -83,6 +83,8 @@
   - [9. Gestionarea paletelor, skin-uri și degradeuri de culoare](#9-gestionarea-paletelor-skin-uri-%C8%99i-degradeuri-de-culoare)
   - [10. Împachetare inteligentă a atlasului, compatibilitate .aseprite și export pentru motoare](#10-%C3%AEmpachetare-inteligent%C4%83-a-atlasului-compatibilitate-aseprite-%C8%99i-export-pentru-motoare)
   - [11. Ergonomie clasică, 35 teme, 37 limbi și recuperare după blocaj](#11-ergonomie-clasic%C4%83-35-teme-37-limbi-%C8%99i-recuperare-dup%C4%83-blocaj)
+  - [12. Studio Tilemap și Tileset](#12-studio-tilemap-%C8%99i-tileset)
+  - [13. Server MCP desktop integrat (40 de instrumente pentru agenți AI și viziune PNG)](#13-server-mcp-desktop-integrat-40-de-instrumente-pentru-agen%C8%9Bi-ai-%C8%99i-viziune-png)
 - [Controale și scurtături de tastatură](#controale-%C8%99i-scurt%C4%83turi-de-tastatur%C4%83)
 - [Primii pași](#primii-pa%C8%99i)
   - [Binare precompilate](#binare-precompilate)
@@ -105,8 +107,10 @@ Majoritatea editoarelor de sprite-uri tratează animația ca pe straturi izolate
 - **Rapid, ușor și disponibil oriunde**: Pornire instantanee în Rust nativ, randare incrementală Pixel-Perfect, **Windows / Linux (`.tar.gz` și `.deb`) / macOS Universal / Browser (WASM)**, **37 de limbi native** și **35 de teme verificate WCAG AA**.
 - **Onion Skinning și cadre intermediare**: Fantome multi-cadru (nuanțare cadru anterior/următor, atenuare a opacității, buclă continuă) împreună cu **4 moduri de interpolare a cadrelor** (*Flux de pixeli*, *Mișcare coerentă*, *Morfing cu tramare*, *Dizolvare încrucișată*).
 - **Strat de referință și rasterizator flexibil de schițe**: Desenați peste referințe PNG/JPEG/WebP (`Pixeli 1:1`, scalare, rotire, opacitate) sau convertiți arta conceptuală/AI direct în sprite-uri clare cu **7 moduri de eșantionare**, **10 algoritmi de dithering** și eliminare fundal Chroma Key.
-- **Generatoare procedurale VFX și de animație**: **Generator Foc / VFX** în buclă continuă (cu urmărirea punctelor de acțiune), **Arc de lovitură**, *Flash de impact*, *Imagine remanentă*, *Inactivitate automată*, *Ciclu de culori*, *Umbră la sol* și **Decalare cu împachetare** cu previzualizare live pentru dale fără îmbinări.
-- **Stivă de straturi pro și compatibilitate `.aseprite`**: **Grupuri de straturi** imbricate, **16 moduri de amestecare**, **măști de decupare**, **opacitate per celulă**, **import și export** binar `.aseprite` / `.ase`, deduplicare inteligentă a atlasului, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` și export în lot `.zip`.
+- **Generatoare procedurale VFX, iluminare 2.5D și fizică**: **Generator Foc / VFX** în buclă continuă (cu urmărirea punctelor de acțiune), **Fizica textilelor FX**, **Motor de lumină și textură 2.5D** (hărți pictabile de adâncime/strălucire/înclinare și până la 4 lumini colorate aliniate la paletă), **Particule fizice cu coliziune pe sprite**, **Text pixel stilizat**, **Arc de lovitură**, *Flash de impact*, *Imagine remanentă*, *Inactivitate automată*, *Ciclu de culori*, *Umbră la sol* și **Decalare cu împachetare** cu previzualizare live.
+- **Studio Tilemap și Tileset**: Convertiți straturile de pixeli în hărți de dale (tilemaps) și înapoi, comutați între modurile `Dale` / `Pixeli` (editarea pixelilor unei dale actualizează live toate instanțele), oglindiți și rotiți pensulele de dale (`H`/`V`/`90°`), deduplicați dalele (`Îmbinare duplicate` cu recunoașterea simetriilor, `Eliminare neutilizate`) și exportați foi de tileset sau JSON.
+- **Stivă de straturi pro, compatibilitate `.aseprite` și export WebM**: **Grupuri de straturi** imbricate, **16 moduri de amestecare**, **măști de decupare**, **opacitate per celulă**, **import și export** binar `.aseprite` / `.ase`, **export video WebM** scris pur în Rust, deduplicare inteligentă a atlasului, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` și export în lot `.zip`.
+- **Server MCP desktop integrat (40 de instrumente AI)**: Server local Model Context Protocol la `127.0.0.1:7842/mcp` cu **40 de instrumente**, **viziune PNG**, punte de fundal, autentificare opțională cu token Bearer și Undo/Redo complet, astfel încât agenții AI (Claude, Cursor, Antigravity) să poată inspecta, desena, anima și exporta sprite-uri în siguranță.
 - **Siguranță integrată**: **Salvare automată în fundal la fiecare 45 de secunde** fără blocare, cu recuperare după blocaj, salvări atomice `.png` + `.onianvil.json`, documente cu file multiple și **Istoric vizual** pentru Anulare/Refacere.
 
 ---
@@ -392,6 +396,10 @@ Cronologia de jos combină pistele de cadre în stil NLE cu controale profesiona
 ### 6. Generatoare procedurale VFX și de animație
 
 - **Generator Foc / VFX**: Foc, fum și plasmă în buclă continuă cu presetări, dithering, glisoare de vânt/turbulență, urmărire `Punct de acțiune` și coacere într-un strat nou cu un singur clic.
+- **Fizica textilelor FX**: Animați pelerine, steaguri, flamuri, păr și fuste cu 5 presetări, plasare interactivă a punctelor de fixare direct pe previzualizare, fizică de vânt/val/rafale, umbrire dinamică a pliurilor, aliniere la paletă și coacere în buclă continuă de `4/6/8/12/16` cadre.
+- **Motor de lumină și textură 2.5D**: Hărți de adâncime/relief/înclinare cu teșire automată și pictabile (`Ridicat`, `Plat`, `Adânc`, `Strălucire`, `Înclinare`), până la **4 lumini colorate deplasabile** cuantizate strict la paleta activă, 5 texturi procedurale de micro-relief (`Piatră`, `Metal`, `Lemn`, `Cărămidă`, `Solzi`) și coacere în buclă animată `Static / Orbită / Baleiaj / Puls`.
+- **Generator de particule fizice cu coliziune pe sprite**: 6 presetări (`Scântei`, `Ploaie`, `Zăpadă`, `Praf`, `Slime`, `Jar`), 4 emițătoare (`Punct`, `Linie`, `Cerc`, `Margine sprite`), coliziune pixel cu sub-pași și ricoșeu după normala suprafeței față de siluetele opace ale sprite-ului și podea, degradeuri de viață în 3 culori, aliniere la paletă și coacere în buclă continuă.
+- **Text pixel stilizat**: 3 fonturi bitmap pixel-perfect integrate în Rust pur (`Classic 5×7` cu alfabet latin și chirilic complet, `Compact 3×5`, `Bold 7×7`), 5 presetări de stil (`Arcade Gold`, `RPG Dialog`, `Cyber Neon`, `Damage Pop`, `Stone Carved`), degradeuri cu dithering Bayer 2×2, contururi, umbre și animație opțională în valuri.
 - **Generatoare de animații procedurale**: Creați *Flash de impact*, *Imagine remanentă*, *Inactivitate automată*, *Ciclu de culori* și *Umbră la sol* direct în atlas.
 - **Generator arc de lovitură**: Sintetizați arcuri de arme albe cu deschidere, grosime și estompare personalizabile.
 - **Decalare cu împachetare**: Deplasați pixelii pânzei orizontal/vertical cu împachetare și previzualizare live pentru a construi dale fără îmbinări.
@@ -418,7 +426,7 @@ Cronologia de jos combină pistele de cadre în stil NLE cu controale profesiona
 
 - **Împachetator inteligent de atlas**: Decupează marginile goale, dimensionare la puteri ale lui 2 (POT), extrudare a marginilor (elimină sângerarea texturii), **omite cadrele goale** și **stochează cadrele identice o singură dată**, păstrând etichetele și decupările exacte.
 - **Import și export binar `.aseprite` / `.ase`**: Păstrează straturile, grupurile, celulele legate, modurile de amestecare, duratele cadrelor, etichetele și decupările (indexat pe 8 biți și RGBA).
-- **Exporturi pentru motoare și resurse**: Godot 4 `SpriteFrames` (`.tres`), JSON standard foaie de sprite-uri, `GIF` animat, `APNG` animat, Windows `.ico` / `.cur` (cu puncte de pivot), secvență PNG `.zip` și **Export în lot (.zip)** per etichetă de animație, strat sau părți 9-Slice.
+- **Exporturi pentru motoare și resurse**: **Export video WebM** în Rust pur (codor `.webm` VP8 cu presetări de calitate/scală/FPS), Godot 4 `SpriteFrames` (`.tres`), JSON standard foaie de sprite-uri, `GIF` animat, `APNG` animat, Windows `.ico` / `.cur` (cu puncte de pivot), secvență PNG `.zip` și **Export în lot (.zip)** per etichetă de animație, strat sau părți 9-Slice.
 - **Decupator foaie și 9-Slice interactiv**: Detectați automat limitele cadrelor din foi brute și testați casete UI 9-Slice scalabile cu export JSON într-un singur clic.
 
 ### 11. Ergonomie clasică, 35 teme, 37 limbi și recuperare după blocaj
@@ -427,6 +435,39 @@ Cronologia de jos combină pistele de cadre în stil NLE cu controale profesiona
 - **Mod focalizare și file multiple**: Ascundeți toate panourile cu <kbd>Tab</kbd>, lucrați în mai multe proiecte deschise în file și accesați fișierele recente din ecranul de start sau `Fișier → Deschide recente`.
 - **35 teme și 37 limbi**: Studio Întunecat/Luminos, Sistem (sincronizare automată cu cronologia luminoasă), terminale CRT și teme de console/PC retro — toate verificate pentru contrast WCAG AA — plus traduceri native complete în **37 de limbi**.
 - **Salvare automată și istoric vizual**: Salvare automată în fundal la 45 de secunde fără blocare, cu recuperare după blocaj, scrieri atomice și Istoric vizual pentru Anulare/Refacere.
+
+### 12. Studio Tilemap și Tileset
+
+- **Conversie bidirecțională a straturilor**: Convertiți orice strat de pixeli într-o hartă de dale de `8×8`, `16×16`, `24×24` sau `32×32` și coaceți înapoi în pixeli (pe stratul activ sau pe un strat nou) cu Undo complet.
+- **Moduri sincronizate live `Dale` și `Pixeli`**: Plasați, ștergeți și selectați dale cu transformări `Oglindire H`, `Oglindire V` și `Rotire 90°` în modul `Dale` sau pictați pixelii individuali ai unei dale în modul `Pixeli` pentru a actualiza instantaneu toate instanțele de pe întreaga hartă.
+- **Optimizare și export Tileset**: Deduplicați dalele prin **Îmbinare duplicate** (recunoscând opțional simetriile oglindite/rotite), eliminați dalele nefolosite prin **Eliminare neutilizate**, copiați **JSON Tilemap** compact sau coaceți **Foaia Tileset** optimizată pe un strat nou.
+
+### 13. Server MCP desktop integrat (40 de instrumente pentru agenți AI și viziune PNG)
+
+OniAnvil include un server local **Model Context Protocol (MCP)** integrat (`Ajutor → Server MCP (Agenți AI)...`) în versiunile desktop, permițând agenților AI de programare și artă (Claude, Cursor, Antigravity și orice client MCP) să inspecteze, deseneze, animeze, filtreze și exporte proiectele de sprite-uri deschise în siguranță.
+
+- **Local și sigur**: Se leagă strict la `127.0.0.1:7842/mcp` (Streamable HTTP + JSON-RPC 2.0, `GET /health`), dezactivat implicit, suportă autentificare opțională cu **token Bearer**, afișează un jurnal de audit live **Activitate recentă a agenților**, include un buton cu 1 clic **Copiere JSON configurare MCP**, rulează o punte în fundal astfel încât agenții să funcționeze chiar și când fereastra nu este în prim-plan și încadrează fiecare instrument de modificare în **Undo/Redo** complet.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Categorie | Număr | Instrumente MCP implementate |
+|:---|:---:|:---|
+| **Proiect, navigare și istoric** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Viziune și inspecție pixeli** | 3 | `render_frame_png` *(conținut imagine PNG base64)*, `render_spritesheet_png` *(atlas PNG base64)*, `get_frame_pixels` |
+| **Primitive de desen și grilă pixeli** | 6 | `set_pixels`, `draw_pixel_grid` *(artă paletă ASCII)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Operații cadre și transformări** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Straturi și amestecare** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(vizibilitate, opacitate, mod amestecare, blocare)*, `move_layer`, `merge_layer_down` |
+| **Palete** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Filtre, FX procedural și cadre intermediare** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Pivot, puncte de atașare și export** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

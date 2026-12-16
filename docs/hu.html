@@ -93,6 +93,7 @@
         <a href="#tools">Eszközök</a>
         <a href="#videos">Videók</a>
         <a href="#showcase">Képernyőképek</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Gyorsbillentyűk</a>
         <a href="#downloads">Letöltések</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Gyors, könnyű pixelgrafikai és animációs munkaállomás Rust nyelven. Klasszikus felület, többsávos rétegek és 16 keverési mód, hagymahéj és köztes képkockák, referenciavázlat-raszterizálás, procedurális VFX-generátorok, 35 téma, 37 nyelv, valamint natív és böngészős buildek.
+        Gyors, könnyű pixelgrafikai és animációs munkaállomás Rust nyelven. Klasszikus felület, többsávos rétegek és 16 keverési mód, hagymahéj és köztes képkockák, 2.5D-világítás, szövet- és részecskefizika, Csempetérkép-stúdió, WebM-export, 40 eszközös asztali MCP-szerver MI-ügynököknek, 35 téma és 37 nyelv.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Procedurális VFX- és animációgenerátorok</h3>
+          <h3 class="card-title">Procedurális VFX, szövet és részecskék</h3>
           <p class="card-body">
-            Zökkenőmentes Tűz / VFX generátor akciópont-követéssel, Csapásív, Találati felvillanás, Utókép, Automatikus tétlenség, Színciklus, Talajárnyék és élő előnézetű Eltolás átfordítással.
+            Zökkenőmentes Tűz / VFX generátor, Szövetfizika FX (rögzítések, szél, redőárnyékolás), Sprite-tal ütköző fizikai részecskék, Stilizált pixelszöveg, Csapásív, Találati felvillanás, Tétlenség és Eltolás átfordítással.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Atlasz-központúság, .aseprite és export</h3>
+          <h3 class="card-title">Atlasz-központúság, .aseprite és WebM-export</h3>
           <p class="card-body">
-            Bináris <code>.aseprite</code> importálás és exportálás, okos atlasz-duplikációszűrés, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, kötegelt <code>.zip</code>, lap szeletelő és interaktív 9-Slice előnézet.
+            Bináris <code>.aseprite</code> importálás és exportálás, tiszta Rust <code>.webm</code> videóexport, okos atlasz-duplikációszűrés, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, kötegelt <code>.zip</code>, szeletelő és 9-Slice előnézet.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Gyors Rust mag, asztali és böngészős</h3>
           <p class="card-body">
             Villámgyors natív buildek Windowsra, Linuxra és macOS Universalra (<code>wgpu</code>), telepítésmentes WebAssembly böngészőalkalmazás, 45 mp háttérbeli automatikus mentés és Vizuális előzmények.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D-fény- és textúramotor</h3>
+          <p class="card-body">
+            Automatikusan letört és festhető mélység-/izzás-/dőléstérképek, akár 4 aktív palettára kvantált színes fény, 5 procedurális domborzati textúra és Keringés/Pásztázás/Pulzálás fényhurok.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Csempetérkép- és csempekészlet-stúdió</h3>
+          <p class="card-body">
+            Rétegek átalakítása csempetérképpé és vissza, élőben szinkronizált <code>Csempék</code>/<code>Pixelek</code> szerkesztés, csempeecset-tükrözés/forgatás, csempekészlet-optimalizálás és JSON vagy lap export.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Beépített MCP-szerver (40 MI-eszköz)</h3>
+          <p class="card-body">
+            Helyi <code>127.0.0.1:7842/mcp</code> Model Context Protocol szerver 40 eszközzel, PNG-látással, háttérhíddal, opcionális Bearer hitelesítéssel és teljes Undo támogatással Claude, Cursor és Antigravity számára.
           </p>
         </div>
       </div>
@@ -1117,6 +1142,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Beépített asztali MCP-szerver (40 eszköz és PNG-látás)</h2>
+        <p class="section-desc">
+          Engedélyezd a <strong>Súgó → MCP-szerver (MI-ügynökök)...</strong> menüpontot egy helyi Model Context Protocol végpont megnyitásához a <code>http://127.0.0.1:7842/mcp</code> címen (Streamable HTTP + JSON-RPC 2.0, opcionális Bearer-token, háttérhíd, élő tevékenységnapló és teljes Undo/Redo). Csatlakoztasd a Claude, Cursor vagy Antigravity klienseket egyetlen kattintással.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Projekt, navigáció és előzmények (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Látás és pixelvizsgálat (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (base64 PNG látás), <code>render_spritesheet_png</code> (teljes atlasz PNG), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Rajzolás és pixelrács (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII palettarács), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Képkockák és transzformációk (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Rétegek és paletták (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Szűrők, FX, forgáspont és export (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

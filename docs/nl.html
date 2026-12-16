@@ -93,6 +93,7 @@
         <a href="#tools">Gereedschappen</a>
         <a href="#videos">Video's</a>
         <a href="#showcase">Galerij</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Sneltoetsen</a>
         <a href="#downloads">Downloads</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Snelle, lichtgewicht pixel-art &amp; animatiewerkstation in Rust. Klassieke interface, meertracks lagen &amp; 16 overvloeimodi, uienschil &amp; tussenframes, referentieschets rasterizer, procedurele VFX-generatoren, 35 thema's, 37 talen en native + browserbuilds.
+        Snelle, lichtgewicht pixel-art &amp; animatiewerkstation in Rust. Klassieke interface, meertracks lagen &amp; 16 overvloeimodi, uienschil &amp; tussenframes, 2.5D-belichting, stof- &amp; deeltjesfysica, Tilemap Studio, WebM-export, desktop MCP-server met 40 tools voor AI-agenten, 35 thema's en 37 talen.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Procedurele VFX &amp; Animatiegeneratoren</h3>
+          <h3 class="card-title">Procedurele VFX, Stof &amp; Deeltjes</h3>
           <p class="card-body">
-            Naadloze Vuur / VFX-generator met Action Point-tracking, Houwboog, Treffersflits, Nabeeld, Automatische rust, Kleurcyclus, Grondschaduw en live-voorvertoning Canvas verschuiven met herhaling.
+            Naadloze Vuur / VFX-generator, Stoffysica FX (pinnen, wind, plooischaduw), sprite-botsende fysicadeeltjes, gestileerde pixeltekst, Houwboog, Treffersflits, Automatische rust en Verschuiven met herhaling.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Atlas-First, .aseprite &amp; Engine-export</h3>
+          <h3 class="card-title">Atlas-First, .aseprite &amp; WebM-export</h3>
           <p class="card-body">
-            Binaire <code>.aseprite</code> import &amp; export, slimme atlas-deduplicatie/lege frames overslaan, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Batch <code>.zip</code>, Sheet-snijder en Interactief 9-Slice-voorbeeld.
+            Binaire <code>.aseprite</code> import &amp; export, pure-Rust <code>.webm</code> video-export, slimme atlas-deduplicatie, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, Batch <code>.zip</code>, Sheet-snijder en 9-Slice-voorbeeld.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Snelle Rust-kern, Desktop &amp; Browser</h3>
           <p class="card-body">
             Razendsnelle native builds voor Windows, Linux en macOS Universal (<code>wgpu</code>), zero-install WebAssembly browser-app, 45s achtergrond-autosave met crashherstel en Visuele geschiedenis.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D Licht- &amp; Textuurengine</h3>
+          <p class="card-body">
+            Automatisch afgeschuinde &amp; beschilderbare diepte-/gloed-/kantelkaarten, tot 4 gekleurde lichten gekwantiseerd op je actieve palet, 5 procedurele reliëftexturen en geanimeerde Orbit/Sweep/Pulse-lichtlussen.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Tilemap &amp; Tileset Studio</h3>
+          <p class="card-body">
+            Zet lagen om naar tilemaps &amp; terug, wissel tussen live-gesynchroniseerde <code>Tegels</code>/<code>Pixels</code>-bewerking, spiegel/roteer tegelpenselen, dedupliceer &amp; schoon tilesets op en exporteer JSON of tileset-sheets.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Ingebouwde MCP-server (40 AI-tools)</h3>
+          <p class="card-body">
+            Lokale <code>127.0.0.1:7842/mcp</code> Model Context Protocol-server met 40 tools, PNG-visie, achtergrondbrug, optionele Bearer-authenticatie en volledige Undo voor Claude, Cursor &amp; Antigravity.
           </p>
         </div>
       </div>
@@ -1121,6 +1146,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Ingebouwde desktop MCP-server (40 tools &amp; PNG-visie)</h2>
+        <p class="section-desc">
+          Schakel <strong>Help → MCP-server (AI-agenten)...</strong> in om een lokaal Model Context Protocol-eindpunt te openen op <code>http://127.0.0.1:7842/mcp</code> (Streamable HTTP + JSON-RPC 2.0, optioneel Bearer-token, achtergrondbrug, live auditlogboek en volledige Undo/Redo). Verbind Claude, Cursor of Antigravity met één klik.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Project, navigatie &amp; geschiedenis (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Visie &amp; pixelinspectie (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (base64 PNG-visie), <code>render_spritesheet_png</code> (volledige atlas PNG), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Tekenen &amp; pixelraster (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII-paletraster), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Frames &amp; transformaties (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Lagen &amp; paletten (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Filters, FX, draaipunt &amp; export (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

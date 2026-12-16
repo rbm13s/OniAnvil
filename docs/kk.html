@@ -93,6 +93,7 @@
         <a href="#tools">Құралдар</a>
         <a href="#videos">Бейнелер</a>
         <a href="#showcase">Шолу</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Пернелер</a>
         <a href="#downloads">Жүктеу</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Rust тіліндегі жылдам әрі жеңіл пиксель-арт және анимация жұмыс станциясы. Классикалық интерфейс, қабат топтары мен 16 араластыру режимі, калька (Onion Skinning) және кадр интерполяциясы, эскиз растеризаторы, процедуралық VFX генераторлары, 35 тақырып, 37 тіл және ДК мен браузерге арналған жинақтар.
+        Rust тіліндегі жылдам әрі жеңіл пиксель-арт және анимация жұмыс станциясы. Классикалық интерфейс, қабат топтары мен 16 араластыру режимі, калька (Onion Skinning) және кадр интерполяциясы, 2.5D жарықтандыру, мата мен бөлшек физикасы, Тайлмап студиясы, WebM экспорты, ЖИ-агенттерге арналған 40 құралды десктоптық MCP-сервер, 35 тақырып және 37 тіл.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Процедуралық VFX және анимация генераторлары</h3>
+          <h3 class="card-title">Процедуралық VFX, мата және бөлшектер</h3>
           <p class="card-body">
-            Action Point бақылауы бар үздіксіз От / VFX генераторы, Соққы доғасы, Соққы жарқылы, Із, Авто-тыныштық, Түс циклі, Көлеңке және жанды қарауы бар Орау арқылы ығыстыру (Wrap).
+            Үздіксіз От / VFX генераторы, мата физикасы (Cloth Physics FX — түйреуіштер, жел, қатпар көлеңкесі), спрайтпен соқтығысатын физикалық бөлшектер, стильдендірілген пиксель мәтіні, соққы доғасы, жарқыл, авто-тыныштық және Wrap ығыстыру.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Атлас, .aseprite және қозғалтқышқа экспорт</h3>
+          <h3 class="card-title">Атлас, .aseprite және WebM экспорты</h3>
           <p class="card-body">
-            Бинарлық <code>.aseprite</code> импорт және экспорт, ақылды атлас дедупликациясы, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, пакеттік <code>.zip</code>, Парақ кескіш және интерактивті 9-Slice.
+            Бинарлық <code>.aseprite</code> импорт және экспорт, таза Rust <code>.webm</code> бейне экспорты, ақылды атлас дедупликациясы, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, пакеттік <code>.zip</code>, Парақ кескіш және 9-Slice.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Жылдам Rust ядросы, ДК және браузер</h3>
           <p class="card-body">
             Windows, Linux және macOS Universal (<code>wgpu</code>) үшін жылдам нативті жинақтар, орнатусыз WebAssembly веб-қолданбасы, апаттық қалпына келтіруі бар 45с автосақтау және Көрнекі тарих.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">2.5D жарық және текстура қозғалтқышы</h3>
+          <p class="card-body">
+            Автофаска және салынатын тереңдік/жарқырау/еңкею карталары, белсенді палитраға квантталған 4 түрлі-түсті жарық көзі, 5 процедуралық бедер және Orbit/Sweep/Pulse анимациялық жарық циклдары.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Тайлмап және тайлсет студиясы</h3>
+          <p class="card-body">
+            Қабаттарды тайлмапқа және кері түрлендіру, синхронды <code>Tiles</code>/<code>Pixels</code> өңдеу, тайл қылқаламдарын аудару/бұру, тайлсеттерді дедупликациялау мен тазалау, JSON немесе тайл парағын экспорттау.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Кіріктірілген MCP-сервер (40 ЖИ құралы)</h3>
+          <p class="card-body">
+            40 құралы, PNG көруі, фондық көпірі, қосымша Bearer аутентификациясы және толық Undo қолдауы бар <code>127.0.0.1:7842/mcp</code> жергілікті Model Context Protocol сервері (Claude, Cursor, Antigravity).
           </p>
         </div>
       </div>
@@ -1121,6 +1146,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Кіріктірілген десктоптық MCP-сервер (40 құрал және PNG көру)</h2>
+        <p class="section-desc">
+          <code>http://127.0.0.1:7842/mcp</code> мекенжайында жергілікті Model Context Protocol іске қосу үшін <strong>Анықтама → MCP-сервер (ЖИ-агенттер)...</strong> тармағын қосыңыз (Streamable HTTP + JSON-RPC 2.0, қосымша Bearer-токен, фондық көпір, жанды аудит журналы және толық Undo/Redo). Claude, Cursor немесе Antigravity-ді бір рет басу арқылы қосыңыз.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Жоба, навигация және тарих (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Көру және пиксельді тексеру (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (base64 PNG көру), <code>render_spritesheet_png</code> (толық PNG атласы), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Сурет салу және пиксель торы (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII палитра торы), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Кадрлар және түрлендірулер (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Қабаттар және палитралар (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Сүзгілер, FX, пивот және экспорт (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

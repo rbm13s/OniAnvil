@@ -83,6 +83,8 @@
   - [9. Gestion des palettes, variantes de personnages et dégradés](#9-gestion-des-palettes-variantes-de-personnages-et-dégradés)
   - [10. Empaquetage intelligent d'atlas, échange .aseprite et export moteur](#10-empaquetage-intelligent-datlas-échange-aseprite-et-export-moteur)
   - [11. Ergonomie classique, 35 thèmes, 37 langues et récupération après plantage](#11-ergonomie-classique-35-thèmes-37-langues-et-récupération-après-plantage)
+  - [12. Studio Tilemap et Tileset](#12-studio-tilemap-et-tileset)
+  - [13. Serveur MCP de bureau intégré (40 outils IA et vision PNG)](#13-serveur-mcp-de-bureau-intégré-40-outils-ia-et-vision-png)
 - [Contrôles et raccourcis clavier](#contrôles-et-raccourcis-clavier)
 - [Premiers pas](#premiers-pas)
   - [Binaires autonomes](#binaires-autonomes)
@@ -105,8 +107,10 @@ La plupart des éditeurs de sprites traitent l'animation comme des calques isol�
 - **Rapide, léger et partout** : Démarrage natif instantané en Rust, rendu incrémental Pixel-Perfect, **Windows / Linux (`.tar.gz` & `.deb`) / macOS Universal / Navigateur (WASM)**, **37 langues natives** et **35 thèmes vérifiés WCAG AA**.
 - **Pelure d'oignon et interpolation** : Images fantômes multi-images (teinte précédente/suivante, atténuation d'opacité, bouclage) associées à **4 modes d'interpolation** (*Pixel Flow*, *Coherent Motion*, *Dither Morph*, *Cross Dissolve*).
 - **Calque de référence et rastériseur de croquis** : Décalquez des références PNG/JPEG/WebP (`Pixels 1:1`, échelle, rotation, opacité) ou convertissez des concepts/images IA en sprites nets grâce à **7 modes d'échantillonnage**, **10 algorithmes de tramage** et suppression d'arrière-plan par incrustation Chroma Key.
-- **Générateurs procéduraux de VFX et d'animations** : **Générateur de Feu / VFX** en boucle parfaite (avec suivi des points d'action), **Arc d'attaque**, *Flash d'impact*, *Image rémanente*, *Inactivité auto*, *Cycle de couleurs*, *Ombre au sol* et **Décalage avec bouclage** en aperçu direct pour des tuiles sans raccord.
-- **Pile de calques pro et échange `.aseprite`** : **Groupes de calques** imbriqués, **16 modes de fusion**, **masques d'écrêtage**, **opacité de cellule** par image, plus **import et export** binaires `.aseprite` / `.ase` avec déduplication intelligente d'atlas, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` et export par lot `.zip`.
+- **Générateurs procéduraux de VFX, éclairage 2.5D et physique** : **Générateur de Feu / VFX** en boucle parfaite (avec suivi des points d'action), **Physique de tissu FX**, **Moteur de lumière et texture 2.5D** (cartes de profondeur/lueur/inclinaison peignables et jusqu'à 4 lumières colorées calées sur la palette), **Particules physiques à collision de sprite**, **Texte pixel stylisé**, **Arc d'attaque**, *Flash d'impact*, *Image rémanente*, *Inactivité auto*, *Cycle de couleurs*, *Ombre au sol* et **Décalage avec bouclage** en aperçu direct.
+- **Studio Tilemap et Tileset** : Convertissez des calques de pixels en tilemaps et inversement, basculez entre les modes `Tuiles` / `Pixels` (modifier les pixels d'une tuile met à jour toutes ses instances en direct), retournez/pivotez les pinceaux de tuiles (`H`/`V`/`90°`), dédupliquez les tuiles (`Fusionner les doublons` avec détection de symétrie, `Supprimer les inutilisées`) et exportez des planches de tileset ou du JSON.
+- **Pile de calques pro, échange `.aseprite` et export WebM** : **Groupes de calques** imbriqués, **16 modes de fusion**, **masques d'écrêtage**, **opacité de cellule** par image, **import et export** binaires `.aseprite` / `.ase`, **export vidéo WebM** pur Rust, déduplication intelligente d'atlas, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` et export par lot `.zip`.
+- **Serveur MCP de bureau intégré (40 outils IA)** : Serveur local Model Context Protocol `127.0.0.1:7842/mcp` avec **40 outils**, **vision PNG**, pont en arrière-plan, authentification optionnelle par jeton Bearer et Annuler/Rétablir complet permettant aux agents IA (Claude, Cursor, Antigravity) d'inspecter, dessiner, animer et exporter vos sprites en toute sécurité.
 - **Sécurité intégrée** : **Sauvegarde automatique non bloquante toutes les 45 s** avec récupération après plantage, écritures atomiques `.png` + `.onianvil.json`, documents multi-onglets et **Historique visuel** Annuler/Rétablir.
 
 ---
@@ -392,6 +396,10 @@ La chronologie inférieure associe des pistes façon montage non linéaire à de
 ### 6. Générateurs procéduraux de VFX et d'animations
 
 - **Générateur Feu / VFX** : Feu, fumée et plasma en boucle continue avec préréglages, tramage, curseurs de vent/turbulence, suivi d'émetteur sur `Point d'action` et cuisson en un clic sur un nouveau calque.
+- **Physique de tissu FX** : Animez capes, drapeaux, bannières, cheveux et jupes avec 5 préréglages, placement interactif d'épingles directement sur l'aperçu, physique de vent/vague/rafale, ombrage dynamique des plis, alignement sur la palette et cuisson en boucle parfaite de `4/6/8/12/16` images.
+- **Moteur de lumière et texture 2.5D** : Cartes de profondeur/relief/inclinaison auto-biseautées et peignables (`Relevé`, `Plat`, `Profond`, `Lueur`, `Inclinaison`), jusqu'à **4 lumières colorées déplaçables** strictement quantifiées sur la palette active, 5 textures de micro-relief procédurales (`Pierre`, `Métal`, `Bois`, `Brique`, `Écailles`) et cuisson en boucle animée `Statique / Orbite / Balayage / Impulsion`.
+- **Générateur de particules physiques à collision de sprite** : 6 préréglages (`Étincelles`, `Pluie`, `Neige`, `Poussière`, `Slime`, `Braises`), 4 émetteurs (`Point`, `Ligne`, `Cercle`, `Bord du sprite`), collision pixel par sous-étapes et rebond selon la normale de surface contre les silhouettes opaques et le sol, dégradés de vie à 3 couleurs, alignement palette et cuisson en boucle sans couture.
+- **Texte pixel stylisé** : 3 polices bitmap pur Rust intégrées (`Classique 5×7` avec Latin et Cyrillique complets, `Compact 3×5`, `Gras 7×7`), 5 préréglages de style (`Or Arcade`, `Dialogue RPG`, `Cyber Néon`, `Dégâts Pop`, `Pierre Gravée`), dégradés avec tramage Bayer 2×2, contours, ombres portées et animation de vague optionnelle.
 - **Générateurs d'animations procédurales** : Créez des animations *Flash d'impact*, *Image rémanente*, *Inactivité auto*, *Cycle de couleurs* et *Ombre au sol* directement dans l'atlas.
 - **Générateur d'arc d'attaque** : Synthétisez des arcs d'armes de mêlée avec amplitude, épaisseur et fondu personnalisables.
 - **Décalage avec bouclage** : Décalez les pixels horizontalement/verticalement avec bouclage et aperçu en direct pour créer des tuiles sans raccord.
@@ -418,7 +426,7 @@ La chronologie inférieure associe des pistes façon montage non linéaire à de
 
 - **Empaqueteur d'atlas intelligent** : Rognage des marges vides, dimensions Puissance de Deux (POT), extrusion des bords (élimine le bavure de texture), **ignorer les images vides** et **ne stocker qu'une fois les images identiques** tout en remappant exactement balises et tranches.
 - **Import & Export binaire `.aseprite` / `.ase`** : Échange complet des calques, groupes, cellules liées, modes de fusion, durées d'image, balises et tranches (8 bits indexé et RVBA).
-- **Exports moteurs et ressources** : Godot 4 `SpriteFrames` (`.tres`), JSON de feuille de sprites standard, `GIF` animé, `APNG` animé, Windows `.ico` / `.cur` (avec points chauds de pivot), séquence PNG `.zip` et **Export par lot (.zip)** par balise d'animation, calque ou parties 9-slice.
+- **Exports moteurs et ressources** : **Export vidéo WebM** pur Rust (encodeur VP8 `.webm` avec préréglages de qualité/échelle/FPS), Godot 4 `SpriteFrames` (`.tres`), JSON de feuille de sprites standard, `GIF` animé (gestion de l'effacement d'arrière-plan), `APNG` animé, Windows `.ico` / `.cur` (avec points chauds de pivot), séquence PNG `.zip` et **Export par lot (.zip)** par balise d'animation, calque ou parties 9-slice.
 - **Découpeur & 9-Slice interactif** : Détectez automatiquement les limites de sprites et testez vos boîtes UI 9-slice redimensionnables avec export JSON en 1 clic.
 
 ### 11. Ergonomie classique, 35 thèmes, 37 langues et récupération après plantage
@@ -427,6 +435,39 @@ La chronologie inférieure associe des pistes façon montage non linéaire à de
 - **Mode Focus & Multi-onglets** : Masquez tous les panneaux avec <kbd>Tab</kbd>, travaillez sur plusieurs projets ouverts en onglets et accédez aux fichiers récents depuis l'écran d'accueil ou `Fichier → Récents`.
 - **35 Thèmes & 37 Langues** : Studio Sombre/Clair, Système (synchronisation auto de la chronologie claire), terminaux CRT et thèmes consoles/PC rétro — tous vérifiés WCAG AA — plus traductions UI natives complètes en **37 langues**.
 - **Sauvegarde auto & Historique visuel** : Sauvegarde automatique en arrière-plan toutes les 45 secondes avec récupération après plantage, écritures atomiques et Historique visuel Annuler/Rétablir.
+
+### 12. Studio Tilemap et Tileset
+
+- **Conversion bidirectionnelle de calques** : Convertissez n'importe quel calque de pixels en tilemap `8×8`, `16×16`, `24×24` ou `32×32` et reconvertissez-le en pixels (calque actif ou nouveau calque) avec Annuler complet.
+- **Modes `Tuiles` et `Pixels` synchronisés en direct** : Placez, effacez et prélevez des tuiles avec les transformations `Miroir H`, `Miroir V` et `Rotation 90°` en `Mode Tuiles`, ou peignez les pixels individuels d'une tuile en `Mode Pixels` pour mettre à jour instantanément chaque instance sur toute la carte.
+- **Optimisation et export de tileset** : Dédupliquez les tuiles via **Fusionner les doublons** (avec correspondance optionnelle des symétries retournées/pivotées), nettoyez les tuiles superflues via **Supprimer les inutilisées**, copiez un **JSON Tilemap** compact ou cuisez la **Planche de Tileset** optimisée sur un nouveau calque.
+
+### 13. Serveur MCP de bureau intégré (40 outils IA et vision PNG)
+
+OniAnvil intègre un serveur **Model Context Protocol (MCP)** local (`Aide → Serveur MCP (Agents IA)...`) dans ses versions de bureau, permettant aux agents IA de programmation et de création (Claude, Cursor, Antigravity et tout client MCP) d'inspecter, dessiner, animer, filtrer et exporter des projets de sprites ouverts en toute sécurité.
+
+- **Local d'abord et sécurisé** : Écoute strictement sur `127.0.0.1:7842/mcp` (Streamable HTTP + JSON-RPC 2.0, `GET /health`), désactivé par défaut, prend en charge l'authentification optionnelle par **jeton Bearer**, affiche un journal d'audit en direct **Activité récente des agents**, inclut un bouton **Copier la config JSON MCP** en un clic, exécute un pont en arrière-plan pour fonctionner même lorsque la fenêtre n'est pas active et encapsule chaque outil modificateur dans **Undo/Redo** complet.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Catégorie | Nb | Outils MCP implémentés |
+|:---|:---:|:---|
+| **Projet, navigation et historique** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Vision et inspection de pixels** | 3 | `render_frame_png` *(image PNG base64)*, `render_spritesheet_png` *(atlas PNG base64)*, `get_frame_pixels` |
+| **Primitives de dessin et grille de pixels** | 6 | `set_pixels`, `draw_pixel_grid` *(art ASCII par palette)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Opérations d'images et transformations** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Calques et fusion** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(visibilité, opacité, mode de fusion, verrouillage)*, `move_layer`, `merge_layer_down` |
+| **Palettes** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Filtres, FX procéduraux et interpolation** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Pivot, sockets et export** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

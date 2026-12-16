@@ -83,6 +83,8 @@
   - [9. Palitra Boshqaruvi, Personaj Koʻrinishlari va Rang Gradiyentlari](#9-palitra-boshqaruvi-personaj-koʻrinishlari-va-rang-gradiyentlari)
   - [10. Aqlli Atlas Qadoqlash, .aseprite Almashinuvi va Oʻyin Dvigatellariga Eksport](#10-aqlli-atlas-qadoqlash-aseprite-almashinuvi-va-oʻyin-dvigatellariga-eksport)
   - [11. Klassik Ergonomika, 35 Mavzu, 37 Til va Nosozlikdan Tiklash](#11-klassik-ergonomika-35-mavzu-37-til-va-nosozlikdan-tiklash)
+  - [12. Taylmap va Taylset Studiyasi](#12-taylmap-va-taylset-studiyasi)
+  - [13. Oʻrnatilgan Ish Stoli MCP Serveri (40 AI Agent Asbobi va PNG Koʻrish)](#13-oʻrnatilgan-ish-stoli-mcp-serveri-40-ai-agent-asbobi-va-png-koʻrish)
 - [Boshqaruv va Tezkor Tugmalar](#boshqaruv-va-tezkor-tugmalar)
 - [Boshlash](#boshlash)
   - [Tayyor Ijro Fayllari](#tayyor-ijro-fayllari)
@@ -105,8 +107,10 @@ Koʻpchilik sprayt muharrirlari animatsiyani oʻyin dvigateliga yuborishdan oldi
 - **Tezkor, Yengil va Hamma Joyda**: Rust-da bir zumda ishga tushish, bosqichma-bosqich Aniq Piksel (Pixel-Perfect) chizish, **Windows / Linux (`.tar.gz` va `.deb`) / macOS Universal / Brauzer (WASM)**, **37 ta mahalliy til** va **35 ta WCAG AA tekshirilgan mavzu**.
 - **Kalka (Onion Skinning) va Oraliq Kadrlar**: Koʻp kadrli soya koʻrinishi (oldingi/keyingi ranglash, shaffoflik pasayishi, sikl oʻtishi) hamda **4 ta kadr interpolyatsiya rejimi** (*Pixel Flow*, *Coherent Motion*, *Dither Morph*, *Cross Dissolve*).
 - **Namunaviy Qatlam va Moslashuvchan Eskiz Rasterizatori**: PNG/JPEG/WebP namunalari ustidan chizing (`1:1 Piksel`, masshtab, burish, shaffoflik) yoki **7 ta namuna olish rejimi**, **10 ta ditering algoritmi** va Xroma Kalit fon oʻchirish yordamida konsept/AI rasmlarni aniq piksel spraytlarga aylantiring.
-- **Protsedurali VFX va Animatsiya Generatorlari**: Harakat Nuqtasi kuzatuvi bilan uzluksiz siklli **Olov / VFX Generator**, **Zarba Yoyi**, *Zarba Chaqnashi*, *Qoldiq Iz*, *Avto-Harakatsiz*, *Rang Sikli*, *Yer Soyasi* va uzluksiz teksturalar uchun jonli koʻrishli **Oʻrash bilan Siljitish**.
-- **Pro Qatlamlar va `.aseprite` Almashinuvi**: Ichma-ich **qatlam guruhlari**, **16 ta aralashtirish rejimi**, **kesish niqoblari**, har bir kadr uchun **kadr shaffofligi (Cel Opacity)**, shuningdek ikkilik `.aseprite` / `.ase` **import va eksporti**, aqlli atlas dublikatlarini oʻchirish, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` va Ommaviy `.zip` eksporti.
+- **Protsedurali VFX, 2.5D Yoritish va Fizika Generatorlari**: Harakat Nuqtasi kuzatuvi bilan uzluksiz siklli **Olov / VFX Generator**, **Mato Fizikasi FX**, **2.5D Yoritish va Tekstura Dvigateli** (chiziladigan chuqurlik/yorqinlik/qiyalik xaritalari va palitraga moslashtirilgan 4 tagacha rangli chiroq), **Sprayt bilan Toʻqnashuvchi Fizika Zarrachalari**, **Uslublashtirilgan Piksel Matni**, **Zarba Yoyi**, *Zarba Chaqnashi*, *Qoldiq Iz*, *Avto-Harakatsiz*, *Rang Sikli*, *Yer Soyasi* va jonli koʻrishli **Oʻrash bilan Siljitish**.
+- **Taylmap va Taylset Studiyasi**: Piksel qatlamlarini taylmaplarga va aksincha aylantiring, `Tayllar` / `Piksellar` rejimlari oʻrtasida almashing (tayl piksellarini tahrirlash barcha nusxalarni jonli yangilaydi), tayl moʻyqalamlarini aylantiring/burang (`G`/`V`/`90°`), dublikatlarni birlashtiring (simmetriya mosligi bilan `Dublikatlarni Birlashtirish`, `Foydalanilmaganlarni Oʻchirish`) va taylset varaqlari yoki JSON eksport qiling.
+- **Pro Qatlamlar, `.aseprite` Almashinuvi va WebM Eksporti**: Ichma-ich **qatlam guruhlari**, **16 ta aralashtirish rejimi**, **kesish niqoblari**, har bir kadr uchun **kadr shaffofligi (Cel Opacity)**, ikkilik `.aseprite` / `.ase` **import va eksporti**, sof Rust **WebM video eksporti**, aqlli atlas dublikatlarini oʻchirish, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` va Ommaviy `.zip` eksporti.
+- **Oʻrnatilgan Ish Stoli MCP Serveri (40 AI Asbobi)**: AI agentlari (Claude, Cursor, Antigravity) spraytlarni xavfsiz tekshirish, chizish, animatsiya qilish va eksport qilish uchun **40 ta asbob**, **PNG koʻrish**, fon koʻprigi, ixtiyoriy Bearer token autentifikatsiyasi va toʻliq Bekor qilish/Qaytarish bilan mahalliy `127.0.0.1:7842/mcp` Model Context Protocol serveri.
 - **Oʻrnatilgan Xavfsizlik**: Nosozlikdan tiklash bilan bloklamaydigan **45 soniyalik fon avtosaqlashi**, atomar `.png` + `.onianvil.json` saqlashlari, koʻp varaqli hujjatlar va **Vizual Tarix** Bekor qilish/Qaytarish.
 
 ---
@@ -392,6 +396,10 @@ Pastki vaqt shkalasi NLE uslubidagi kadr yoʻlaklarini pro kompozitsiya boshqaru
 ### 6. Protsedurali VFX va Animatsiya Generatorlari
 
 - **Olov / VFX Generator**: Tayyor shablonlar, ditering, shamol/turbulentlik slayderlari, `Harakat Nuqtasi` emitter kuzatuvi va bir bosishda yangi qatlamga pishirish bilan uzluksiz siklli olov, tutun va plazma.
+- **Mato Fizikasi FX**: 5 ta tayyor shablon, koʻrish oynasida toʻgʻridan-toʻgʻri interaktiv qistirgich joylashtirish, shamol/toʻlqin/shiddat fizikasi, dinamik burma soyalashi, palitraga yopishish va uzluksiz `4/6/8/12/16`-kadrli sikl pishirish bilan plashlar, bayroqlar, bannerlar, sochlar va etaklarni animatsiya qiling.
+- **2.5D Yoritish va Tekstura Dvigateli**: Avto-faska va chiziladigan chuqurlik/relyef/qiyalik xaritalari (`Koʻtarilgan`, `Tekis`, `Chuqur`, `Yorqinlik`, `Qiyalik`), faol palitraga qatʼiy moslashtirilgan **4 tagacha sudraladigan rangli chiroq**, 5 ta protsedurali mikro-relyef teksturasi (`Tosh`, `Metall`, `Yogʻoch`, `Gʻisht`, `Tangachalar`) va uzluksiz `Statik / Orbita / Supurish / Puls` animatsiyali yorugʻlik siklini pishirish.
+- **Sprayt bilan Toʻqnashuvchi Fizika Zarrachalari Generatori**: 6 ta tayyor shablon (`Uchqunlar`, `Yomgʻir`, `Qor`, `Chang`, `Shilliq`, `Choʻgʻlar`), 4 ta emitter (`Nuqta`, `Chiziq`, `Doira`, `Sprayt Cheti`), shaffof boʻlmagan sprayt siluetlari va pol bilan kichik qadamli piksel toʻqnashuvi hamda sirt normali boʻyicha sakrash, 3 rangli hayot gradiyentlari, palitraga yopishish va uzluksiz sikl pishirish.
+- **Uslublashtirilgan Piksel Matni**: 3 ta oʻrnatilgan sof Rust piksel-aniq bitmap shrift (toʻliq Lotin va Kirill bilan `Klassik 5×7`, `Ixcham 3×5`, `Qalin 7×7`), 5 ta uslub shabloni (`Arkada Oltin`, `RPG Dialog`, `Kiber Neon`, `Zarar Pop`, `Tosh Oʻyma`), Bayer 2×2 diteringli gradiyentlar, konturlar, tushuvchi soyalar va ixtiyoriy toʻlqin animatsiyasi.
 - **Protsedurali Animatsiya Generatorlari**: Toʻgʻridan-toʻgʻri atlasga *Zarba Chaqnashi*, *Qoldiq Iz*, *Avto-Harakatsiz*, *Rang Sikli* va *Yer Soyasi* animatsiyalarini yarating.
 - **Zarba Yoyi Generator**: Sozlanadigan yoyilish, qalinlik va soʻnish bilan yaqin jang qurollari zarba yoylarini sintez qiling.
 - **Oʻrash bilan Siljitish**: Uzluksiz plitka teksturalarini yaratish uchun jonli koʻrish bilan xolst piksellarini gorizontal/vertikal oʻrab siljiting.
@@ -418,7 +426,7 @@ Pastki vaqt shkalasi NLE uslubidagi kadr yoʻlaklarini pro kompozitsiya boshqaru
 
 - **Aqlli Atlas Qadoqlagich**: Boʻsh chetlarni qirqish, Ikki Darajasi (POT) oʻlchami, chet choʻzish (tekstura oqishini bartaraf etadi), **boʻsh kadrlarni oʻtkazib yuborish** va **bir xil kadrlarni bir marta saqlab**, teglar va boʻlaklarni aniq qayta xaritash.
 - **Ikkilik `.aseprite` / `.ase` Import va Eksport**: Qatlamlar, guruhlar, bogʻlangan kadrlar, aralashtirish rejimlari, kadr davomiyliklari, teglar va boʻlaklar (8-bit indekslangan va RGBA) bilan toʻliq almashinuv.
-- **Dvigatel va Resurs Eksportlari**: Godot 4 `SpriteFrames` (`.tres`), standart Sprayt Varagʻi JSON, animatsiyali `GIF`, animatsiyali `APNG`, Windows `.ico` / `.cur` (Tayanch nuqtasi issiq nuqtalari bilan), PNG ketma-ketligi `.zip` va animatsiya tegi, qatlam yoki 9-slice qismlari boʻyicha **Ommaviy Eksport (.zip)**.
+- **Dvigatel va Resurs Eksportlari**: Sof Rust **WebM Video Eksporti** (sifat/masshtab/FPS shablonlari bilan `.webm` VP8 kodlovchisi), Godot 4 `SpriteFrames` (`.tres`), standart Sprayt Varagʻi JSON, animatsiyali `GIF` (fon tozalash bilan), animatsiyali `APNG`, Windows `.ico` / `.cur` (Tayanch nuqtasi issiq nuqtalari bilan), PNG ketma-ketligi `.zip` va animatsiya tegi, qatlam yoki 9-slice qismlari boʻyicha **Ommaviy Eksport (.zip)**.
 - **Varaq Boʻlaklagichi va Interaktiv 9-Slice**: Xom varaqlardan kadr chegaralarini avtomatik aniqlang va 1 bosishda JSON eksporti bilan masshtablanadigan 9-slice UI qutilarini sinab koʻring.
 
 ### 11. Klassik Ergonomika, 35 Mavzu, 37 Til va Nosozlikdan Tiklash
@@ -427,6 +435,39 @@ Pastki vaqt shkalasi NLE uslubidagi kadr yoʻlaklarini pro kompozitsiya boshqaru
 - **Fokus Rejimi va Koʻp Varaqli Ish**: <kbd>Tab</kbd> bilan barcha panellarni yashiring, varaqlarda bir nechta ochiq loyihalar ustida ishlang va Boshlash Ekranidan yoki `Fayl → Oxirgi loyihalar` orqali oxirgi fayllarga kiring.
 - **35 Mavzu va 37 Til**: Studio Dark/Light, Tizim (avtomatik yorugʻ vaqt shkalasi sinxronizatsiyasi), CRT terminallar va retro konsol/PK mavzulari — barchasi WCAG AA kontrasti tekshirilgan — hamda **37 tilda** toʻliq mahalliy interfeys tarjimasi.
 - **Avtosaqlash va Vizual Tarix**: Nosozlikdan tiklash bilan 45 soniyalik bloklamaydigan fon avtosaqlashi, atomar hamroh fayl yozuvlari va Vizual Tarix Bekor qilish/Qaytarish.
+
+### 12. Taylmap va Taylset Studiyasi
+
+- **Ikki Tomonlama Qatlam Aylantirish**: Istalgan piksel qatlamini `8×8`, `16×16`, `24×24` yoki `32×32` taylmapga aylantiring va toʻliq Bekor qilish bilan qaytadan piksellarga (faol yoki yangi qatlamga) pishiring.
+- **`Tayllar` va `Piksellar` Jonli Sinxronlashtirilgan Rejimlari**: `Tayllar Rejimi`da `Gorizontal Aylantirish`, `Vertikal Aylantirish` va `90° Burish` oʻzgartirishlari bilan tayllarni joylashtiring, oʻchiring va tanlang, yoki butun xarita boʻylab barcha nusxalarni bir zumda yangilash uchun `Piksellar Rejimi`da alohida tayl piksellarini chizing.
+- **Taylsetni Optimallashtirish va Eksport**: **Dublikatlarni Birlashtirish** (ixtiyoriy aylantirilgan/burilgan simmetriyalarni moslashtirib) orqali tayllardan dublikatlarni olib tashlang, **Foydalanilmaganlarni Oʻchirish** bilan ortiqcha tayllarni tozalang, ixcham **Taylmap JSON** nusxalang yoki optimallashtirilgan **Taylset Varagʻi**ni yangi qatlamga pishiring.
+
+### 13. Oʻrnatilgan Ish Stoli MCP Serveri (40 AI Agent Asbobi va PNG Koʻrish)
+
+OniAnvil ish stoli versiyalarida oʻrnatilgan mahalliy **Model Context Protocol (MCP)** serveri (`Yordam → MCP Serveri (AI Agentlar)...`) bilan birga keladi, bu AI dasturlash va rasm agentlariga (Claude, Cursor, Antigravity va har qanday MCP mijozi) ochiq sprayt loyihalarini xavfsiz tekshirish, chizish, animatsiya qilish, filtrlash va eksport qilish imkonini beradi.
+
+- **Mahalliy-Birinchi va Xavfsiz**: Qatʼiy ravishda `127.0.0.1:7842/mcp` manziliga ulanadi (Streamable HTTP + JSON-RPC 2.0, `GET /health`), sukut boʻyicha oʻchirilgan, ixtiyoriy **Bearer token** autentifikatsiyasini qoʻllab-quvvatlaydi, jonli **Soʻnggi Agent Faoliyati** audit jurnalini koʻrsatadi, 1 bosishda **MCP Konfiguratsiya JSON Nusxalash** tugmasini oʻz ichiga oladi, oyna fokusda boʻlmaganda ham agentlar ishlashi uchun fon koʻprigini yuritadi va har bir oʻzgartiruvchi asbobni toʻliq **Undo/Redo** bilan oʻraydi.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Kategoriya | Soni | Amalga Oshirilgan MCP Asboblari |
+|:---|:---:|:---|
+| **Loyiha, Navigatsiya va Tarix** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Koʻrish va Piksel Tekshiruvi** | 3 | `render_frame_png` *(base64 PNG rasm mazmuni)*, `render_spritesheet_png` *(base64 PNG atlas)*, `get_frame_pixels` |
+| **Chizish Primitivlari va Piksel Toʻri** | 6 | `set_pixels`, `draw_pixel_grid` *(ASCII palitra rasmi)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Kadr Amallari va Oʻzgartirishlar** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Qatlamlar va Aralashtirish** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(koʻrinish, shaffoflik, aralashtirish rejimi, qulf)*, `move_layer`, `merge_layer_down` |
+| **Palitralar** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Filtrlar, Protsedurali FX va Oraliq Kadrlar** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Tayanch Nuqtasi, Soketlar va Eksport** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

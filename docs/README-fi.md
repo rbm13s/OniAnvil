@@ -83,6 +83,8 @@
   - [9. Paletinhallinta, hahmojen ulkoasut ja väriliu'ut](#9-paletinhallinta-hahmojen-ulkoasut-ja-v%C3%A4riliuut)
   - [10. Älykäs atlassovitus, .aseprite-yhteensopivuus ja vienti pelimoottoreihin](#10-%C3%A4lyk%C3%A4s-atlassovitus-aseprite-yhteensopivuus-ja-vienti-pelimoottoreihin)
   - [11. Klassinen ergonomia, 35 teemaa, 37 kieltä ja kaatumisenpalautus](#11-klassinen-ergonomia-35-teemaa-37-kielt%C3%A4-ja-kaatumisenpalautus)
+  - [12. Tiilikartta- ja tiilisarjastudio (Tilemap & Tileset Studio)](#12-tiilikartta--ja-tiilisarjastudio-tilemap--tileset-studio)
+  - [13. Sisäänrakennettu työpöydän MCP-palvelin (40 tekoälytyökalua ja PNG-näkö)](#13-sis%C3%A4%C3%A4nrakennettu-ty%C3%B6p%C3%B6yd%C3%A4n-mcp-palvelin-40-teko%C3%A4lyty%C3%B6kalua-ja-png-n%C3%A4k%C3%B6)
 - [Ohjaimet ja pikanäppäimet](#ohjaimet-ja-pikan%C3%A4pp%C3%A4imet)
 - [Aloittaminen](#aloittaminen)
   - [Valmiit binäärit](#valmiit-bin%C3%A4%C3%A4rit)
@@ -105,8 +107,10 @@ Useimmat sprite-editorit käsittelevät animaatioita erillisinä tasoina, jotka 
 - **Nopea, kevyt ja kaikkialla toimiva**: Välitön natiivi Rust-käynnistys, inkrementaalinen pikselitarkka piirto, **Windows / Linux (`.tar.gz` & `.deb`) / macOS Universal / Selain (WASM)**, **37 natiivikieltä** ja **35 WCAG AA -tarkistettua teemaa**.
 - **Sipulinkuori (Onion Skinning) ja välikuvat**: Moniruutuinen haamukuvatoisto (edellisen/seuraavan ruudun sävytys, peittävyyden vaimennus, silmukan ympärikierto) sekä **4 välikuvien interpolointitilaa** (*Pikselivirtaus*, *Yhtenäinen liike*, *Dither Morph*, *Ristihäivytys*).
 - **Malliluonnoskerros ja luonnoksen rasterointi**: Piirrä PNG/JPEG/WebP-mallikuvien päälle (`1:1-pikselit`, skaalaus, kierto, peittävyys) tai muunna konsepti-/tekoälytaide suoraan teräviksi pikselispriteiksi **7 näytteenottotavan**, **10 rasterointialgoritmin** ja Chroma Key -taustanpoiston avulla.
-- **Proseduraaliset VFX- ja animaatiogeneraattorit**: Saumattomasti silmukoiva **Tuli / VFX -generaattori** (toimintopisteseurannalla), **Iskukaari**, *Osumavälähdys*, *Jälkikuva*, *Automaattinen lepoanimaatio*, *Värikierto*, *Maavarjo* sekä live-esikatselulla varustettu **Siirto kierrätyksellä** saumattomille tiilille.
-- **Ammattitason tasopino ja `.aseprite`-yhteensopivuus**: Sisäkkäiset **tasoryhmät**, **16 sekoitustilaa**, **leikkausmaskit**, ruutukohtainen **solun peittävyys** sekä binäärimuotoinen `.aseprite` / `.ase` **tuonti ja vienti**, älykäs atlassovitus kaksoiskappaleiden poistolla, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` ja erävienti `.zip`.
+- **Proseduraaliset VFX-, 2.5D-valaistus- ja fysiikkageneraattorit**: Saumattomasti silmukoiva **Tuli / VFX -generaattori** (toimintopisteseurannalla), **Kangasfysiikka FX**, **2.5D-valo- ja tekstuurimoottori** (maalattavat syvyys-/hehku-/kallistuskartat ja enintään 4 palettiin kohdistettua värivaloa), **Spriteen törmäävät fysiikkahiukkaset**, **Tyylitelty pikseliteksti**, **Iskukaari**, *Osumavälähdys*, *Jälkikuva*, *Automaattinen lepoanimaatio*, *Värikierto*, *Maavarjo* sekä live-esikatselulla varustettu **Siirto kierrätyksellä**.
+- **Tiilikartta- ja tiilisarjastudio (Tilemap & Tileset Studio)**: Muunna pikselitasoja tiilikartoiksi ja takaisin, vaihda `Tiilet` / `Pikselit` -tilojen välillä (tiilen pikseleiden muokkaus päivittää kaikki esiintymät reaaliajassa), peilaa ja kierrä tiilisiveltimiä (`H`/`V`/`90°`), poista kaksoiskappaleet (`Yhdistä kaksoiskappaleet` symmetriatunnistuksella, `Poista käyttämättömät`) ja vie tiilisarja-arkkeina tai JSON-muodossa.
+- **Ammattitason tasopino, `.aseprite`-yhteensopivuus ja WebM-vienti**: Sisäkkäiset **tasoryhmät**, **16 sekoitustilaa**, **leikkausmaskit**, ruutukohtainen **solun peittävyys**, binäärimuotoinen `.aseprite` / `.ase` **tuonti ja vienti**, puhtaasti Rustilla toteutettu **WebM-videovienti**, älykäs atlassovitus kaksoiskappaleiden poistolla, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` ja erävienti `.zip`.
+- **Sisäänrakennettu työpöydän MCP-palvelin (40 tekoälytyökalua)**: Paikallinen `127.0.0.1:7842/mcp` Model Context Protocol -palvelin, jossa on **40 työkalua**, **PNG-näkö**, taustasilta, valinnainen Bearer-token-todennus sekä täysi Undo/Redo-tuki, jotta tekoälyagentit (Claude, Cursor, Antigravity) voivat tarkastella, piirtää, animoida ja viedä spritejä turvallisesti.
 - **Sisäänrakennettu turvallisuus**: Estoton **45 sekunnin tausta-automaattitallennus** kaatumisenpalautuksella, atomiset `.png` + `.onianvil.json` -tallennukset, usean välilehden projektit ja **Visuaalinen historia** Kumoa/Tee uudelleen -toiminnoille.
 
 ---
@@ -392,6 +396,10 @@ Alapaneelin aikajana yhdistää epälineaarisen editoinnin raidat ammattitason k
 ### 6. Proseduraaliset VFX- ja animaatiogeneraattorit
 
 - **Tuli / VFX -generaattori**: Saumattomasti silmukoiva tuli, savu ja plasma esiasetuksilla, rasteroinnilla, tuuli-/turbulenssisäätimillä, `Toimintopiste`-seurannalla ja yhden napsautuksen leipomisella uudelle tasolle.
+- **Kangasfysiikka FX**: Animoi viitat, liput, viirit, hiukset ja hameet 5 esiasetuksella, interaktiivisella kiinnityspisteiden asettamisella suoraan esikatselussa, tuuli-/aalto-/puuskafysiikalla, dynaamisella laskosvarjostuksella, palettikohdistuksella ja saumattomalla `4/6/8/12/16` ruudun silmukan leipomisella.
+- **2.5D-valo- ja tekstuurimoottori**: Automaattisesti viistetyt ja maalattavat syvyys-/kohokuvio-/kallistuskartat (`Koholla`, `Tasainen`, `Syvä`, `Hehku`, `Kallistus`), enintään **4 raahattavaa värivaloa** tiukasti aktiiviseen palettiin kvantisoituina, 5 proseduraalista mikrokohokuviotekstuuria (`Kivi`, `Metalli`, `Puu`, `Tiili`, `Suomut`) sekä saumaton `Staattinen / Kiertorata / Pyyhkäisy / Pulssi` -valosilmukoiden leipominen.
+- **Spriteen törmäävien fysiikkahiukkasten generaattori**: 6 esiasetusta (`Kipinät`, `Sade`, `Lumi`, `Pöly`, `Lima`, `Hehkut`), 4 lähetintä (`Piste`, `Viiva`, `Ympyrä`, `Spriten reuna`), aliaskellettu pikselitörmäys ja pinnan normaalin mukainen kimpoaminen peittävistä sprite-silueteista ja lattiasta, 3-väriset elinkaaren liukuvärit, palettikohdistus ja saumaton silmukan leipominen.
+- **Tyylitelty pikseliteksti**: 3 sisäänrakennettua puhdasta Rust-bittikarttafonttia (`Classic 5×7` täydellä latinalaisella ja kyrillisellä merkistöllä, `Compact 3×5`, `Bold 7×7`), 5 tyyliesiasetusta (`Arcade Gold`, `RPG Dialog`, `Cyber Neon`, `Damage Pop`, `Stone Carved`), liukuvärit Bayer 2×2 -rasteroinnilla, ääriviivat, varjot ja valinnainen aaltoanimaatio.
 - **Proseduraaliset animaatiogeneraattorit**: Luo *Osumavälähdys*, *Jälkikuva*, *Automaattinen lepoanimaatio*, *Värikierto* ja *Maavarjo* suoraan atlakseen.
 - **Iskukaaren generaattori**: Luo pyyhkäiseviä lähitaisteluaseen kaaria säädettävällä kaarella, paksuudella ja häivytyksellä.
 - **Siirto kierrätyksellä**: Siirrä piirtoalueen pikseleitä vaaka-/pystysuunnassa reunojen yli live-esikatselulla saumattomien tiilien rakentamiseen.
@@ -418,7 +426,7 @@ Alapaneelin aikajana yhdistää epälineaarisen editoinnin raidat ammattitason k
 
 - **Älykäs atlassovitus**: Rajaa tyhjät reunat, kahden potenssi (POT) -koot, reunojen ekstruusio (estää tekstuurivuodon), **ohita tyhjät ruudut** ja **tallenna identtiset ruudut kerran** tunnisteet ja leikkaukset tarkasti säilyttäen.
 - **Binäärimuotoinen `.aseprite` / `.ase` tuonti ja vienti**: Säilyttää tasot, ryhmät, linkitetyt solut, sekoitustilat, ruutujen kestot, tunnisteet ja leikkaukset (8-bittinen indeksoitu ja RGBA).
-- **Moottori- ja resurssiviennit**: Godot 4 `SpriteFrames` (`.tres`), standardi sprite-arkin JSON, animoitu `GIF`, animoitu `APNG`, Windows `.ico` / `.cur` (nivelpisteillä), PNG-sarja `.zip` sekä **Erävienti (.zip)** tunnisteen, tason tai 9-Slice-osien mukaan.
+- **Moottori- ja resurssiviennit**: Puhtaasti Rustilla toteutettu **WebM-videovienti** (`.webm` VP8-kooderi laatu-/skaala-/FPS-esiasetuksilla), Godot 4 `SpriteFrames` (`.tres`), standardi sprite-arkin JSON, animoitu `GIF`, animoitu `APNG`, Windows `.ico` / `.cur` (nivelpisteillä), PNG-sarja `.zip` sekä **Erävienti (.zip)** tunnisteen, tason tai 9-Slice-osien mukaan.
 - **Arkkileikkuri ja interaktiivinen 9-Slice**: Tunnista ruutujen rajat automaattisesti raaka-arkeista ja testaa skaalautuvia 9-Slice-elementtejä yhden napsautuksen JSON-viennillä.
 
 ### 11. Klassinen ergonomia, 35 teemaa, 37 kieltä ja kaatumisenpalautus
@@ -427,6 +435,39 @@ Alapaneelin aikajana yhdistää epälineaarisen editoinnin raidat ammattitason k
 - **Keskittymistila ja välilehdet**: Piilota kaikki paneelit painamalla <kbd>Tab</kbd>, työskentele useassa projektissa välilehdillä ja avaa viimeisimmät tiedostot aloitusnäytöstä tai kohdasta `Tiedosto → Avaa viimeisimmät`.
 - **35 teemaa ja 37 kieltä**: Studio Tumma/Vaalea, Järjestelmä (automaattisesti synkronoituva vaalea aikajana), CRT-päätteet ja retrokonsoli-/PC-teemat — kaikki WCAG AA -kontrastitarkistettuja — sekä täydet natiivikäännökset **37 kielellä**.
 - **Automaattitallennus ja visuaalinen historia**: 45 sekunnin estoton tausta-automaattitallennus kaatumisenpalautuksella, atomiset rinnakkaistallennukset ja Visuaalinen historia Kumoa/Tee uudelleen -toiminnoille.
+
+### 12. Tiilikartta- ja tiilisarjastudio (Tilemap & Tileset Studio)
+
+- **Kaksisuuntainen tasomuunnos**: Muunna mikä tahansa pikselitaso `8×8`, `16×16`, `24×24` tai `32×32` tiilikartaksi ja leivo takaisin pikseleiksi (aktiiviselle tai uudelle tasolle) täydellä Undo-tuella.
+- **`Tiilet`- ja `Pikselit`-tilat reaaliaikaisella synkronoinnilla**: Aseta, pyyhi ja poimi tiiliä `Peilaa H`, `Peilaa V` ja `Kierrä 90°` -muunnoksilla `Tiilet`-tilassa, tai maalaa yksittäisen tiilen pikseleitä `Pikselit`-tilassa päivittääksesi kaikki esiintymät koko kartassa välittömästi.
+- **Tiilisarjan optimointi ja vienti**: Poista kaksoiskappaleet **Yhdistä kaksoiskappaleet** -toiminnolla (tunnistaa valinnaisesti peilatut/kierretyt symmetriat), poista käyttämättömät tiilet **Poista käyttämättömät** -toiminnolla, kopioi tiivis **Tiilikartan JSON** tai leivo optimoitu **Tiilisarja-arkki** uudelle tasolle.
+
+### 13. Sisäänrakennettu työpöydän MCP-palvelin (40 tekoälytyökalua ja PNG-näkö)
+
+OniAnvil sisältää työpöytäversioissa sisäänrakennetun paikallisen **Model Context Protocol (MCP)** -palvelimen (`Ohje → MCP-palvelin (AI-agentit)...`), jonka avulla tekoälyagentit (Claude, Cursor, Antigravity ja muut MCP-asiakkaat) voivat tarkastella, piirtää, animoida, suodattaa ja viedä avoimia sprite-projekteja turvallisesti.
+
+- **Paikallinen ja turvallinen**: Sitoutuu tiukasti osoitteeseen `127.0.0.1:7842/mcp` (Streamable HTTP + JSON-RPC 2.0, `GET /health`), on oletuksena pois päältä, tukee valinnaista **Bearer-token**-todennusta, näyttää reaaliaikaisen **Viimeaikainen agenttitoiminta** -tarkastuslokin, sisältää yhden napsautuksen **Kopioi MCP-asetus-JSON** -painikkeen, ajaa taustasiltaa jotta agentit toimivat myös ikkunan ollessa taustalla, ja käärii jokaisen muokkaavan työkalun täyteen **Undo/Redo**-historiaan.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Luokka | Määrä | Toteutetut MCP-työkalut |
+|:---|:---:|:---|
+| **Projekti, navigointi ja historia** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Näkö ja pikselitarkastus** | 3 | `render_frame_png` *(base64 PNG -kuvasisältö)*, `render_spritesheet_png` *(base64 PNG -atlas)*, `get_frame_pixels` |
+| **Piirtoprimitiivit ja pikseliruudukko** | 6 | `set_pixels`, `draw_pixel_grid` *(ASCII-palettitaide)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Ruututoiminnot ja muunnokset** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Tasot ja sekoitus** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(näkyvyys, peittävyys, sekoitustila, lukitus)*, `move_layer`, `merge_layer_down` |
+| **Paletit** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Suodattimet, proseduraaliset FX:t ja välikuvat** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Nivelpiste, liitospisteet ja vienti** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

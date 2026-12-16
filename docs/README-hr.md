@@ -83,6 +83,8 @@
   - [9. Upravljanje paletom, inačice likova i prijelazi boja](#9-upravljanje-paletom-inačice-likova-i-prijelazi-boja)
   - [10. Pametno pakiranje atlasa, .aseprite razmjena i izvoz za pokretače igara](#10-pametno-pakiranje-atlasa-aseprite-razmjena-i-izvoz-za-pokretače-igara)
   - [11. Klasična ergonomija, 35 tema, 37 jezika i oporavak od pada](#11-klasična-ergonomija-35-tema-37-jezika-i-oporavak-od-pada)
+  - [12. Studio za mape pločica i skupove pločica (Tilemap & Tileset)](#12-studio-za-mape-pločica-i-skupove-pločica-tilemap--tileset)
+  - [13. Ugrađeni desktop MCP poslužitelj (40 AI alata i PNG vizija)](#13-ugrađeni-desktop-mcp-poslužitelj-40-ai-alata-i-png-vizija)
 - [Kontrole i tipkovnički prečaci](#kontrole-i-tipkovnički-prečaci)
 - [Početak rada](#početak-rada)
   - [Samostalne izvršne datoteke](#samostalne-izvršne-datoteke)
@@ -105,8 +107,10 @@ Većina uređivača spriteova tretira animaciju kao izolirane slojeve koje morat
 - **Brz, lagan i dostupan svugdje**: Trenutačno pokretanje izvornog Rust koda, inkrementalno piksel-precizno iscrtavanje, **Windows / Linux (`.tar.gz` i `.deb`) / macOS Universal / Preglednik (WASM)**, **37 izvornih jezika** i **35 tema provjerenih po WCAG AA standardu**.
 - **Lukova koža (Onion Skinning) i međukadrovi**: Višeokvirno prikazivanje duhova (nijansiranje prethodnog/sljedećeg okvira, opadanje neprozirnosti, prelamanje petlje) uz **4 načina interpolacije okvira** (*Pixel Flow*, *Coherent Motion*, *Dither Morph*, *Cross Dissolve*).
 - **Referentni sloj i fleksibilna rasterizacija skica**: Precrtavajte PNG/JPEG/WebP reference (`1:1 pikseli`, mjerilo, zakretanje, neprozirnost) ili pretvorite koncept/AI umjetnost izravno u oštre piksel spriteove pomoću **7 načina uzorkovanja**, **10 algoritama ditheringa** i Chroma Key uklanjanja pozadine.
-- **Proceduralni VFX i generatori animacija**: Bešavni ciklički **Generator vatre / VFX** (s praćenjem Action Pointa), **Luk zamaha (Slash Arc)**, *Bljesak udarca*, *Trag pokreta*, *Automatsko disanje*, *Kruženje boja*, *Sjena na tlu* i **Pomak platna s omatanjem** uživo za bešavne pločice.
-- **Profesionalni stog slojeva i `.aseprite` razmjena**: Ugniježđene **grupe slojeva**, **16 načina stapanja**, **maske izrezivanja**, **neprozirnost ćelije po sličici**, te binarni `.aseprite` / `.ase` **uvoz i izvoz** uz pametnu deduplikaciju atlasa, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` i skupni `.zip` izvoz.
+- **Proceduralni VFX, 2.5D osvjetljenje i generatori fizike**: Bešavni ciklički **Generator vatre / VFX** (s praćenjem Action Pointa), **Fizika tkanine (Cloth Physics FX)**, **2.5D sustav osvjetljenja i tekstura** (crtive mape dubine/sjaja/nagiba i do 4 obojena svjetla prilagođena paleti), **Fizičke čestice sa sudarom o sprite**, **Stilizirani piksel tekst**, **Luk zamaha (Slash Arc)**, *Bljesak udarca*, *Trag pokreta*, *Automatsko disanje*, *Kruženje boja*, *Sjena na tlu* i **Pomak platna s omatanjem** uživo.
+- **Studio za mape pločica i skupove pločica (Tilemap & Tileset)**: Pretvorite piksel slojeve u mape pločica i natrag, prebacujte načine `Pločice` / `Pikseli` (uređivanje piksela pločice trenutačno ažurira sve instance), zrcalite/zakrećite kistove pločica (`H`/`V`/`90°`), deduplicirajte pločice (`Spoji duplikate` s podudaranjem simetrija, `Ukloni nekorištene`) i izvezite listove skupa pločica ili JSON.
+- **Profesionalni stog slojeva, `.aseprite` razmjena i WebM izvoz**: Ugniježđene **grupe slojeva**, **16 načina stapanja**, **maske izrezivanja**, **neprozirnost ćelije po sličici**, binarni `.aseprite` / `.ase` **uvoz i izvoz**, izvorni Rust **WebM video izvoz**, pametna deduplikacija atlasa, Godot `.tres`, `APNG`, `GIF`, `.ico`/`.cur` i skupni `.zip` izvoz.
+- **Ugrađeni desktop MCP poslužitelj (40 AI alata)**: Lokalni `127.0.0.1:7842/mcp` Model Context Protocol poslužitelj s **40 alata**, **PNG vizijom**, pozadinskim mostom, opcijskom Bearer token autentifikacijom i potpunim Undo/Redo sustavom kako bi AI agenti (Claude, Cursor, Antigravity) mogli sigurno pregledavati, crtati, animirati i izvoziti spriteove.
 - **Ugrađena sigurnost**: Neblokirajuće **automatsko spremanje u pozadini svakih 45 sekundi** s oporavkom od pada, atomično spremanje `.png` + `.onianvil.json`, rad s više kartica i **Vizualna povijest** za poništavanje/ponavljanje.
 
 ---
@@ -392,6 +396,10 @@ Donja vremenska crta spaja NLE trake okvira s profesionalnim kontrolama kompozit
 ### 6. Proceduralni VFX i generatori animacija
 
 - **Generator vatre / VFX**: Bešavna ciklička vatra, dim i plazma s predlošcima, ditheringom, klizačima vjetra/turbulencije, praćenjem `Action Point` emitera i pečenjem na novi sloj jednim klikom.
+- **Fizika tkanine (Cloth Physics FX)**: Animirajte plašteve, zastave, stijegove, kosu i suknje uz 5 predložaka, interaktivno postavljanje pribadača izravno na pretpregledu, fiziku vjetra/valova/udara, dinamičko sjenčanje nabora, privlačenje paleti i bešavno pečenje petlje od `4/6/8/12/16` sličica.
+- **2.5D sustav osvjetljenja i tekstura**: Automatski zakošene i crtive mape dubine/reljefa/nagiba (`Raised`, `Flat`, `Deep`, `Glow`, `Tilt`), do **4 povlačiva obojena svjetla** strogo kvantizirana na aktivnu paletu, 5 proceduralnih mikro-reljefnih tekstura (`Kamen`, `Metal`, `Drvo`, `Cigla`, `Ljuske`) i bešavno pečenje animiranih svjetlosnih petlji `Static / Orbit / Sweep / Pulse`.
+- **Generator fizičkih čestica sa sudarom o sprite**: 6 predložaka (`Iskre`, `Kiša`, `Snijeg`, `Prašina`, `Sluz`, `Žar`), 4 emitera (`Točka`, `Linija`, `Krug`, `Rub spritea`), potkoračni sudar piksela i odbijanje od normale površine neprozirnih silueta spritea i tla, 3-bojni gradijenti životnog vijeka, privlačenje paleti i bešavno pečenje petlje.
+- **Stilizirani piksel tekst**: 3 ugrađena izvorna Rust piksel-precizna bitmap fonta (`Classic 5×7` s punom latinicom i ćirilicom, `Compact 3×5`, `Bold 7×7`), 5 stilskih predložaka (`Arcade Gold`, `RPG Dialog`, `Cyber Neon`, `Damage Pop`, `Stone Carved`), gradijenti s Bayer 2×2 ditheringom, obrubi, bačene sjene i opcijska valna animacija.
 - **Proceduralni generatori animacija**: Stvorite *Bljesak udarca*, *Trag pokreta*, *Automatsko disanje*, *Kruženje boja* i *Sjenu na tlu* izravno u atlas.
 - **Generator luka zamaha**: Sintetizirajte zamahe bliskog oružja s podesivim lukom, debljinom i blijeđenjem.
 - **Pomak platna s omatanjem**: Pomičite piksele platna vodoravno/okomito s omatanjem i pretpregledom uživo za bešavne pločice.
@@ -418,7 +426,7 @@ Donja vremenska crta spaja NLE trake okvira s profesionalnim kontrolama kompozit
 
 - **Pametni paker atlasa**: Obrezivanje prozirnih rubova, dimenzije potencije broja dva (POT), produženje rubova (uklanja curenje tekstura), **preskakanje praznih sličica** i **spremanje istih sličica samo jednom** uz točno preslikavanje oznaka i isječaka.
 - **Binarni `.aseprite` / `.ase` uvoz i izvoz**: Potpuna razmjena slojeva, grupa, povezanih ćelija, načina stapanja, trajanja okvira, oznaka i 9-slice isječaka (8-bitni indeksirani i RGBA).
-- **Izvoz za pokretače i resurse**: Godot 4 `SpriteFrames` (`.tres`), standardni Sprite Sheet JSON, animirani `GIF`, animirani `APNG`, Windows `.ico` / `.cur` (s točkom sidra), niz PNG okvira `.zip` i **Skupni izvoz (.zip)** po oznaci animacije, sloju ili 9-slice dijelovima.
+- **Izvoz za pokretače i resurse**: Izvorni Rust **WebM video izvoz** (`.webm` VP8 koder s predlošcima kvalitete/mjerila/FPS), Godot 4 `SpriteFrames` (`.tres`), standardni Sprite Sheet JSON, animirani `GIF` (s brisanjem pozadine), animirani `APNG`, Windows `.ico` / `.cur` (s točkom sidra), niz PNG okvira `.zip` i **Skupni izvoz (.zip)** po oznaci animacije, sloju ili 9-slice dijelovima.
 - **Rezač lista i interaktivni 9-Slice**: Automatsko prepoznavanje granica okvira i testiranje skalabilnih 9-slice UI elemenata s kopiranjem JSON-a jednim klikom.
 
 ### 11. Klasična ergonomija, 35 tema, 37 jezika i oporavak od pada
@@ -427,6 +435,39 @@ Donja vremenska crta spaja NLE trake okvira s profesionalnim kontrolama kompozit
 - **Način fokusa i više kartica**: Sakrijte sve bočne trake pomoću <kbd>Tab</kbd>, radite s više otvorenih projekata u karticama i otvarajte nedavne datoteke s početnog zaslona ili iz `Datoteka → Otvori nedavno`.
 - **35 tema i 37 jezika**: Studio Dark/Light, Sustavska (automatski sinkronizira svijetlu vremensku crtu), CRT terminali i retro teme konzola — sve provjerene po WCAG AA kontrastu — uz potpune izvorne prijevode sučelja na **37 jezika**.
 - **Automatsko spremanje i vizualna povijest**: Neblokirajuće automatsko spremanje u pozadini svakih 45 sekundi s oporavkom od pada, atomičnim spremanjem i Vizualnom poviješću poništavanja/ponavljanja.
+
+### 12. Studio za mape pločica i skupove pločica (Tilemap & Tileset)
+
+- **Dvosmjerna pretvorba slojeva**: Pretvorite bilo koji piksel sloj u mapu pločica veličine `8×8`, `16×16`, `24×24` ili `32×32` i zapecite natrag u piksele (na aktivni ili novi sloj) uz potpunu Undo podršku.
+- **Sinkronizirani načini `Pločice` i `Pikseli`**: Postavljajte, brišite i uzimajte pločice uz transformacije `Zrcali H`, `Zrcali V` i `Zakreni 90°` u načinu `Pločice`, ili crtajte pojedinačne piksele pločice u načinu `Pikseli` kako biste trenutačno ažurirali svaku instancu na cijeloj mapi.
+- **Optimizacija i izvoz skupa pločica**: Deduplicirajte pločice pomoću **Spoji duplikate** (opcijski uz podudaranje zrcaljenih/zakrenutih simetrija), uklonite nekorištene pločice pomoću **Ukloni nekorištene**, kopirajte kompaktan **Tilemap JSON** ili zapecite optimizirani **List skupa pločica** na novi sloj.
+
+### 13. Ugrađeni desktop MCP poslužitelj (40 AI alata i PNG vizija)
+
+OniAnvil dolazi s ugrađenim lokalnim **Model Context Protocol (MCP)** poslužiteljem (`Pomoć → MCP poslužitelj (AI agenti)...`) u desktop izdanjima, omogućujući AI agentima za programiranje i umjetnost (Claude, Cursor, Antigravity i bilo kojem MCP klijentu) da sigurno pregledavaju, crtaju, animiraju, filtriraju i izvoze otvorene sprite projekte.
+
+- **Lokalno i sigurno**: Veže se isključivo na `127.0.0.1:7842/mcp` (Streamable HTTP + JSON-RPC 2.0, `GET /health`), zadano je onemogućen, podržava opcijsku **Bearer token** autentifikaciju, prikazuje **Zapisnik nedavnih aktivnosti agenata** uživo, uključuje gumb **Kopiraj MCP konfiguraciju JSON** jednim klikom, pokreće pozadinski most kako bi agenti radili i kada prozor nije u fokusu, te omata svaki alat koji mijenja projekt potpunim **Undo/Redo** sustavom.
+
+```json
+{
+  "mcpServers": {
+    "onianvil": {
+      "url": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}
+```
+
+| Kategorija | Broj | Implementirani MCP alati |
+|:---|:---:|:---|
+| **Projekt, navigacija i povijest** | 8 | `new_project`, `get_project_info`, `select_frame`, `select_layer`, `set_fps`, `set_animation_tag`, `undo`, `redo` |
+| **Vizija i inspekcija piksela** | 3 | `render_frame_png` *(base64 PNG slika)*, `render_spritesheet_png` *(base64 PNG atlas)*, `get_frame_pixels` |
+| **Primitivi crtanja i mreža piksela** | 6 | `set_pixels`, `draw_pixel_grid` *(ASCII paletna grafika)*, `draw_line`, `draw_rect`, `draw_ellipse`, `flood_fill` |
+| **Operacije sa sličicama i transformacije** | 7 | `add_frame`, `duplicate_frame`, `copy_frame`, `delete_frame`, `clear_frame`, `flip_frame`, `shift_frame` |
+| **Slojevi i stapanje** | 6 | `add_layer`, `delete_layer`, `rename_layer`, `set_layer_props` *(vidljivost, neprozirnost, način stapanja, zaključavanje)*, `move_layer`, `merge_layer_down` |
+| **Palete** | 4 | `get_palette`, `set_palette`, `list_palettes`, `apply_builtin_palette` |
+| **Filteri, proceduralni FX i međukadrovi** | 3 | `apply_filter` *(outline, hsv, blur, sharpen, emboss, edge_detect, despeckle, posterize, desaturate, clean_stray)*, `run_proc_anim` *(hit_flash, auto_idle, afterimage, ground_shadow, colour_cycling)*, `generate_inbetween` |
+| **Sidro, utičnice i izvoz** | 3 | `set_pivot`, `set_action_point`, `export_asset` *(png, gif, apng, webm, aseprite, godot_tres, json)* |
 
 ---
 

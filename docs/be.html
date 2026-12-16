@@ -93,6 +93,7 @@
         <a href="#tools">Інструменты</a>
         <a href="#videos">Відэа</a>
         <a href="#showcase">Скрыншоты</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Клавішы</a>
         <a href="#downloads">Спампаваць</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Хуткая і лёгкая працоўная станцыя для піксель-арта і анімацыі на Rust. Класічны інтэрфейс, групы слаёў і 16 рэжымаў накладання, калька (Onion Skinning) і інтэрпаляцыя кадраў, растэрызатар эскізаў, працэдурныя VFX-генератары, 35 тэм, 37 моў і зборкі для ПК і браўзера.
+        Хуткая і лёгкая працоўная станцыя для піксель-арта і анімацыі на Rust. Класічны інтэрфейс, групы слаёў і 16 рэжымаў накладання, калька (Onion Skinning) і інтэрпаляцыя кадраў, 2.5D-асвятленне, фізіка тканіны і часціц, студыя тайлмапаў, экспарт WebM, дэсктопны MCP-сервер на 40 інструментаў для ШІ-агентаў, 35 тэм і 37 моў.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Працэдурныя VFX і генератары анімацыі</h3>
+          <h3 class="card-title">Працэдурныя VFX, тканіна і часціцы</h3>
           <p class="card-body">
-            Бясшоўны Генератар агню / VFX з адсочваннем Action Point, Генератар дугі ўдару, Успышка ўдару, Шлейф, Аўта-спакой, Цыкл колераў, Цень і Зрух з пераносам (Wrap) з жывым праглядам.
+            Бясшоўны Генератар агню / VFX, фізіка тканіны (Cloth Physics FX са шпількамі, ветрам і складкамі), фізічныя часціцы са сутыкненнем са спрайтам, стылізаваны піксельны тэкст, дуга ўдару, успышка, аўта-спакой і зрух Wrap.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Атлас, .aseprite і экспарт у рухавікі</h3>
+          <h3 class="card-title">Атлас, .aseprite і экспарт WebM</h3>
           <p class="card-body">
-            Бінарны імпарт і экспарт <code>.aseprite</code>, разумная дэдуплікацыя атласа, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, пакетны <code>.zip</code>, Нарэзчык лістоў і інтэрактыўны 9-Slice.
+            Бінарны імпарт і экспарт <code>.aseprite</code>, экспарт відэа <code>.webm</code> на чыстым Rust, разумная дэдуплікацыя атласа, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, пакетны <code>.zip</code>, Нарэзчык лістоў і 9-Slice.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Хуткае ядро Rust, ПК і браўзер</h3>
           <p class="card-body">
             Вокамгненныя натыўныя зборкі для Windows, Linux і macOS Universal (<code>wgpu</code>), вэб-праграма WebAssembly без усталёўкі, фонавае аўтазахаванне кожныя 45с з аднаўленнем і Візуальная гісторыя.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">Рухавік 2.5D-святла і тэкстур</h3>
+          <p class="card-body">
+            Аўтафаскі і маляваныя карты глыбіні/свячэння/нахілу, да 4 каляровых крыніц святла з квантаваннем у актыўную палітру, 5 працэдурных рэльефаў і зацыкленыя светлавыя анімацыі Orbit/Sweep/Pulse.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Студыя тайлмапаў і тайлсетаў</h3>
+          <p class="card-body">
+            Канвертацыя слаёў у тайлмапы і назад, сінхроннае рэдагаванне <code>Tiles</code>/<code>Pixels</code>, адлюстраванне і паварот тайлавых пэндзляў, дэдуплікацыя і ачыстка тайлсетаў, экспарт JSON або ліста тайлаў.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Убудаваны MCP-сервер (40 ШІ-інструментаў)</h3>
+          <p class="card-body">
+            Лакальны сервер Model Context Protocol <code>127.0.0.1:7842/mcp</code> з 40 інструментамі, PNG-зрокам, фонавым мостам, апцыянальнай Bearer-аўтарызацыяй і поўным Undo для Claude, Cursor і Antigravity.
           </p>
         </div>
       </div>
@@ -1121,6 +1146,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Убудаваны дэсктопны MCP-сервер (40 інструментаў і PNG-зрок)</h2>
+        <p class="section-desc">
+          Уключыце <strong>Даведка → MCP-сервер (ШІ-агенты)...</strong>, каб адкрыць лакальны Model Context Protocol па адрасе <code>http://127.0.0.1:7842/mcp</code> (Streamable HTTP + JSON-RPC 2.0, апцыянальны Bearer-токен, фонавы мост, жывы журнал аўдыту і поўны Undo/Redo). Падключайце Claude, Cursor або Antigravity у адзін клік.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Праект, навігацыя і гісторыя (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Зрок і інспекцыя пікселяў (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (base64 PNG-зрок), <code>render_spritesheet_png</code> (поўны PNG-атлас), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Маляванне і піксельная сетка (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII-сетка палітры), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Кадры і трансфармацыі (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Слаі і палітры (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Фільтры, FX, півот і экспарт (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

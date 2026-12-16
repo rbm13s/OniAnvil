@@ -93,6 +93,7 @@
         <a href="#tools">Nástroje</a>
         <a href="#videos">Videá</a>
         <a href="#showcase">Galéria</a>
+        <a href="#mcp">MCP</a>
         <a href="#shortcuts">Skratky</a>
         <a href="#downloads">Stiahnuť</a>
         <a href="https://github.com/rbm13s/OniAnvil" target="_blank" rel="noopener">GitHub</a>
@@ -158,7 +159,7 @@
       </h1>
 
       <p class="hero-subtitle">
-        Rýchla, ľahká pracovná stanica pre pixel art a animáciu v Ruste. Klasické rozhranie, viacstopové vrstvy a 16 režimov prelínania, onion skinning a interpolácia snímok, rasterizácia skíc, procedurálne generátory VFX, 35 motívov, 37 jazykov a natívne aj prehliadačové zostavenia.
+        Rýchla, ľahká pracovná stanica pre pixel art a animáciu v Ruste. Klasické rozhranie, viacstopové vrstvy a 16 režimov prelínania, onion skinning a interpolácia snímok, 2.5D osvetlenie, fyzika látok a častíc, Štúdio Tilemap, export WebM, desktopový MCP server so 40 nástrojmi pre AI agentov, 35 motívov a 37 jazykov.
       </p>
 
       <div class="hero-cta">
@@ -208,9 +209,9 @@
 
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 class="card-title">Procedurálne generátory VFX a animácií</h3>
+          <h3 class="card-title">Procedurálne VFX, látky a častice</h3>
           <p class="card-body">
-            Bezšvový generátor ohňa / VFX so sledovaním akčného bodu, Oblúk seku, Záblesk zásahu, Paobraz, Auto-nečinnosť, Cyklus farieb, Tieň na zemi a Posun plátna so zavinutím.
+            Bezšvový generátor ohňa / VFX, Fyzika látok FX (špendlíky, vietor, tieňovanie záhybov), Fyzikálne častice s kolíziou so spritmi, Štylizovaný pixelový text, Oblúk seku, Záblesk zásahu, Auto-nečinnosť a Posun so zavinutím.
           </p>
         </div>
 
@@ -224,9 +225,9 @@
 
         <div class="card">
           <div class="card-icon">📦</div>
-          <h3 class="card-title">Atlas-First, .aseprite a export do enginov</h3>
+          <h3 class="card-title">Atlas-First, .aseprite a export WebM</h3>
           <p class="card-body">
-            Binárny import a export <code>.aseprite</code>, inteligentná deduplikácia atlasu/preskočenie prázdnych snímok, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, dávkový <code>.zip</code>, rezačka a náhľad 9-Slice.
+            Binárny import a export <code>.aseprite</code>, export videa <code>.webm</code> v čistom Ruste, inteligentná deduplikácia atlasu, Godot <code>.tres</code>, APNG, GIF, <code>.ico</code>/<code>.cur</code>, dávkový <code>.zip</code>, rezačka a náhľad 9-Slice.
           </p>
         </div>
 
@@ -251,6 +252,30 @@
           <h3 class="card-title">Rýchle jadro v Ruste, Desktop aj Prehliadač</h3>
           <p class="card-body">
             Bleskové natívne verzie pre Windows, Linux a macOS Universal (<code>wgpu</code>), webová aplikácia WebAssembly bez inštalácie, automatické ukladanie každých 45s s obnovou po páde a Vizuálna história.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3 class="card-title">Engine 2.5D svetla a textúr</h3>
+          <p class="card-body">
+            Automaticky skosené a maľovateľné mapy hĺbky/žiare/náklonu, až 4 farebné svetlá kvantizované do aktívnej palety, 5 procedurálnych textúr reliéfu a animované svetelné slučky Obeh/Priechod/Pulz.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗺️</div>
+          <h3 class="card-title">Štúdio Tilemap a Tilesetov</h3>
+          <p class="card-body">
+            Prevádzajte vrstvy na tilemapy a späť, prepínajte živo synchronizované úpravy <code>Dlaždice</code>/<code>Pixely</code>, prevracajte a otáčajte štetce dlaždíc, deduplikujte a čistite tilesety a exportujte JSON alebo hárky.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">Vstavaný MCP server (40 AI nástrojov)</h3>
+          <p class="card-body">
+            Lokálny server Model Context Protocol na <code>127.0.0.1:7842/mcp</code> so 40 nástrojmi, PNG víziou, mostom na pozadí, voliteľným Bearer overením a plným Undo pre Claude, Cursor a Antigravity.
           </p>
         </div>
       </div>
@@ -1091,6 +1116,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Built-in MCP Server Section -->
+  <section id="mcp" class="features-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">🤖 Vstavaný desktopový MCP server (40 nástrojov a PNG vízia)</h2>
+        <p class="section-desc">
+          Zapnite <strong>Pomocník → MCP server (AI agenti)...</strong> na sprístupnenie lokálneho koncového bodu Model Context Protocol na adrese <code>http://127.0.0.1:7842/mcp</code> (Streamable HTTP + JSON-RPC 2.0, voliteľný Bearer token, most na pozadí, živý auditný protokol a plné Undo/Redo). Pripojte Claude, Cursor alebo Antigravity jedným kliknutím.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-title">Projekt, navigácia a história (8)</h3>
+          <p class="card-body">
+            <code>new_project</code>, <code>get_project_info</code>, <code>select_frame</code>, <code>select_layer</code>, <code>set_fps</code>, <code>set_animation_tag</code>, <code>undo</code>, <code>redo</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Vízia a inšpekcia pixelov (3)</h3>
+          <p class="card-body">
+            <code>render_frame_png</code> (PNG vízia v base64), <code>render_spritesheet_png</code> (celý atlas PNG), <code>get_frame_pixels</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h3 class="card-title">Kreslenie a pixelová mriežka (6)</h3>
+          <p class="card-body">
+            <code>set_pixels</code>, <code>draw_pixel_grid</code> (ASCII paletová mriežka), <code>draw_line</code>, <code>draw_rect</code>, <code>draw_ellipse</code>, <code>flood_fill</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3 class="card-title">Snímky a transformácie (7)</h3>
+          <p class="card-body">
+            <code>add_frame</code>, <code>duplicate_frame</code>, <code>copy_frame</code>, <code>delete_frame</code>, <code>clear_frame</code>, <code>flip_frame</code>, <code>shift_frame</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Vrstvy a palety (10)</h3>
+          <p class="card-body">
+            <code>add_layer</code>, <code>delete_layer</code>, <code>rename_layer</code>, <code>set_layer_props</code>, <code>move_layer</code>, <code>merge_layer_down</code>, <code>get_palette</code>, <code>set_palette</code>, <code>list_palettes</code>, <code>apply_builtin_palette</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Filtre, FX, kotviaci bod a export (6)</h3>
+          <p class="card-body">
+            <code>apply_filter</code>, <code>run_proc_anim</code>, <code>generate_inbetween</code>, <code>set_pivot</code>, <code>set_action_point</code>, <code>export_asset</code> (PNG/GIF/APNG/WebM/Aseprite/Godot/JSON)
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
