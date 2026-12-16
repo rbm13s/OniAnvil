@@ -1,4 +1,6 @@
 use crate::history::command::HistorySnapshot;
+use crate::model::frame::{FrameTag, TagDirection};
+use crate::model::metadata::ProjectMetadata;
 use crate::model::project::Project;
 use image::Rgba;
 use serde_json::{json, Value};
@@ -19,9 +21,11 @@ pub struct McpSyncKey {
 }
 
 /// Mutation performed on the MCP background bridge while the UI thread was inactive
-/// (e.g., window minimized or occluded), ready to be merged into the matching document.
+/// (e.g., window minimized or occluded), ready to be merged into the matching document
+/// or opened as a new document tab if created via `new_project`.
 pub struct McpBackgroundMutation {
     pub doc_id: u64,
+    pub is_new_document: bool,
     pub updated_snapshot: HistorySnapshot,
     pub pre_undo_snapshot: Option<HistorySnapshot>,
 }
@@ -45,6 +49,22 @@ pub struct McpLogEntry {
 #[cfg(any(not(target_arch = "wasm32"), test))]
 pub fn mcp_tools_manifest() -> Value {
     json!([
+        {
+            "name": "new_project",
+            "description": "Create and open a new blank OniAnvil project tab with the given frame dimensions, frame count, and FPS.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "name": { "type": "string" },
+                    "width": { "type": "integer", "minimum": 1, "maximum": 2048 },
+                    "height": { "type": "integer", "minimum": 1, "maximum": 2048 },
+                    "frame_count": { "type": "integer", "minimum": 1, "maximum": 256 },
+                    "fps": { "type": "integer", "minimum": 1, "maximum": 60 },
+                    "columns": { "type": "integer", "minimum": 1, "maximum": 256 }
+                },
+                "required": ["width", "height"]
+            }
+        },
         {
             "name": "get_project_info",
             "description": "Inspect the active OniAnvil project: dimensions, frame count, fps, active frame/layer, layers, tags, and palette size.",
@@ -141,8 +161,145 @@ pub fn mcp_tools_manifest() -> Value {
             "name": "add_frame",
             "description": "Append a new blank animation frame to the active project (undoable).",
             "inputSchema": { "type": "object", "properties": {} }
+        },
+        {
+            "name": "delete_frame",
+            "description": "Delete an animation frame by 0-based index (requires at least 2 frames; undoable).",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "frame": { "type": "integer", "minimum": 0 }
+                },
+                "required": ["frame"]
+            }
+        },
+        {
+            "name": "set_fps",
+            "description": "Set the playback frames-per-second (1..=60) of the active project (undoable).",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "fps": { "type": "integer", "minimum": 1, "maximum": 60 }
+                },
+                "required": ["fps"]
+            }
+        },
+        {
+            "name": "select_layer",
+            "description": "Switch the active layer by 0-based index or layer name.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "index": { "type": "integer", "minimum": 0 },
+                    "name": { "type": "string" }
+                }
+            }
+        },
+        {
+            "name": "select_frame",
+            "description": "Switch the active animation frame by 0-based index.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "frame": { "type": "integer", "minimum": 0 }
+                },
+                "required": ["frame"]
+            }
+        },
+        {
+            "name": "set_animation_tag",
+            "description": "Create or update a named animation frame tag (start_frame..=end_frame, optional direction: forward/reverse/pingpong; undoable).",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "name": { "type": "string" },
+                    "start_frame": { "type": "integer", "minimum": 0 },
+                    "end_frame": { "type": "integer", "minimum": 0 },
+                    "direction": { "type": "string", "enum": ["forward", "reverse", "pingpong"] }
+                },
+                "required": ["name", "start_frame", "end_frame"]
+            }
         }
     ])
+}
+
+/// Constructs a brand-new `Project` from `new_project` MCP tool arguments.
+pub fn build_project_from_mcp_args(arguments: &Value) -> Result<(Project, Value), String> {
+    let width = arguments
+        .get("width")
+        .and_then(|v| v.as_u64())
+        .ok_or_else(|| "Missing required integer 'width'".to_string())? as u32;
+    let height = arguments
+        .get("height")
+        .and_then(|v| v.as_u64())
+        .ok_or_else(|| "Missing required integer 'height'".to_string())? as u32;
+    if width == 0 || width > 2048 || height == 0 || height > 2048 {
+        return Err(format!(
+            "Frame dimensions {width}x{height} out of range (1..=2048)"
+        ));
+    }
+
+    let frame_count = arguments
+        .get("frame_count")
+        .and_then(|v| v.as_u64())
+        .unwrap_or(1) as u32;
+    if frame_count == 0 || frame_count > 256 {
+        return Err(format!(
+            "frame_count {frame_count} out of range (1..=256)"
+        ));
+    }
+
+    let fps = arguments
+        .get("fps")
+        .and_then(|v| v.as_u64())
+        .unwrap_or(10) as u32;
+    if fps == 0 || fps > 60 {
+        return Err(format!("fps {fps} out of range (1..=60)"));
+    }
+
+    let columns = arguments
+        .get("columns")
+        .and_then(|v| v.as_u64())
+        .map(|c| c as u32)
+        .unwrap_or(frame_count)
+        .clamp(1, frame_count);
+
+    let name = arguments
+        .get("name")
+        .and_then(|v| v.as_str())
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .unwrap_or("untitled")
+        .to_string();
+
+    let mut meta = ProjectMetadata::new_config(name.clone(), width, height, frame_count, columns, None);
+    meta.fps = fps;
+    let proj = Project::new(meta);
+    let summary = json!({
+        "project_name": proj.metadata.project_name,
+        "frame_width": proj.metadata.frame_width,
+        "frame_height": proj.metadata.frame_height,
+        "frame_count": proj.metadata.frame_count,
+        "columns": proj.metadata.columns,
+        "fps": proj.metadata.fps,
+        "active_frame": proj.active_frame,
+        "active_layer": proj.metadata.active_layer,
+    });
+    Ok((proj, summary))
+}
+
+/// Rebuilds a `Project` from a `HistorySnapshot` (used when opening a background-created project).
+pub fn project_from_mcp_snapshot(snap: HistorySnapshot) -> Project {
+    let mut proj = Project::new(snap.metadata);
+    proj.atlas_rgba = snap.atlas_rgba;
+    proj.sync_active_layer();
+    proj.active_frame = snap
+        .active_frame
+        .min((proj.metadata.frame_count as usize).saturating_sub(1));
+    proj.canvas_dirty = true;
+    proj.layers_dirty = true;
+    proj.has_unsaved_changes = true;
+    proj
 }
 
 /// Parses `#RGB`, `#RRGGBB`, or `#RRGGBBAA` hex color strings.
@@ -465,6 +622,176 @@ pub fn execute_mcp_tool_on_project(
                 true,
             ))
         }
+        "delete_frame" => {
+            let frame = call
+                .arguments
+                .get("frame")
+                .and_then(|v| v.as_u64())
+                .ok_or_else(|| "Missing required integer 'frame'".to_string())?
+                as usize;
+            if project.metadata.frame_count <= 1 {
+                return Err("Cannot delete the last remaining frame".to_string());
+            }
+            if frame >= project.metadata.frame_count as usize {
+                return Err(format!(
+                    "Frame index {frame} out of range (0..{})",
+                    project.metadata.frame_count
+                ));
+            }
+            if !project.delete_frame_at(frame) {
+                return Err(format!("Failed to delete frame {frame}"));
+            }
+            project.active_frame = project
+                .active_frame
+                .min((project.metadata.frame_count as usize).saturating_sub(1));
+            project.canvas_dirty = true;
+            project.has_unsaved_changes = true;
+            Ok((
+                json!({
+                    "deleted_frame": frame,
+                    "frame_count": project.metadata.frame_count,
+                    "active_frame": project.active_frame,
+                }),
+                true,
+            ))
+        }
+        "set_fps" => {
+            let fps = call
+                .arguments
+                .get("fps")
+                .and_then(|v| v.as_u64())
+                .ok_or_else(|| "Missing required integer 'fps'".to_string())? as u32;
+            if fps == 0 || fps > 60 {
+                return Err(format!("fps {fps} out of range (1..=60)"));
+            }
+            project.metadata.fps = fps;
+            project.has_unsaved_changes = true;
+            Ok((json!({ "fps": fps }), true))
+        }
+        "select_layer" => {
+            let target_idx = if let Some(idx) = call.arguments.get("index").and_then(|v| v.as_u64())
+            {
+                let idx = idx as usize;
+                if idx >= project.metadata.layers.len() {
+                    return Err(format!(
+                        "Layer index {idx} out of range (0..{})",
+                        project.metadata.layers.len()
+                    ));
+                }
+                idx
+            } else if let Some(name) = call.arguments.get("name").and_then(|v| v.as_str()) {
+                project
+                    .metadata
+                    .layers
+                    .iter()
+                    .position(|l| l.name == name)
+                    .ok_or_else(|| format!("Layer '{name}' not found"))?
+            } else {
+                return Err("Provide either 'index' or 'name' for select_layer".to_string());
+            };
+            project.metadata.active_layer = target_idx;
+            project.sync_active_layer();
+            let layer_name = project
+                .metadata
+                .layers
+                .get(target_idx)
+                .map(|l| l.name.clone())
+                .unwrap_or_default();
+            Ok((
+                json!({
+                    "active_layer": target_idx,
+                    "layer_name": layer_name,
+                }),
+                false,
+            ))
+        }
+        "select_frame" => {
+            let frame = call
+                .arguments
+                .get("frame")
+                .and_then(|v| v.as_u64())
+                .ok_or_else(|| "Missing required integer 'frame'".to_string())?
+                as usize;
+            if frame >= project.metadata.frame_count as usize {
+                return Err(format!(
+                    "Frame index {frame} out of range (0..{})",
+                    project.metadata.frame_count
+                ));
+            }
+            project.active_frame = frame;
+            Ok((
+                json!({
+                    "active_frame": project.active_frame,
+                    "frame_count": project.metadata.frame_count,
+                }),
+                false,
+            ))
+        }
+        "set_animation_tag" => {
+            let name = call
+                .arguments
+                .get("name")
+                .and_then(|v| v.as_str())
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .ok_or_else(|| "Missing non-empty string 'name'".to_string())?
+                .to_string();
+            let start_frame = call
+                .arguments
+                .get("start_frame")
+                .and_then(|v| v.as_u64())
+                .ok_or_else(|| "Missing required integer 'start_frame'".to_string())?
+                as usize;
+            let end_frame = call
+                .arguments
+                .get("end_frame")
+                .and_then(|v| v.as_u64())
+                .ok_or_else(|| "Missing required integer 'end_frame'".to_string())?
+                as usize;
+            let total = project.metadata.frame_count as usize;
+            if start_frame >= total || end_frame >= total || start_frame > end_frame {
+                return Err(format!(
+                    "Invalid tag range {start_frame}..={end_frame} for {total} frames"
+                ));
+            }
+            let direction = match call
+                .arguments
+                .get("direction")
+                .and_then(|v| v.as_str())
+                .unwrap_or("forward")
+            {
+                "forward" => TagDirection::Forward,
+                "reverse" => TagDirection::Reverse,
+                "pingpong" => TagDirection::PingPong,
+                other => {
+                    return Err(format!(
+                        "Invalid direction '{other}' (expected forward, reverse, or pingpong)"
+                    ))
+                }
+            };
+            if let Some(existing) = project.metadata.tags.iter_mut().find(|t| t.name == name) {
+                existing.start_frame = start_frame;
+                existing.end_frame = end_frame;
+                existing.direction = direction;
+            } else {
+                project.metadata.tags.push(FrameTag {
+                    name: name.clone(),
+                    start_frame,
+                    end_frame,
+                    color: [110, 175, 235, 255],
+                    direction,
+                });
+            }
+            project.has_unsaved_changes = true;
+            Ok((
+                json!({
+                    "name": name,
+                    "start_frame": start_frame,
+                    "end_frame": end_frame,
+                }),
+                true,
+            ))
+        }
         other => Err(format!("Unknown MCP tool '{other}'")),
     }
 }
@@ -617,6 +944,7 @@ mod desktop {
     #[derive(Default)]
     struct McpBridgeState {
         doc_id: u64,
+        is_new_document: bool,
         last_sync_key: Option<McpSyncKey>,
         project: Option<Project>,
         pending_undo_snap: Option<HistorySnapshot>,
@@ -786,11 +1114,14 @@ mod desktop {
                 return None;
             }
             guard.dirty_for_ui = false;
+            let is_new_document = guard.is_new_document;
+            guard.is_new_document = false;
             guard.last_sync_key = None;
             let pre_undo_snapshot = guard.pending_undo_snap.take();
             let proj = guard.project.as_ref()?;
             Some(McpBackgroundMutation {
                 doc_id: guard.doc_id,
+                is_new_document,
                 updated_snapshot: proj.current_snapshot(),
                 pre_undo_snapshot,
             })
@@ -1143,30 +1474,48 @@ mod desktop {
                 // execute directly on the synced background bridge so AI agents never time out.
                 match bridge.lock() {
                     Ok(mut guard) => {
-                        let needs_undo = guard.pending_undo_snap.is_none();
-                        let exec_res = if let Some(proj) = guard.project.as_mut() {
-                            let pre_snap = if needs_undo {
-                                Some(proj.current_snapshot())
+                        if call.name == "new_project" {
+                            match build_project_from_mcp_args(&call.arguments) {
+                                Ok((proj, summary)) => {
+                                    guard.project = Some(proj);
+                                    guard.is_new_document = true;
+                                    guard.pending_undo_snap = None;
+                                    guard.last_sync_key = None;
+                                    guard.dirty_for_ui = true;
+                                    egui_ctx.request_repaint_of(egui::ViewportId::ROOT);
+                                    Ok(summary)
+                                }
+                                Err(err) => Err(err),
+                            }
+                        } else {
+                            let needs_undo =
+                                !guard.is_new_document && guard.pending_undo_snap.is_none();
+                            let exec_res = if let Some(proj) = guard.project.as_mut() {
+                                let pre_snap = if needs_undo {
+                                    Some(proj.current_snapshot())
+                                } else {
+                                    None
+                                };
+                                Some((pre_snap, execute_mcp_tool_on_project(proj, &call)))
                             } else {
                                 None
                             };
-                            Some((pre_snap, execute_mcp_tool_on_project(proj, &call)))
-                        } else {
-                            None
-                        };
-                        match exec_res {
-                            Some((pre_snap, Ok((val, mutated)))) => {
-                                if mutated {
-                                    if guard.pending_undo_snap.is_none() {
-                                        guard.pending_undo_snap = pre_snap;
+                            match exec_res {
+                                Some((pre_snap, Ok((val, mutated)))) => {
+                                    if mutated {
+                                        if !guard.is_new_document
+                                            && guard.pending_undo_snap.is_none()
+                                        {
+                                            guard.pending_undo_snap = pre_snap;
+                                        }
+                                        guard.dirty_for_ui = true;
+                                        egui_ctx.request_repaint_of(egui::ViewportId::ROOT);
                                     }
-                                    guard.dirty_for_ui = true;
-                                    egui_ctx.request_repaint_of(egui::ViewportId::ROOT);
+                                    Ok(val)
                                 }
-                                Ok(val)
+                                Some((_, Err(err))) => Err(err),
+                                None => Err("No active project open in OniAnvil".to_string()),
                             }
-                            Some((_, Err(err))) => Err(err),
-                            None => Err("No active project open in OniAnvil".to_string()),
                         }
                     }
                     Err(_) => Err("Failed to lock MCP project bridge".to_string()),
@@ -1608,9 +1957,172 @@ mod tests {
             .take_background_mutation()
             .expect("Expected pending background mutation");
         assert_eq!(bg.doc_id, 42);
+        assert!(!bg.is_new_document);
         assert!(bg.pre_undo_snapshot.is_some());
         assert_eq!(bg.updated_snapshot.metadata.layers.len(), 2);
         assert_eq!(bg.updated_snapshot.metadata.layers[1].name, "MCP BG");
+
+        server.stop();
+    }
+
+    #[test]
+    fn test_mcp_new_project_and_animation_management_tools() {
+        let (mut proj, summary) = build_project_from_mcp_args(&json!({
+            "name": "calico_walk",
+            "width": 32,
+            "height": 32,
+            "frame_count": 8,
+            "fps": 12
+        }))
+        .unwrap();
+        assert_eq!(summary["project_name"], "calico_walk");
+        assert_eq!(proj.metadata.frame_width, 32);
+        assert_eq!(proj.metadata.frame_height, 32);
+        assert_eq!(proj.metadata.frame_count, 8);
+        assert_eq!(proj.metadata.fps, 12);
+
+        // set_fps
+        let (fps_val, mutated) = execute_mcp_tool_on_project(
+            &mut proj,
+            &McpToolCall {
+                name: "set_fps".to_string(),
+                arguments: json!({ "fps": 10 }),
+            },
+        )
+        .unwrap();
+        assert!(mutated);
+        assert_eq!(fps_val["fps"], 10);
+        assert_eq!(proj.metadata.fps, 10);
+
+        // select_frame
+        let (sf_val, mutated) = execute_mcp_tool_on_project(
+            &mut proj,
+            &McpToolCall {
+                name: "select_frame".to_string(),
+                arguments: json!({ "frame": 3 }),
+            },
+        )
+        .unwrap();
+        assert!(!mutated);
+        assert_eq!(sf_val["active_frame"], 3);
+        assert_eq!(proj.active_frame, 3);
+
+        // add_layer + select_layer by index and by name
+        execute_mcp_tool_on_project(
+            &mut proj,
+            &McpToolCall {
+                name: "add_layer".to_string(),
+                arguments: json!({ "name": "Shadows" }),
+            },
+        )
+        .unwrap();
+        let (sl_idx, _) = execute_mcp_tool_on_project(
+            &mut proj,
+            &McpToolCall {
+                name: "select_layer".to_string(),
+                arguments: json!({ "index": 0 }),
+            },
+        )
+        .unwrap();
+        assert_eq!(sl_idx["active_layer"], 0);
+        let (sl_name, _) = execute_mcp_tool_on_project(
+            &mut proj,
+            &McpToolCall {
+                name: "select_layer".to_string(),
+                arguments: json!({ "name": "Shadows" }),
+            },
+        )
+        .unwrap();
+        assert_eq!(sl_name["active_layer"], 1);
+
+        // set_animation_tag
+        let (_, mutated) = execute_mcp_tool_on_project(
+            &mut proj,
+            &McpToolCall {
+                name: "set_animation_tag".to_string(),
+                arguments: json!({
+                    "name": "walk",
+                    "start_frame": 0,
+                    "end_frame": 7,
+                    "direction": "pingpong"
+                }),
+            },
+        )
+        .unwrap();
+        assert!(mutated);
+        let walk_tag = proj
+            .metadata
+            .tags
+            .iter()
+            .find(|t| t.name == "walk")
+            .unwrap();
+        assert_eq!(walk_tag.start_frame, 0);
+        assert_eq!(walk_tag.end_frame, 7);
+        assert_eq!(walk_tag.direction, TagDirection::PingPong);
+
+        // delete_frame
+        let (del_val, mutated) = execute_mcp_tool_on_project(
+            &mut proj,
+            &McpToolCall {
+                name: "delete_frame".to_string(),
+                arguments: json!({ "frame": 7 }),
+            },
+        )
+        .unwrap();
+        assert!(mutated);
+        assert_eq!(del_val["frame_count"], 7);
+        assert_eq!(proj.metadata.frame_count, 7);
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn test_mcp_http_new_project_works_with_no_open_document_on_background_bridge() {
+        use std::io::{Read, Write};
+        use std::net::TcpStream;
+        use std::time::Duration;
+
+        let mut server =
+            McpServerHandle::start(0, String::new(), egui::Context::default()).unwrap();
+        let port = server.port();
+
+        let post_rpc = |body: &str| -> String {
+            let req = format!(
+                "POST /mcp HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{body}",
+                body.len()
+            );
+            let mut s = TcpStream::connect(("127.0.0.1", port)).unwrap();
+            s.set_read_timeout(Some(Duration::from_secs(3))).unwrap();
+            s.write_all(req.as_bytes()).unwrap();
+            s.flush().unwrap();
+            let mut out = String::new();
+            s.read_to_string(&mut out).unwrap();
+            out
+        };
+
+        // Start with NO open project at all: new_project must create one on the background bridge.
+        let create_resp = post_rpc(
+            r#"{"jsonrpc":"2.0","id":30,"method":"tools/call","params":{"name":"new_project","arguments":{"name":"calico","width":32,"height":32,"frame_count":8,"fps":10}}}"#,
+        );
+        assert!(create_resp.starts_with("HTTP/1.1 200 OK"), "Got: {create_resp}");
+        assert!(create_resp.contains("\"isError\":false"), "Got: {create_resp}");
+        assert!(create_resp.contains("calico"), "Got: {create_resp}");
+
+        // Follow-up draw call immediately works on the newly created background project.
+        let px_resp = post_rpc(
+            r##"{"jsonrpc":"2.0","id":31,"method":"tools/call","params":{"name":"set_pixels","arguments":{"frame":0,"pixels":[{"x":1,"y":1,"color":"#DF7126"}]}}}"##,
+        );
+        assert!(px_resp.starts_with("HTTP/1.1 200 OK"), "Got: {px_resp}");
+        assert!(px_resp.contains("\"isError\":false"), "Got: {px_resp}");
+
+        let bg = server
+            .take_background_mutation()
+            .expect("Expected pending new_project background mutation");
+        assert!(bg.is_new_document);
+        assert_eq!(bg.updated_snapshot.metadata.project_name, "calico");
+        assert_eq!(bg.updated_snapshot.metadata.frame_width, 32);
+        assert_eq!(bg.updated_snapshot.metadata.frame_height, 32);
+        assert_eq!(bg.updated_snapshot.metadata.frame_count, 8);
+        assert_eq!(bg.updated_snapshot.metadata.fps, 10);
 
         server.stop();
     }

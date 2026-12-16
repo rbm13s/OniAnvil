@@ -53,7 +53,10 @@ use crate::ui::light25d_modal::Light25dModalState;
 use crate::ui::particle_modal::ParticleGenModalState;
 use crate::ui::styled_text_modal::StyledTextModalState;
 use crate::ui::tilemap_modal::{TilemapApplyAction, TilemapModalState};
-use crate::io::mcp_server::{execute_mcp_tool_on_project, McpServerHandle, McpSyncKey};
+use crate::io::mcp_server::{
+    build_project_from_mcp_args, execute_mcp_tool_on_project, project_from_mcp_snapshot,
+    McpServerHandle, McpSyncKey,
+};
 use crate::ui::mcp_modal::{McpModalState, McpUiAction};
 use crate::ui::fire_modal::FireGenModalState;
 use crate::ui::phase1_modals::{
@@ -2563,20 +2566,28 @@ impl OniAnvilApp {
     /// merges any mutations executed on the background bridge while minimized/occluded,
     /// and keeps the bridge synchronized with the active document.
     fn process_mcp_server_calls(&mut self, ctx: &Context) {
-        let Some(server) = &self.mcp_server else {
-            return;
+        let (logs, bg_mutation, pending_calls) = {
+            let Some(server) = &self.mcp_server else {
+                return;
+            };
+            ctx.request_repaint_after(std::time::Duration::from_millis(100));
+            (
+                server.drain_logs(),
+                server.take_background_mutation(),
+                server.drain_calls(),
+            )
         };
 
-        ctx.request_repaint_after(std::time::Duration::from_millis(100));
-
-        let logs = server.drain_logs();
         self.mcp_modal.push_logs(logs);
 
         let mut any_mutated = false;
 
         // First, merge any mutations completed on the background bridge while the UI was inactive.
-        if let Some(bg) = server.take_background_mutation() {
-            if let Some(doc) = self.documents.iter_mut().find(|d| d.id == bg.doc_id) {
+        if let Some(bg) = bg_mutation {
+            if bg.is_new_document {
+                self.open_project_doc(project_from_mcp_snapshot(bg.updated_snapshot));
+                any_mutated = true;
+            } else if let Some(doc) = self.documents.iter_mut().find(|d| d.id == bg.doc_id) {
                 if let Some(pre_undo) = bg.pre_undo_snapshot {
                     doc.history.push(pre_undo);
                 }
@@ -2585,12 +2596,20 @@ impl OniAnvilApp {
             }
         }
 
-        let pending_calls = server.drain_calls();
         for pending in pending_calls {
             if !pending.try_claim() {
                 continue;
             }
-            let res = if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
+            let res = if pending.call.name == "new_project" {
+                match build_project_from_mcp_args(&pending.call.arguments) {
+                    Ok((proj, summary)) => {
+                        self.open_project_doc(proj);
+                        any_mutated = true;
+                        Ok(summary)
+                    }
+                    Err(e) => Err(e),
+                }
+            } else if let Some(doc) = self.documents.get_mut(self.active_doc_idx) {
                 let pre_snap = doc.project.current_snapshot();
                 match execute_mcp_tool_on_project(&mut doc.project, &pending.call) {
                     Ok((val, mutated)) => {
@@ -2608,22 +2627,24 @@ impl OniAnvilApp {
             pending.respond(res);
         }
 
-        if let Some(doc) = self.documents.get(self.active_doc_idx) {
-            let sync_key = McpSyncKey {
-                doc_id: doc.id,
-                undo_len: doc.history.undo_len(),
-                redo_len: doc.history.redo_len(),
-                active_layer: doc.project.metadata.active_layer,
-                active_frame: doc.project.active_frame,
-                layer_count: doc.project.metadata.layers.len(),
-                frame_count: doc.project.metadata.frame_count,
-                has_unsaved_changes: doc.project.has_unsaved_changes,
-            };
-            server.sync_from_ui_if_changed(sync_key, any_mutated, || {
-                doc.project.current_snapshot()
-            });
-        } else {
-            server.clear_ui_project();
+        if let Some(server) = &self.mcp_server {
+            if let Some(doc) = self.documents.get(self.active_doc_idx) {
+                let sync_key = McpSyncKey {
+                    doc_id: doc.id,
+                    undo_len: doc.history.undo_len(),
+                    redo_len: doc.history.redo_len(),
+                    active_layer: doc.project.metadata.active_layer,
+                    active_frame: doc.project.active_frame,
+                    layer_count: doc.project.metadata.layers.len(),
+                    frame_count: doc.project.metadata.frame_count,
+                    has_unsaved_changes: doc.project.has_unsaved_changes,
+                };
+                server.sync_from_ui_if_changed(sync_key, any_mutated, || {
+                    doc.project.current_snapshot()
+                });
+            } else {
+                server.clear_ui_project();
+            }
         }
 
         if any_mutated {
