@@ -90,6 +90,8 @@ OniAnvil/
 │   ├── io/
 │   │   ├── mod.rs
 │   │   ├── aseprite_import.rs          # Binary .ase / .aseprite importer (layers, groups, blend modes, cels, tags, slices)
+│   │   ├── mcp_server.rs               # Local desktop MCP HTTP/1.1 server (Streamable HTTP, background bridge, 15 core tools)
+│   │   ├── mcp_tools_ext.rs            # 25 extended MCP tools (PNG vision, pixel grid, primitives, layers, filters, proc anim, inbetween, export)
 │   │   ├── storage.rs                  # Atomic companion file saving (.png + .onianvil.json)
 │   │   ├── autosave.rs                 # 45-second background autosave and crash recovery
 │   │   ├── export.rs                   # Extruded PNG, GIF, APNG, ICO/CUR, PNG ZIP, Batch Export ZIP, .aseprite, Godot .tres, JSON
@@ -124,6 +126,7 @@ OniAnvil/
 │       ├── bottom_dock.rs              # Multi-track animation timeline with hold multipliers & cel opacity
 │       ├── color_picker.rs             # RGB/HSV sliders, two-point color ramp generator
 │       ├── fire_modal.rs               # Interactive Fire / VFX Loop Generator dialog
+│       ├── mcp_modal.rs                # Local MCP Server control modal (port, Bearer token, JSON config copy, audit log)
 │       ├── phase1_modals.rs            # Phase 1 modals (Command Palette, Visual History, 9-Slice, Proc Anim, Slash Arc, Offset Wrap)
 │       ├── start_screen.rs             # Recents, New Project Wizard, Cat demo starter
 │       └── modals.rs                   # Advanced dialogs (Slicer, 9-Grid, RotSprite, Palette Remap, Pixel Filters, Batch Export, Configure Hotkeys, 3-column Shortcuts)
@@ -679,7 +682,7 @@ Overhaul of the theme selector in `src/theme.rs` and `src/ui/top_bar.rs`:
 
 ## 18. Planned Roadmap — v1.5.0+ Procedural Animation & Game-Dev FX Suite
 
-*Status: `v1.4.0` Released + Post-Release Polish (`207` passing native tests, `0` native/WASM Clippy warnings) — Phase 1 & Phase 2 Waves 1, 2A, and 2B complete.*
+*Status: `v1.4.0` Released + Post-Release & Phase 3 MCP Expansion (`259` passing native tests, `0` native/WASM Clippy warnings) — Phase 1, Phase 2 Waves 1/2A/2B, and Built-in Desktop MCP Server (40 tools) complete.*
 
 ### 18.1. Phase 1 — v1.4.0 Core Workflow, UX & 1-Click Animation Generators
 - [x] **8-Way Diagonal Symmetry (`╲`/`╱`/`8×`) & Quick Selections (`Select Layer Content`, `Select Primary Color`) & `Cleanup Stray Pixels` (`a59548d`):**
@@ -732,8 +735,15 @@ Overhaul of the theme selector in `src/theme.rs` and `src/ui/top_bar.rs`:
   - Reorderable effect stack (`Gradient → Light/Relief → Outline → Glow`) with game-UI material presets (`Gold`, `Steel`, `Stone`, `Blood`, `Ice`) for logos and HUD titles.
 
 ### 18.3. Phase 3 — Strategic Ecosystem & Architecture (v1.6.0+ / v2.0.0)
-- [ ] **Built-in Desktop MCP Server:**
-  - Embedded Model Context Protocol server in desktop builds enabling AI coding/art agents to inspect and automate open projects, layers, frames, palettes, and pixels safely.
+- [x] **Built-in Desktop MCP Server (`a8765bd`, `50694f0`, `ee76fdd`):**
+  - Embedded local HTTP/1.1 Model Context Protocol server (`src/io/mcp_server.rs`, `src/io/mcp_tools_ext.rs`, `src/ui/mcp_modal.rs`, default `http://127.0.0.1:7842/mcp`, `/health`, `OPTIONS`, `DELETE`, `405` on `GET /mcp`), supporting MCP Streamable HTTP (`2025-03-26` / `2024-11-05`), `Mcp-Session-Id`, optional Bearer token auth, `Expect: 100-continue`, `Transfer-Encoding: chunked`, Windows blocking-socket reset + clean `Shutdown::Write`, and bounded multi-threaded worker handling (`MAX_CONCURRENT_CLIENTS = 16`).
+  - Synchronized background bridge (`McpBridgeState`, `McpSyncKey`, `McpBackgroundMutation`, atomic `AtomicBool` claim handoff, background `undo`/`redo` stacks) so AI agents never time out when OniAnvil is minimized, occluded, or on the start screen — automatically merging changes (or opening newly created documents) with Undo preservation when the UI thread resumes.
+  - **40 MCP tools** covering the full pixel-art and animation pipeline:
+    - *Multimodal Vision (native MCP `image/png` content):* `render_frame_png`, `render_spritesheet_png`.
+    - *Project, History & Export:* `new_project`, `get_project_info`, `undo`, `redo`, `export_asset` (`png`, `gif`, `apng`, `aseprite`, `json`, `godot_tres`).
+    - *Drawing & Frame Ops:* `get_frame_pixels`, `set_pixels`, `draw_pixel_grid` (compact ASCII grid + palette map), `draw_rect`, `draw_line`, `draw_ellipse`, `flood_fill`, `clear_frame`, `add_frame`, `delete_frame`, `select_frame`, `duplicate_frame`, `copy_frame`, `flip_frame`, `shift_frame`, `set_fps`, `set_animation_tag`.
+    - *Layers:* `add_layer`, `delete_layer`, `rename_layer`, `select_layer`, `move_layer`, `merge_layer_down`, `set_layer_props` (visibility, opacity, 16 blend modes, `clipping_mask` with bottom-layer safety guard).
+    - *Palettes, Filters, Procedural FX & Gameplay Metadata:* `get_palette`, `set_palette`, `list_palettes` (works without open project), `apply_builtin_palette` (fuzzy alphanumeric matching + optional `remap_pixels`), `apply_filter` (`outline`, `replace_color`, `adjust_hsv`, `posterize`, `despeckle`), `run_proc_anim` (`breathing`, `hit`, `afterimage`, `shadow`), `generate_inbetween` (`pixel_flow`, `coherent`, `dither`, `dissolve`), `set_pivot`, `set_action_point`.
 - [ ] **Full Tilemap / Tileset Layer Workflow:**
   - Convert pixel layers to tilemaps and back, toggle `Pixels / Tiles` editing modes, flip/rotate tile brushes (`H`/`V`/`90°`), and optimize tilesets via `Merge duplicate tiles` and `Remove unused tiles`.
 
