@@ -484,12 +484,12 @@ OniAnvil 內建 18 個精準繪圖、筆刷、幾何形狀、選取與中繼資�
 
 從 **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** 下載預先編譯的獨立執行檔，或透過 **[itch.io](https://rbm13s.itch.io/onianvil)** 安裝：
 
-- **Windows**：下載 `OniAnvil-1.4.0-windows-x86_64.zip`，解壓縮後雙擊 `OniAnvil.exe`。
-- **Linux**：下載 `OniAnvil-1.4.0-linux-x86_64.tar.gz`（免安裝版）或安裝 Debian/Ubuntu 套件 `onianvil_1.4.0_amd64.deb`：
+- **Windows**：下載 `OniAnvil-1.5.0-windows-x86_64.zip`，解壓縮後雙擊 `OniAnvil.exe`。
+- **Linux**：下載 `OniAnvil-1.5.0-linux-x86_64.tar.gz`（免安裝版）或安裝 Debian/Ubuntu 套件 `onianvil_1.5.0_amd64.deb`：
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**：下載 `OniAnvil-1.4.0-macos-universal.zip`，解壓縮後將 `OniAnvil.app` 拖入「應用程式」資料夾。通用二進位檔原生支援 Apple Silicon（M1/M2/M3/M4）與 Intel Mac。
+- **macOS**：下載 `OniAnvil-1.5.0-macos-universal.zip`，解壓縮後將 `OniAnvil.app` 拖入「應用程式」資料夾。通用二進位檔原生支援 Apple Silicon（M1/M2/M3/M4）與 Intel Mac。
 - **Web**：無需安裝，直接在瀏覽器中執行：**[啟動 WebAssembly 應用程式](https://rbm13s.github.io/OniAnvil/app/?lang=zh-tw)**。
   > [!WARNING]
   > WebAssembly（瀏覽器）版本處於 **實驗性** 狀態。受限於瀏覽器沙盒機制、WebGL/WebGPU 差異與剪貼簿權限限制，與原生桌面版相比可能會遇到輕微圖形異常或效能瓶頸。正式生產工作強烈建議使用原生桌面版本。

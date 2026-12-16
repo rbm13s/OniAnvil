@@ -484,12 +484,12 @@
 
 Κατεβάστε προ-μεταγλωττισμένα, αυτόνομα εκτελέσιμα αρχεία από το **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** ή εγκαταστήστε μέσω **[itch.io](https://rbm13s.itch.io/onianvil)**:
 
-- **Windows**: Κατεβάστε το `OniAnvil-1.4.0-windows-x86_64.zip`, αποσυμπιέστε και κάντε διπλό κλικ στο `OniAnvil.exe`.
-- **Linux**: Κατεβάστε το `OniAnvil-1.4.0-linux-x86_64.tar.gz` (φορητό) ή εγκαταστήστε το πακέτο Debian/Ubuntu `onianvil_1.4.0_amd64.deb`:
+- **Windows**: Κατεβάστε το `OniAnvil-1.5.0-windows-x86_64.zip`, αποσυμπιέστε και κάντε διπλό κλικ στο `OniAnvil.exe`.
+- **Linux**: Κατεβάστε το `OniAnvil-1.5.0-linux-x86_64.tar.gz` (φορητό) ή εγκαταστήστε το πακέτο Debian/Ubuntu `onianvil_1.5.0_amd64.deb`:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: Κατεβάστε το `OniAnvil-1.4.0-macos-universal.zip`, αποσυμπιέστε και σύρετε το `OniAnvil.app` στον φάκελο Εφαρμογές. Το καθολικό εκτελέσιμο εκτελείται εγγενώς τόσο σε Apple Silicon (M1/M2/M3/M4) όσο και σε Intel Mac.
+- **macOS**: Κατεβάστε το `OniAnvil-1.5.0-macos-universal.zip`, αποσυμπιέστε και σύρετε το `OniAnvil.app` στον φάκελο Εφαρμογές. Το καθολικό εκτελέσιμο εκτελείται εγγενώς τόσο σε Apple Silicon (M1/M2/M3/M4) όσο και σε Intel Mac.
 - **Web**: Εκτελέστε απευθείας στον περιηγητή σας χωρίς εγκατάσταση: **[Εκκίνηση Εφαρμογής WebAssembly](https://rbm13s.github.io/OniAnvil/app/?lang=el)**.
   > [!WARNING]
   > Η έκδοση WebAssembly (περιηγητή) έχει **Πειραματική** κατάσταση. Λόγω περιορισμών sandbox του περιηγητή, διαφορών WebGL/WebGPU και περιορισμών προχείρου, ενδέχεται να συναντήσετε μικρές γραφικές ανωμαλίες ή μειωμένη απόδοση σε σύγκριση με την εγγενή έκδοση επιφάνειας εργασίας. Για παραγωγική εργασία, συνιστώνται ανεπιφύλακτα οι εγγενείς εκδόσεις επιφάνειας εργασίας.

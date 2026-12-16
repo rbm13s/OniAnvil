@@ -484,12 +484,12 @@ OniAnvil에서 마스터 텍스처 아틀라스(`atlas_rgba`)는 게임 엔진�
 
 **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)**에서 사전 컴파일된 독립 실행형 바이너리를 다운로드하거나 **[itch.io](https://rbm13s.itch.io/onianvil)**를 통해 설치하세요:
 
-- **Windows**: `OniAnvil-1.4.0-windows-x86_64.zip`을 다운로드하여 압축을 풀고 `OniAnvil.exe`를 더블 클릭하세요.
-- **Linux**: `OniAnvil-1.4.0-linux-x86_64.tar.gz`(포터블)를 다운로드하거나 Debian/Ubuntu 패키지 `onianvil_1.4.0_amd64.deb`를 설치하세요:
+- **Windows**: `OniAnvil-1.5.0-windows-x86_64.zip`을 다운로드하여 압축을 풀고 `OniAnvil.exe`를 더블 클릭하세요.
+- **Linux**: `OniAnvil-1.5.0-linux-x86_64.tar.gz`(포터블)를 다운로드하거나 Debian/Ubuntu 패키지 `onianvil_1.5.0_amd64.deb`를 설치하세요:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: `OniAnvil-1.4.0-macos-universal.zip`을 다운로드하여 압축을 풀고 `OniAnvil.app`을 응용 프로그램 폴더로 드래그하세요. 유니버설 바이너리는 Apple Silicon(M1/M2/M3/M4) 및 Intel Mac 모두에서 네이티브로 실행됩니다.
+- **macOS**: `OniAnvil-1.5.0-macos-universal.zip`을 다운로드하여 압축을 풀고 `OniAnvil.app`을 응용 프로그램 폴더로 드래그하세요. 유니버설 바이너리는 Apple Silicon(M1/M2/M3/M4) 및 Intel Mac 모두에서 네이티브로 실행됩니다.
 - **Web**: 별도 설치 없이 브라우저에서 바로 실행하세요: **[WebAssembly 앱 실행](https://rbm13s.github.io/OniAnvil/app/?lang=ko)**.
   > [!WARNING]
   > WebAssembly(브라우저) 빌드는 **실험적(Experimental)** 상태입니다. 브라우저 샌드박스 제약, WebGL/WebGPU 차이, 클립보드 제한으로 인해 네이티브 데스크톱 버전에 비해 사소한 그래픽 결함이나 성능 저하가 발생할 수 있습니다. 실제 제작 작업에는 네이티브 데스크톱 빌드를 강력히 권장합니다.

@@ -482,12 +482,12 @@ Az alsó idővonal ötvözi az NLE-stílusú sávokat a profi kompozitáló vez�
 
 Töltsd le az előre fordított, önálló binárisokat a **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** oldalról, vagy telepítsd az **[itch.io](https://rbm13s.itch.io/onianvil)** segítségével:
 
-- **Windows**: Töltsd le az `OniAnvil-1.4.0-windows-x86_64.zip` fájlt, csomagold ki, és kattints duplán az `OniAnvil.exe` fájlra.
-- **Linux**: Töltsd le az `OniAnvil-1.4.0-linux-x86_64.tar.gz` (hordozható) csomagot, vagy telepítsd az `onianvil_1.4.0_amd64.deb` Debian/Ubuntu csomagot:
+- **Windows**: Töltsd le az `OniAnvil-1.5.0-windows-x86_64.zip` fájlt, csomagold ki, és kattints duplán az `OniAnvil.exe` fájlra.
+- **Linux**: Töltsd le az `OniAnvil-1.5.0-linux-x86_64.tar.gz` (hordozható) csomagot, vagy telepítsd az `onianvil_1.5.0_amd64.deb` Debian/Ubuntu csomagot:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: Töltsd le az `OniAnvil-1.4.0-macos-universal.zip` fájlt, csomagold ki, és húzd az `OniAnvil.app` alkalmazást az Alkalmazások (Applications) mappába. Az univerzális bináris natívan fut Apple Silicon (M1/M2/M3/M4) és Intel Mac gépeken is.
+- **macOS**: Töltsd le az `OniAnvil-1.5.0-macos-universal.zip` fájlt, csomagold ki, és húzd az `OniAnvil.app` alkalmazást az Alkalmazások (Applications) mappába. Az univerzális bináris natívan fut Apple Silicon (M1/M2/M3/M4) és Intel Mac gépeken is.
 - **Web**: Futtasd közvetlenül a böngészőben telepítés nélkül: **[WebAssembly alkalmazás indítása](https://rbm13s.github.io/OniAnvil/app/?lang=hu)**.
   > [!WARNING]
   > A WebAssembly (böngészős) verzió **Kísérleti** státuszú. A böngésző homokozó-korlátozásai, a WebGL/WebGPU eltérések és a vágólap-korlátozások miatt apróbb grafikai hibák vagy teljesítménybeli szűk keresztmetszetek fordulhatnak elő a natív asztali verzióhoz képest. Éles munkához erősen ajánlott a natív asztali verzió használata.

@@ -484,12 +484,12 @@ Pastki vaqt shkalasi NLE uslubidagi kadr yoʻlaklarini pro kompozitsiya boshqaru
 
 Oldindan yigʻilgan, qaramliklarsiz ijro fayllarini **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** sahifasidan yuklab oling yoki **[itch.io](https://rbm13s.itch.io/onianvil)** orqali oʻrnating:
 
-- **Windows**: `OniAnvil-1.4.0-windows-x86_64.zip` faylini yuklab oling, arxivdan chiqaring va `OniAnvil.exe` ni ishga tushiring.
-- **Linux**: `OniAnvil-1.4.0-linux-x86_64.tar.gz` (portativ) faylini yuklab oling yoki `onianvil_1.4.0_amd64.deb` Debian/Ubuntu paketini oʻrnating:
+- **Windows**: `OniAnvil-1.5.0-windows-x86_64.zip` faylini yuklab oling, arxivdan chiqaring va `OniAnvil.exe` ni ishga tushiring.
+- **Linux**: `OniAnvil-1.5.0-linux-x86_64.tar.gz` (portativ) faylini yuklab oling yoki `onianvil_1.5.0_amd64.deb` Debian/Ubuntu paketini oʻrnating:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: `OniAnvil-1.4.0-macos-universal.zip` faylini yuklab oling, arxivdan chiqaring va `OniAnvil.app` ni Applications papkasiga koʻchiring. Universal ikkilik fayl Apple Silicon (M1/M2/M3/M4) va Intel Mac kompyuterlarida mahalliy ishlaydi.
+- **macOS**: `OniAnvil-1.5.0-macos-universal.zip` faylini yuklab oling, arxivdan chiqaring va `OniAnvil.app` ni Applications papkasiga koʻchiring. Universal ikkilik fayl Apple Silicon (M1/M2/M3/M4) va Intel Mac kompyuterlarida mahalliy ishlaydi.
 - **Web**: Hech narsa oʻrnatmasdan toʻgʻridan-toʻgʻri brauzerda ishga tushiring: **[WebAssembly Ilovasini Ochish](https://rbm13s.github.io/OniAnvil/app/?lang=uz)**.
   > [!WARNING]
   > WebAssembly (brauzer) versiyasi **Eksperimental** maqomga ega. Brauzer cheklovlari, WebGL/WebGPU farqlari va vaqtinchalik xotira cheklovlari tufayli mahalliy ish stoli versiyasiga nisbatan kichik grafik nuqsonlar yoki unumdorlik pasayishi boʻlishi mumkin. Ishlab chiqarish ishlari uchun mahalliy ish stoli versiyalari qatʼiy tavsiya etiladi.

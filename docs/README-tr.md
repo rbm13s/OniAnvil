@@ -484,12 +484,12 @@ Alt zaman çizelgesi, NLE tarzı kare izlerini profesyonel birleştirme kontroll
 
 Önceden derlenmiş, bağımsız ikili dosyaları **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** üzerinden indirin veya **[itch.io](https://rbm13s.itch.io/onianvil)** aracılığıyla kurun:
 
-- **Windows**: `OniAnvil-1.4.0-windows-x86_64.zip` dosyasını indirin, çıkartın ve `OniAnvil.exe` dosyasına çift tıklayın.
-- **Linux**: `OniAnvil-1.4.0-linux-x86_64.tar.gz` (taşınabilir) dosyasını indirin veya `onianvil_1.4.0_amd64.deb` Debian/Ubuntu paketini kurun:
+- **Windows**: `OniAnvil-1.5.0-windows-x86_64.zip` dosyasını indirin, çıkartın ve `OniAnvil.exe` dosyasına çift tıklayın.
+- **Linux**: `OniAnvil-1.5.0-linux-x86_64.tar.gz` (taşınabilir) dosyasını indirin veya `onianvil_1.5.0_amd64.deb` Debian/Ubuntu paketini kurun:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: `OniAnvil-1.4.0-macos-universal.zip` dosyasını indirin, çıkartın ve `OniAnvil.app` uygulamasını Uygulamalar klasörüne sürükleyin. Evrensel ikili dosya hem Apple Silicon (M1/M2/M3/M4) hem de Intel Mac'lerde yerel olarak çalışır.
+- **macOS**: `OniAnvil-1.5.0-macos-universal.zip` dosyasını indirin, çıkartın ve `OniAnvil.app` uygulamasını Uygulamalar klasörüne sürükleyin. Evrensel ikili dosya hem Apple Silicon (M1/M2/M3/M4) hem de Intel Mac'lerde yerel olarak çalışır.
 - **Web**: Hiçbir şey kurmadan doğrudan tarayıcınızda çalıştırın: **[WebAssembly Uygulamasını Başlat](https://rbm13s.github.io/OniAnvil/app/?lang=tr)**.
   > [!WARNING]
   > WebAssembly (tarayıcı) sürümü **Deneysel** durumdadır. Tarayıcı korumalı alan kısıtlamaları, WebGL/WebGPU farklılıkları ve pano sınırlamaları nedeniyle yerel masaüstü sürümüne kıyasla küçük grafik aksaklıkları veya performans darboğazlarıyla karşılaşabilirsiniz. Üretim çalışmaları için yerel masaüstü sürümleri şiddetle önerilir.

@@ -482,12 +482,12 @@ Apakšējā laika josla apvieno NLE stila kadru celiņus ar profesionālu kompoz
 
 Lejupielādējiet iepriekš kompilētās, patstāvīgās pakotnes no **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** vai instalējiet caur **[itch.io](https://rbm13s.itch.io/onianvil)**:
 
-- **Windows**: Lejupielādējiet `OniAnvil-1.4.0-windows-x86_64.zip`, atpakojiet un veiciet dubultklikšķi uz `OniAnvil.exe`.
-- **Linux**: Lejupielādējiet `OniAnvil-1.4.0-linux-x86_64.tar.gz` (pārnēsājams) vai instalējiet `onianvil_1.4.0_amd64.deb` Debian/Ubuntu pakotni:
+- **Windows**: Lejupielādējiet `OniAnvil-1.5.0-windows-x86_64.zip`, atpakojiet un veiciet dubultklikšķi uz `OniAnvil.exe`.
+- **Linux**: Lejupielādējiet `OniAnvil-1.5.0-linux-x86_64.tar.gz` (pārnēsājams) vai instalējiet `onianvil_1.5.0_amd64.deb` Debian/Ubuntu pakotni:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: Lejupielādējiet `OniAnvil-1.4.0-macos-universal.zip`, atpakojiet un ievelciet `OniAnvil.app` mapē Applications. Universālā binārā pakotne darbojas natīvi gan uz Apple Silicon (M1/M2/M3/M4), gan Intel Mac datoriem.
+- **macOS**: Lejupielādējiet `OniAnvil-1.5.0-macos-universal.zip`, atpakojiet un ievelciet `OniAnvil.app` mapē Applications. Universālā binārā pakotne darbojas natīvi gan uz Apple Silicon (M1/M2/M3/M4), gan Intel Mac datoriem.
 - **Tīmeklis**: Palaidiet tieši pārlūkprogrammā bez instalēšanas: **[Atvērt WebAssembly lietotni](https://rbm13s.github.io/OniAnvil/app/?lang=lv)**.
   > [!WARNING]
   > WebAssembly (pārlūka) versijai ir **Eksperimentāls** statuss. Pārlūka smilškastes ierobežojumu, WebGL/WebGPU atšķirību un starpliktuves ierobežojumu dēļ var rasties nelielas grafiskas kļūdas vai veiktspējas ierobežojumi salīdzinājumā ar natīvo darbvirsmas versiju. Produkcijas darbam stingri ieteicamas natīvās darbvirsmas versijas.

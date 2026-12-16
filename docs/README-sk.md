@@ -478,12 +478,12 @@ Spodná časová os spája stopy snímok v štýle NLE s profesionálnym skladan
 
 Stiahnite si predkompilované samostatné balíky z **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** alebo inštalujte cez **[itch.io](https://rbm13s.itch.io/onianvil)**:
 
-- **Windows**: Stiahnite `OniAnvil-1.4.0-windows-x86_64.zip`, rozbaľte a dvakrát kliknite na `OniAnvil.exe`.
-- **Linux**: Stiahnite `OniAnvil-1.4.0-linux-x86_64.tar.gz` (prenosná verzia) alebo nainštalujte balík Debian/Ubuntu `onianvil_1.4.0_amd64.deb`:
+- **Windows**: Stiahnite `OniAnvil-1.5.0-windows-x86_64.zip`, rozbaľte a dvakrát kliknite na `OniAnvil.exe`.
+- **Linux**: Stiahnite `OniAnvil-1.5.0-linux-x86_64.tar.gz` (prenosná verzia) alebo nainštalujte balík Debian/Ubuntu `onianvil_1.5.0_amd64.deb`:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: Stiahnite `OniAnvil-1.4.0-macos-universal.zip`, rozbaľte a pretiahnite `OniAnvil.app` do priečinka Aplikácie. Univerzálny binárny súbor beží natívne na Apple Silicon (M1/M2/M3/M4) aj na Intel Macoch.
+- **macOS**: Stiahnite `OniAnvil-1.5.0-macos-universal.zip`, rozbaľte a pretiahnite `OniAnvil.app` do priečinka Aplikácie. Univerzálny binárny súbor beží natívne na Apple Silicon (M1/M2/M3/M4) aj na Intel Macoch.
 - **Web**: Spustite priamo v prehliadači bez inštalácie: **[Spustiť aplikáciu WebAssembly](https://rbm13s.github.io/OniAnvil/app/?lang=sk)**.
   > [!WARNING]
   > Zostavenie WebAssembly (prehliadač) má status **Experimentálne**. Vzhľadom na obmedzenia sandboxu prehliadača, rozdiely medzi WebGL/WebGPU a obmedzenia schránky sa môžu vyskytnúť drobné grafické chyby alebo nižší výkon oproti natívnej desktopovej verzii. Pre produkčnú prácu dôrazne odporúčame natívne zostavenia.

@@ -484,12 +484,12 @@ Donja vremenska crta spaja NLE trake okvira s profesionalnim kontrolama kompozit
 
 Preuzmite unaprijed prevedene, samostalne datoteke s **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** ili instalirajte putem **[itch.io](https://rbm13s.itch.io/onianvil)**:
 
-- **Windows**: Preuzmite `OniAnvil-1.4.0-windows-x86_64.zip`, raspakirajte i dvaput kliknite na `OniAnvil.exe`.
-- **Linux**: Preuzmite `OniAnvil-1.4.0-linux-x86_64.tar.gz` (prijenosno) ili instalirajte Debian/Ubuntu paket `onianvil_1.4.0_amd64.deb`:
+- **Windows**: Preuzmite `OniAnvil-1.5.0-windows-x86_64.zip`, raspakirajte i dvaput kliknite na `OniAnvil.exe`.
+- **Linux**: Preuzmite `OniAnvil-1.5.0-linux-x86_64.tar.gz` (prijenosno) ili instalirajte Debian/Ubuntu paket `onianvil_1.5.0_amd64.deb`:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: Preuzmite `OniAnvil-1.4.0-macos-universal.zip`, raspakirajte i povucite `OniAnvil.app` u mapu Applications. Univerzalna binarna datoteka radi izvorno na Apple Silicon (M1/M2/M3/M4) i Intel Mac računalima.
+- **macOS**: Preuzmite `OniAnvil-1.5.0-macos-universal.zip`, raspakirajte i povucite `OniAnvil.app` u mapu Applications. Univerzalna binarna datoteka radi izvorno na Apple Silicon (M1/M2/M3/M4) i Intel Mac računalima.
 - **Web**: Pokrenite izravno u pregledniku bez ikakve instalacije: **[Pokreni WebAssembly aplikaciju](https://rbm13s.github.io/OniAnvil/app/?lang=hr)**.
   > [!WARNING]
   > WebAssembly inačica (za preglednik) ima status **Eksperimentalno**. Zbog ograničenja preglednika, razlika u WebGL/WebGPU i ograničenja međuspremnika, moguće su manje grafičke smetnje ili sporije performanse u usporedbi s desktop inačicom. Za produkcijski rad preporučuje se izvorna desktop inačica.

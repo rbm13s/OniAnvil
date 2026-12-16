@@ -484,12 +484,12 @@ OniAnvil-ში მთავარი ტექსტურული ატლ�
 
 ჩამოტვირთეთ მზა დამოუკიდებელი ფაილები **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)**-დან ან დააინსტალირეთ **[itch.io](https://rbm13s.itch.io/onianvil)**-დან:
 
-- **Windows**: ჩამოტვირთეთ `OniAnvil-1.4.0-windows-x86_64.zip`, ამოაარქივეთ და გაუშვით `OniAnvil.exe`.
-- **Linux**: ჩამოტვირთეთ პორტატული არქივი `OniAnvil-1.4.0-linux-x86_64.tar.gz` ან დააინსტალირეთ `onianvil_1.4.0_amd64.deb` პაკეტი Debian/Ubuntu-ზე:
+- **Windows**: ჩამოტვირთეთ `OniAnvil-1.5.0-windows-x86_64.zip`, ამოაარქივეთ და გაუშვით `OniAnvil.exe`.
+- **Linux**: ჩამოტვირთეთ პორტატული არქივი `OniAnvil-1.5.0-linux-x86_64.tar.gz` ან დააინსტალირეთ `onianvil_1.5.0_amd64.deb` პაკეტი Debian/Ubuntu-ზე:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: ჩამოტვირთეთ `OniAnvil-1.4.0-macos-universal.zip`, ამოაარქივეთ და გადაიტანეთ `OniAnvil.app` Applications საქაღალდეში. უნივერსალური ბინარი ნატიურად მუშაობს Apple Silicon (M1/M2/M3/M4) და Intel Mac-ებზე.
+- **macOS**: ჩამოტვირთეთ `OniAnvil-1.5.0-macos-universal.zip`, ამოაარქივეთ და გადაიტანეთ `OniAnvil.app` Applications საქაღალდეში. უნივერსალური ბინარი ნატიურად მუშაობს Apple Silicon (M1/M2/M3/M4) და Intel Mac-ებზე.
 - **ვებ-ვერსია**: გაუშვით პირდაპირ ბრაუზერში ინსტალაციის გარეშე: **[WebAssembly აპის გაშვება](https://rbm13s.github.io/OniAnvil/app/?lang=ka)**.
   > [!WARNING]
   > WebAssembly (ბრაუზერის) ვერსიას აქვს **ექსპერიმენტული** სტატუსი. ბრაუზერის შეზღუდვების, WebGL/WebGPU განსხვავებებისა და გაცვლის ბუფერის გამო შესაძლებელია მცირე გრაფიკული ხარვეზები ან წარმადობის კლება ნატიურ ვერსიასთან შედარებით. სერიოზული მუშაობისთვის რეკომენდებულია ნატიური დესკტოპ ვერსია.

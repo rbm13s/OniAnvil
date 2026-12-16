@@ -484,12 +484,12 @@ Aşağı zaman xətti NLE üslublu kadr cığırlarını peşəkar kompozisiya i
 
 Əvvəlcədən yığılmış, asılılıqsız icra fayllarını **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** səhifəsindən yükləyin və ya **[itch.io](https://rbm13s.itch.io/onianvil)** vasitəsilə quraşdırın:
 
-- **Windows**: `OniAnvil-1.4.0-windows-x86_64.zip` faylını yükləyin, arxivdən çıxarın və `OniAnvil.exe` faylını işə salın.
-- **Linux**: `OniAnvil-1.4.0-linux-x86_64.tar.gz` (portativ) faylını yükləyin və ya `onianvil_1.4.0_amd64.deb` Debian/Ubuntu paketini quraşdırın:
+- **Windows**: `OniAnvil-1.5.0-windows-x86_64.zip` faylını yükləyin, arxivdən çıxarın və `OniAnvil.exe` faylını işə salın.
+- **Linux**: `OniAnvil-1.5.0-linux-x86_64.tar.gz` (portativ) faylını yükləyin və ya `onianvil_1.5.0_amd64.deb` Debian/Ubuntu paketini quraşdırın:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: `OniAnvil-1.4.0-macos-universal.zip` faylını yükləyin, arxivdən çıxarın və `OniAnvil.app` tətbiqini Applications qovluğuna köçürün. Universal binar fayl həm Apple Silicon (M1/M2/M3/M4), həm də Intel Mac kompüterlərində yerli olaraq işləyir.
+- **macOS**: `OniAnvil-1.5.0-macos-universal.zip` faylını yükləyin, arxivdən çıxarın və `OniAnvil.app` tətbiqini Applications qovluğuna köçürün. Universal binar fayl həm Apple Silicon (M1/M2/M3/M4), həm də Intel Mac kompüterlərində yerli olaraq işləyir.
 - **Web**: Heç nə quraşdırmadan birbaşa brauzerdə işə salın: **[WebAssembly Tətbiqini Aç](https://rbm13s.github.io/OniAnvil/app/?lang=az)**.
   > [!WARNING]
   > WebAssembly (brauzer) versiyası **Eksperimental** statusa malikdir. Brauzer məhdudiyyətləri, WebGL/WebGPU fərqləri və mübadilə buferi məhdudiyyətlərinə görə yerli masaüstü versiya ilə müqayisədə kiçik qrafik qüsurlar və ya performans azalması ola bilər. İstehsal işləri üçün yerli masaüstü versiyalar qətiyyətlə tövsiyə olunur.

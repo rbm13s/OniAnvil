@@ -484,12 +484,12 @@ OniAnvil уключае 18 дакладных інструментаў для м
 
 Спампоўвайце гатовыя аўтаномныя зборкі са старонкі **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** або ўсталёўвайце праз **[itch.io](https://rbm13s.itch.io/onianvil)**:
 
-- **Windows**: спампуйце `OniAnvil-1.4.0-windows-x86_64.zip`, распакуйце і запусціце `OniAnvil.exe`.
-- **Linux**: спампуйце партатыўны архіў `OniAnvil-1.4.0-linux-x86_64.tar.gz` або ўсталюйце пакет `onianvil_1.4.0_amd64.deb` для Debian/Ubuntu:
+- **Windows**: спампуйце `OniAnvil-1.5.0-windows-x86_64.zip`, распакуйце і запусціце `OniAnvil.exe`.
+- **Linux**: спампуйце партатыўны архіў `OniAnvil-1.5.0-linux-x86_64.tar.gz` або ўсталюйце пакет `onianvil_1.5.0_amd64.deb` для Debian/Ubuntu:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: спампуйце `OniAnvil-1.4.0-macos-universal.zip`, распакуйце і перацягніце `OniAnvil.app` у папку «Праграмы». Універсальны бінарнік натыўна працуе на Apple Silicon (M1/M2/M3/M4) і Intel Mac.
+- **macOS**: спампуйце `OniAnvil-1.5.0-macos-universal.zip`, распакуйце і перацягніце `OniAnvil.app` у папку «Праграмы». Універсальны бінарнік натыўна працуе на Apple Silicon (M1/M2/M3/M4) і Intel Mac.
 - **Вэб-версія**: запускайце прама ў браўзеры без усталёўкі: **[Запусціць WebAssembly-праграму](https://rbm13s.github.io/OniAnvil/app/?lang=be)**.
   > [!WARNING]
   > Зборка WebAssembly (для браўзера) мае статус **Эксперыментальна**. Праз абмежаванні пясочніцы браўзера, адрозненні WebGL/WebGPU і буфера абмену магчымы дробныя графічныя артэфакты або зніжэнне прадукцыйнасці ў параўнанні з натыўнай версіяй. Для сур'ёзнай працы настойліва рэкамендуюцца натыўныя зборкі.

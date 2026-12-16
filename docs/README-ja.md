@@ -484,12 +484,12 @@ OniAnvil では、マスタテクスチャアトラス（`atlas_rgba`）がゲ�
 
 ビルド済みの単体バイナリを **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** からダウンロードするか、**[itch.io](https://rbm13s.itch.io/onianvil)** 経由でインストールしてください：
 
-- **Windows**：`OniAnvil-1.4.0-windows-x86_64.zip` をダウンロードして展開し、`OniAnvil.exe` をダブルクリックします。
-- **Linux**：`OniAnvil-1.4.0-linux-x86_64.tar.gz`（ポータブル版）をダウンロードするか、Debian/Ubuntu パッケージ `onianvil_1.4.0_amd64.deb` をインストールします：
+- **Windows**：`OniAnvil-1.5.0-windows-x86_64.zip` をダウンロードして展開し、`OniAnvil.exe` をダブルクリックします。
+- **Linux**：`OniAnvil-1.5.0-linux-x86_64.tar.gz`（ポータブル版）をダウンロードするか、Debian/Ubuntu パッケージ `onianvil_1.5.0_amd64.deb` をインストールします：
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**：`OniAnvil-1.4.0-macos-universal.zip` をダウンロードして展開し、`OniAnvil.app` をアプリケーションフォルダへドラッグします。ユニバーサルバイナリのため Apple Silicon（M1/M2/M3/M4）と Intel Mac の両方でネイティブ動作します。
+- **macOS**：`OniAnvil-1.5.0-macos-universal.zip` をダウンロードして展開し、`OniAnvil.app` をアプリケーションフォルダへドラッグします。ユニバーサルバイナリのため Apple Silicon（M1/M2/M3/M4）と Intel Mac の両方でネイティブ動作します。
 - **Web**：インストール不要でブラウザから直接起動できます：**[WebAssembly アプリを起動](https://rbm13s.github.io/OniAnvil/app/?lang=ja)**。
   > [!WARNING]
   > WebAssembly（ブラウザ）版は**実験的（Experimental）**ステータスです。ブラウザのサンドボックス制限、WebGL/WebGPU の差異、クリップボード制限により、ネイティブデスクトップ版と比較して軽微な描画の乱れやパフォーマンス低下が発生する場合があります。本格的な制作作業にはネイティブデスクトップ版を強く推奨します。

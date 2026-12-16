@@ -478,12 +478,12 @@ Dolna oś czasu łączy ścieżki klatek w stylu NLE z profesjonalnym kompozytow
 
 Pobierz gotowe, samodzielne pliki binarne z **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** lub zainstaluj przez **[itch.io](https://rbm13s.itch.io/onianvil)**:
 
-- **Windows**: Pobierz `OniAnvil-1.4.0-windows-x86_64.zip`, rozpakuj i kliknij dwukrotnie `OniAnvil.exe`.
-- **Linux**: Pobierz `OniAnvil-1.4.0-linux-x86_64.tar.gz` (wersja przenośna) lub zainstaluj pakiet Debian/Ubuntu `onianvil_1.4.0_amd64.deb`:
+- **Windows**: Pobierz `OniAnvil-1.5.0-windows-x86_64.zip`, rozpakuj i kliknij dwukrotnie `OniAnvil.exe`.
+- **Linux**: Pobierz `OniAnvil-1.5.0-linux-x86_64.tar.gz` (wersja przenośna) lub zainstaluj pakiet Debian/Ubuntu `onianvil_1.5.0_amd64.deb`:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: Pobierz `OniAnvil-1.4.0-macos-universal.zip`, rozpakuj i przeciągnij `OniAnvil.app` do folderu Aplikacje. Uniwersalny plik binarny działa natywnie zarówno na Apple Silicon (M1/M2/M3/M4), jak i na Macach Intel.
+- **macOS**: Pobierz `OniAnvil-1.5.0-macos-universal.zip`, rozpakuj i przeciągnij `OniAnvil.app` do folderu Aplikacje. Uniwersalny plik binarny działa natywnie zarówno na Apple Silicon (M1/M2/M3/M4), jak i na Macach Intel.
 - **Web**: Uruchom bezpośrednio w przeglądarce bez instalacji: **[Uruchom aplikację WebAssembly](https://rbm13s.github.io/OniAnvil/app/?lang=pl)**.
   > [!WARNING]
   > Kompilacja WebAssembly (przeglądarkowa) ma status **Eksperymentalny**. Ze względu na ograniczenia piaskownicy przeglądarki, różnice WebGL/WebGPU oraz ograniczenia schowka mogą wystąpić drobne błędy graficzne lub spadki wydajności w porównaniu z wersją natywną. Do pracy produkcyjnej zdecydowanie zalecamy kompilacje natywne.

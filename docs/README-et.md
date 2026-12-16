@@ -482,12 +482,12 @@ Alumine ajajoon ühendab NLE-stiilis kaadrirajad profitaseme komposiitjuhtidega:
 
 Laadi alla eelkompileeritud iseseisvad binaarfailid **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** lehelt või paigalda **[itch.io](https://rbm13s.itch.io/onianvil)** kaudu:
 
-- **Windows**: Laadi alla `OniAnvil-1.4.0-windows-x86_64.zip`, paki lahti ja topeltklõpsa `OniAnvil.exe`.
-- **Linux**: Laadi alla `OniAnvil-1.4.0-linux-x86_64.tar.gz` (kaasaskantav) või paigalda `onianvil_1.4.0_amd64.deb` Debian/Ubuntu pakett:
+- **Windows**: Laadi alla `OniAnvil-1.5.0-windows-x86_64.zip`, paki lahti ja topeltklõpsa `OniAnvil.exe`.
+- **Linux**: Laadi alla `OniAnvil-1.5.0-linux-x86_64.tar.gz` (kaasaskantav) või paigalda `onianvil_1.5.0_amd64.deb` Debian/Ubuntu pakett:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: Laadi alla `OniAnvil-1.4.0-macos-universal.zip`, paki lahti ja lohista `OniAnvil.app` kausta Rakendused (Applications). Universaalne binaarfail töötab natiivselt nii Apple Silicon (M1/M2/M3/M4) kui Intel Mac arvutites.
+- **macOS**: Laadi alla `OniAnvil-1.5.0-macos-universal.zip`, paki lahti ja lohista `OniAnvil.app` kausta Rakendused (Applications). Universaalne binaarfail töötab natiivselt nii Apple Silicon (M1/M2/M3/M4) kui Intel Mac arvutites.
 - **Veeb**: Kasuta otse brauseris ilma paigaldamata: **[Käivita WebAssembly rakendus](https://rbm13s.github.io/OniAnvil/app/?lang=et)**.
   > [!WARNING]
   > WebAssembly (brauseri) versioon on **Eksperimentaalne**. Brauseri liivakasti piirangute, WebGL/WebGPU erinevuste ja lõikepuhvri piirangute tõttu võib esineda väikeseid graafilisi tõrkeid või jõudluse kitsaskohti võrreldes natiivse töölauarakendusega. Tootmistööks on tungivalt soovitatav kasutada natiivset töölauaversiooni.

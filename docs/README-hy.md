@@ -484,12 +484,12 @@ OniAnvil-ում գլխավոր տեքստուրային ատլասը (`atlas_rgb
 
 Ներբեռնեք պատրաստի ինքնուրույն հավաքումները **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** էջից կամ տեղադրեք **[itch.io](https://rbm13s.itch.io/onianvil)**-ի միջոցով.
 
-- **Windows**: ներբեռնեք `OniAnvil-1.4.0-windows-x86_64.zip`, արդյունահանեք և գործարկեք `OniAnvil.exe`-ն։
-- **Linux**: ներբեռնեք պորտատիվ `OniAnvil-1.4.0-linux-x86_64.tar.gz` արխիվը կամ տեղադրեք `onianvil_1.4.0_amd64.deb` փաթեթը Debian/Ubuntu-ում.
+- **Windows**: ներբեռնեք `OniAnvil-1.5.0-windows-x86_64.zip`, արդյունահանեք և գործարկեք `OniAnvil.exe`-ն։
+- **Linux**: ներբեռնեք պորտատիվ `OniAnvil-1.5.0-linux-x86_64.tar.gz` արխիվը կամ տեղադրեք `onianvil_1.5.0_amd64.deb` փաթեթը Debian/Ubuntu-ում.
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: ներբեռնեք `OniAnvil-1.4.0-macos-universal.zip`, արդյունահանեք և տեղափոխեք `OniAnvil.app`-ը Applications պանակ։ Ունիվերսալ երկուական ֆայլը բնականորեն աշխատում է Apple Silicon (M1/M2/M3/M4) և Intel Mac համակարգիչների վրա։
+- **macOS**: ներբեռնեք `OniAnvil-1.5.0-macos-universal.zip`, արդյունահանեք և տեղափոխեք `OniAnvil.app`-ը Applications պանակ։ Ունիվերսալ երկուական ֆայլը բնականորեն աշխատում է Apple Silicon (M1/M2/M3/M4) և Intel Mac համակարգիչների վրա։
 - **Վեբ տարբերակ**: գործարկեք ուղղակիորեն դիտարկիչում առանց տեղադրման՝ **[Գործարկել WebAssembly հավելվածը](https://rbm13s.github.io/OniAnvil/app/?lang=hy)**։
   > [!WARNING]
   > WebAssembly (դիտարկիչի) տարբերակը ունի **Փորձնական** կարգավիճակ։ Դիտարկիչի սահմանափակումների, WebGL/WebGPU տարբերությունների և փոխանակման բուֆերի պատճառով հնարավոր են փոքր գրաֆիկական շեղումներ կամ արտադրողականության նվազում բնական տարբերակի համեմատ։ Լուրջ աշխատանքի համար խորհուրդ է տրվում օգտագործել աշխատասեղանի տարբերակը։

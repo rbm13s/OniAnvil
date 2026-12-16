@@ -484,12 +484,12 @@ La chronologie inférieure associe des pistes façon montage non linéaire à de
 
 Téléchargez les binaires précompilés autonomes depuis **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** ou installez via **[itch.io](https://rbm13s.itch.io/onianvil)** :
 
-- **Windows** : Téléchargez `OniAnvil-1.4.0-windows-x86_64.zip`, extrayez et double-cliquez sur `OniAnvil.exe`.
-- **Linux** : Téléchargez `OniAnvil-1.4.0-linux-x86_64.tar.gz` (portable) ou installez le paquet Debian/Ubuntu `onianvil_1.4.0_amd64.deb` :
+- **Windows** : Téléchargez `OniAnvil-1.5.0-windows-x86_64.zip`, extrayez et double-cliquez sur `OniAnvil.exe`.
+- **Linux** : Téléchargez `OniAnvil-1.5.0-linux-x86_64.tar.gz` (portable) ou installez le paquet Debian/Ubuntu `onianvil_1.5.0_amd64.deb` :
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS** : Téléchargez `OniAnvil-1.4.0-macos-universal.zip`, extrayez et glissez `OniAnvil.app` dans le dossier Applications. Le binaire universel s'exécute nativement sur Apple Silicon (M1/M2/M3/M4) et Intel.
+- **macOS** : Téléchargez `OniAnvil-1.5.0-macos-universal.zip`, extrayez et glissez `OniAnvil.app` dans le dossier Applications. Le binaire universel s'exécute nativement sur Apple Silicon (M1/M2/M3/M4) et Intel.
 - **Web** : Exécutez directement dans votre navigateur sans rien installer : **[Lancer l'application WebAssembly](https://rbm13s.github.io/OniAnvil/app/?lang=fr)**.
   > [!WARNING]
   > La version WebAssembly (navigateur) a le statut **Expérimental**. En raison des restrictions de bac à sable du navigateur, des différences WebGL/WebGPU et des limites du presse-papiers, de légers problèmes graphiques ou de performance peuvent survenir par rapport à la version bureau native. Pour la production, les versions natives sont fortement recommandées.

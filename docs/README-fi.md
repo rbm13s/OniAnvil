@@ -482,12 +482,12 @@ Alapaneelin aikajana yhdistää epälineaarisen editoinnin raidat ammattitason k
 
 Lataa esikäännetyt, itsenäiset binäärit **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** -sivulta tai asenna **[itch.io](https://rbm13s.itch.io/onianvil)** -palvelun kautta:
 
-- **Windows**: Lataa `OniAnvil-1.4.0-windows-x86_64.zip`, pura ja kaksoisnapsauta `OniAnvil.exe`.
-- **Linux**: Lataa `OniAnvil-1.4.0-linux-x86_64.tar.gz` (kannettava) tai asenna `onianvil_1.4.0_amd64.deb` Debian/Ubuntu-paketti:
+- **Windows**: Lataa `OniAnvil-1.5.0-windows-x86_64.zip`, pura ja kaksoisnapsauta `OniAnvil.exe`.
+- **Linux**: Lataa `OniAnvil-1.5.0-linux-x86_64.tar.gz` (kannettava) tai asenna `onianvil_1.5.0_amd64.deb` Debian/Ubuntu-paketti:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: Lataa `OniAnvil-1.4.0-macos-universal.zip`, pura ja vedä `OniAnvil.app` Ohjelmat-kansioon. Universaali binääri toimii natiivisti sekä Apple Silicon (M1/M2/M3/M4) että Intel Mac -koneissa.
+- **macOS**: Lataa `OniAnvil-1.5.0-macos-universal.zip`, pura ja vedä `OniAnvil.app` Ohjelmat-kansioon. Universaali binääri toimii natiivisti sekä Apple Silicon (M1/M2/M3/M4) että Intel Mac -koneissa.
 - **Selain**: Käytä suoraan selaimessa ilman asennusta: **[Käynnistä WebAssembly-sovellus](https://rbm13s.github.io/OniAnvil/app/?lang=fi)**.
   > [!WARNING]
   > WebAssembly-selainversio on **Kokeellinen**. Selaimen hiekkalaatikkorajoitusten, WebGL/WebGPU-erojen ja leikepöytärajoitusten vuoksi saattaa esiintyä pieniä graafisia häiriöitä tai suorituskykyeroja natiiviin työpöytäversioon verrattuna. Tuotantokäyttöön suositellaan vahvasti natiivia työpöytäversiota.

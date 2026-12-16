@@ -478,12 +478,12 @@ OniAnvil включва 18 прецизни инструмента за рису
 
 Изтеглете предварително компилирани, самостоятелни файлове от **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** или инсталирайте чрез **[itch.io](https://rbm13s.itch.io/onianvil)**:
 
-- **Windows**: Изтеглете `OniAnvil-1.4.0-windows-x86_64.zip`, разархивирайте и кликнете два пъти върху `OniAnvil.exe`.
-- **Linux**: Изтеглете `OniAnvil-1.4.0-linux-x86_64.tar.gz` (преносима версия) или инсталирайте Debian/Ubuntu пакета `onianvil_1.4.0_amd64.deb`:
+- **Windows**: Изтеглете `OniAnvil-1.5.0-windows-x86_64.zip`, разархивирайте и кликнете два пъти върху `OniAnvil.exe`.
+- **Linux**: Изтеглете `OniAnvil-1.5.0-linux-x86_64.tar.gz` (преносима версия) или инсталирайте Debian/Ubuntu пакета `onianvil_1.5.0_amd64.deb`:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: Изтеглете `OniAnvil-1.4.0-macos-universal.zip`, разархивирайте и плъзнете `OniAnvil.app` в папката Приложения. Универсалният файл работи нативно както на Apple Silicon (M1/M2/M3/M4), така и на Intel Mac.
+- **macOS**: Изтеглете `OniAnvil-1.5.0-macos-universal.zip`, разархивирайте и плъзнете `OniAnvil.app` в папката Приложения. Универсалният файл работи нативно както на Apple Silicon (M1/M2/M3/M4), така и на Intel Mac.
 - **Уеб**: Стартирайте директно в браузъра без инсталация: **[Стартиране на WebAssembly приложението](https://rbm13s.github.io/OniAnvil/app/?lang=bg)**.
   > [!WARNING]
   > Версията за WebAssembly (браузър) е със статус **Експериментална**. Поради ограниченията на пясъчника на браузъра, разликите в WebGL/WebGPU и ограниченията на клипборда са възможни дребни графични грешки или по-ниска производителност спрямо нативната десктоп версия. За продуктивна работа силно препоръчваме нативните версии.

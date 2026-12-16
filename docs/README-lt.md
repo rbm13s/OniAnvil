@@ -482,12 +482,12 @@ Apatinė laiko juosta sujungia NLE stiliaus kadrų takelius su profesionaliu kom
 
 Atsisiųskite iš anksto sukompiliuotus, savarankiškus paketus iš **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** arba įsidiekite per **[itch.io](https://rbm13s.itch.io/onianvil)**:
 
-- **Windows**: Atsisiųskite `OniAnvil-1.4.0-windows-x86_64.zip`, išskleiskite ir dukart spustelėkite `OniAnvil.exe`.
-- **Linux**: Atsisiųskite `OniAnvil-1.4.0-linux-x86_64.tar.gz` (nešiojamasis) arba įdiekite `onianvil_1.4.0_amd64.deb` Debian/Ubuntu paketą:
+- **Windows**: Atsisiųskite `OniAnvil-1.5.0-windows-x86_64.zip`, išskleiskite ir dukart spustelėkite `OniAnvil.exe`.
+- **Linux**: Atsisiųskite `OniAnvil-1.5.0-linux-x86_64.tar.gz` (nešiojamasis) arba įdiekite `onianvil_1.5.0_amd64.deb` Debian/Ubuntu paketą:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: Atsisiųskite `OniAnvil-1.4.0-macos-universal.zip`, išskleiskite ir nutempkite `OniAnvil.app` į aplanką Applications. Universalus dvejetainis failas veikia natyviai tiek Apple Silicon (M1/M2/M3/M4), tiek Intel Mac kompiuteriuose.
+- **macOS**: Atsisiųskite `OniAnvil-1.5.0-macos-universal.zip`, išskleiskite ir nutempkite `OniAnvil.app` į aplanką Applications. Universalus dvejetainis failas veikia natyviai tiek Apple Silicon (M1/M2/M3/M4), tiek Intel Mac kompiuteriuose.
 - **Žiniatinklis**: Paleiskite tiesiogiai naršyklėje be diegimo: **[Paleisti WebAssembly programą](https://rbm13s.github.io/OniAnvil/app/?lang=lt)**.
   > [!WARNING]
   > WebAssembly (naršyklės) versija turi **Eksperimentinės** statusą. Dėl naršyklės smėliadėžės apribojimų, WebGL/WebGPU skirtumų ir iškarpinės ribojimų gali pasitaikyti nedidelių grafinių trikdžių ar našumo skirtumų, palyginti su natyvia darbalaukio versija. Produkcijos darbui primygtinai rekomenduojama naudoti natyvią darbalaukio versiją.

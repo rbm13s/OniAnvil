@@ -9,7 +9,7 @@
 
 - **Project Name:** OniAnvil (`onianvil`)
 - **Repository:** `https://github.com/rbm13s/OniAnvil`
-- **Current Version:** `v1.4.0` (Released; Phase 1 & Phase 2 Waves 1, 2A, 2B + Full Security, Performance, UI & Localization Audit complete)
+- **Current Version:** `v1.5.0` (Released; Phase 1, Phase 2 & Phase 3 complete)
 - **License:** MIT License
 - **Author/Maintainer:** rbm13s & OniAnvil Contributors
 
@@ -682,7 +682,7 @@ Overhaul of the theme selector in `src/theme.rs` and `src/ui/top_bar.rs`:
 
 ## 18. Planned Roadmap — v1.5.0+ Procedural Animation & Game-Dev FX Suite
 
-*Status: `v1.4.0` Released + Post-Release & Phase 3 MCP Expansion (`259` passing native tests, `0` native/WASM Clippy warnings) — Phase 1, Phase 2 Waves 1/2A/2B, and Built-in Desktop MCP Server (40 tools) complete.*
+*Status: `v1.5.0` Released (`259` passing native tests, `0` native/WASM Clippy warnings) — Phase 1, Phase 2, and Phase 3 (Tilemap Studio + 40-tool Desktop MCP Server) complete.*
 
 ### 18.1. Phase 1 — v1.4.0 Core Workflow, UX & 1-Click Animation Generators
 - [x] **8-Way Diagonal Symmetry (`╲`/`╱`/`8×`) & Quick Selections (`Select Layer Content`, `Select Primary Color`) & `Cleanup Stray Pixels` (`a59548d`):**

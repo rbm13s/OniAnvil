@@ -482,12 +482,12 @@ Cronologia de jos combină pistele de cadre în stil NLE cu controale profesiona
 
 Descărcați binarele precompilate și autonome de pe **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** sau instalați prin **[itch.io](https://rbm13s.itch.io/onianvil)**:
 
-- **Windows**: Descărcați `OniAnvil-1.4.0-windows-x86_64.zip`, extrageți și faceți dublu clic pe `OniAnvil.exe`.
-- **Linux**: Descărcați `OniAnvil-1.4.0-linux-x86_64.tar.gz` (portabil) sau instalați pachetul Debian/Ubuntu `onianvil_1.4.0_amd64.deb`:
+- **Windows**: Descărcați `OniAnvil-1.5.0-windows-x86_64.zip`, extrageți și faceți dublu clic pe `OniAnvil.exe`.
+- **Linux**: Descărcați `OniAnvil-1.5.0-linux-x86_64.tar.gz` (portabil) sau instalați pachetul Debian/Ubuntu `onianvil_1.5.0_amd64.deb`:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: Descărcați `OniAnvil-1.4.0-macos-universal.zip`, extrageți și trageți `OniAnvil.app` în dosarul Applications. Binarul universal rulează nativ atât pe Apple Silicon (M1/M2/M3/M4), cât și pe Mac-urile Intel.
+- **macOS**: Descărcați `OniAnvil-1.5.0-macos-universal.zip`, extrageți și trageți `OniAnvil.app` în dosarul Applications. Binarul universal rulează nativ atât pe Apple Silicon (M1/M2/M3/M4), cât și pe Mac-urile Intel.
 - **Web**: Rulați direct în browser fără instalare: **[Lansați aplicația WebAssembly](https://rbm13s.github.io/OniAnvil/app/?lang=ro)**.
   > [!WARNING]
   > Versiunea WebAssembly (de browser) are statut **Experimental**. Din cauza limitărilor sandbox ale browserului, diferențelor WebGL/WebGPU și restricțiilor de clipboard, pot apărea mici erori grafice sau limitări de performanță față de versiunea nativă pentru desktop. Pentru producție, se recomandă cu tărie versiunile native pentru desktop.

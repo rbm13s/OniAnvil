@@ -484,12 +484,12 @@ La timeline inferiore unisce tracce in stile NLE a controlli professionali di co
 
 Scarica gli eseguibili precompilati autonomi da **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** oppure installa tramite **[itch.io](https://rbm13s.itch.io/onianvil)**:
 
-- **Windows**: Scarica `OniAnvil-1.4.0-windows-x86_64.zip`, estrai e fai doppio clic su `OniAnvil.exe`.
-- **Linux**: Scarica `OniAnvil-1.4.0-linux-x86_64.tar.gz` (portatile) o installa il pacchetto Debian/Ubuntu `onianvil_1.4.0_amd64.deb`:
+- **Windows**: Scarica `OniAnvil-1.5.0-windows-x86_64.zip`, estrai e fai doppio clic su `OniAnvil.exe`.
+- **Linux**: Scarica `OniAnvil-1.5.0-linux-x86_64.tar.gz` (portatile) o installa il pacchetto Debian/Ubuntu `onianvil_1.5.0_amd64.deb`:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: Scarica `OniAnvil-1.4.0-macos-universal.zip`, estrai e trascina `OniAnvil.app` nella cartella Applicazioni. Il binario universale gira nativamente su Apple Silicon (M1/M2/M3/M4) e Intel Mac.
+- **macOS**: Scarica `OniAnvil-1.5.0-macos-universal.zip`, estrai e trascina `OniAnvil.app` nella cartella Applicazioni. Il binario universale gira nativamente su Apple Silicon (M1/M2/M3/M4) e Intel Mac.
 - **Web**: Esegui direttamente nel browser senza installare nulla: **[Avvia App WebAssembly](https://rbm13s.github.io/OniAnvil/app/?lang=it)**.
   > [!WARNING]
   > La build WebAssembly (browser) ha stato **Sperimentale**. A causa delle restrizioni della sandbox del browser, delle differenze WebGL/WebGPU e dei limiti degli appunti, potrebbero verificarsi lievi anomalie grafiche o cali di prestazioni rispetto alla versione desktop nativa. Per lavori in produzione si consigliano vivamente le build desktop native.

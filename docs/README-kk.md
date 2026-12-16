@@ -484,12 +484,12 @@ OniAnvil-де негізгі атлас текстурасы (`atlas_rgba`) ой
 
 Дайын дербес жинақтарды **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** бетінен жүктеп алыңыз немесе **[itch.io](https://rbm13s.itch.io/onianvil)** арқылы орнатыңыз:
 
-- **Windows**: `OniAnvil-1.4.0-windows-x86_64.zip` мұрағатын жүктеп, ашыңыз да `OniAnvil.exe` файлын іске қосыңыз.
-- **Linux**: `OniAnvil-1.4.0-linux-x86_64.tar.gz` портативті мұрағатын жүктеңіз немесе Debian/Ubuntu үшін `onianvil_1.4.0_amd64.deb` бумасын орнатыңыз:
+- **Windows**: `OniAnvil-1.5.0-windows-x86_64.zip` мұрағатын жүктеп, ашыңыз да `OniAnvil.exe` файлын іске қосыңыз.
+- **Linux**: `OniAnvil-1.5.0-linux-x86_64.tar.gz` портативті мұрағатын жүктеңіз немесе Debian/Ubuntu үшін `onianvil_1.5.0_amd64.deb` бумасын орнатыңыз:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: `OniAnvil-1.4.0-macos-universal.zip` файлын жүктеп, ашыңыз және `OniAnvil.app` қолданбасын «Қолданбалар» қалтасына сүйреңіз. Әмбебап бинарник Apple Silicon (M1/M2/M3/M4) және Intel Mac компьютерлерінде нативті жұмыс істейді.
+- **macOS**: `OniAnvil-1.5.0-macos-universal.zip` файлын жүктеп, ашыңыз және `OniAnvil.app` қолданбасын «Қолданбалар» қалтасына сүйреңіз. Әмбебап бинарник Apple Silicon (M1/M2/M3/M4) және Intel Mac компьютерлерінде нативті жұмыс істейді.
 - **Веб-нұсқа**: орнатусыз тікелей браузерде іске қосыңыз: **[WebAssembly қолданбасын ашу](https://rbm13s.github.io/OniAnvil/app/?lang=kk)**.
   > [!WARNING]
   > WebAssembly (браузерлік) жинағы **Сынақтық (Experimental)** мәртебесіне ие. Браузер шектеулеріне, WebGL/WebGPU айырмашылықтарына және алмасу буферінің ерекшеліктеріне байланысты нативті нұсқамен салыстырғанда шағын графикалық ауытқулар немесе өнімділік төмендеуі мүмкін. Негізгі жұмыс үшін нативті жинақтарды пайдалану ұсынылады.

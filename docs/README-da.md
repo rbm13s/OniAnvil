@@ -484,12 +484,12 @@ Den nederste tidslinje kombinerer NLE-billedspor med professionelle kompositions
 
 Hent prækompilerede, selvstændige binære filer fra **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** eller installer via **[itch.io](https://rbm13s.itch.io/onianvil)**:
 
-- **Windows**: Hent `OniAnvil-1.4.0-windows-x86_64.zip`, pak ud og dobbeltklik på `OniAnvil.exe`.
-- **Linux**: Hent `OniAnvil-1.4.0-linux-x86_64.tar.gz` (portabel) eller installer `onianvil_1.4.0_amd64.deb` Debian/Ubuntu-pakken:
+- **Windows**: Hent `OniAnvil-1.5.0-windows-x86_64.zip`, pak ud og dobbeltklik på `OniAnvil.exe`.
+- **Linux**: Hent `OniAnvil-1.5.0-linux-x86_64.tar.gz` (portabel) eller installer `onianvil_1.5.0_amd64.deb` Debian/Ubuntu-pakken:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: Hent `OniAnvil-1.4.0-macos-universal.zip`, pak ud og træk `OniAnvil.app` til mappen Programmer. Universal-binærfilen kører nativt på både Apple Silicon (M1/M2/M3/M4) og Intel Macs.
+- **macOS**: Hent `OniAnvil-1.5.0-macos-universal.zip`, pak ud og træk `OniAnvil.app` til mappen Programmer. Universal-binærfilen kører nativt på både Apple Silicon (M1/M2/M3/M4) og Intel Macs.
 - **Web**: Kør direkte i din browser uden at installere noget: **[Start WebAssembly-app](https://rbm13s.github.io/OniAnvil/app/?lang=da)**.
   > [!WARNING]
   > WebAssembly-versionen (browser) har status som **Eksperimentel**. På grund af browserens sandkassebegrænsninger, WebGL/WebGPU-forskelle og udklipsholderbegrænsninger kan der forekomme mindre grafikfejl eller lavere ydeevne sammenlignet med den native desktopversion. Til produktionsarbejde anbefales de native desktopversioner kraftigt.

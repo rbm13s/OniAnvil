@@ -484,12 +484,12 @@ OniAnvil садржи 18 прецизних алата за цртање, чет
 
 Преузмите унапред компајлиране, самосталне датотеке са **[GitHub Releases](https://github.com/rbm13s/OniAnvil/releases/latest)** или инсталирајте преко **[itch.io](https://rbm13s.itch.io/onianvil)**:
 
-- **Windows**: Преузмите `OniAnvil-1.4.0-windows-x86_64.zip`, распакујте и двапут кликните на `OniAnvil.exe`.
-- **Linux**: Преузмите `OniAnvil-1.4.0-linux-x86_64.tar.gz` (преносиво) или инсталирајте Debian/Ubuntu пакет `onianvil_1.4.0_amd64.deb`:
+- **Windows**: Преузмите `OniAnvil-1.5.0-windows-x86_64.zip`, распакујте и двапут кликните на `OniAnvil.exe`.
+- **Linux**: Преузмите `OniAnvil-1.5.0-linux-x86_64.tar.gz` (преносиво) или инсталирајте Debian/Ubuntu пакет `onianvil_1.5.0_amd64.deb`:
   ```bash
-  sudo dpkg -i onianvil_1.4.0_amd64.deb
+  sudo dpkg -i onianvil_1.5.0_amd64.deb
   ```
-- **macOS**: Преузмите `OniAnvil-1.4.0-macos-universal.zip`, распакујте и превуците `OniAnvil.app` у фасциклу Applications. Универзална бинарна датотека ради изворно и на Apple Silicon (M1/M2/M3/M4) и на Intel Mac рачунарима.
+- **macOS**: Преузмите `OniAnvil-1.5.0-macos-universal.zip`, распакујте и превуците `OniAnvil.app` у фасциклу Applications. Универзална бинарна датотека ради изворно и на Apple Silicon (M1/M2/M3/M4) и на Intel Mac рачунарима.
 - **Веб**: Покрените директно у прегледачу без икакве инсталације: **[Покрени WebAssembly апликацију](https://rbm13s.github.io/OniAnvil/app/?lang=sr)**.
   > [!WARNING]
   > WebAssembly верзија (за прегледач) има статус **Експериментално**. Због ограничења прегледача, разлика у WebGL/WebGPU и ограничења привремене меморије, могуће су мање графичке сметње или спорије перформансе у односу на десктоп верзију. За озбиљан рад препоручује се изворна десктоп верзија.
